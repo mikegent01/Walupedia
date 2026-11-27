@@ -8960,7 +8960,7 @@ function renderResults(list,q){
   resultsBox.innerHTML=headerHtml+traysHtml;
   resultsBox.classList.add('show');
   bindSearchChips();
-  resultsBox.querySelectorAll('.res-item').forEach((n,i)=>n.addEventListener('click',()=>{openSearchResult(currentResults[i]);closeSearch();}));
+  resultsBox.querySelectorAll('.res-item').forEach(n=>n.addEventListener('click',()=>{const r=currentResults[+n.dataset.i];if(r){openSearchResult(r);closeSearch();}}));
 }
 /* One search per keystroke, at the counting limit, debounced. renderResults
    derives the category chips from this same list and shows the first 60. */
@@ -8992,7 +8992,7 @@ searchInput.addEventListener('keydown',e=>{
   else if(e.key==='ArrowUp'){e.preventDefault();activeIdx=Math.max(activeIdx-1,0);paintActive();}
   else if(e.key==='Enter'){const r=activeIdx>=0?currentResults[activeIdx]:currentResults[0];if(r){openSearchResult(r);closeSearch();searchInput.blur();}}
   else if(e.key==='Escape'){closeSearch();searchInput.blur();}});
-function paintActive(){resultsBox.querySelectorAll('.res-item').forEach((n,i)=>{n.classList.toggle('active',i===activeIdx);if(i===activeIdx)n.scrollIntoView({block:'nearest'});});}
+function paintActive(){resultsBox.querySelectorAll('.res-item').forEach(n=>{const on=+n.dataset.i===activeIdx;n.classList.toggle('active',on);if(on)n.scrollIntoView({block:'nearest'});});}
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))closeSearch();});
 
 /* =============== SIDEBAR =============== */

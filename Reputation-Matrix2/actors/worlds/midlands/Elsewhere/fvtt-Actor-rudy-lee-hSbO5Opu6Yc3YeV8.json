@@ -1,6 +1,6 @@
 {
-  "_id": "Tfnk13TMvsw3Wkoj",
-  "name": "Funky Kong",
+  "_id": "hSbO5Opu6Yc3YeV8",
+  "name": "Rudy Lee",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
   "system": {
@@ -29,7 +29,7 @@
         }
       },
       "dex": {
-        "value": 11,
+        "value": 10,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -52,7 +52,7 @@
         }
       },
       "con": {
-        "value": 11,
+        "value": 10,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -75,7 +75,7 @@
         }
       },
       "int": {
-        "value": 13,
+        "value": 10,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -98,8 +98,8 @@
         }
       },
       "wis": {
-        "value": 13,
-        "proficient": 1,
+        "value": 10,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -121,8 +121,8 @@
         }
       },
       "cha": {
-        "value": 16,
-        "proficient": 1,
+        "value": 10,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -215,6 +215,13 @@
         "bonuses": {
           "save": ""
         }
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      },
+      "spell": {
+        "level": 0
       }
     },
     "details": {
@@ -223,10 +230,21 @@
         "value": "humanoid",
         "subtype": ""
       },
-      "cr": 0.125,
+      "cr": 0,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Funky Kong.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Funky Kong</strong> — Kongo Bongo</p><p>Status: Under suspicion: in a call heard by the dying Donkey Kong he said, 'I let that Chunky thing happen, man.'</p><p>Once unable to account for 8% of a giant shipment shortly before buying a new jetpack. His call to Donkey Kong's office is the only confession in the record: the Chunky thing, and that the shooting 'played into my hand'.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “Funky Kong”</li><li><strong>As Filed</strong> — “Funky Kong”</li></ul><p>Article: <code>#/article/funky_kong</code> (characters). Site sheet: <code>#/sheets/funky_kong</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Rudy Lee.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 0 as a civilian. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Prosthetist Who Works While You're Awake</strong> — Independent (town trade)</p><p>Status: Rumoured — a town shopkeeper named him as the one person nearby who can make a prosthetic arm; not met</p><p>The only prosthetist a town shopkeeper could think of when Feyward Dan asked who might fit him with an arm. 'Very hands on with their prosthetic,' and in the habit of doing the fitting while the patient is awake. The shopkeeper did not know why.</p><h3>Evidence</h3><ul><li><strong>Club</strong> — “The Prosthetist Who Works While You're Awake”</li><li><strong>As Filed</strong> — “The Prosthetist Who Works While You're Awake”</li></ul><p>Article: <code>#/article/rudy_lee</code> (characters). Site sheet: <code>#/sheets/rudy_lee</code>.</p>",
         "public": ""
+      },
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "treasure": {
+        "value": []
       }
     },
     "traits": {
@@ -240,8 +258,7 @@
       },
       "ci": {
         "value": [],
-        "custom": "",
-        "bypasses": []
+        "custom": ""
       },
       "di": {
         "value": [],
@@ -318,7 +335,7 @@
         }
       },
       "dec": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -331,7 +348,7 @@
         }
       },
       "his": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "roll": {
           "min": null,
@@ -344,7 +361,7 @@
         }
       },
       "ins": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -435,7 +452,7 @@
         }
       },
       "per": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -512,13 +529,52 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {},
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
     "tools": {},
     "spells": {},
-    "resources": {}
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    }
   },
   "prototypeToken": {
-    "name": "Funky Kong",
+    "name": "Rudy Lee",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
@@ -543,17 +599,81 @@
     },
     "bar2": {
       "attribute": null
-    }
+    },
+    "depth": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
   },
   "items": [
     {
-      "_id": "e1zdUh0RKW452uLp",
-      "name": "Rapier",
+      "_id": "0w71hvQrV45UdiQV",
+      "name": "Club",
       "type": "weapon",
-      "img": "icons/weapons/swords/sword-guard-brass-worn.webp",
+      "img": "icons/weapons/clubs/club-simple-barbed.webp",
       "system": {
         "description": {
-          "value": "<p>Rapier; melee weapon attack.</p>",
+          "value": "<p>Club; melee weapon attack.</p>",
           "chat": ""
         },
         "source": {
@@ -606,10 +726,10 @@
           },
           "base": {
             "number": 1,
-            "denomination": 8,
+            "denomination": 4,
             "bonus": "",
             "types": [
-              "piercing"
+              "bludgeoning"
             ],
             "custom": {
               "enabled": false,
@@ -632,10 +752,10 @@
           "conditions": ""
         },
         "properties": [
-          "fin"
+          "lgt"
         ],
         "type": {
-          "value": "martialM",
+          "value": "simpleM",
           "baseItem": ""
         },
         "container": null,
@@ -707,7 +827,7 @@
               "recovery": []
             },
             "attack": {
-              "ability": "dex",
+              "ability": "str",
               "bonus": "",
               "critical": {
                 "threshold": null
@@ -733,35 +853,124 @@
               "requireIdentification": false,
               "requireMagic": false
             },
-            "img": null
+            "img": null,
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "confirmTargets": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "automationOnly": false,
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "identifier": "",
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1
           }
+        },
+        "unidentified": {
+          "description": ""
         }
       },
       "effects": [],
       "flags": {},
       "sort": 100000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238056098,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     {
-      "_id": "hWNf5Wmg7OEbW2tZ",
+      "_id": "q303KtCp6u5olVIw",
       "name": "As Filed",
       "type": "feat",
       "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
       "system": {
         "description": {
-          "value": "<p>The archive records Funky Kong as Funky Kong; nothing in the article describes a fighting trick, so this sheet carries none. Treat the numbers as a baseline.</p>",
+          "value": "<p>The archive records Rudy Lee as The Prosthetist Who Works While You're Awake; nothing in the article describes a fighting trick, so this sheet carries none. Treat the numbers as a baseline.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -775,20 +984,41 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        }
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
       },
       "effects": [],
       "flags": {},
       "sort": 200000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238056098,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     }
   ],
   "effects": [],
-  "folder": null,
+  "folder": "7eA2RknXeZ96vDQo",
   "ownership": {
-    "default": 0
+    "default": 0,
+    "7BMT1Aux3QVtq027": 3
   },
   "flags": {
     "waluipedia-mass-import": {
@@ -798,41 +1028,49 @@
       "source": "tools/build-character-sheets.py"
     },
     "waluipedia-sheets": {
-      "characterId": "funky_kong",
+      "characterId": "rudy_lee",
       "generated": true,
       "bespoke": false,
-      "role": "noble",
+      "role": "civilian",
       "ledger": {
         "level": null,
         "powerLevel": null
       },
       "evidence": [
         {
-          "feature": "Rapier",
-          "quote": "Funky Kong",
+          "feature": "Club",
+          "quote": "The Prosthetist Who Works While You're Awake",
           "source": "title"
         },
         {
           "feature": "As Filed",
-          "quote": "Funky Kong",
+          "quote": "The Prosthetist Who Works While You're Awake",
           "source": "title"
         }
       ],
       "tags": [
         "Elsewhere",
         "npc",
-        "noble",
-        "humanoid",
-        "generated"
+        "humanoid"
       ],
-      "color": "#6C757D"
+      "color": "#6C757D",
+      "organized": {
+        "path": [
+          "Elsewhere"
+        ],
+        "basis": "website",
+        "from": null
+      }
     }
   },
   "_stats": {
-    "coreVersion": "14.365",
+    "coreVersion": "14.367",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,
-    "duplicateSource": null
-  }
+    "duplicateSource": null,
+    "createdTime": 1795238056098,
+    "exportSource": null
+  },
+  "sort": 0
 }

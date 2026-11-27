@@ -2559,6 +2559,22 @@ check('enter: a one-to-one chat somebody walks into becomes a group chat, and th
     const gone = RP.tickMoods(rm, 18);
     return t1.length === 0 && t2.length === 0 && afterTwo === 1 && fed === '2/0' && !W.mood && /Wario settles/.test(gone[0]);
   })());
+  check('dates: a character filed as dead plays alive in a scene dated before the death, and dead after it', (() => {
+    const peach = { id: 'princess_peach', name: 'Princess Peach', title: 'The Fallen Monarch', status: 'Deceased — assassinated',
+      summary: 'Princess Peach is dead.', description: 'Waluigi competed against her.', died: 'Highsun 1, 955 BF',
+      aliveTitle: 'Princess of the Mushroom Kingdom' };
+    const before = RP.asOfScene(peach, '15 Aethel, 940 BF'), after = RP.asOfScene(peach, '15 Aethel, 991 BF');
+    const room = RP.newRoom([RP.normChar(peach)], {}); room.date = '3 Bloom, 950 BF';
+    const sys = RP.systemFor(RP.blankState(), room, room.cast[0], {});
+    return /^ALIVE/.test(before.aliveInScene) && before.title === 'Princess of the Mushroom Kingdom' && !before.status && !before.summary &&
+      before.description && !after.aliveInScene && after.status === 'Deceased — assassinated' && after.title === 'The Fallen Monarch' &&
+      sys.includes('In this scene: ALIVE') && !sys.includes('Deceased') && !RP.asOfScene({ name: 'Wario' }, '1 Bloom, 900 BF').aliveInScene;
+  })());
+  check('mood: a copied placeholder [[MOOD: Name anger 2 | why]] is nameless with no note; [[HP: Name -3]] still names nobody', (() => {
+    const d = RP.parseDirectives('x\n[[MOOD: Name suspicion 2 | why]]\n[[MOOD: Bowser anger 2 | the wall]]\n[[HP: Name -3]]', ['Bowser', 'Ed']).directives;
+    return d.length === 3 && d[0].who === '' && d[0].note === '' && d[0].key === 'suspicion' &&
+      d[1].who === 'Bowser' && d[1].note === 'the wall' && d[2].kind === 'hp' && d[2].who === 'Name';
+  })());
   check('mood: [[MOOD: Name feeling 2 | why]] parses with its level and note; the player\u2019s mood is theirs and dropped', (() => {
     const staged = RP.parseDirectives('*He slams the door.* [[MOOD: Wario anger 2 | the bill]] [[MOOD: Waluigi afraid 2]] [[MOOD: Sans suspicious | the ledger]] [[MOOD: Sans blorp]]',
       ['Wario', 'Waluigi', 'Sans']);

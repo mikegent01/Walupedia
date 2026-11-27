@@ -2,7 +2,7 @@
   "_id": "NamDpCnhgXfLntpq",
   "name": "Jimmy T",
   "type": "npc",
-  "img": "portraits/jimmy_t.jpg",
+  "img": "portraits/fullbody/jimmy_t.png",
   "system": {
     "abilities": {
       "str": {
@@ -580,7 +580,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/jimmy_t.jpg",
+      "src": "portraits/fullbody/jimmy_t.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1067,6 +1067,20 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "disciplined"
+        ],
+        "reasons": [
+          "No inference signals — fallback pool pick for \"humanoid\": disciplined"
+        ],
+        "confidence": 0,
+        "version": 3,
+        "timestamp": 1795581341110,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

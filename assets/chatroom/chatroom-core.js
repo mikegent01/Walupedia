@@ -273,6 +273,33 @@
     if (record.card && typeof record.card === 'object') out.card = record.card;
     if (record.look) out.look = clip(record.look, 300);
     if (record.invented) out.invented = true;
+    // A filed death date ("Highsun 1, 955 BF"): a scene set before it plays them alive.
+    if (record.died) out.died = clip(record.died, 60);
+    if (record.aliveTitle) out.aliveTitle = clip(record.aliveTitle, 200);
+    if (record.aliveInScene) out.aliveInScene = clip(record.aliveInScene, 200);
+    return out;
+  };
+
+  var DEATH_WORDS = /\b(dead|deceased|died|death|late|fallen|slain|murder\w*|assassinat\w*|killed|ghost of|corpse|buried|funeral)\b/i;
+
+  /** The character as they are on the scene's date. Somebody the archive has
+   *  filed as dead, in a scene dated before their death, is alive: the card's
+   *  "Deceased" status, "is dead" summary and "Fallen" title would otherwise
+   *  tell a small model three times over to play a corpse. */
+  RP.asOfScene = function (char, sceneDate) {
+    var c = RP.normChar(char);
+    var died = c.died ? RP.parseWahDate(c.died) : null;
+    var when = typeof sceneDate === 'string' ? RP.parseWahDate(sceneDate) : sceneDate;
+    if (!died || !when || RP.dayOrdinal(when) >= RP.dayOrdinal(died)) return c;
+    // No countdown ("5 years later"): a small model turns it into "five years of quiet".
+    var out = Object.assign({}, c);
+    out.aliveInScene = 'ALIVE. This scene is ' + RP.formatWahDate(when) + ', before ' + c.name + '’s death. ' +
+      'That death has not happened: nobody here knows of it, and ' + c.name + ' must not mention, count down to or foreshadow it.';
+    if (c.aliveTitle) out.title = c.aliveTitle;
+    else if (DEATH_WORDS.test(c.title || '')) out.title = '';
+    if (DEATH_WORDS.test(c.status || '')) out.status = '';
+    // A summary that is about the death goes; the biography stays (the warning covers it).
+    if (DEATH_WORDS.test(c.summary || '')) out.summary = '';
     return out;
   };
 
@@ -674,9 +701,13 @@
       name: 'In character',
       dir: 'Speak AS the character, in the FIRST PERSON, to the person in front of you — the way they would actually ' +
         'say it out loud, in their own words and rhythm. Mostly dialogue. Small actions go between *asterisks* on ' +
-        'the same line (*slams the ledger*), never as paragraphs of description. Do not narrate yourself from the ' +
-        'outside ("Wario grunts and counts his coins") — you ARE them ("*counts the coins again* Wah. Still short."). ' +
+        'the same line (*sets the cup down*), never as paragraphs of description. Do not narrate yourself from the ' +
+        'outside ("She sighs and looks away") — you ARE them ("*looks away* Fine. Ask, then."). ' +
         'No scene-setting, no summarising the moment, no literary distance.',
+      // The example names nobody and carries no props or catchphrases: it
+      // rides in EVERY character's prompt, and a small model copies the
+      // example before the rules. A Wario line here ("*counts the coins
+      // again* Wah. Still short.") had Princess Peach auditing a ledger.
     },
     novel: {
       name: 'Novel',
@@ -715,6 +746,7 @@
     if (char.affiliation) lines.push('Affiliation: ' + char.affiliation);
     if (char.faction && char.faction !== char.affiliation) lines.push('Faction: ' + char.faction);
     if (char.faiths) lines.push('Faith: ' + faithLine(char.faiths));
+    if (char.aliveInScene) lines.push('In this scene: ' + char.aliveInScene);
     if (char.status) lines.push('Status right now: ' + char.status);
     if (char.fameTier) lines.push('Standing: ' + char.fameTier + (char.powerLevel ? ' · power ' + char.powerLevel : ''));
     if (char.summary) lines.push('About: ' + char.summary);
@@ -5099,7 +5131,7 @@
     '      [[ITEM: Name - the brass key]] lost · [[EQUIP: Name brass key]] in hand · [[STOW: Name brass key]] away',
     '  [[USE: Name the brass key]]      spend or use one. Only ever use something that is on their sheet.',
     '  [[STATUS: Name bleeding, one arm]]  a short physical note',
-    '  [[MOOD: Name anger 2 | why]]     how they feel now — anger, fear, joy, grief, shame, disgust, surprise,',
+    '  [[MOOD: Name fear 2 | the rope broke]]  how they feel now — anger, fear, joy, grief, shame, disgust, surprise,',
     '      affection, suspicion, pride, or calm — and how much: 1 a flicker, 2 the plain thing, 3 overwhelming.',
     '      File it when THIS turn moved somebody\u2019s feeling; the page lets a feeling build over turns and fade on',
     '      its own, so file what the scene did, not decoration. Never the player\u2019s mood — that is theirs.',
@@ -5115,6 +5147,7 @@
     'Only use ENTER for people the archive knows, or a clearly named newcomer. Never ENTER or EXIT the player.',
     'The player\u2019s sheet answers to their name like anyone else\u2019s: [[HP: their name -4]], [[ITEM: their name',
     '+ 🪙 a cut purse]], [[COND: their name poisoned 4 -1hp | pale wine]] are all fair — deciding their words is not.',
+    'Name is a slot: write the real name, never Name or why.',
   ].join('\n');
 
   // The brackets are read loosely on purpose. A local model closes
@@ -5301,6 +5334,14 @@
       if (/^(?:\[\[|\{\{|\[\{|\{\[|\[|\{)/.test(full) && /(?:\]\]|\}\}|\]\}|\}\]|\]|\})$/.test(full)) continue;
       parseItem(match[1].toUpperCase(), match[2].trim());
     }
+    // Small models copy the prompt's example literally: [[MOOD: Name anger 2 | why]].
+    // A mood that says "Name" is nameless (the page gives it to the speaker), and
+    // "why" is no reason at all. Other kinds stay unmatched: a guessed HP wounds somebody.
+    out.forEach(function (d) {
+      if (d.kind !== 'mood') return;
+      if (/^name$/i.test(String(d.who || '').trim())) d.who = '';
+      if (/^why\.?$/i.test(String(d.note || '').trim())) d.note = '';
+    });
     var clean = String(text || '').replace(DIRECTIVE_RE, '').replace(BARE_DIRECTIVE_RE, '').replace(STRAY_RE, '')
       .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
     return { clean: clean, directives: out };
@@ -9470,9 +9511,13 @@
     // A solo room whose cast grew (an ENTER, an invite) is a group room
     // now; until the flag catches up, the solo card is at least the card
     // of whoever is actually speaking, not of whoever opened the chat.
-    var lead = (room.cast || []).filter(function (c) { return speaker && c.id === speaker.id; })[0] || room.cast[0] || speaker || {};
+    // Everyone as they are on the scene's date: the dead, before their death, are alive.
+    var when = RP.sceneDate(room, state, opts.archive);
+    var datedCast = (room.cast || []).map(function (c) { return RP.asOfScene(c, when); });
+    var datedSpeaker = speaker ? RP.asOfScene(speaker, when) : speaker;
+    var lead = datedCast.filter(function (c) { return speaker && c.id === speaker.id; })[0] || datedCast[0] || datedSpeaker || {};
     var base = room.kind === 'group'
-      ? RP.groupPrompt(room.cast, speaker, style)
+      ? RP.groupPrompt(datedCast, datedSpeaker, style)
       : RP.soloPrompt(lead, style);
     var parts = [base];
     if (room.kind !== 'group' && room.scene) parts.push('THE SCENE\n' + room.scene);

@@ -11,9 +11,9 @@
     "counts": {
       "characters": 274,
       "sheets": 268,
-      "generated": 19,
+      "generated": 1,
       "eras": 3,
-      "existing": 249,
+      "existing": 267,
       "party": 18,
       "skipped": 6
     },
@@ -79,8 +79,8 @@
       "name": "Alda Farum",
       "title": "Proprietress",
       "sheetName": "Alda Farum",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-alda_farum.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-alda-farum-5jGoWZyTSSm57tcY.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -90,20 +90,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Proprietress",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Proprietress",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -481,9 +467,16 @@
       "name": "Beta Luigi",
       "title": "The Brother Left Alone",
       "sheetName": "Beta Luigi",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-beta_luigi.json",
-      "alternates": [],
+      "source": "live",
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-beta-luigi-GV0KIVS1ArnixpQa.json",
+      "alternates": [
+        {
+          "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-beta-luigi-F08mNA7heIs0C25J.json",
+          "name": "Beta Luigi",
+          "source": "live",
+          "kind": "npc"
+        }
+      ],
       "party": false,
       "partyWhy": "",
       "group": "Elsewhere",
@@ -492,36 +485,25 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "spirit",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Withering Touch",
-          "quote": "The Brother Left Alone",
-          "source": "title"
-        },
-        {
-          "feature": "Incorporeal Movement",
-          "quote": "Followed by a singing chorus of ghosts, a fifteen-foot angry crimson phantom, and Mario's disembodied voice answering in Italian ('Ti perdono.",
-          "source": "article"
-        }
-      ],
-      "kind": "npc",
+      "kind": "pc",
       "abilities": {
-        "str": 7,
-        "dex": 15,
-        "con": 11,
-        "int": 11,
-        "wis": 13,
+        "str": 8,
+        "dex": 14,
+        "con": 13,
+        "int": 10,
+        "wis": 12,
         "cha": 15
       },
-      "hp": 27,
+      "hp": 33,
       "speed": "30",
       "size": "med",
-      "items": 2,
+      "items": 6,
       "ac": 13,
-      "cr": 1,
-      "type": "humanoid (human)",
+      "level": 5,
+      "classes": [
+        "Warlock 5"
+      ],
+      "species": "Human (Spirit)",
       "versions": []
     },
     {
@@ -1332,8 +1314,8 @@
       "name": "Cranky Kong",
       "title": "Grandpa",
       "sheetName": "Cranky Kong",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-cranky_kong.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-cranky-kong-2vtAQsXJ7tGVXkU9.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -1343,20 +1325,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Grandpa",
-          "source": "title"
-        },
-        {
-          "feature": "Loud",
-          "quote": "Donkey Kong's grandfather, who resented his own son and told the same barrel threat to a telephone operator years before he shouted it at Donkey Kong.",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -1674,8 +1642,8 @@
       "name": "Diddy Kong",
       "title": "Diddeus Kong Esquire",
       "sheetName": "Diddy Kong",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-diddy_kong.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-diddy-kong-RnPD2Xn935altCTH.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -1685,20 +1653,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Diddeus Kong Esquire",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Diddeus Kong Esquire",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -1835,8 +1789,8 @@
       "name": "Donkey Kong",
       "title": "Donkey Kong the 3rd, Chief of the Kongo Bongo",
       "sheetName": "Donkey Kong",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-donkey_kong.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-donkey-kong-MDBDvQp4zlSZMQrU.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -1846,20 +1800,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "officer",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Sabre",
-          "quote": "Donkey Kong the 3rd, Chief of the Kongo Bongo",
-          "source": "title"
-        },
-        {
-          "feature": "Leadership",
-          "quote": "Donkey Kong the 3rd, Chief of the Kongo Bongo",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 15,
@@ -2022,8 +1962,8 @@
       "name": "Eddie da Yeti",
       "title": "Keeper of the House of Death",
       "sheetName": "Eddie da Yeti",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-eddie_da_yeti.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-eddie-da-yeti-bRxkL4RoLs9Y0XgW.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -2033,20 +1973,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Keeper of the House of Death",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Keeper of the House of Death",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -2375,8 +2301,8 @@
       "name": "Funky Kong",
       "title": "Funky Kong",
       "sheetName": "Funky Kong",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-funky_kong.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-funky-kong-Tfnk13TMvsw3Wkoj.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -2386,20 +2312,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Rapier",
-          "quote": "Funky Kong",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Funky Kong",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -2525,8 +2437,8 @@
       "name": "GB Mario",
       "title": "The Host Who Knew Your Name",
       "sheetName": "GB Mario",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-gb_mario.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-gb-mario-dgzyCBMCyGFITKBt.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -2536,20 +2448,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Cannon",
-          "quote": "Whatever he is, he tore through a Koopa army, an invulnerable king and a flying fortress in one afternoon, and when it was over he leaned out of the sky and called for the one man who had climbed into a cannon to meet",
-          "source": "article"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "The Host Who Knew Your Name",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -3113,8 +3011,8 @@
       "name": "Hudston",
       "title": "The Toad Who Was Gold By Handshake",
       "sheetName": "Hudston",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-hudston.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Liberated Toads/fvtt-Actor-hudston-IqICAKjNe8wLtfm0.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -3124,20 +3022,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Cane",
-          "quote": "The Toad Who Was Gold By Handshake",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "The Toad Who Was Gold By Handshake",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -3297,8 +3181,8 @@
       "name": "Jimmy Dobson",
       "title": "The Bait With a Button",
       "sheetName": "Jimmy Dobson",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-jimmy_dobson.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-jimmy-dobson-9ahgxgQMnD80vRhp.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -3308,25 +3192,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Cannon",
-          "quote": "Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled",
-          "source": "article"
-        },
-        {
-          "feature": "Unsettling Insight",
-          "quote": "He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.",
-          "source": "article"
-        },
-        {
-          "feature": "Coin Sense",
-          "quote": "He was bait, he knew it, and he had agreed to be early.",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -3419,8 +3284,15 @@
       "title": "Hired Off a Noticeboard",
       "sheetName": "Jory Dobbs",
       "source": "live",
-      "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-jory-dobbs-aMiR0gNRryTWWWlB.json",
-      "alternates": [],
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-jory-dobbs-47xxAbjGMPXXpTjY.json",
+      "alternates": [
+        {
+          "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-jory-dobbs-aMiR0gNRryTWWWlB.json",
+          "name": "Jory Dobbs",
+          "source": "live",
+          "kind": "npc"
+        }
+      ],
       "party": false,
       "partyWhy": "",
       "group": "Wario's Enterprise & WarioWare",
@@ -3429,22 +3301,25 @@
         "level": 3,
         "powerLevel": 4
       },
-      "kind": "npc",
+      "kind": "pc",
       "abilities": {
-        "str": 10,
-        "dex": 10,
-        "con": 10,
-        "int": 10,
+        "str": 15,
+        "dex": 13,
+        "con": 14,
+        "int": 8,
         "wis": 10,
-        "cha": 10
+        "cha": 12
       },
-      "hp": 13,
+      "hp": 28,
       "speed": "30",
       "size": "med",
-      "items": 4,
+      "items": 8,
       "ac": 11,
-      "cr": 0.5,
-      "type": "humanoid (human)",
+      "level": 3,
+      "classes": [
+        "Fighter 3"
+      ],
+      "species": "Human",
       "versions": []
     },
     {
@@ -4634,8 +4509,8 @@
       "name": "Markup",
       "title": "Toad Enforcer",
       "sheetName": "Markup",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-markup.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-markup-yjNgmYFFoyJpz6Yv.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -4645,20 +4520,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Toad Enforcer",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Toad Enforcer",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -5021,8 +4882,8 @@
       "name": "Mr. Shock",
       "title": "The Gate Guard Who Was Just a Bit Twitchy",
       "sheetName": "Mr. Shock",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-mr_shock.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Iron Legion/fvtt-Actor-mr-shock-7kKbc2u9RzUbsW28.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -5032,20 +4893,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "soldier",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Active — Legionlance gate detail; swung a shock baton at Remi and missed, and explained that anyone crossing the threshold ends up in Legion custody",
-          "source": "article"
-        },
-        {
-          "feature": "Iron Discipline",
-          "quote": "Iron Legion",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 15,
@@ -5069,9 +4916,16 @@
       "name": "Mr. T",
       "title": "The Courier Who Cleans the Laundry",
       "sheetName": "Mr. T",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-mr_t.json",
-      "alternates": [],
+      "source": "live",
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-mr-t-bUe2bxSKuOsWc5K0.json",
+      "alternates": [
+        {
+          "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-mr-t-Au2Fc3mCGCtyqUND.json",
+          "name": "Mr. T",
+          "source": "live",
+          "kind": "npc"
+        }
+      ],
       "party": false,
       "partyWhy": "",
       "group": "Wario's Enterprise & WarioWare",
@@ -5080,46 +4934,25 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "rogue",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Dagger",
-          "quote": "The Courier Who Cleans the Laundry",
-          "source": "title"
-        },
-        {
-          "feature": "Keen Records",
-          "quote": "He opens the night of 3 Aethel, 1035 BF by sliding a transcribed song sheet across the Archive Hall table to Waluigi — \"Mario, Luigi, Wario, Waluigi, Bowser, and Wario Bowser\" — and pressing him deadpan on whether",
-          "source": "article"
-        },
-        {
-          "feature": "Courier's Pace",
-          "quote": "The Courier Who Cleans the Laundry",
-          "source": "article"
-        },
-        {
-          "feature": "Coin Sense",
-          "quote": "A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts.",
-          "source": "article"
-        }
-      ],
-      "kind": "npc",
+      "kind": "pc",
       "abilities": {
         "str": 10,
-        "dex": 16,
+        "dex": 15,
         "con": 12,
-        "int": 13,
+        "int": 14,
         "wis": 13,
-        "cha": 12
+        "cha": 8
       },
-      "hp": 27,
-      "speed": "25",
+      "hp": 33,
+      "speed": "30",
       "size": "sm",
-      "items": 4,
+      "items": 8,
       "ac": 14,
-      "cr": 1,
-      "type": "humanoid (Toad)",
+      "level": 5,
+      "classes": [
+        "Rogue 5"
+      ],
+      "species": "Human",
       "versions": []
     },
     {
@@ -5535,8 +5368,8 @@
       "name": "Pauline",
       "title": "Friend and diplomat",
       "sheetName": "Pauline",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-pauline.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-pauline-bB8QC8nWJWDm6EGp.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -5546,20 +5379,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Rapier",
-          "quote": "Friend and diplomat",
-          "source": "title"
-        },
-        {
-          "feature": "Silver Tongue",
-          "quote": "Friend and diplomat",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -5730,8 +5549,8 @@
       "name": "Pit",
       "title": "Pit",
       "sheetName": "Pit",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-pit.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-pit-GGTSbtwWDrWxB93S.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -5741,20 +5560,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "Pit",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Pit",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -6458,8 +6263,8 @@
       "name": "Rudy Lee",
       "title": "The Prosthetist Who Works While You're Awake",
       "sheetName": "Rudy Lee",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-rudy_lee.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-rudy-lee-hSbO5Opu6Yc3YeV8.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -6469,20 +6274,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "civilian",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Club",
-          "quote": "The Prosthetist Who Works While You're Awake",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "The Prosthetist Who Works While You're Awake",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -7197,8 +6988,8 @@
       "name": "The King of the Golden Land",
       "title": "The Light on the Throne",
       "sheetName": "The King of the Golden Land",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-the_golden_king.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-the-king-of-the-golden-land-Cj0cYbg2iwKJB5LN.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -7208,20 +6999,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "noble",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Rapier",
-          "quote": "The Light on the Throne",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "The Light on the Throne",
-          "source": "title"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -7606,8 +7383,8 @@
       "name": "Thornbury",
       "title": "The Quartermaster Spy Who Itemized The Apocalypse",
       "sheetName": "Thornbury",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-thornbury.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Mages' Guild/fvtt-Actor-thornbury-bO8UheStMtnvz6R9.json",
       "alternates": [
         {
           "file": "actors/worlds/midlands/Mages' Guild/fvtt-Actor-thornbury-eO3Xfl4cZPIl1D2G.json",
@@ -7624,45 +7401,6 @@
         "level": 2,
         "powerLevel": 5
       },
-      "role": "rogue",
-      "bespoke": true,
-      "evidence": [
-        {
-          "feature": "Itemized Dagger",
-          "quote": "In another room, Thornbury pocketed a ring from the floor.",
-          "source": "article"
-        },
-        {
-          "feature": "Guild Hand Crossbow",
-          "quote": "Thornbury is a stuffy, penny-pinching Mages' Guild operative who charged Archie 2,000 gold for a broken rope.",
-          "source": "article"
-        },
-        {
-          "feature": "The Itemized Invoice (2,062 GP)",
-          "quote": "The bill totaled 2,062 gold pieces and 5 silver.",
-          "source": "article"
-        },
-        {
-          "feature": "Quartermaster's Field Pack",
-          "quote": "His field pack was notably well-stocked: - Adventurer's basics: bedroll, mess kit, tinderbox, torches, rations, waterskin - Healer's kit with multiple uses remaining - Two potions of healing - One potion of invisibility",
-          "source": "article"
-        },
-        {
-          "feature": "Tensor Box Detection",
-          "quote": "He deployed a tensor box—an arcane detection device that Archie did not understand, which is not surprising because Archie understands fire and very little else consistently.",
-          "source": "article"
-        },
-        {
-          "feature": "Surveillance Journal",
-          "quote": "Byscilla Danos dragged him away by the ear like an embarrassing child, and in his haste he left behind field notes proving he had been spying on everyone the entire time.",
-          "source": "article"
-        },
-        {
-          "feature": "Rubber Ducky Bath Contingency",
-          "quote": "He later brought Archie and Bones rubber duckies for a bubble bath, only to be dragged away by the ear by a disgruntled noblewoman.",
-          "source": "article"
-        }
-      ],
       "kind": "pc",
       "abilities": {
         "str": 11,

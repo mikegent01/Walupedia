@@ -1,8 +1,8 @@
 {
-  "_id": "2vtAQsXJ7tGVXkU9",
-  "name": "Cranky Kong",
+  "_id": "9ahgxgQMnD80vRhp",
+  "name": "Jimmy Dobson",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "portraits/jimmy_dobson.jpg",
   "system": {
     "abilities": {
       "str": {
@@ -29,7 +29,7 @@
         }
       },
       "dex": {
-        "value": 10,
+        "value": 11,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -52,7 +52,7 @@
         }
       },
       "con": {
-        "value": 10,
+        "value": 11,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -75,7 +75,7 @@
         }
       },
       "int": {
-        "value": 10,
+        "value": 13,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -98,8 +98,8 @@
         }
       },
       "wis": {
-        "value": 10,
-        "proficient": 0,
+        "value": 13,
+        "proficient": 1,
         "bonuses": {
           "check": "",
           "save": ""
@@ -121,8 +121,8 @@
         }
       },
       "cha": {
-        "value": 10,
-        "proficient": 0,
+        "value": 16,
+        "proficient": 1,
         "bonuses": {
           "check": "",
           "save": ""
@@ -170,7 +170,7 @@
       "senses": {
         "units": "ft",
         "ranges": {
-          "darkvision": 0
+          "darkvision": 60
         },
         "special": ""
       },
@@ -215,33 +215,51 @@
         "bonuses": {
           "save": ""
         }
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      },
+      "spell": {
+        "level": 0
       }
     },
     "details": {
       "alignment": "Neutral",
       "type": {
         "value": "humanoid",
-        "subtype": ""
+        "subtype": "elf"
       },
-      "cr": 0,
+      "cr": 0.125,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Cranky Kong.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 0 as a civilian. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Grandpa</strong> — Kongo Bongo</p><p>Status: Shot Donkey Kong. Donkey Kong expects him to 'die in prison for this'.</p><p>Donkey Kong's grandfather, who resented his own son and told the same barrel threat to a telephone operator years before he shouted it at Donkey Kong. He shot his grandson, apparently mistaking him for a relative of Mario.</p><h3>Evidence</h3><ul><li><strong>Club</strong> — “Grandpa”</li><li><strong>Loud</strong> — “Donkey Kong's grandfather, who resented his own son and told the same barrel threat to a telephone operator years before he shouted it at Donkey Kong.”</li></ul><p>Article: <code>#/article/cranky_kong</code> (characters). Site sheet: <code>#/sheets/cranky_kong</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Jimmy Dobson.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Bait With a Button</strong> — Unfiled — a badge, a raid plan, and a handler who has not been named</p><p>Status: Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled</p><p>A lost traveller in the Golden Land who was neither lost nor unarmed: a fast-talking, sarcastic bait with a button in his pocket and a Koopa assault already on its way. He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.</p><h3>Evidence</h3><ul><li><strong>Cannon</strong> — “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</li><li><strong>Unsettling Insight</strong> — “He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.”</li><li><strong>Coin Sense</strong> — “He was bait, he knew it, and he had agreed to be early.”</li></ul><p>Article: <code>#/article/jimmy_dobson</code> (characters). Site sheet: <code>#/sheets/jimmy_dobson</code>.</p>",
         "public": ""
+      },
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "treasure": {
+        "value": []
       }
     },
     "traits": {
       "size": "med",
       "languages": {
         "value": [
-          "common"
+          "common",
+          "elvish"
         ],
         "custom": "",
         "communication": {}
       },
       "ci": {
         "value": [],
-        "custom": "",
-        "bypasses": []
+        "custom": ""
       },
       "di": {
         "value": [],
@@ -318,7 +336,7 @@
         }
       },
       "dec": {
-        "value": 0,
+        "value": 1,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -331,7 +349,7 @@
         }
       },
       "his": {
-        "value": 0,
+        "value": 1,
         "ability": "int",
         "roll": {
           "min": null,
@@ -344,7 +362,7 @@
         }
       },
       "ins": {
-        "value": 0,
+        "value": 1,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -435,7 +453,7 @@
         }
       },
       "per": {
-        "value": 0,
+        "value": 1,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -512,19 +530,58 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {},
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
     "tools": {},
     "spells": {},
-    "resources": {}
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    }
   },
   "prototypeToken": {
-    "name": "Cranky Kong",
+    "name": "Jimmy Dobson",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "portraits/jimmy_dobson.jpg",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -543,17 +600,81 @@
     },
     "bar2": {
       "attribute": null
-    }
+    },
+    "depth": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
   },
   "items": [
     {
-      "_id": "2qTnACcgQBvLwRem",
-      "name": "Club",
+      "_id": "HDQDlHk4Jg2WVt5H",
+      "name": "Cannon",
       "type": "weapon",
-      "img": "icons/weapons/clubs/club-simple-barbed.webp",
+      "img": "icons/weapons/artillery/cannon-engraved.webp",
       "system": {
         "description": {
-          "value": "<p>Club; melee weapon attack.</p>",
+          "value": "<p>Cannon; ranged weapon attack.</p><p><em>Record:</em> “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</p>",
           "chat": ""
         },
         "source": {
@@ -578,8 +699,8 @@
         "identified": true,
         "cover": null,
         "range": {
-          "value": null,
-          "long": null,
+          "value": 60,
+          "long": 240,
           "units": "ft",
           "reach": null
         },
@@ -606,7 +727,7 @@
           },
           "base": {
             "number": 1,
-            "denomination": 4,
+            "denomination": 10,
             "bonus": "",
             "types": [
               "bludgeoning"
@@ -632,10 +753,12 @@
           "conditions": ""
         },
         "properties": [
-          "lgt"
+          "amm",
+          "lod",
+          "two"
         ],
         "type": {
-          "value": "simpleM",
+          "value": "martialR",
           "baseItem": ""
         },
         "container": null,
@@ -707,14 +830,14 @@
               "recovery": []
             },
             "attack": {
-              "ability": "str",
+              "ability": "dex",
               "bonus": "",
               "critical": {
                 "threshold": null
               },
               "flat": false,
               "type": {
-                "value": "melee",
+                "value": "ranged",
                 "classification": "weapon"
               }
             },
@@ -733,35 +856,124 @@
               "requireIdentification": false,
               "requireMagic": false
             },
-            "img": null
+            "img": null,
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "confirmTargets": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "automationOnly": false,
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "identifier": "",
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1
           }
+        },
+        "unidentified": {
+          "description": ""
         }
       },
       "effects": [],
       "flags": {},
       "sort": 100000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238055069,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     {
-      "_id": "qZ8HkBD0pRcIphet",
-      "name": "Loud",
+      "_id": "L5bjYVm1P0qMOhVS",
+      "name": "Unsettling Insight",
       "type": "feat",
-      "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
       "system": {
         "description": {
-          "value": "<p>Can be heard clearly up to 300 feet away. As an action, forces one creature within 30 feet to make a DC 10 Constitution save or be deafened until the end of its next turn.</p>",
+          "value": "<p>Once per day, after any creature within 60 feet rolls a d20, it can make that roll a 1 or a 20 instead; it must declare the outcome before the result is read aloud, and it always phrases it as a rhyme.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -775,20 +987,97 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        }
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
       },
       "effects": [],
       "flags": {},
       "sort": 200000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238055069,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "AfpzhCZHZVNn3vTj",
+      "name": "Coin Sense",
+      "type": "feat",
+      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
+      "system": {
+        "description": {
+          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {},
+        "source": {
+          "custom": "Waluipedia campaign",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 300000,
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238055069,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     }
   ],
   "effects": [],
-  "folder": null,
+  "folder": "7eA2RknXeZ96vDQo",
   "ownership": {
-    "default": 0
+    "default": 0,
+    "7BMT1Aux3QVtq027": 3
   },
   "flags": {
     "waluipedia-mass-import": {
@@ -798,41 +1087,54 @@
       "source": "tools/build-character-sheets.py"
     },
     "waluipedia-sheets": {
-      "characterId": "cranky_kong",
+      "characterId": "jimmy_dobson",
       "generated": true,
       "bespoke": false,
-      "role": "civilian",
+      "role": "noble",
       "ledger": {
         "level": null,
         "powerLevel": null
       },
       "evidence": [
         {
-          "feature": "Club",
-          "quote": "Grandpa",
-          "source": "title"
+          "feature": "Cannon",
+          "quote": "Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled",
+          "source": "article"
         },
         {
-          "feature": "Loud",
-          "quote": "Donkey Kong's grandfather, who resented his own son and told the same barrel threat to a telephone operator years before he shouted it at Donkey Kong.",
+          "feature": "Unsettling Insight",
+          "quote": "He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.",
+          "source": "article"
+        },
+        {
+          "feature": "Coin Sense",
+          "quote": "He was bait, he knew it, and he had agreed to be early.",
           "source": "article"
         }
       ],
       "tags": [
         "Elsewhere",
         "npc",
-        "civilian",
-        "humanoid",
-        "generated"
+        "humanoid"
       ],
-      "color": "#6C757D"
+      "color": "#6C757D",
+      "organized": {
+        "path": [
+          "Elsewhere"
+        ],
+        "basis": "website",
+        "from": null
+      }
     }
   },
   "_stats": {
-    "coreVersion": "14.365",
+    "coreVersion": "14.367",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,
-    "duplicateSource": null
-  }
+    "duplicateSource": null,
+    "createdTime": 1795238055069,
+    "exportSource": null
+  },
+  "sort": 0
 }

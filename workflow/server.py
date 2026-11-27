@@ -266,6 +266,9 @@ def archive_cast() -> dict[str, Any]:
             "keyEvents": [str(k) for k in (record.get("keyEvents") or [])][:12],
             "status": _clip(record.get("status"), 90),
             "summary": _clip(record.get("summary"), 200),
+            # A scene dated before the filed death plays the character alive.
+            "died": _clip(record.get("died"), 60),
+            "aliveTitle": _clip(record.get("aliveTitle"), 120),
             "image": "/rm/" + image if image else "",
         })
     out.sort(key=lambda c: c["name"].lower())
