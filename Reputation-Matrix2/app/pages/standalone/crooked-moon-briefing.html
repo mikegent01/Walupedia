@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<title>Waluigi’s Campaign Briefing — The Crooked Moon</title>
+<style>
+:root{--ink:#f5f0e9;--muted:#c5bdc0;--gold:#f4bd67;--rust:#c76b49;--violet:#a78bfa;--panel:rgba(20,18,28,.82);--line:rgba(255,255,255,.14);--bg:#0d0c13;--green:#9cb891}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit}a{color:#f5cf90;text-underline-offset:3px}a:hover{color:#fff}
+#deck{height:100svh;position:relative;isolation:isolate}.slide{position:absolute;inset:0;display:none;overflow:auto;padding:clamp(76px,8vh,104px) clamp(22px,6vw,88px) 112px;scrollbar-width:thin;scrollbar-color:#806450 transparent;background:radial-gradient(ellipse at 78% 16%,rgba(91,71,128,.24),transparent 36%),linear-gradient(130deg,#11101a,#17131c 52%,#141923)}.slide.active{display:block;animation:arrive .36s ease both}.slide[data-bg]{background-size:cover;background-position:center;background-repeat:no-repeat}@keyframes arrive{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px clamp(12px,3vw,32px);background:rgba(9,8,13,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{height:42px;width:34px;object-fit:contain;object-position:top;filter:drop-shadow(0 3px 9px #000)}.brand strong{font-size:12px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}.brand span{color:var(--gold)}.bar-spacer{flex:1}.top-actions{display:flex;gap:8px;align-items:center}.toolbtn,.navbtn{border:1px solid var(--line);background:rgba(255,255,255,.06);padding:9px 13px;border-radius:9px;cursor:pointer;transition:.2s}.toolbtn:hover,.navbtn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}.toolbtn[aria-pressed="true"]{background:rgba(199,107,73,.25);border-color:var(--rust);color:#ffe2c3}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.19em;font-size:.76rem;font-weight:750}.slide h1,.slide h2,.slide h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:.45em 0}.slide h1{font-size:clamp(2.6rem,7vw,6.2rem);max-width:900px}.slide h2{font-size:clamp(2rem,4vw,3.7rem);max-width:950px}.slide h3{font-size:clamp(1.2rem,2vw,1.65rem)}p{line-height:1.65;color:#e8e0df}.lede{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:780px;color:#eee4dc}.micro{font-size:.82rem;color:var(--muted);line-height:1.55}.smallcaps{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}.wah{font-family:Georgia,serif;color:#ffe2ac;font-style:italic;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.45}.quote-box{max-width:730px;background:linear-gradient(110deg,rgba(81,50,86,.48),rgba(19,16,25,.74));border-left:3px solid var(--gold);padding:14px 18px;margin-top:18px;border-radius:0 12px 12px 0}.quote-box p{margin:.2em 0}.label{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(244,189,103,.32);background:rgba(244,189,103,.08);color:#ffe1ae;padding:6px 10px;border-radius:999px;font-size:.76rem;letter-spacing:.04em}.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);padding:17px 18px;border-radius:16px;box-shadow:0 12px 38px rgba(0,0,0,.18);backdrop-filter:blur(9px)}.card p{margin:.55em 0 0}.card .micro{margin-top:9px}.card .n{font-family:Georgia,serif;font-size:2.2rem;color:rgba(244,189,103,.85);line-height:1}.callout{border:1px solid rgba(156,184,145,.36);background:rgba(73,103,68,.16);border-radius:14px;padding:15px 18px}.callout strong{color:#c5e2bb}.image-card{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#17131c;box-shadow:0 20px 55px rgba(0,0,0,.3)}.image-card img{display:block;width:100%;height:100%;object-fit:cover}.image-caption{font-size:.76rem;color:#d3c6c1;background:rgba(10,9,14,.75);padding:8px 11px}.hero{min-height:calc(100svh - 168px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center;gap:clamp(20px,5vw,72px);padding-top:4px}.hero .hero-art{position:relative;min-height:420px;height:min(65vh,620px)}.hero-art>img:first-child{width:100%;height:100%;object-fit:cover;object-position:48% center;filter:saturate(.82);border-radius:22px}.host-full{position:absolute;right:-20px;bottom:-8px;height:76%;max-width:39%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 15px rgba(0,0,0,.65))}.hero .cover-caption{position:absolute;left:12px;bottom:12px;background:rgba(10,9,14,.78);padding:7px 10px;border-radius:8px;font-size:.7rem;color:#eee}.hero-copy{position:relative;z-index:2}.hero .lede{max-width:630px}.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,4vw,48px);align-items:center}.scene-img{height:clamp(250px,42vh,470px)}.scene-img img{object-position:center}.roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}.stop{position:relative;border-top:1px solid rgba(244,189,103,.6);padding:13px 12px 13px 13px;background:linear-gradient(135deg,rgba(244,189,103,.08),rgba(21,18,26,.72));border-radius:0 0 12px 12px;min-height:165px}.stop .chapter{font-size:.67rem;color:#f5c981;letter-spacing:.1em;text-transform:uppercase}.stop h3{font-size:1.05rem;margin:.4em 0}.stop p{font-size:.82rem;line-height:1.45;margin:0;color:#ddd3d1}.villain{display:none;margin-top:11px;border-top:1px dashed rgba(244,189,103,.28);padding-top:8px;font-size:.75rem;color:#ffcfad}.spoilers-on .villain{display:block}.spoiler-only{display:none}.spoilers-on .spoiler-only{display:block}.spoiler-note{font-size:.74rem;color:#d2a994}.roster{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.roster-image{height:clamp(270px,51vh,550px)}.roster-image img{object-position:center 28%}.name-chip{display:inline-block;padding:7px 11px;margin:4px 5px 2px 0;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);font-size:.87rem}.content-list{display:grid;gap:10px;padding:0;list-style:none}.content-list li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2);line-height:1.5}.content-list strong{color:#f7cf8c}.source-list{display:grid;gap:10px}.source-list a{display:block;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.24);font-weight:650}.source-list span{display:block;margin-top:4px;font-size:.8rem;color:var(--muted);font-weight:400}.bottom-ui{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:12px clamp(12px,3vw,32px);background:linear-gradient(0deg,rgba(8,7,12,.96),rgba(8,7,12,.68));border-top:1px solid var(--line);backdrop-filter:blur(12px)}.controls{display:flex;gap:8px}.navbtn{min-width:44px}.progress-wrap{display:flex;align-items:center;gap:12px;min-width:0}.progress{height:4px;border-radius:9px;background:rgba(255,255,255,.14);flex:1;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rust),var(--gold));transition:width .25s}.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;min-width:60px;text-align:right}.hint{color:#9d969c;font-size:.72rem;white-space:nowrap}.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.callout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.choice{border:1px solid var(--line);background:rgba(0,0,0,.21);padding:14px;border-radius:13px}.choice strong{color:#f1cb8b}.subtle-rule{height:1px;background:var(--line);margin:18px 0}
+@media(max-width:950px){.grid.five,.roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr 0.85fr}.hero .hero-art{min-height:330px}.slide{padding-left:28px;padding-right:28px}.hint{display:none}}
+@media(max-width:680px){.topbar{gap:6px}.brand strong{font-size:10px}.brand img{height:34px;width:27px}.toolbtn{padding:8px 9px;font-size:.76rem}.slide{padding:78px 17px 102px}.hero,.columns,.roster{grid-template-columns:1fr}.hero{gap:14px;align-content:start}.hero .hero-art{height:32vh;min-height:210px;order:-1}.host-full{right:-6px;height:70%}.hero h1{font-size:clamp(2.6rem,13vw,4.2rem)}.grid.two,.grid.three,.grid.five,.roadmap,.callout-grid{grid-template-columns:1fr}.stop{min-height:auto}.bottom-ui{grid-template-columns:auto 1fr auto;gap:8px;padding:9px}.navbtn{padding:8px 10px}.count{min-width:48px;font-size:.7rem}.roster-image{height:33vh}.scene-img{height:28vh}.slide h2{font-size:2.3rem}.card{padding:14px}.slide p{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{@page{size:landscape;margin:0}.topbar,.bottom-ui{display:none!important}html,body,#deck{height:auto;overflow:visible;background:#111}.slide,.slide.active{display:block!important;position:relative;height:100vh;min-height:100vh;overflow:hidden;page-break-after:always;padding:55px 55px 40px;background-color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide[data-bg]::before{position:absolute}.villain{display:none!important}.spoilers-on .villain{display:block!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="../../../portraits/player/waluigi.png" alt="Waluigi, the briefing host"><strong><span>Waluigi Directs</span> · Campaign Briefing</strong></div>
+  <div class="bar-spacer"></div>
+  <div class="top-actions">
+    <button class="toolbtn" id="spoilerToggle" aria-pressed="false" title="Reveal presenter-only plot details">🔒 Player view</button>
+    <button class="toolbtn" id="fullToggle" title="Toggle fullscreen">⛶ Fullscreen</button>
+  </div>
+</header>
+<main id="deck" aria-live="polite">
+<section class="slide active" aria-label="Title slide">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">A new campaign briefing · Waluigi at the lectern</div>
+      <h1>THE<br><span style="color:var(--gold)">CROOKED</span><br>MOON</h1>
+      <p class="lede">A player-facing look at the road ahead: what kind of campaign this is, the full chapter route, who you might bring, and what we still need to decide together.</p>
+      <div class="quote-box"><p class="wah">“Sit down, look at the map, and do not touch the projector. Waluigi has prepared a very reasonable amount of fog.”</p><p class="micro">Use ← / → or the buttons below. Spoiler details are hidden until the host switches views.</p></div>
+      <div class="badge-row"><span class="label">Folk horror</span><span class="label">Wickermoor Hollow</span><span class="label">Player choices matter</span></div>
+    </div>
+    <figure class="hero-art image-card">
+      <img src="../../../../assets/campaign-art/campaign-cover-variant-1.png" alt="Existing campaign party artwork from the campaign-art folder">
+      <img class="host-full" src="../../../portraits/player/waluigi.png" alt="Waluigi presenting the campaign plan">
+      <figcaption class="cover-caption">Existing campaign-art reference + the saved Waluigi portrait — characters are reused, not redrawn.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="slide" data-bg="../../../assets/images/arcs/crooked-moon-session-preview.jpg" aria-label="Campaign premise">
+  <div class="eyebrow">01 · The pitch</div><h2>Not a tour of every kingdom.<br><span style="color:var(--gold)">One valley. A long night.</span></h2>
+  <div class="columns">
+    <div>
+      <p class="lede">The published campaign opens with the Ghostlight Express and brings the characters into <b>Wickermoor Hollow</b>, an isolated folk-horror valley in Druskenvald. The core adventure is organized as fifteen chapters, from the train journey through the Hollow’s escalating dangers to <i>The Crooked Tree</i>.</p>
+      <p>The publisher describes the main adventure as a level 1–13 campaign, with separate postgame material that can continue toward level 20. That later stretch is an option, not a promise that we are playing every page.</p>
+      <div class="callout"><strong>Planning status:</strong> this is the module’s route at a glance, not a locked session calendar. We will decide pace, character starting level, and any detours together.</div>
+    </div>
+    <figure class="image-card scene-img"><img src="../../../assets/images/arcs/crooked-moon-session-preview.jpg" alt="An empty, lantern-lit village beneath a crooked moon"><figcaption class="image-caption">A mood illustration for the Hollow; not a map or a promise about a specific scene.</figcaption></figure>
+  </div>
+  <div class="quote-box"><p class="wah">“The road is not a straight line, the moon is not properly shaped, and Waluigi is not promising you a safe inn.”</p></div>
+</section>
+<section class="slide" aria-label="How the campaign is organized">
+  <div class="eyebrow">02 · The route map</div><h2>Fifteen chapter stops.<br><span style="color:var(--gold)">Three briefing acts.</span></h2>
+  <p class="lede">The book gives the chapter sequence; Waluigi groups it into three easy-to-follow planning acts. Those act labels are ours, not official module chapter titles.</p>
+  <div class="grid three">
+    <article class="card"><div class="n">I</div><h3>Arrive &amp; get your bearings</h3><p>Chapters 1–5: a spectral train, village life, a crooked house, a crow-haunted field, and the Crimson Monastery.</p><p class="micro">Meet the place. Learn who to trust. Find out what the local rules cost.</p></article>
+    <article class="card"><div class="n">II</div><h3>Follow the trouble deeper</h3><p>Chapters 6–10: drowned crossings, mine tunnels, Memory’s Rest, the blighted forest, and a cemetery road.</p><p class="micro">The valley keeps widening its list of problems. The party decides which clues and people deserve time.</p></article>
+    <article class="card"><div class="n">III</div><h3>Face the endgame</h3><p>Chapters 11–15: the Roving Rookery, Fool’s Day, the Crooked Nightmare, Wicker’s Vigil, and the Crooked Tree.</p><p class="micro">The published route builds toward a climax; how the party gets there is play, not a cutscene.</p></article>
+  </div>
+  <div class="quote-box"><p class="wah">“Fifteen chapter titles. Zero permission for Waluigi to spoil the surprise before the players get there.”</p></div>
+</section>
+<section class="slide" data-bg="../../../assets/images/arcs/crooked-moon-wickermoor.jpg" aria-label="Campaign arcs chapters one through five">
+  <div class="eyebrow">03 · Act I · Arrive &amp; get your bearings</div><h2>First, the ticket.<br><span style="color:var(--gold)">Then, the Hollow.</span></h2>
+  <div class="roadmap">
+    <article class="stop"><div class="chapter">01 · Opening</div><h3>The Ghostlight Express</h3><p>A journey on a spectral train begins the campaign and delivers the party into the strange.</p><div class="villain">DM spoiler · featured threat: The Ghostlight Locomotive.</div></article>
+    <article class="stop"><div class="chapter">02 · Home base</div><h3>Wickermoor Village</h3><p>Meet the village, its customs, and the people whose requests may pull the party in different directions.</p><div class="villain">DM spoiler · no single chapter villain listed in the advancement guide.</div></article>
+    <article class="stop"><div class="chapter">03 · Haunted place</div><h3>The Crooked House</h3><p>Explore a house with a crooked history, strange rules, and more than one floor of trouble.</p><div class="villain">DM spoiler · The Weasel Hag.</div></article>
+    <article class="stop"><div class="chapter">04 · The fields</div><h3>Fields of the Crow</h3><p>A rural investigation turns into a dangerous journey through a crow-haunted maze.</p><div class="villain">DM spoiler · The Harvest Terror.</div></article>
+    <article class="stop"><div class="chapter">05 · The monastery</div><h3>The Crimson Monastery</h3><p>Missing people, a red-lit institution, and a question of what its faith demands.</p><div class="villain">DM spoiler · The Crimson Abbot.</div></article>
+  </div>
+  <p class="spoiler-note">Presenter note: switch to “DM spoilers” for the published threat names. Leave them hidden for the player presentation.</p>
+  <div class="quote-box"><p class="wah">“The locomotive gets the first dramatic entrance. Waluigi gets the microphone. This is called balance.”</p></div>
+</section>
+<section class="slide" data-bg="../../../assets/images/arcs/crooked-moon-party.jpg" aria-label="Campaign arcs chapters six through ten">
+  <div class="eyebrow">04 · Act II · Follow the trouble deeper</div><h2>Every road has a toll.<br><span style="color:var(--gold)">Some roads have teeth.</span></h2>
+  <div class="roadmap">
+    <article class="stop"><div class="chapter">06 · The bayou</div><h3>The Drowned Crossroads</h3><p>Swamp roads, hard bargains, and a river crossing where the party may have to negotiate its passage.</p><div class="villain">DM spoiler · The Grinning Sinner.</div></article>
+    <article class="stop"><div class="chapter">07 · Below ground</div><h3>Skitterdeep Mine</h3><p>A mine descent shifts the mood to tight spaces, buried hazards, and things that move in the dark.</p><div class="villain">DM spoiler · The Centipede Hag.</div></article>
+    <article class="stop"><div class="chapter">08 · Memory</div><h3>Memory’s Rest</h3><p>A sanatorium mystery asks what the residents have endured—and what the place is doing to them.</p><div class="villain">DM spoiler · The Weeping Widow.</div></article>
+    <article class="stop"><div class="chapter">09 · The forest</div><h3>Hartsblight Forest</h3><p>A wilderness chapter shaped by spreading blight, difficult travel, and a community in danger.</p><div class="villain">DM spoiler · The Beast of Blight.</div></article>
+    <article class="stop"><div class="chapter">10 · The dead</div><h3>Maidenmist Cemetery</h3><p>A cemetery journey places the party among graves, restless history, and a grim descent.</p><div class="villain">DM spoiler · The Chained Reaper.</div></article>
+  </div>
+  <p class="micro">These are spoiler-light paraphrases of chapter themes; the table can choose which leads to pursue and how.</p>
+  <div class="quote-box"><p class="wah">“A shortcut through the swamp is still a swamp. Waluigi has checked the map twice.”</p></div>
+</section>
+<section class="slide" data-bg="../../../assets/images/arcs/crooked-moon-party.jpg" aria-label="Campaign arcs chapters eleven through fifteen">
+  <div class="eyebrow">05 · Act III · Face the endgame</div><h2>The final stretch.<br><span style="color:var(--gold)">No one reads ahead.</span></h2>
+  <div class="roadmap">
+    <article class="stop"><div class="chapter">11 · The birds</div><h3>The Roving Rookery</h3><p>A bird-haunted community spirals toward a mystery the party can investigate from several angles.</p><div class="villain">DM spoiler · The Pigeon Hag.</div></article>
+    <article class="stop"><div class="chapter">12 · The festival</div><h3>Fool’s Day</h3><p>A sinister celebration twists laughter, spectacle, and choice into a folk-horror chapter.</p><div class="villain">DM spoiler · The Lord of Fools.</div></article>
+    <article class="stop"><div class="chapter">13 · The dream</div><h3>The Crooked Nightmare</h3><p>The Crooked House returns in a nightmare-shaped chapter with reality under pressure.</p><div class="villain">DM spoiler · The Vermintoll Abomination.</div></article>
+    <article class="stop"><div class="chapter">14 · The vigil</div><h3>Wicker’s Vigil</h3><p>A community ritual and the old ways bring the valley’s fears into the open.</p><div class="villain">DM spoiler · The Wicker Man.</div></article>
+    <article class="stop"><div class="chapter">15 · The climax</div><h3>The Crooked Tree</h3><p>The published main campaign’s climactic chapter. The party’s choices decide how its ending lands.</p><div class="villain">DM spoiler · The Horned King.</div></article>
+  </div>
+  <div class="quote-box"><p class="wah">“Waluigi knows the titles. Waluigi is not telling you what happens inside them. You are welcome.”</p></div>
+</section>
+<section class="slide" aria-label="Who can join and what to bring">
+  <div class="eyebrow">06 · Who’s coming with us?</div><h2>Bring the character<br><span style="color:var(--gold)">you want to play.</span></h2>
+  <div class="roster">
+    <div>
+      <p class="lede">The module does not assign PCs. The roster is a table decision. You can pitch a fresh character for the Hollow or ask to carry someone forward if the GM and that player both want the transition.</p>
+      <div class="card"><h3>Possible Feyward carry-overs—not assignments</h3><span class="name-chip">Hjumpik</span><span class="name-chip">Waluigi</span><span class="name-chip">Toad Lee</span><p class="micro">These are the latest filed party participants. They are candidates only; no one is booked into the new campaign by this slide.</p></div>
+      <div class="grid two" style="margin-top:12px">
+        <div class="choice"><strong>Option A · Fresh PC</strong><p class="micro">Build a character at the starting level the GM confirms. Give them one reason to stay with the group.</p></div>
+        <div class="choice"><strong>Option B · Returning PC</strong><p class="micro">Bring a familiar character only after we agree on conversion, level, and how they reach Druskenvald.</p></div>
+      </div>
+      <p class="micro">The official book offers additional species, subclasses, fateweaving, and other player options. They are options, not a requirement; we’ll confirm which rules sources are approved before character creation.</p>
+    </div>
+    <figure class="image-card roster-image"><img src="../../../../assets/campaign-art/campaign-cover.png" alt="The existing party artwork from the campaign-art folder, shown as a character reference"><figcaption class="image-caption">Directly reused campaign art from <code>assets/campaign-art/</code>; not a promise about the final roster.</figcaption></figure>
+  </div>
+  <div class="quote-box"><p class="wah">“Bring a person with a reason to care. A tragic backstory is optional; a reason to answer the door is useful.”</p></div>
+</section>
+<section class="slide" aria-label="Party planning">
+  <div class="eyebrow">07 · Party planning</div><h2>Not a class checklist.<br><span style="color:var(--gold)">A group of people.</span></h2>
+  <div class="columns">
+    <div>
+      <div class="grid two">
+        <article class="card"><h3>Someone who notices</h3><p>Investigation, perception, local knowledge, or the nerve to ask a second question.</p></article>
+        <article class="card"><h3>Someone who can help</h3><p>Healing, protection, clever tools, or a plan for when the first plan gets muddy.</p></article>
+        <article class="card"><h3>Someone who can talk</h3><p>A face, an empath, a negotiator—or a character who knows when silence is the safer answer.</p></article>
+        <article class="card"><h3>Someone who can endure</h3><p>Front-line grit, scouting, magic, or a practical way to get the party out again.</p></article>
+      </div>
+      <p class="micro">These are conversation prompts, not mandatory roles. Duplicate specialties are fine. Ask the rest of the table what they want to play before locking your build.</p>
+    </div>
+    <figure class="image-card scene-img"><img src="../../../../assets/campaign-art/campaign-cover-variant-2.png" alt="Existing campaign-art party lineup used directly as an example of the group's visual cast"><figcaption class="image-caption">Existing party artwork used directly as reference; character identities stay grounded in your campaign files.</figcaption></figure>
+  </div>
+  <div class="quote-box"><p class="wah">“Waluigi recommends one of everything. Waluigi also recommends a second person who can carry the lantern.”</p></div>
+</section>
+<section class="slide" data-bg="../../../assets/images/arcs/crooked-moon-wickermoor.jpg" aria-label="Horror tone and table safety">
+  <div class="eyebrow">08 · Tone &amp; table safety</div><h2>Spooky is a setting.<br><span style="color:var(--gold)">Comfort is a rule.</span></h2>
+  <div class="columns">
+    <div>
+      <p class="lede">Expect folk horror: isolated places, eerie customs, supernatural danger, unsettling choices, and some grotesque imagery. The adventure’s published chapter warnings include themes such as illness, body horror, death, community violence, religious conflict, harm to animals or children, fire, and clowns.</p>
+      <ul class="content-list"><li><strong>Before play:</strong> we agree on lines, veils, and topics to avoid.</li><li><strong>During play:</strong> anyone can pause, redirect, or ask for a fade-to-black—no explanation required.</li><li><strong>After a tough scene:</strong> quick check-in; the group’s comfort outranks the module’s text.</li></ul>
+      <p class="micro spoiler-only">Presenter-only: chapter-specific content warnings are shown in the printed module’s advancement table. Confirm them against the edition we’re using before the campaign begins; do not rely on this overview as the complete safety list.</p>
+    </div>
+    <figure class="image-card scene-img"><img src="../../../assets/images/arcs/crooked-moon-party.jpg" alt="An empty moonlit field with a maze-like crop field and lantern"><figcaption class="image-caption">Atmosphere is for the table; players set the limits.</figcaption></figure>
+  </div>
+  <div class="quote-box"><p class="wah">“No plot twist is more important than a player feeling safe enough to say ‘not that.’ Waluigi will pause the projector.”</p></div>
+</section>
+<section class="slide" aria-label="First sessions and pacing">
+  <div class="eyebrow">09 · What the opening can look like</div><h2>Start together.<br><span style="color:var(--gold)">Then choose the pace.</span></h2>
+  <div class="grid three">
+    <article class="card"><div class="smallcaps">Opening chapter</div><h3>Get aboard</h3><p>Meet the characters, establish why they take the Ghostlight Express, and let the opening adventure set the mood.</p></article>
+    <article class="card"><div class="smallcaps">The arrival</div><h3>Find the village</h3><p>Learn what Wickermoor calls normal, meet people who can point in different directions, and decide what the party cares about.</p></article>
+    <article class="card"><div class="smallcaps">First major detour</div><h3>Follow a lead</h3><p>The chapter sequence moves into the Crooked House, but table choices, pace, and the GM’s preparation determine how we get there.</p></article>
+  </div>
+  <div class="callout" style="margin-top:16px"><strong>No dates or session count are set here.</strong> One chapter is not automatically one session. We’ll pick the schedule with the players and leave room for investigation, roleplay, plans, and consequences.</div>
+  <div class="quote-box"><p class="wah">“A chapter title is not a stopwatch. Waluigi refuses to promise ‘we’ll finish the haunted house tonight.’”</p></div>
+</section>
+<section class="slide" aria-label="Optional campaign content">
+  <div class="eyebrow">10 · The main ending—and what comes after</div><h2>Finish the core story.<br><span style="color:var(--gold)">Then decide if we continue.</span></h2>
+  <div class="grid two">
+    <article class="card"><span class="label">Core adventure</span><h3>Chapters 1–15</h3><p>The published main path runs through <i>The Crooked Tree</i> and is presented for levels 1–13.</p><p class="micro">This is the campaign we are discussing now; every detour and milestone remains subject to the GM and table.</p></article>
+    <article class="card"><span class="label">Optional postgame</span><h3>Epilogue &amp; Moonfall</h3><p>The book also includes postgame material that can carry play farther, toward level 20.</p><p class="micro">Not automatically included in our plan. We choose after the main campaign if the group wants more.</p></article>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Optional additions need a yes from the table</h3><p>Any side adventure, extra rules, or crossover material is a proposal—not a surprise insertion. We’ll confirm that we own the material, want its tone, and agree on how it fits before adding it.</p></div>
+  <div class="quote-box"><p class="wah">“Waluigi is prepared to continue. Waluigi is not claiming the moon has signed the extension.”</p></div>
+</section>
+<section class="slide" aria-label="Session zero decisions">
+  <div class="eyebrow">11 · Decisions for the table</div><h2>Before the ticket is punched…</h2>
+  <div class="callout-grid">
+    <div class="choice"><strong>01 · Roster</strong><p>Who is playing, and are we bringing returning PCs or making new ones?</p></div>
+    <div class="choice"><strong>02 · Rules</strong><p>Which edition, allowed books, and Crooked Moon character options are in?</p></div>
+    <div class="choice"><strong>03 · Tone</strong><p>How spooky, how graphic, and which topics are off the table?</p></div>
+    <div class="choice"><strong>04 · Fateweaving</strong><p>Do players want optional character threads woven into the campaign?</p></div>
+    <div class="choice"><strong>05 · Logistics</strong><p>What cadence, session length, and recap style work for the group?</p></div>
+    <div class="choice"><strong>06 · Starting line</strong><p>What starting level and character creation deadline should the GM set?</p></div>
+  </div>
+  <div class="quote-box"><p class="wah">“This is the part where the players speak. Waluigi will take notes, dramatically, in purple ink.”</p></div>
+  <p class="micro">Unconfirmed items are intentionally left as questions—not invented commitments.</p>
+</section>
+<section class="slide" aria-label="Sources and image credits">
+  <div class="eyebrow">12 · Source notes</div><h2>What this briefing is built on</h2>
+  <p class="lede">The chapter list and campaign scope below were checked against public D&amp;D Beyond material. Summaries here are brief paraphrases for planning; the book remains the full authority for encounters, rules, and details.</p>
+  <div class="source-list">
+    <a href="https://www.dndbeyond.com/sources/dnd/tcmp2" target="_blank" rel="noreferrer">[1] D&amp;D Beyond · The Crooked Moon Part Two: Monsters &amp; Adventure Campaign<span>Official table of contents, chapter sequence, and source text.</span></a>
+    <a href="https://marketplace.dndbeyond.com/category/DBN66ZMFZ?pid=DBN66ZMFZ" target="_blank" rel="noreferrer">[2] D&amp;D Beyond · Part Two product overview<span>Publisher description: levels 1–13 main campaign and optional postgame content.</span></a>
+    <a href="https://www.dndbeyond.com/posts/2003-brave-the-dark-if-you-dare-the-crooked-moons" target="_blank" rel="noreferrer">[3] D&amp;D Beyond · Brave the Dark if You Dare<span>Official setting and player-option overview, including fateweaving.</span></a>
+    <div class="card"><strong>Artwork note</strong><p class="micro">The party images are directly reused from this project’s <code>assets/campaign-art/</code> folder, with Waluigi shown from the saved portrait. The generated slide art is environment-only; it does not invent or redraw the party.</p></div>
+  </div>
+  <div class="quote-box"><p class="wah">“That is the briefing. Questions, corrections, character pitches—Waluigi will accept them in that order, or all at once if necessary.”</p></div>
+  <div class="spoiler-only"><p class="micro">DM-only note: the villain labels on the roadmap are shown only when the spoiler toggle is active. Turn them back off before presenting to players.</p></div>
+</section>
+</main>
+<footer class="bottom-ui" aria-label="Slideshow controls">
+  <div class="controls"><button class="navbtn" id="prev" aria-label="Previous slide">←</button><button class="navbtn" id="next" aria-label="Next slide">→</button></div>
+  <div class="progress-wrap"><div class="progress" aria-hidden="true"><i id="progressFill"></i></div><span class="count" id="counter">01 / 12</span></div>
+  <div class="hint">← → navigate · F fullscreen · P print</div>
+</footer>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')], counter=document.querySelector('#counter'), fill=document.querySelector('#progressFill');
+ let current=0;
+ slides.forEach(s=>{if(s.dataset.bg){const image=new URL(s.dataset.bg,document.baseURI).href;s.style.backgroundImage=`linear-gradient(90deg,rgba(11,10,16,.93),rgba(13,12,18,.77) 48%,rgba(13,12,18,.5)),linear-gradient(0deg,rgba(10,9,15,.56),transparent 72%),url("${image}")`}});
+ function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');fill.style.width=((current+1)/slides.length*100)+'%';history.replaceState(null,'','#slide-'+(current+1));}
+ document.querySelector('#prev').addEventListener('click',()=>show(current-1));document.querySelector('#next').addEventListener('click',()=>show(current+1));
+ const spoiler=document.querySelector('#spoilerToggle');spoiler.addEventListener('click',()=>{const on=document.body.classList.toggle('spoilers-on');spoiler.setAttribute('aria-pressed',String(on));spoiler.textContent=on?'⚠ DM spoilers ON':'🔒 Player view';spoiler.title=on?'Presenter-only details are visible; switch off before sharing':'Reveal presenter-only plot details'});
+ document.querySelector('#fullToggle').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){console.info('Fullscreen is not available in this viewer',e)}});
+ document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(current-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key.toLowerCase()==='f')document.querySelector('#fullToggle').click();else if(e.key.toLowerCase()==='p')window.print()});
+ let startX=null;document.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>70)show(current+(dx<0?1:-1));startX=null},{passive:true});
+ const hash=location.hash.match(/slide-(\d+)/);show(hash?Math.max(0,Math.min(slides.length-1,Number(hash[1])-1)):0);
+})();
+</script>
+</body>
+</html>
