@@ -1146,7 +1146,18 @@
         }
       },
       "effects": [],
-      "flags": {},
+      "flags": {
+        "dnd5e": {
+          "last": {
+            "dnd5eactivity000": {
+              "attackMode": "oneHanded",
+              "damageType": {
+                "0": "radiant"
+              }
+            }
+          }
+        }
+      },
       "sort": 500000,
       "ownership": {
         "default": 0
@@ -1331,7 +1342,179 @@
       }
     }
   ],
-  "effects": [],
+  "effects": [
+    {
+      "name": "Etherealness",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
+      "transfer": false,
+      "_id": "OdRYBZr6NBuTpXfs",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "ethereal"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
+          "actor": "Actor.hRncm7j8jzl6FUQe",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 7,
+            "castLevel": 1,
+            "scaling": -6,
+            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841453398,
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "folder": null
+    },
+    {
+      "name": "Ethereal",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "_id": "dnd5eethereal000",
+      "statuses": [
+        "ethereal"
+      ],
+      "showIcon": 2,
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "autoCreated": true,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841453521,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Etherealness",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
+      "transfer": false,
+      "_id": "TWqtqlJ6LiMroK2n",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "ethereal"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
+          "actor": "Actor.hRncm7j8jzl6FUQe",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 7,
+            "castLevel": 1,
+            "scaling": -6,
+            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841466307,
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "folder": null
+    }
+  ],
   "folder": "Og9SjlhO4GeG3hkC",
   "ownership": {
     "default": 0,
@@ -1403,7 +1586,10 @@
       "hash": "0ebdbba8a693e3071e69b2f8c47037329fcee020"
     },
     "midi-qol": {
-      "onUseMacroParts": {}
+      "onUseMacroParts": {},
+      "actions": {
+        "action": false
+      }
     }
   },
   "_stats": {

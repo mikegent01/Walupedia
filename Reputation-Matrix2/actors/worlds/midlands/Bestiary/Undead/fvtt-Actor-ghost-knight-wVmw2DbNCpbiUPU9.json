@@ -39,6 +39,24 @@
           "Creatures"
         ]
       }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "undead-disciplined",
+          "brute"
+        ],
+        "reasons": [
+          "Creature type \"undead\" → undead-mindless",
+          "High HP (130) melee combatant → brute/frontliner",
+          "Keyword \"skeleton\" in name/biography → undead-mindless",
+          "INT 8 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832149656,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

@@ -34,6 +34,29 @@
           "Creatures"
         ]
       }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "undead-disciplined",
+          "skirmisher",
+          "brute",
+          "blaster",
+          "tactician"
+        ],
+        "reasons": [
+          "Creature type \"undead\" → undead-mindless",
+          "Spellcasting detected",
+          "High HP (104) melee combatant → brute/frontliner",
+          "Spell list: 2× AOE damage spells → blaster",
+          "Spell list: 4× self-buff spells → tactician",
+          "INT 12 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832147195,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {
