@@ -651,6 +651,29 @@
           "Creatures of the Ruined Manor"
         ]
       }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "undead-disciplined",
+          "tactician",
+          "opportunist",
+          "disciplined",
+          "coward"
+        ],
+        "reasons": [
+          "Creature type \"undead\" → undead-mindless",
+          "Keyword \"captain\" in name/biography → tactician",
+          "Keyword \"bandit\" in name/biography → opportunist",
+          "Keyword \"guard\" in name/biography → disciplined",
+          "Keyword \"prey\" in name/biography → coward",
+          "INT 10 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832151472,
+        "manuallyOverridden": false
+      }
     }
   },
   "system": {

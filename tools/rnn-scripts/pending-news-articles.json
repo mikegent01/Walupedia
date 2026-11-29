@@ -1,33 +1,8 @@
 {
   "_comment": "Events filed but not yet aired on the Rakasha News Network. Append {id, filed, note} the moment an event is filed (step 7 of docs/SESSION_FILING_PROCESS.md). When pending[] reaches `threshold`, write the next tools/rnn-scripts/epNNN.json covering those events, then clear pending[] to [] and set lastEpisode. Ground truth is `python3 tools/build-rnn-broadcast.py --unaired`; if this file and that disagree, --unaired is right.",
   "threshold": 10,
-  "lastEpisode": "rnn-005",
+  "lastEpisode": "rnn-006",
   "pending": [
-    {
-      "id": "the_way_i_started_it",
-      "filed": "2026-10-04",
-      "note": "Skittering Grove concluded: whispered Fireball, Dan's fall and row 59, Markop's fist; back to the stump over Remi."
-    },
-    {
-      "id": "the_box_at_the_cottage_door",
-      "filed": "2026-10-11",
-      "note": "The exit burns; Remi delivered in a box by Green T; Midnight Fountain ritual out to the ruined manor; Legionlance gate (Mr. Shock), Toads storming the ship, Kyle Coinsoul's execution pending under Commander G."
-    },
-    {
-      "id": "the_golden_palace_and_the_ink_throat",
-      "filed": "2026-10-17",
-      "note": "A grey Mario on a gold road walks Jimmy Dobson to a king of light; a button, a Koopa raid, a collapsing palace, 'Mario is a memory'; Bowser's airship, the grey stain spreading across the sky, and a cannon fired into the creature's mouth."
-    },
-    {
-      "id": "the_toadalnaec_and_the_three_lies",
-      "filed": "2026-10-18",
-      "note": "The Toads hold the old Vigilance as the TOADALNAEC under Speaker Rivers; Remi turns toads gold by touch; the three lies of Archie Miser; Rivers will not show his hands; Markop's truth spell, a toad silenced with tea, and an unfinished duel."
-    },
-    {
-      "id": "the_archive_hall_and_the_song_alone",
-      "filed": "2026-10-23",
-      "note": "Archive Hall (3 Aethel, 1035 BF): 'Wawario' clone song; Wario & Mr. T expose 10,000-gp variance + forged 5,000-gp Treasury of Wonders loop above unread 'AUDIT REQUIRED - WARIO' note; third haunting in a week sees Beta Luigi crush a live Fire Flower, hear Mario forgive him in Italian under a 15-ft red ghost, and walk out alone with a shelf book; Wario scars the wall rejecting gold over a Feywild Contract of Accord."
-    },
     {
       "id": "bones_cottage_hypno_helmet_and_goblin_dragon",
       "filed": "2026-10-24",

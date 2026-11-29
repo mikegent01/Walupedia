@@ -7,6 +7,9 @@
       "source": "ToB1-2023",
       "hash": "ghostwalk%20spider_tob1-2023"
     },
+    "midi-qol": {
+      "onUseMacroParts": {}
+    },
     "waluipedia-mass-import": {
       "folderPath": [
         "Bestiary",
@@ -30,6 +33,26 @@
         "from": [
           "Creatures"
         ]
+      }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "predator",
+          "ambusher",
+          "brute",
+          "coward"
+        ],
+        "reasons": [
+          "Creature type \"monstrosity\" → predator",
+          "Spider abilities detected",
+          "High HP (119) melee combatant → brute/frontliner",
+          "Keyword \"prey\" in name/biography → coward"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832131222,
+        "manuallyOverridden": false
       }
     }
   },
@@ -517,9 +540,9 @@
         "units": "ft",
         "hover": false,
         "ignoredDifficultTerrain": [],
-        "walk": "50",
+        "special": "",
         "climb": "50",
-        "special": ""
+        "walk": "50"
       },
       "attunement": {
         "max": 3
@@ -624,9 +647,9 @@
     "source": {
       "revision": 1,
       "rules": "2014",
+      "custom": "",
       "book": "ToB1'23",
       "page": "343",
-      "custom": "",
       "license": ""
     },
     "traits": {
@@ -2355,7 +2378,7 @@
     }
   ],
   "effects": [],
-  "folder": "mhbJT3yOx9R3fkq9",
+  "folder": "GY66W7IKJu1oFLF9",
   "sort": 0,
   "ownership": {
     "default": 0,

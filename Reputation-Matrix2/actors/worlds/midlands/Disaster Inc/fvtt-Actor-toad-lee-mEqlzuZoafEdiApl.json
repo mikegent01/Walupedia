@@ -524,7 +524,7 @@
         "override": null
       },
       "spell1": {
-        "value": 2,
+        "value": 0,
         "override": null
       },
       "spell2": {
@@ -571,7 +571,7 @@
         "formula": ""
       },
       "hp": {
-        "value": 15,
+        "value": 0,
         "max": 40,
         "temp": 0,
         "tempmax": 0,
@@ -726,7 +726,7 @@
         "label": "Rage",
         "sr": false,
         "lr": true,
-        "value": 3,
+        "value": 0,
         "max": 0
       },
       "secondary": {
@@ -744,7 +744,23 @@
         "max": 0
       }
     },
-    "favorites": []
+    "favorites": [
+      {
+        "type": "item",
+        "id": ".Item.a8a0d59d5e9c4c19",
+        "sort": 100000
+      },
+      {
+        "type": "item",
+        "id": ".Item.euG2itgATdMovyIj",
+        "sort": 200000
+      },
+      {
+        "type": "item",
+        "id": ".Item.banREwYp8HIClV1j",
+        "sort": 300000
+      }
+    ]
   },
   "prototypeToken": {
     "name": "Toad Lee",
@@ -1180,7 +1196,7 @@
         "compendiumSource": "Compendium.dnd5e.items.Item.10ZP2Bu3vnCuYMIB",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.365",
+        "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788573672599
@@ -1252,7 +1268,7 @@
         "properties": [
           "stealthDisadvantage"
         ],
-        "equipped": true,
+        "equipped": false,
         "proficient": 1,
         "identifier": "reinforced-warden-leathers",
         "activities": {},
@@ -1275,7 +1291,7 @@
         "compendiumSource": "Compendium.dnd5e.items.Item.rLMflzmxpe8JGTOA",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.365",
+        "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788573672599
@@ -8362,7 +8378,7 @@
         },
         "attuned": false,
         "identified": true,
-        "equipped": true,
+        "equipped": false,
         "rarity": "",
         "type": {
           "value": "medium",
@@ -8402,7 +8418,7 @@
       "effects": [],
       "_stats": {
         "systemVersion": "5.3.3",
-        "coreVersion": "14.365",
+        "coreVersion": "14.367",
         "systemId": "dnd5e",
         "createdTime": 1788573672603,
         "compendiumSource": null,
@@ -11628,9 +11644,335 @@
         "duplicateSource": null,
         "exportSource": null
       }
+    },
+    {
+      "_id": "ATkmEDvlCuhRUK5q",
+      "name": "Bomb",
+      "type": "consumable",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "DMG 2024",
+          "page": "73",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--2\"><p>As an action, you can light a Bomb and throw it at a point up to 60 feet away, where it explodes. Each creature in a 5-foot-radius @variantrule[Sphere [Area of Effect]|XPHB|Sphere] centered on that point makes a [[/save ability=dex dc=12]] saving throw, taking [[/damage 3d6 type=fire]] damage on a failed save or half as much damage on a successful one.</p></div>",
+          "chat": ""
+        },
+        "quantity": 4,
+        "weight": {
+          "value": 1,
+          "units": "lb"
+        },
+        "price": {
+          "value": 100,
+          "denomination": "gp"
+        },
+        "attuned": false,
+        "equipped": false,
+        "identified": true,
+        "rarity": "",
+        "type": {
+          "value": "",
+          "subtype": ""
+        },
+        "properties": [],
+        "attunement": "",
+        "uses": {
+          "max": "1",
+          "spent": 0,
+          "recovery": [],
+          "autoDestroy": true
+        },
+        "magicalBonus": "0",
+        "damage": {
+          "base": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "replace": false
+        },
+        "activities": {
+          "dnd5eactivity000": {
+            "name": "Throw",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "value": "1",
+                  "scaling": {}
+                }
+              ],
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true
+            },
+            "target": {
+              "template": {
+                "units": "ft",
+                "type": "sphere",
+                "size": "5",
+                "contiguous": false,
+                "stationary": false
+              },
+              "affects": {
+                "count": "1",
+                "type": "space",
+                "choice": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "60",
+              "override": false
+            },
+            "damage": {
+              "parts": [
+                {
+                  "number": 3,
+                  "denomination": 6,
+                  "types": [
+                    "fire"
+                  ],
+                  "custom": {
+                    "enabled": false
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ],
+              "onSave": "half",
+              "critical": {
+                "allow": false
+              }
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "formula": "12",
+                "calculation": "initial"
+              }
+            },
+            "_id": "dnd5eactivity000",
+            "img": null,
+            "sort": 0,
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "confirmTargets": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "automationOnly": false,
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "identifier": "",
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "friendlySave": "default"
+          }
+        },
+        "identifier": "bomb",
+        "unidentified": {
+          "description": ""
+        },
+        "container": null
+      },
+      "img": "icons/weapons/thrown/bomb-fuse-black-pink.webp",
+      "ownership": {
+        "default": 0,
+        "7BMT1Aux3QVtq027": 3
+      },
+      "flags": {
+        "plutonium": {
+          "page": "items.html",
+          "source": "XDMG",
+          "hash": "bomb_xdmg"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "createdTime": 1795230565053,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
     }
   ],
   "effects": [
+    {
+      "_id": "dnd5ereaction000",
+      "name": "Reaction used",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.actions.reaction",
+            "type": "override",
+            "value": true,
+            "phase": "initial"
+          },
+          {
+            "key": "flags.midi-qol.actions.reactionsUsed",
+            "type": "override",
+            "value": 1,
+            "phase": "initial"
+          },
+          {
+            "key": "flags.midi-qol.actions.reactionCombatRound",
+            "type": "override",
+            "value": 0,
+            "phase": "initial"
+          }
+        ]
+      },
+      "img": "modules/midi-qol/icons/reaction.svg",
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "shortRest"
+          ]
+        }
+      },
+      "statuses": [
+        "reaction"
+      ],
+      "showIcon": 2,
+      "type": "base",
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetStart",
+        "expired": true
+      },
+      "description": "",
+      "origin": "Actor.mEqlzuZoafEdiApl",
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795232539240,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
     {
       "_id": "dnd5ebloodied000",
       "img": "systems/dnd5e/icons/svg/statuses/bloodied.svg",
@@ -11653,12 +11995,12 @@
       },
       "disabled": false,
       "start": {
-        "time": 18,
-        "combat": "IWgfzLXlnDVoClc7",
-        "combatant": "t4pptX1eoQ7fQjJF",
-        "initiative": 22,
-        "round": 2,
-        "turn": 0
+        "time": 30,
+        "combat": "l2t4ocG8pliH3PZT",
+        "combatant": "TJuAVY9UkNgeFocq",
+        "initiative": 15,
+        "round": 1,
+        "turn": 3
       },
       "duration": {
         "value": null,
@@ -11676,7 +12018,153 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1789180618501,
+        "createdTime": 1795237169680,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Prone",
+      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "_id": "dnd5eprone000000",
+      "statuses": [
+        "prone"
+      ],
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.QxCrRcgMdUd3gfzz inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795237917374,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Unconscious",
+      "img": "systems/dnd5e/icons/svg/statuses/unconscious.svg",
+      "statuses": [
+        "unconscious",
+        "incapacitated"
+      ],
+      "_id": "dnd5eunconscious",
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.fZCRaKEJd4KoQCqH inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795237917446,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Incapacitated",
+      "img": "systems/dnd5e/icons/svg/statuses/incapacitated.svg",
+      "_id": "dnd5eincapacitat",
+      "statuses": [
+        "incapacitated"
+      ],
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.4i3G895hy99piand inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "autoCreated": true,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795237917509,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null

@@ -7,6 +7,9 @@
       "source": "CM",
       "hash": "cloud%20giant%20ghost_cm"
     },
+    "midi-qol": {
+      "onUseMacroParts": {}
+    },
     "waluipedia-mass-import": {
       "folderPath": [
         "Bestiary",
@@ -30,6 +33,29 @@
         "from": [
           "Creatures"
         ]
+      }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "undead-disciplined",
+          "skirmisher",
+          "brute",
+          "blaster",
+          "tactician"
+        ],
+        "reasons": [
+          "Creature type \"undead\" → undead-mindless",
+          "Spellcasting detected",
+          "High HP (104) melee combatant → brute/frontliner",
+          "Spell list: 2× AOE damage spells → blaster",
+          "Spell list: 4× self-buff spells → tactician",
+          "INT 12 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832147195,
+        "manuallyOverridden": false
       }
     }
   },
@@ -517,9 +543,9 @@
         "units": "ft",
         "hover": true,
         "ignoredDifficultTerrain": [],
-        "walk": "0",
+        "special": "",
         "fly": "40",
-        "special": ""
+        "walk": "0"
       },
       "attunement": {
         "max": 3
@@ -620,9 +646,9 @@
     "source": {
       "revision": 1,
       "rules": "2014",
+      "custom": "",
       "book": "CM",
       "page": "146",
-      "custom": "",
       "license": ""
     },
     "traits": {
@@ -4525,7 +4551,7 @@
     }
   ],
   "effects": [],
-  "folder": "mhbJT3yOx9R3fkq9",
+  "folder": "ogVTU4jhktYfhIxd",
   "sort": 0,
   "ownership": {
     "default": 0,

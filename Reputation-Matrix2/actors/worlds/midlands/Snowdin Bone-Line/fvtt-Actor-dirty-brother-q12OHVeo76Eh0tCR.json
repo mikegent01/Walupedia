@@ -2,7 +2,7 @@
   "_id": "q12OHVeo76Eh0tCR",
   "name": "Dirty Brother",
   "type": "npc",
-  "img": "portraits/dirty_brother.png",
+  "img": "portraits/fullbody/dirty_brother.png",
   "system": {
     "abilities": {
       "str": {
@@ -580,7 +580,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/dirty_brother.png",
+      "src": "portraits/fullbody/dirty_brother.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1189,6 +1189,20 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "predator"
+        ],
+        "reasons": [
+          "Creature type \"monstrosity\" → predator"
+        ],
+        "confidence": 0.3333333333333333,
+        "version": 3,
+        "timestamp": 1795238146254,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

@@ -2,7 +2,7 @@
   "_id": "vCDhEBj8Cr15cpu0",
   "name": "Merric",
   "type": "npc",
-  "img": "portraits/merric.jpg",
+  "img": "portraits/fullbody/merric.png",
   "system": {
     "abilities": {
       "str": {
@@ -580,7 +580,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/merric.jpg",
+      "src": "portraits/fullbody/merric.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1074,6 +1074,24 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "beast-instinctive",
+          "disciplined",
+          "undead-disciplined"
+        ],
+        "reasons": [
+          "Creature type \"beast\" → beast-instinctive",
+          "Leadership detected",
+          "Keyword \"shadow\" in name/biography → undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795238134641,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

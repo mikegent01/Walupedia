@@ -1,7 +1,7 @@
 {
   "events": {
     "bundle": "events.json",
-    "n": 144,
+    "n": 149,
     "order": [
       "campaign_songs_archive",
       "collapse_of_blackfen_pass",
@@ -146,7 +146,12 @@
       "the_breakfast_stall_and_the_toadalnaec_claim",
       "the_coconut_gun_and_the_house_of_death",
       "the_darklight_manor",
-      "the_blackout_the_waves_and_the_crooked_tree"
+      "the_blackout_the_waves_and_the_crooked_tree",
+      "the_purple_town_haunting_and_the_pure_soul",
+      "feyward_bramblefly_double_b_and_the_way_home",
+      "feywild_house_treasure_and_the_ghost_bride",
+      "the_house_investigation_and_project_iron_ghost",
+      "purple_town_the_portal_room_and_blackbloom_rampart"
     ],
     "shards": {
       "campaign_songs_archive": "events/material/1040-a.json",
@@ -292,12 +297,17 @@
       "the_breakfast_stall_and_the_toadalnaec_claim": "events/material/1040-aethel-c.json",
       "the_coconut_gun_and_the_house_of_death": "events/material/1040-b.json",
       "the_darklight_manor": "events/material/1040-c.json",
-      "the_blackout_the_waves_and_the_crooked_tree": "events/material/1040-aethel-c.json"
+      "the_blackout_the_waves_and_the_crooked_tree": "events/material/1040-aethel-c.json",
+      "the_purple_town_haunting_and_the_pure_soul": "events/material/1040-aethel-c.json",
+      "feyward_bramblefly_double_b_and_the_way_home": "events/feyward/922.json",
+      "feywild_house_treasure_and_the_ghost_bride": "events/material/1035-aethel.json",
+      "the_house_investigation_and_project_iron_ghost": "events/material/undated-b.json",
+      "purple_town_the_portal_room_and_blackbloom_rampart": "events/material/1040-aethel-c.json"
     }
   },
   "characters": {
     "bundle": "characters.json",
-    "n": 274,
+    "n": 276,
     "order": [
       "dracule_mihawk",
       "sans",
@@ -572,7 +582,9 @@
       "pit",
       "cranky_kong",
       "markup",
-      "alda_farum"
+      "alda_farum",
+      "morag",
+      "hena"
     ],
     "shards": {
       "dracule_mihawk": "characters/material-a.json",
@@ -848,12 +860,14 @@
       "pit": "characters/material-e.json",
       "cranky_kong": "characters/material-e.json",
       "markup": "characters/material-e.json",
-      "alda_farum": "characters/material-e.json"
+      "alda_farum": "characters/material-e.json",
+      "morag": "characters/material-e.json",
+      "hena": "characters/material-e.json"
     }
   },
   "locations": {
     "bundle": "locations.json",
-    "n": 90,
+    "n": 93,
     "order": [
       "mount_ebott",
       "snowdin_town",
@@ -944,7 +958,10 @@
       "bleeding_chandelier_suite",
       "forgotten_ballroom_chamber",
       "the_root_cellar_crypt",
-      "the_mirror_that_watches_back"
+      "the_mirror_that_watches_back",
+      "unnamed_feywild_house",
+      "crimson_star_court",
+      "blackbloom_rampart"
     ],
     "shards": {
       "mount_ebott": "locations/material-a.json",
@@ -1036,7 +1053,10 @@
       "bleeding_chandelier_suite": "locations/material-c.json",
       "forgotten_ballroom_chamber": "locations/material-c.json",
       "the_root_cellar_crypt": "locations/material-c.json",
-      "the_mirror_that_watches_back": "locations/material-c.json"
+      "the_mirror_that_watches_back": "locations/material-c.json",
+      "unnamed_feywild_house": "locations/material-c.json",
+      "crimson_star_court": "locations/material-c.json",
+      "blackbloom_rampart": "locations/material-c.json"
     }
   },
   "battles": {
@@ -1189,7 +1209,7 @@
   },
   "investigations": {
     "bundle": "investigations.json",
-    "n": 19,
+    "n": 20,
     "order": [
       "shadeward_feyward_ruined",
       "capital_intrigue_file",
@@ -1209,7 +1229,8 @@
       "inv_ruin_recovery_1023_bf",
       "inv_frostfall_moonlit_mysteries",
       "trinity_schale_file",
-      "bowser_castle_succession_file"
+      "bowser_castle_succession_file",
+      "iron_ghosts_project_file"
     ],
     "shards": {
       "shadeward_feyward_ruined": "investigations/shadeward_feyward_ruined.json",
@@ -1230,7 +1251,8 @@
       "inv_ruin_recovery_1023_bf": "investigations/inv_ruin_recovery_1023_bf.json",
       "inv_frostfall_moonlit_mysteries": "investigations/inv_frostfall_moonlit_mysteries.json",
       "trinity_schale_file": "investigations/trinity_schale_file.json",
-      "bowser_castle_succession_file": "investigations/bowser_castle_succession_file.json"
+      "bowser_castle_succession_file": "investigations/bowser_castle_succession_file.json",
+      "iron_ghosts_project_file": "investigations/iron_ghosts_project_file.json"
     },
     "wrapper": "investigations",
     "readme": {
@@ -1389,7 +1411,7 @@
   },
   "commentaries": {
     "bundle": "commentaries.json",
-    "n": 28,
+    "n": 33,
     "order": [
       "promo_mario_newspaper_commentary",
       "the_belly_of_the_beast_commentary",
@@ -1418,7 +1440,12 @@
       "the_breakfast_stall_and_the_toadalnaec_claim_commentary",
       "the_coconut_gun_and_the_house_of_death_commentary",
       "the_darklight_manor_commentary",
-      "the_blackout_the_waves_and_the_crooked_tree_commentary"
+      "the_blackout_the_waves_and_the_crooked_tree_commentary",
+      "the_purple_town_haunting_and_the_pure_soul_commentary",
+      "feyward_bramblefly_double_b_and_the_way_home_commentary",
+      "feywild_house_treasure_and_the_ghost_bride_commentary",
+      "the_house_investigation_and_project_iron_ghost_commentary",
+      "purple_town_the_portal_room_and_blackbloom_rampart_commentary"
     ],
     "shards": {
       "promo_mario_newspaper_commentary": "commentaries/promo_mario_newspaper_commentary.json",
@@ -1448,14 +1475,19 @@
       "the_breakfast_stall_and_the_toadalnaec_claim_commentary": "commentaries/the_breakfast_stall_and_the_toadalnaec_claim_commentary.json",
       "the_coconut_gun_and_the_house_of_death_commentary": "commentaries/the_coconut_gun_and_the_house_of_death_commentary.json",
       "the_darklight_manor_commentary": "commentaries/the_darklight_manor_commentary.json",
-      "the_blackout_the_waves_and_the_crooked_tree_commentary": "commentaries/the_blackout_the_waves_and_the_crooked_tree_commentary.json"
+      "the_blackout_the_waves_and_the_crooked_tree_commentary": "commentaries/the_blackout_the_waves_and_the_crooked_tree_commentary.json",
+      "the_purple_town_haunting_and_the_pure_soul_commentary": "commentaries/the_purple_town_haunting_and_the_pure_soul_commentary.json",
+      "feyward_bramblefly_double_b_and_the_way_home_commentary": "commentaries/feyward_bramblefly_double_b_and_the_way_home_commentary.json",
+      "feywild_house_treasure_and_the_ghost_bride_commentary": "commentaries/feywild_house_treasure_and_the_ghost_bride_commentary.json",
+      "the_house_investigation_and_project_iron_ghost_commentary": "commentaries/the_house_investigation_and_project_iron_ghost_commentary.json",
+      "purple_town_the_portal_room_and_blackbloom_rampart_commentary": "commentaries/purple_town_the_portal_room_and_blackbloom_rampart_commentary.json"
     },
     "wrapper": "commentaries",
     "readme": "Waluigi's Cut — the comedy commentary mode. NOT an analysis and NOT an investigation. An analysis argues a thesis about a filing; a commentary RETELLS the whole story in Waluigi's voice with his opinions cut into it constantly. The story must survive on its own: a reader who has never opened the source article should get the full sequence of events here. The difference is that Waluigi will not shut up while telling it. House rules in docs/COMMENTARY_MODE_GUIDE.md. Voice target measured off spider_grove_battle: >=18 'Waluigi'/1k, >=25 CAPS/1k, an interruption at least every 3rd sentence, and no invented facts."
   },
   "articleAnalyses": {
     "bundle": "articleAnalyses.json",
-    "n": 32,
+    "n": 34,
     "order": [
       "hanging_tree_apple_waluigi_analysis",
       "feyward_chop_bros_trust_accounting_analysis",
@@ -1488,7 +1520,9 @@
       "the_golden_palace_and_the_ink_throat_waluigi_analysis",
       "the_toadalnaec_and_the_three_lies_waluigi_analysis",
       "the_archive_hall_and_the_song_alone_waluigi_analysis",
-      "bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis"
+      "bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis",
+      "the_purple_town_haunting_and_the_pure_soul_waluigi_analysis",
+      "feyward_bramblefly_double_b_and_the_way_home_waluigi_analysis"
     ],
     "shards": {
       "hanging_tree_apple_waluigi_analysis": "articleAnalyses/hanging_tree_apple_waluigi_analysis.json",
@@ -1522,7 +1556,9 @@
       "the_golden_palace_and_the_ink_throat_waluigi_analysis": "articleAnalyses/the_golden_palace_and_the_ink_throat_waluigi_analysis.json",
       "the_toadalnaec_and_the_three_lies_waluigi_analysis": "articleAnalyses/the_toadalnaec_and_the_three_lies_waluigi_analysis.json",
       "the_archive_hall_and_the_song_alone_waluigi_analysis": "articleAnalyses/the_archive_hall_and_the_song_alone_waluigi_analysis.json",
-      "bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis": "articleAnalyses/bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis.json"
+      "bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis": "articleAnalyses/bones_cottage_hypno_helmet_and_goblin_dragon_waluigi_analysis.json",
+      "the_purple_town_haunting_and_the_pure_soul_waluigi_analysis": "articleAnalyses/the_purple_town_haunting_and_the_pure_soul_waluigi_analysis.json",
+      "feyward_bramblefly_double_b_and_the_way_home_waluigi_analysis": "articleAnalyses/feyward_bramblefly_double_b_and_the_way_home_waluigi_analysis.json"
     },
     "wrapper": "analyses",
     "readme": {

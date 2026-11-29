@@ -1593,6 +1593,28 @@
           "Shortsword"
         ]
       }
+    },
+    "feywild_house_five_gold": {
+      "name": "Five Gold from the Feywild House",
+      "type": "Currency / Historical Loot",
+      "rarity": "Common",
+      "icon": "🪙",
+      "visibility": "known",
+      "summary": "Five gold pieces explicitly taken by Waluigi from the unnamed Feywild house table during the initial interior visit. Their later contribution to his 1040 BF wallet total is not independently traceable.",
+      "relatedArticles": [
+        "feywild_house_treasure_and_the_ghost_bride",
+        "waluigi"
+      ],
+      "obtained": "Waluigi took five gold from the crowded table inside the unnamed house.",
+      "features": [
+        "Five gold pieces; the account records the amount but not their later spending or transfer."
+      ],
+      "history": [
+        "Taken by Waluigi in the house treasure-and-bride event; present-day wallet reconciliation was deliberately not inferred."
+      ],
+      "waluigi": "Five gold, counted once. The rest of the table can keep its mysteries.",
+      "description": "The event account explicitly says Waluigi takes five gold from the table. This entry preserves that historical taking without changing the current 1040 BF gold balance, because later spending and income have not been reconstructed. It is hidden from Foundry export to avoid treating an unreconciled historical amount as new current currency.",
+      "foundry": false
     }
   },
   "inventories": {
@@ -1790,6 +1812,11 @@
       {
         "itemId": "waluigis_scorched_notebook_1035",
         "status": "clutched in his coat pocket — scorched edges, pages fluttered during the third haunting",
+        "known": true
+      },
+      {
+        "itemId": "feywild_house_five_gold",
+        "status": "Five gold taken at the event close; later custody and wallet reconciliation unknown",
         "known": true
       }
     ],

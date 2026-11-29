@@ -7,6 +7,7 @@ import { getFaction, getFactionColor } from '../../../systems/faction-registry.j
 import { hashColor, initial, isSafeLogo, topCats, legendChips } from './map-lenses.js';
 import { typeColor, typeLabel, familiesPresent } from './map-poi-types.js';
 import { buildProvinceCensus, shortlist as rankShortlist, uniquePins } from './map-provinces.js';
+import { getMapGeo, loadMapGeo, landPathD } from './map-geo.js';
 import { buildProvinceOutlines, polylineD, ringsD } from './map-province-arcs.js';
 import { PROVINCE_POLITICS } from '../../../data/support/politics-data.js';
 import { buildTransportForMap, TRANSPORT_MODES, ROUTE_CAPACITY } from '../../../data/maps/map-routes.js';
@@ -670,7 +671,7 @@ function labelAnchors(provinces) {
    provinces no longer get diagonal hatching or dashed squiggles; the fill uses
    the leading/nearest faction colour when one exists, and grey when the census
    cannot name a hand. */
-function bordersSvg(provinces, colorOf, mapId = 'sheet') {
+function bordersSvg(provinces, colorOf, mapId = 'sheet', geo = null) {
   const list = (provinces || []).filter(p => provincePathD(p));
   if (!list.length) return '';
   const solid = list.filter(prov => !prov.vacant);
@@ -688,13 +689,23 @@ function bordersSvg(provinces, colorOf, mapId = 'sheet') {
   const hull = surveyHull(solid);
   const clipId = `atlas-v2-survey-${String(mapId).replace(/[^a-z0-9_-]/gi, '-')}`;
   const clipped = hull.length >= 3 ? ` clip-path="url(#${clipId})"` : '';
-  const defs = hull.length >= 3
-    ? `<defs><clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${esc(polygonPathD(hull))}"/></clipPath></defs>`
+  /* Coastline clip (map-geo.js): province cells are tiled from pins and know
+     nothing about water, so without this they run out to sea. Drawing-only —
+     the census geometry and its areas are untouched. */
+  const landD = landPathD(geo);
+  const landId = `atlas-v2-land-${String(mapId).replace(/[^a-z0-9_-]/gi, '-')}`;
+  const defs = (hull.length >= 3 || landD)
+    ? `<defs>${hull.length >= 3 ? `<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${esc(polygonPathD(hull))}"/></clipPath>` : ''}`
+      + `${landD ? `<clipPath id="${landId}" clipPathUnits="userSpaceOnUse"><path d="${esc(landD)}"/></clipPath>` : ''}</defs>`
     : '';
+  const landOpen = landD ? `<g class="atlas-v2-land-clip" clip-path="url(#${landId})">` : '';
+  const landClose = landD ? '</g>' : '';
   return `<svg class="atlas-v2-borders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">`
     + defs
+    + landOpen
     + `<g class="atlas-v2-survey-clip"${clipped}><g class="atlas-v2-fills">${fills}</g><g class="atlas-v2-edges">${arcEdgeInk(outlines, solid, colorOf)}</g></g>`
     + `<g class="atlas-v2-claims"><g class="atlas-v2-fills">${claimFills}</g><g class="atlas-v2-edges">${claimEdgeInk(claims, colorOf)}</g></g>`
+    + landClose
     + `</svg>`;
 }
 
@@ -1427,7 +1438,7 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
         lensEl.innerHTML = `<i style="background:${lens.color}"></i>${format(min)} – ${format(max)} ${esc(lens.unit)} · pin size = ${esc(lens.sizeLabel || lens.label)} · ${esc(densityHint)}${clusterHint}${keyHint}${major.size ? ' · ◎ top 5 ringed' : ''}${toks.length ? ` · 🛰️ ${toks.length} party` : ''} · ${legendChips(cats.cats, cats.more)}${plotHint}`;
       } else lensEl.innerHTML = `<i style="background:${lens.color}"></i>${lens.byType || !LENS_SHAPE[state.mode] ? '' : SHAPE_GLYPH[LENS_SHAPE[state.mode]] + ' '}${format(min)} – ${format(max)} ${esc(lens.unit)} · pin size = ${esc(lens.label)} · ${esc(densityHint)}${clusterHint}${keyHint}${major.size ? ' · ◎ top 5 ringed' : ''}${toks.length ? ` · 🛰️ ${toks.length} party` : ''}${plotHint}`;
     }
-    overlay.innerHTML = (state.plots ? bordersSvg(provinceList, plotColor, map.id) : '') + transportPathSvg() + stationsHtml() + (state.plots ? provinceLabelsHtml() : '') + journeyPathSvg() + clusters.slice().sort((a, b) => Math.max(0, ...b.map(g => lensVal(g))) - Math.max(0, ...a.map(g => lensVal(g)))).map(group => {
+    overlay.innerHTML = (state.plots ? bordersSvg(provinceList, plotColor, map.id, getMapGeo(map.imageSrc)) : '') + transportPathSvg() + stationsHtml() + (state.plots ? provinceLabelsHtml() : '') + journeyPathSvg() + clusters.slice().sort((a, b) => Math.max(0, ...b.map(g => lensVal(g))) - Math.max(0, ...a.map(g => lensVal(g)))).map(group => {
       const poi = group[0];
       const faction = factionMeta(poi.factionId);
       const cat = lens.categorical ? lens.catOf(poi) : null;
@@ -1903,6 +1914,14 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
   });
   if (img.complete) img.dispatchEvent(new Event('load'));
   window.addEventListener('resize', () => { placePins(); });
+  /* The coastline layer (map-geo.js) lands asynchronously. If it beats the
+     image, the first placePins() already uses it; if not, redraw once so the
+     province fills stop at the shore. A missing layer changes nothing. */
+  if (!getMapGeo(map.imageSrc)) {
+    loadMapGeo(map.imageSrc).then(geo => {
+      if (geo && ready && state.plots && host.isConnected) placePins();
+    });
+  }
 
   host.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
     state.mode = button.dataset.mode;

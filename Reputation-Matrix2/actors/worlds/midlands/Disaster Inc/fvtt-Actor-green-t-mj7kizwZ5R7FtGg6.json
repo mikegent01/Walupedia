@@ -549,7 +549,7 @@
         "override": null
       },
       "spell1": {
-        "value": 6,
+        "value": 4,
         "override": null
       },
       "spell2": {
@@ -598,7 +598,7 @@
       "hp": {
         "value": 100,
         "max": 100,
-        "temp": null,
+        "temp": 0,
         "tempmax": 0,
         "bonuses": {}
       },
@@ -5231,7 +5231,10 @@
       "jackOfAllTrades": true
     },
     "midi-qol": {
-      "onUseMacroParts": {}
+      "onUseMacroParts": {},
+      "actions": {
+        "action": false
+      }
     },
     "waluipedia-mass-import": {
       "folderPath": [

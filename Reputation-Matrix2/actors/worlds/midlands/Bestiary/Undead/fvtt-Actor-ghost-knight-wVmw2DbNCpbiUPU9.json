@@ -7,6 +7,14 @@
       "source": "ToB1-2023",
       "hash": "ghost%20knight_tob1-2023"
     },
+    "midi-qol": {
+      "disadvantage": {
+        "skill": {
+          "ste": true
+        }
+      },
+      "onUseMacroParts": {}
+    },
     "waluipedia-mass-import": {
       "folderPath": [
         "Bestiary",
@@ -30,6 +38,24 @@
         "from": [
           "Creatures"
         ]
+      }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "undead-disciplined",
+          "brute"
+        ],
+        "reasons": [
+          "Creature type \"undead\" → undead-mindless",
+          "High HP (130) melee combatant → brute/frontliner",
+          "Keyword \"skeleton\" in name/biography → undead-mindless",
+          "INT 8 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832149656,
+        "manuallyOverridden": false
       }
     }
   },
@@ -517,8 +543,8 @@
         "units": "ft",
         "hover": false,
         "ignoredDifficultTerrain": [],
-        "walk": "30",
-        "special": ""
+        "special": "",
+        "walk": "30"
       },
       "attunement": {
         "max": 3
@@ -623,9 +649,9 @@
     "source": {
       "revision": 1,
       "rules": "2014",
+      "custom": "",
       "book": "ToB1'23",
       "page": "199",
-      "custom": "",
       "license": ""
     },
     "traits": {
@@ -2526,7 +2552,7 @@
     }
   ],
   "effects": [],
-  "folder": "mhbJT3yOx9R3fkq9",
+  "folder": "ogVTU4jhktYfhIxd",
   "sort": 0,
   "ownership": {
     "default": 0,

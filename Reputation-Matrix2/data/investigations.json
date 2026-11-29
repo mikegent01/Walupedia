@@ -4506,7 +4506,7 @@
         "mario_disappearance"
       ],
       "opened": "4 Aethel, 1040 BF",
-      "lastFiled": "3 Aethel, 1035 BF (filed 2026-10-23) — The Archive Hall and the Song 'Alone': three hauntings, cooked Treasury ledgers, Beta Luigi's lament, Mario's voice in Italian, and Wario's Feywild contract",
+      "lastFiled": "3 Aethel, 1035 BF (filed 2026-10-23) — The House of Five Gold and the Bride Who Would Not Play Tennis; no Mario sighting",
       "archivist": "Waluigi, Auditor-General",
       "icon": "🔥",
       "accent": "#c46b32",
@@ -4665,6 +4665,12 @@
           "title": "Someone stripped the Archive Hall guards, cooked Wario's Treasury lines, and left Wario terrified of a Feywild default",
           "state": "open",
           "text": "Wario spent three hours checking morning schedules before Mr. T pulled both genuine volumes of *The Complete Ledger of Wario's Enterprise* off open shelves at random — proving the vault had sat unguarded for months while someone substituted falsified figures (~10,000 gold off between columns seven and nine; a client deposit stamped two weeks early; a 5,000-gold withdrawal and one-month re-deposit touching the **Treasury of Wonders**) right above Mr. T's unread bottom-left margin warning (`AUDIT REQUIRED - WARIO`).\n\nFive minutes after Haunting #3 walked out, Mr. T pitched the gold reward on Mario's disappearance — and Wario scarred the corridor stone shouting *\"Gold doesn't bring dead people back!\"* while clutching a torn parchment he called one of **\"these Feywild contracts.\"**\n\n**In plain terms:** Wario has used the name *Contract of Accord* twice in forty-eight hours for two very different beasts, and whichever one sits in his coat pocket carries a default clause worse than bankruptcy."
+        },
+        {
+          "id": "th_house_unverified_mario",
+          "title": "The Feywild house is now entered; Mario remains unseen",
+          "state": "open",
+          "text": "The party crossed the threshold and explored at least a table room and a room with an unnamed bride ghost. Wario said the group would find Mario, but no one sees him in this account. Wario, Beta Luigi, and Professor E. Gadd leave the recorded viewpoint; Waluigi, Jory, and Mr. T continue deeper. The house is an entered lead, not a confirmed location for Mario."
         }
       ],
       "leads": [
@@ -4950,6 +4956,12 @@
           "label": "The Archive Hall and the Song 'Alone' — two complete songs, 10,000 missing gold, months without guards, Beta Luigi's lament, Mario's voice in Italian, one stolen shelf book, and Wario's Feywild contract",
           "date": "3 Aethel, 1035 BF — evening into late night (inferred next day after Star Hill crash)",
           "event": "the_archive_hall_and_the_song_alone"
+        },
+        {
+          "id": "s_feywild_house_treasure_and_the_ghost_bride",
+          "label": "The House of Five Gold and the Bride Who Would Not Play Tennis — entry, an unnamed ghost, and no sighting of Mario",
+          "date": "3 Aethel, 1035 BF — direct continuation from the open threshold; no clock time stated",
+          "event": "feywild_house_treasure_and_the_ghost_bride"
         }
       ],
       "relatedEvents": [
@@ -4965,7 +4977,8 @@
         "the_debt_siege_and_the_sixty_thirty_split",
         "the_rot_zone_at_star_hill",
         "the_golden_palace_and_the_ink_throat",
-        "the_archive_hall_and_the_song_alone"
+        "the_archive_hall_and_the_song_alone",
+        "feywild_house_treasure_and_the_ghost_bride"
       ],
       "exhibits": [
         {
@@ -6167,6 +6180,108 @@
         }
       ],
       "historical": true
+    },
+    {
+      "id": "iron_ghosts_project_file",
+      "codename": "IRON GHOSTS PROJECT",
+      "title": "The Moon, the Manor, and the Iron Ghosts",
+      "subtitle": "A house investigation, one reanimated witness, and no independent confirmation yet",
+      "status": "stub",
+      "classification": "Open — one session recorded; awaiting independent corroboration",
+      "arcIds": [
+        "iron_ghost_project"
+      ],
+      "opened": "Undated — daytime return to the unnamed house, years after the first visit",
+      "lastFiled": "Undated — daytime return to the unnamed house; exact year and day not supplied",
+      "archivist": "Waluigi",
+      "icon": "🌙",
+      "accent": "#625a8c",
+      "imageCaption": "Dan approaches the house under a cloth mask; the investigation ends before fire responders enter.",
+      "hook": "A dead captive, temporarily restored to speech, names Project Iron Ghost and claims it would use the moon to control paranormal entities and void the Autumnwood Accords.",
+      "plainSummary": [
+        {
+          "point": "Project claim",
+          "detail": "One reanimated captive claims Project Iron Ghost uses the moon to control ghosts and void the Autumnwood Accords; no second source confirms it."
+        },
+        {
+          "point": "Open ending",
+          "detail": "The record stops when fire responders knock. Their entry and any subsequent report are not filed."
+        }
+      ],
+      "background": [
+        {
+          "id": "the_feywild_house_and_the_open_threshold",
+          "kicker": "The first house visit",
+          "why": "The earlier threshold filing establishes the unnamed house and preserves the unresolved opening; the later account calls this the same site."
+        },
+        {
+          "id": "the_house_investigation_and_project_iron_ghost",
+          "kicker": "The return in daylight",
+          "why": "This is the only account naming Project Iron Ghost, describing the magical reading, and recording the fire responders’ arrival."
+        }
+      ],
+      "brief": "## What is presently known\n\nThe only surviving project description is a statement attributed to a captive who died during an interrogation and spoke again after Morag cast a spell. The account calls the operation Project Iron Ghost and connects it to the moon, ghost control, the Autumnwood Accords, and the Legion. It does not supply a calendar date, a technical plan, an identified leader, or independent corroboration.\n\nA device on the table displayed “magic,” and Dan observed lingering traces. Those observations do not date or identify the magic. The separate King Boo cutback in the source is not linked to this case.\n\nThe investigation ends at a knock from fire responders. No recovered report, physical document, device record, or completed custody action is filed yet.",
+      "threads": [
+        {
+          "id": "th_iron_ghost_scope",
+          "title": "What does Project Iron Ghost do with the moon?",
+          "state": "open",
+          "text": "The only description says the project would control ghosts and all paranormal entities, make the Autumnwood Accords void, and let the Legion thrive. No technical method or independent source is filed."
+        },
+        {
+          "id": "th_iron_ghost_command",
+          "title": "Who is “Manor Command,” and who were the bosses?",
+          "state": "open",
+          "text": "A speaker identifies a division as Manor Command and calls a woman, a man, and a ghost the bosses. The attempted names are broken and cannot be treated as reliable identifications."
+        },
+        {
+          "id": "th_section_200_13_version",
+          "title": "Which § 200.13 text did Parson read?",
+          "state": "open",
+          "text": "The containment passage read aloud in the event does not match the current title and subject filed under § 200.13 in the Mages’ Guild Code. The source and date of the version read at the house are not known."
+        }
+      ],
+      "leads": [
+        {
+          "id": "lead_verify_iron_ghost_project",
+          "title": "Find an independent record of Project Iron Ghost",
+          "state": "open",
+          "priority": "critical",
+          "objective": "Compare the reanimated captive’s claim with a separate Guild, Legion, or field record that names the project and its stated lunar work.",
+          "why": "The entire project description currently rests on one witness who died during a violent interrogation. Independent corroboration would determine whether the project exists as described or whether the testimony was incomplete, coerced, or mistaken.",
+          "exhibits": []
+        },
+        {
+          "id": "lead_fire_response_record",
+          "title": "Recover the fire-response account from the house",
+          "state": "open",
+          "priority": "high",
+          "objective": "Identify which fire responders arrived and whether their dispatch or incident report records the scene, the people present, or Dan’s injury.",
+          "why": "The event ends at the responders’ knock. Their entry is the first independent account likely to establish what remained at the house after the interrogation and fire.",
+          "exhibits": []
+        },
+        {
+          "id": "lead_reconcile_200_13",
+          "title": "Trace the § 200.13 version read by Parson",
+          "state": "open",
+          "priority": "high",
+          "objective": "Identify the source, edition, or supplement from which Parson read the containment passage and compare it with the currently filed Guild Code.",
+          "why": "The two texts carry materially different titles and subjects under the same section number. A dated source would show whether this is a supplement, an outdated copy, or a faulty citation.",
+          "exhibits": []
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s_house_investigation_iron_ghost",
+          "label": "The House Investigation and Project Iron Ghost — lingering magic, the dead witness, Dan’s injury, and the fire responders’ knock",
+          "date": "Undated — daytime, years after the first house visit; relative intervals retained",
+          "event": "the_house_investigation_and_project_iron_ghost"
+        }
+      ],
+      "relatedEvents": [
+        "the_house_investigation_and_project_iron_ghost"
+      ],
+      "exhibits": []
     }
   ]
 }
