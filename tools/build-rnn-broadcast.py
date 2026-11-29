@@ -230,8 +230,8 @@ def readme_block(ep, depth):
         README_START,
         '## 📺 Last Week on the Rakasha News Network',
         '',
-        '> **EP %03d — %s**  ' % (ep.get('number', 0), ep.get('title', '')),
-        '> Hunt Day %s · covering %s · runtime %s  ' % (
+        '> **EP %03d — %s**' % (ep.get('number', 0), ep.get('title', '')),
+        '> Hunt Day %s · covering %s · runtime %s' % (
             ep.get('huntDay', ''), ep.get('covering', ''), fmt_runtime(ep.get('runtimeMs', 0))),
         '> %s' % credit,
         '',

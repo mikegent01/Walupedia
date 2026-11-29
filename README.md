@@ -318,19 +318,20 @@ Seven habits explain nearly every decision in this repository:
 <!-- RNN:LAST-WEEK:START -->
 ## 📺 Last Week on the Rakasha News Network
 
-> **EP 005 — The Unlocked Cell, and the King Takes the Chair**  
-> Hunt Day AETHEL 5, 1040 BF — late edition · covering fifteen unaired nights, oldest first — a dungeon in 955 BF to a room full of socks in 1045 BF, aired the same Hunt Day as the fourth because the desk had already stopped apologising · runtime 6:48  
-> **Whisper-in-Wind**, Death Speaker, Spirit-Walker Clan · **Waluigi**, Host, Waluigi Chat · encyclopaedist of the unthanked · **Wario**, Caller — thirty per cent of a notebook, on the shell-phone · **Bowser**, Guest — came through the wall uninvited, 955 BF; lost a throne room, 1035; refused a trap, 922 by the Feyward clock
+> **EP 006 — The Room, the Well, and the Six Reports the Desk Owed**
+> Hunt Day AETHEL 5, 1040 BF — late bulletin · covering six pending reports, oldest filed first, 4–23 October 2026; the in-world accounts span 3 Aethel, 1035 BF through 20 Harvestide, 1040 BF · runtime 5:06
+> **Whisper-in-Wind**, Death Speaker, Spirit-Walker Clan · **Waluigi**, Host, Waluigi Chat · encyclopaedist of the unthanked · **Remi Akamatsu**, Guest — crossed the portal, took the well’s gold, and returned to the group
 
 **▶ [Watch the broadcast](Reputation-Matrix2/app/pages/standalone/rakasha-news-network.html)** — the jungle bulletin first, then the late slot: WALUIGI CHAT, composited live from `animation_frames/` and `portraits/player/sprite-sheets/`.
 
 | Segment | Story | Cold open line |
 |---|---|---|
 | **COLD OPEN** | Rakasha News Network | Iron rusts. Flesh rots. Maps lie. Only the Hunt remains. |
-| **THE JUNGLE SEES ALL** | Fifteen Nights, Oldest First | Eighty-five years cold, in the castle of the Mushroom Queen, one in the morning, the kart races … |
-| **WALUIGI CHAT** | The King Who Was Not Invited | Good Aethel, late slot. This is Waluigi Chat, and tonight's guest has been through more walls th… |
-| **THE CALLER** | Thirty Per Cent of a Notebook | The shell-phone. Of course the shell-phone. State your name for the minutes, caller, and state i… |
-| **SIGN OFF** | Sign Off | The longhouse is returned. Fifteen nights aired; one guest came in through the door for once, an… |
+| **THE JUNGLE SEES ALL** | Six Reports, Oldest Filed First | In the grove, the green spider went down to a Toad scout with blades. The one-armed fighter took… |
+| **THE COIN TABLE** | Thirty, Three Hundred, and No Names Beside Them | The desk separates three sums. Thirty gold came from the well with one known taker: the girl. Th… |
+| **WALUIGI CHAT** | The Girl Who Walked Away With Thirty Gold | Good Aethel, late slot. I am Waluigi, and tonight my guest has been separated from a centaur by … |
+| **WIND WHISPERS** | What the Reports Do Not Name | The hall’s red phantom has a face beneath it, but this desk does not know whether the returned w… |
+| **SIGN OFF** | Sign Off | The desk has read the six reports and kept the five later-dated notes on the shelf. |
 
 *Cadence: **one episode per ~10 filed events, not one per event.** File the session, add the event id to `tools/rnn-scripts/pending-news-articles.json`, and when the list reaches ten write the next script in `tools/rnn-scripts/` and run `python3 tools/build-rnn-broadcast.py`. Full rules: [`docs/RNN_BROADCAST_GUIDE.md`](docs/RNN_BROADCAST_GUIDE.md). The newest episode always sits here.*
 
