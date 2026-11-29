@@ -6,7 +6,7 @@
   "system": {
     "currency": {
       "pp": 0,
-      "gp": 279,
+      "gp": 379,
       "ep": 0,
       "sp": 6,
       "cp": 17
@@ -524,15 +524,15 @@
         "override": null
       },
       "spell1": {
-        "value": 4,
+        "value": 3,
         "override": null
       },
       "spell2": {
-        "value": 3,
+        "value": 1,
         "override": null
       },
       "spell3": {
-        "value": 3,
+        "value": 1,
         "override": null
       },
       "spell4": {
@@ -571,7 +571,7 @@
         "formula": ""
       },
       "hp": {
-        "value": 42,
+        "value": 38,
         "max": 42,
         "temp": null,
         "tempmax": 0,
@@ -722,7 +722,7 @@
         "label": "Arcane Recovery",
         "sr": false,
         "lr": false,
-        "value": 0,
+        "value": 1,
         "max": 1
       },
       "secondary": {
@@ -16968,7 +16968,15 @@
       "folder": "HCovEE4VoPGlIbKi",
       "sort": 1200000,
       "flags": {
-        "dnd5e": {}
+        "dnd5e": {
+          "last": {
+            "dnd5eactivity000": {
+              "damageType": {
+                "0": "lightning"
+              }
+            }
+          }
+        }
       },
       "_stats": {
         "duplicateSource": null,
@@ -19741,7 +19749,7 @@
                 }
               ],
               "max": "1",
-              "spent": 1
+              "spent": 0
             },
             "target": {
               "affects": {
@@ -20088,7 +20096,7 @@
                 }
               ],
               "max": "1",
-              "spent": 1
+              "spent": 0
             },
             "target": {
               "template": {
@@ -20857,69 +20865,62 @@
       "folder": null
     },
     {
-      "_id": "dnd5ereaction000",
-      "name": "Reaction used",
-      "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.actions.reaction",
-            "type": "override",
-            "value": true,
-            "phase": "initial"
-          },
-          {
-            "key": "flags.midi-qol.actions.reactionsUsed",
-            "type": "override",
-            "value": 1,
-            "phase": "initial"
-          },
-          {
-            "key": "flags.midi-qol.actions.reactionCombatRound",
-            "type": "override",
-            "value": 1,
-            "phase": "initial"
-          }
-        ]
+      "name": "Concentrating: Elemental Empowerment",
+      "img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
+      "_id": "UXfyaQlk1kkCOrEQ",
+      "description": "<p>You are maintaining concentration on the effects of the 'Elemental Empowerment' Spell.</p><hr><p>@Embed[Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N inline]</p>",
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
       },
-      "img": "modules/midi-qol/icons/reaction.svg",
       "flags": {
+        "dnd5e": {
+          "activity": {
+            "type": "utility",
+            "id": "36hQuLH6OjfZ2i10",
+            "uuid": "Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N.Activity.36hQuLH6OjfZ2i10"
+          },
+          "item": {
+            "type": "spell",
+            "id": "QX0hwOjpj2tTg16N",
+            "uuid": "Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N"
+          },
+          "scaling": 0,
+          "spellLevel": 2
+        },
         "dae": {
-          "specialDuration": [
-            "shortRest"
-          ]
+          "specialDuration": []
         }
       },
+      "origin": "Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N",
       "statuses": [
-        "reaction"
+        "concentrating"
       ],
-      "showIcon": 2,
       "type": "base",
+      "system": {
+        "changes": []
+      },
       "disabled": false,
       "start": {
         "time": 30,
         "combat": "OXYV6EcATn4b05QX",
-        "combatant": "OyMfwdcxySO5Qidv",
-        "initiative": 11,
-        "round": 1,
+        "combatant": "1IGk5KrxFYvTLNQQ",
+        "initiative": 7,
+        "round": 7,
         "turn": 4
       },
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": "targetStart",
-        "expired": false
-      },
-      "description": "",
-      "origin": "Actor.pi25oGpjW0lCFtuF",
       "tint": "#ffffff",
       "transfer": false,
+      "showIcon": 1,
       "folder": null,
       "sort": 0,
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1794762239409,
+        "createdTime": 1795970120769,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
