@@ -805,6 +805,32 @@ check('voices: an imported card\u2019s example dialogue becomes the sheet, keepi
     sheet.lines[0].includes('paisanos') && !sheet.lines.some(l => /who are you/.test(l)) &&
     RP.soloPrompt(seated, {}).includes('paisanos');
 })());
+check('voices: a guest sheet in voices.json reaches a card imported under that name, studio profile and all', (() => {
+  const metta = RP.parseCharacterCard({ name: 'Mettaton', description: 'A robot.' });
+  const seated = RP.newRoom([metta], {}).cast[0];
+  const sheet = RP.voiceSheet(seated);
+  return !!RP.GUEST_VOICES.mettaton && !RP.VOICES._guests && sheet === RP.GUEST_VOICES.mettaton &&
+    !RP.needsVoiceDraft(seated) && RP.castTtsMap([{ cast: [seated] }]).mettaton === 'Mettaton' &&
+    RP.soloPrompt(seated, {}).includes(sheet.lines[0].slice(0, 30));
+})());
+check('voices: a voiceless newcomer is flagged for one draft, and the draft reads back as a sheet', (() => {
+  const room = RP.newRoom([], {});
+  const made = RP.inventCharacter(RP.blankState(), room, { name: 'Old Pell', role: 'the pawnbroker' });
+  const prompt = RP.voiceDraftPrompt(made, room);
+  const got = RP.parseInvented(['VOICE: Slow, dry, every sentence a price.', 'SOUNDS LIKE: that’ll cost / sign here',
+    'NEVER: gives credit', 'LINE: "Two coins, and I forget your face."', 'LINE: "Sign here."'].join('\n'), { name: made.name }).voice;
+  const tried = Object.assign({}, made, { voiceTried: true });
+  return RP.needsVoiceDraft(made) && !RP.needsVoiceDraft(tried) && prompt.includes('Old Pell') && prompt.includes('LINE:') &&
+    got && got.register.startsWith('Slow') && got.lines.length === 2 && !RP.needsVoiceDraft(Object.assign({}, made, { voice: got }));
+})());
+check('voices: an exported card carries the sheet and studio profile, and importing it brings them back', (() => {
+  const char = RP.normChar({ id: 'new_old_pell', name: 'Old Pell', title: 'pawnbroker',
+    voice: { register: 'Slow, dry, every sentence a price.', sounds: ['that’ll cost'], never: ['credit'], lines: ['Sign here.', 'Two coins.'] } });
+  char.ttsVoice = 'Pell';
+  const back = RP.parseCharacterCard(RP.toCharacterCard(char, {}));
+  return back.voice && back.voice.register === char.voice.register && back.voice.by === 'card' &&
+    back.voice.lines.length === 2 && back.ttsVoice === 'Pell' && RP.voiceSource(back) === 'carried in on their card';
+})());
 check('style: new rooms open in character — first person — and Novel is still there to pick', (() => {
   const fresh = RP.newRoom([warioRecord], {});
   return RP.DEFAULT_STYLE === 'voice' && fresh.style === 'voice' && RP.STYLES.voice.dir.includes('FIRST PERSON') &&
@@ -4022,6 +4048,23 @@ check('voice: a studio stream that errors is read for WHY — turned-away profil
       parsed.clean === 'Here is the real treasure.\nTake it before anyone notices.';
   })());
 }
+
+check('write-as: a turn keeps the name it was written under after the star moves', (() => {
+  const room = { kind: 'group', youPlay: 'wl', cast: [{ id: 'wa', name: 'Wario' }, { id: 'wl', name: 'Waluigi' }, { id: 'pe', name: 'Peach' }],
+    messages: [
+      { role: 'user', text: 'Old line as myself.', playedAs: '' },
+      { role: 'user', text: 'Line as Peach.', playedAs: 'pe' },
+      { role: 'user', text: 'Line as Waluigi.', playedAs: 'wl' },
+      { role: 'user', text: 'Legacy line.' },
+      { role: 'world', text: 'The bridge had fallen years ago.', scripted: true },
+    ] };
+  const h = RP.historyFor(room, 0, { viewer: 'wa', player: 'Waluigi' });
+  return RP.turnPlayer(room, room.messages[1]).name === 'Peach' && RP.turnPlayer(room, room.messages[0]) === null &&
+    RP.turnPlayer(room, room.messages[3]).name === 'Waluigi' &&
+    h[0].content === 'The player: Old line as myself.' && h[1].content === 'Peach: Line as Peach.' &&
+    h[2].content === 'Waluigi: Line as Waluigi.' && h[3].content === 'Waluigi: Legacy line.' &&
+    h[4].content === 'Narration: The bridge had fallen years ago.';
+})());
 
 check('build: chatroom.html and workflow/roleplay.html match their sources', built);
 

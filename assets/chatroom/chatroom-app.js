@@ -2110,6 +2110,7 @@
           open.messages.push({ id: RP.uid(), role: 'char', charId: char.id, text: greeting, at: Date.now(), alts: [greeting], alt: 0, imported: true });
         }
         save(); render();
+        draftVoices(open);
         toast('📇 ' + char.name + ' walked into this chat' + (char.image ? ', portrait and all.' : '.'));
         return;
       }
@@ -2686,11 +2687,64 @@
     }).join('') + '</span>';
   }
 
+  /** One character's voice, everywhere a copy of them is kept: every
+   *  room's cast, the dashboard roster, the invented list. */
+  function setCharVoice(id, voice, ttsVoice) {
+    var apply = function (c) {
+      if (!c || c.id !== id) return;
+      if (voice === null) delete c.voice; else if (voice) c.voice = voice;
+      if (ttsVoice !== undefined) { if (ttsVoice) c.ttsVoice = ttsVoice; else delete c.ttsVoice; }
+      c.voiceTried = true;
+    };
+    (state.rooms || []).forEach(function (rm) { (rm.cast || []).forEach(apply); (rm.away || []).forEach(apply); });
+    (state.newChars || []).forEach(apply);
+    apply(castById[id]);
+  }
+
+  /** Anyone in the scene with nothing to talk in gets a sheet drafted by
+   *  the model — once, in the background, two at a time at most. */
+  var drafting = {};
+  function draftVoices(r) {
+    if (!r || !(r.cast || []).length) return;
+    r.cast.filter(RP.needsVoiceDraft).slice(0, 2).forEach(function (c) {
+      if (drafting[c.id]) return;
+      drafting[c.id] = true;
+      c.voiceTried = true;
+      callModel(RP.voiceDraftPrompt(c, r), [{ role: 'user', content: 'Write how ' + c.name + ' talks.' }], { utility: true, tokens: 460 })
+        .then(function (text) {
+          var got = RP.parseInvented(text, { name: c.name }).voice;
+          if (!got) return;
+          got.by = 'drafted';
+          setCharVoice(c.id, got);
+          r.updated = Date.now();
+          save(); render();
+          toast('\ud83c\udf99 Drafted how ' + c.name + ' talks \u2014 their State panel has it to adjust.');
+        })
+        .catch(function (err) { console.warn('voice draft failed for ' + c.name, err); })
+        .then(function () { delete drafting[c.id]; });
+    });
+  }
+
+  function linesOf(text) {
+    return String(text || '').split(/\n/).map(function (l) { return l.replace(/^[\s\u2022*-]+/, '').trim(); }).filter(Boolean);
+  }
+
   /** Edit a sheet by hand — the model is not the only one allowed to. */
   function editSheet(id, r) {
     r = r || room();
     var sheet = RP.sheetFor(r, id);
     if (!sheet) return;
+    var who = id === RP.PLAYER_ID ? null : (r.cast || []).filter(function (c) { return c.id === id; })[0] || null;
+    var shown = who ? (RP.voiceSheet(who) || {}) : {};
+    var shownTts = who ? (who.ttsVoice || (RP.guestVoice(who) || {}).tts || '') : '';
+    var voiceFields = who ? [
+      { k: 'v_register', type: 'area', value: shown.register || '',
+        label: '\ud83c\udf99 Voice \u2014 how they talk: register, rhythm, tics (now: ' + RP.voiceSource(who) + '; clear every voice box to have the model draft a fresh one)' },
+      { k: 'v_sounds', type: 'area', label: 'Sounds like \u2014 phrases and habits, one per line', value: (shown.sounds || []).join('\n') },
+      { k: 'v_never', type: 'area', label: 'Never \u2014 what would give the game away, one per line', value: (shown.never || []).join('\n') },
+      { k: 'v_lines', type: 'area', label: 'Lines in their mouth \u2014 one per line; the model writes new ones beside them', value: (shown.lines || []).join('\n') },
+      { k: 'v_tts', label: '\ud83d\udd0a Studio voice \u2014 the Qwen profile that reads their lines (blank: matched by first name)', value: shownTts },
+    ] : [];
     form('State — ' + sheet.name, [
       { k: 'hp', label: 'HP (value / max, blank for none)', value: sheet.hp ? sheet.hp.value + '/' + sheet.hp.max : '' },
       { k: 'mp', label: '\u26a1 Energy (value / max, blank for none) \u2014 breath, strength and magic in one pool; it refills slowly', value: sheet.mp ? sheet.mp.value + '/' + sheet.mp.max : '' },
@@ -2711,7 +2765,7 @@
       { k: 'mood', label: 'Mood — "anger 2 | the bill" (' + RP.MOOD_KEYS.join(', ') + '; 1 a flicker, 3 overwhelming), or calm',
         value: sheet.mood && RP.MOODS[sheet.mood.key]
           ? sheet.mood.key + ' ' + sheet.mood.level + (sheet.mood.note ? ' | ' + sheet.mood.note : '') : '' },
-    ], { note: 'The model reads this before every turn and writes to it with stage directions. Changing it here changes what the scene believes.' }, function (v) {
+    ].concat(voiceFields), { note: 'The model reads this before every turn and writes to it with stage directions. Changing it here changes what the scene believes.' }, function (v) {
       function pool(text, old) {
         var hit = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(text);
         if (!hit) return /^\s*$/.test(text) ? null : old;
@@ -2750,6 +2804,22 @@
       else if (feeling) {
         RP.applyChange(sheet, { kind: 'mood', key: feeling.key, level: moodLevel ? Number(moodLevel[1]) : feeling.level,
           note: (moodText[1] || '').trim(), set: true, turn: r.messages.length });
+      }
+      if (who) {
+        var typed = { register: v.v_register.trim(), sounds: linesOf(v.v_sounds), never: linesOf(v.v_never), lines: linesOf(v.v_lines) };
+        var before = { register: shown.register || '', sounds: shown.sounds || [], never: shown.never || [], lines: shown.lines || [] };
+        var tts = v.v_tts.trim();
+        var empty = !typed.register && !typed.sounds.length && !typed.never.length && !typed.lines.length;
+        var voice;                                   // undefined: leave the sheet alone
+        if (empty) voice = null;                     // back to the archive/guest sheet, or a fresh draft
+        else if (JSON.stringify(typed) !== JSON.stringify(before)) { typed.by = 'hand'; voice = typed; }
+        setCharVoice(who.id, voice, tts === shownTts ? undefined : tts);
+        if (empty) {
+          (state.rooms || []).forEach(function (rm) {
+            (rm.cast || []).forEach(function (c) { if (c.id === who.id) delete c.voiceTried; });
+          });
+          setTimeout(function () { draftVoices(r); }, 0);
+        }
       }
       r.updated = Date.now();
       save(); render();
@@ -2957,6 +3027,7 @@
           '<div class="who"><span class="globe">' + esc(RP.NARRATORS[RP.narrator(state)].icon) + '</span>' +
           '<b>' + esc(RP.NARRATORS[RP.narrator(state)].name) + '</b>' + stamp(m) +
           (m.ambient ? '<span class="meanwhile" title="This happened while you were in the other scene">🌗 meanwhile</span>' : '') +
+          (m.scripted ? '<span class="badge" title="You wrote this narration — the model did not">✍ you directed</span>' : '') +
           '<button class="speak" data-speak="' + i + '" title="Read aloud">▶</button></div>' +
           '<div class="bubble">' + RP.md(RP.applyTints(RP.textOf(m), r.tints)) + '</div>' +
           metaStrip(m, i) +
@@ -2972,7 +3043,9 @@
       var mine = m.role === 'user';
       // If you have ★ starred somebody, your turns are theirs: the label and
       // the face should say so rather than showing your account name.
-      var playing = RP.playerCharacter(r);
+      // Each turn keeps the face it was written under (m.playedAs), so
+      // moving ★ to somebody else does not rewrite who said the old lines.
+      var playing = mine ? RP.turnPlayer(r, m) : RP.playerCharacter(r);
       var who = mine ? ((playing && playing.name) || state.user.name || 'You') : charOf(r, m.charId).name;
       var swipes = (m.alts && m.alts.length > 1)
         ? '<span class="swipe"><button data-swipe="-1" data-i="' + i + '">‹</button>' + ((m.alt || 0) + 1) + ' / ' + m.alts.length + '<button data-swipe="1" data-i="' + i + '">›</button></span>' : '';
@@ -2980,7 +3053,9 @@
         (m.muted ? ' muted' : '') + (m.imported ? ' imported' : '') + (m.ambient ? ' ambient' : '') +
         (m.chorus ? ' chorus' : '') + (m.same ? ' same' : '') + moodAttrs(m) + '">' +
         '<div class="who">' + (mine ? (playing ? avatar(playing, 24) : userAvatar(24)) : avatar(charOf(r, m.charId), 24)) +
-        '<b>' + esc(who) + '</b>' + stamp(m) + (mine ? '' : '<span class="badge">archive</span>') +
+        '<b>' + esc(who) + '</b>' + stamp(m) + (mine ? '' : m.scripted
+          ? '<span class="badge" title="You wrote this line for them — the model did not">✍ scripted</span>'
+          : '<span class="badge">archive</span>') +
         (m.ambient ? '<span class="meanwhile" title="' + (playing && m.charId === playing.id ? 'Your character acted alone while you were in the other scene'
           : 'This happened while you were in the other scene') + '">🌗 meanwhile</span>' : '') +
         (m.chorus ? '<span class="chorus" title="The room answering — written in the same call as the turn above, filed under the person who said it">👥 the room</span>' : '') +
@@ -3026,8 +3101,13 @@
       (writingHere ? '<div class="turn typing"><em>…writing…</em></div>' : '') + '</div>');
     $c('stream').scrollTop = $c('stream').scrollHeight;
     var playingNow = RP.playerCharacter(r);
+    var pennedNow = writeAsTarget(r);
     if ($c('input')) {
-      $c('input').placeholder = (playingNow
+      $c('input').placeholder = (pennedNow
+        ? (pennedNow.id === 'world'
+          ? 'Write as ' + pennedNow.name + ' — what happens, what changed, what already happened. Filed as narration; nobody answers until ➤ Continue'
+          : 'Script ' + pennedNow.name + '’s line — filed as theirs; nobody answers until ➤ Continue')
+        : playingNow
         ? 'Write as ' + playingNow.name + ' — *actions in asterisks*, "speech in quotes"'
         : 'Write your turn — *actions in asterisks*, "speech in quotes"') +
         (col ? ' — in “' + RP.clip(r.sceneName || r.title, 30) + '”' : '');
@@ -3052,6 +3132,7 @@
         ? '<button class="sp playas on" id="qaPlayAs" title="You play ' + esc(playingNow.name) + ' — the model never speaks for them. Click to switch or hand them back.">' +
           avatar(playingNow, 24) + '★ You: ' + esc(playingNow.name) + '</button>'
         : '<button class="sp playas" id="qaPlayAs" title="Take a seat as somebody from the archive — Waluigi, Wario, anyone. Your turns wear their face and name.">🎭 Play as…</button>') +
+      writeAsButton(r) +
       '<span class="emptynote">Next:</span>' +
       ((state.settings.world || 'on') === 'off' ? '' :
         '<button class="sp world ' + (r.next === 'world' ? 'on' : '') + '" data-speaker="world" ' +
@@ -4411,6 +4492,7 @@
       });
     });
     on('qaDirect', function () { directForm(r, '', ''); });
+    on('qaWriteAs', function () { writeAsPicker(r); });
     on('qaLength', pickLength);
     on('qaRisk', function () {
       form('Attempt something', [{ k: 'text', label: 'What do you try?', type: 'area', value: '' }], {
@@ -5197,6 +5279,60 @@
     });
   }
 
+  /** ✍ Write as — who your next lines are filed under. '' is your own
+   *  turn (as yourself, or as whoever you ★ play); 'world' files what you
+   *  type as the Director's own narration; a cast id files it as that
+   *  character's line. Either of the last two is written by you, not the
+   *  model, and nobody answers until you write again or ➤ Continue. */
+  function writeAsTarget(r) {
+    var id = r.writeAs || '';
+    if (id === 'world') return { id: 'world', name: RP.NARRATORS[RP.narrator(state)].name, icon: RP.NARRATORS[RP.narrator(state)].icon };
+    var c = id ? (r.cast || []).filter(function (x) { return x.id === id; })[0] : null;
+    if (id && (!c || c.id === r.youPlay)) { r.writeAs = ''; return null; }
+    return c ? { id: c.id, name: c.name, icon: '✍', cast: c } : null;
+  }
+
+  function writeAsButton(r) {
+    var t = writeAsTarget(r);
+    return '<button class="sp writeas' + (t ? ' on' : '') + '" id="qaWriteAs" ' +
+      'title="Write the next lines as somebody else — the Director’s narration (a scene change, a world event, something that already happened) or any character’s scripted line. Click to switch.">' +
+      (t ? (t.cast ? avatar(t.cast, 24) : esc(t.icon) + ' ') + '✍ As: ' + esc(t.name) : '✍ Write as…') + '</button>';
+  }
+
+  function writeAsPicker(r) {
+    var narrator = RP.NARRATORS[RP.narrator(state)];
+    var me = RP.playerCharacter(r);
+    var items = [{ label: '🙂 ' + (me ? me.name + ' — your own turn (★)' : (state.user.name || 'You') + ' — your own turn'), value: '' },
+      { label: narrator.icon + ' ' + narrator.name + ' — narration you write: a scene change, a world event, something in the past', value: 'world' }]
+      .concat(RP.presentCast(r).filter(function (c) { return c.id !== r.youPlay; }).map(function (c) {
+        return { label: '✍ ' + c.name + ' — a line you script for them', value: c.id };
+      }));
+    list('✍ Write the next lines as', items, function (v) {
+      r.writeAs = v || '';
+      save(); render();
+      var t = writeAsTarget(r);
+      toast(t ? '✍ Writing as ' + t.name + ' — it is filed as theirs, and nobody answers until you write as yourself or ➤ Continue.'
+        : 'Back to your own turns.');
+      if ($('input')) $('input').focus();
+    });
+  }
+
+  /** File a line you wrote for the Director or a cast member. It is their
+   *  turn in the record and in the model's history; no reply is generated. */
+  function sendAuthored(r, text, t) {
+    RP.pushUndo(r, t.name + '’s line');
+    var msg = t.id === 'world'
+      ? { id: RP.uid(), role: 'world', charId: '', text: text, at: Date.now(), alts: [text], alt: 0, scripted: true }
+      : { id: RP.uid(), role: 'char', charId: t.id, text: text, at: Date.now(), alts: [text], alt: 0, scripted: true };
+    r.messages.push(msg);
+    r.queue = []; r.moment = null; r.handback = '';
+    if (r.next === t.id) r.next = '';
+    RP.rememberTurn(state, r, msg);
+    r.updated = Date.now();
+    autoLeft = 0;
+    save(); render();
+  }
+
   function send() {
     var input = $('input');
     var text = input.value.trim();
@@ -5223,6 +5359,9 @@
       return;
     }
     if (busy) return;
+    // ✍ Writing as the Director or a cast member: filed as theirs, no reply.
+    var penned = writeAsTarget(r);
+    if (penned) { sendAuthored(r, text, penned); return; }
     // ((Anything in double brackets)) is spoken to the model, not by you.
     var spoken = RP.parseOoc(text);
     // @Name points at exactly who you mean — here, written out, in the
@@ -5233,6 +5372,7 @@
       id: RP.uid(), role: 'user', text: pinged.clean || spoken.clean || text, at: Date.now(),
       ooc: spoken.notes.length ? spoken.notes : undefined,
       mentions: pinged.mentions.length ? pinged.mentions : undefined,
+      playedAs: r.youPlay || '',          // who wrote it, so a later ★ switch does not rename it
     };
     pingElsewhere(r, pinged.mentions, msg.text);
     r.lastNotes = spoken.notes;
@@ -6083,6 +6223,7 @@
       // what was written stays, nothing is read aloud, nobody follows.
       if (epoch !== stopEpoch) { autoLeft = 0; r.queue = []; r.moment = null; return false; }
       if (state.settings.voice === 'on' && !retry) speak(spoken, r);
+      draftVoices(r);                       // whoever walked in this turn with nothing to talk in
       if (ambient) return false;            // one beat, no chain
       if (!retry) return direct(r, speaker);
       return false;
@@ -6393,7 +6534,9 @@
       // name → profile map for the exceptions. First names match on
       // their own — Wario's lines ask the studio for 'Wario'.
       voice: (state.settings && state.settings.voiceDefault) || saved.voice || 'Waluigi',
-      map: RP.parseVoiceMap((state.settings && state.settings.ttsVoices) || ''),
+      // Per-character profiles (State panel, guest sheets) fill in names
+      // the hand-written map does not mention; the map still wins.
+      map: Object.assign(RP.castTtsMap(state.rooms || []), RP.parseVoiceMap((state.settings && state.settings.ttsVoices) || '')),
     };
   }
 
@@ -6725,7 +6868,7 @@
     if (opts && opts.fresh) { voiceMisses = {}; voiceRetried = {}; libCache = { at: 0, list: null }; }
     var cfg = ttsConfig();
     var speaker = msg.role === 'world' ? ''
-      : msg.role === 'user' ? ((RP.playerCharacter(r) || {}).name || state.user.name || '')
+      : msg.role === 'user' ? ((RP.turnPlayer(r, msg) || {}).name || state.user.name || '')
       : ((charOf(r, msg.charId) || {}).name || '');
     var playing = (RP.playerCharacter(r) || {}).name || state.user.name || '';
     var castNames = r.cast.map(function (c) { return c.name; }).concat([playing, state.user.name || '']);

@@ -270,6 +270,8 @@
     // and dropped these — so an imported card's example dialogue, and the
     // archive's own voice sheets, never reached the prompt.
     if (record.voice && typeof record.voice === 'object') out.voice = record.voice;
+    if (record.ttsVoice) out.ttsVoice = clip(record.ttsVoice, 60);
+    if (record.voiceTried) out.voiceTried = true;
     if (record.card && typeof record.card === 'object') out.card = record.card;
     if (record.look) out.look = clip(record.look, 300);
     if (record.invented) out.invented = true;
@@ -802,14 +804,30 @@
      built from their record. */
 
   RP.VOICES = {};
+  /** Guests: people who play in the chatroom but have no archive record
+   *  (an imported card, a crossover). voices.json keeps them under
+   *  `_guests`, keyed by the slug of their NAME, since a card's id is
+   *  made up on import. A guest sheet may name its studio profile (`tts`). */
+  RP.GUEST_VOICES = {};
 
   RP.setVoices = function (map) {
     RP.VOICES = {};
+    RP.GUEST_VOICES = {};
     Object.keys(map || {}).forEach(function (id) {
       if (id.charAt(0) === '_' || !map[id] || typeof map[id] !== 'object') return;
       RP.VOICES[id] = map[id];
     });
+    var guests = (map && map._guests) || {};
+    Object.keys(guests).forEach(function (key) {
+      if (key.charAt(0) === '_' || !guests[key] || typeof guests[key] !== 'object') return;
+      RP.GUEST_VOICES[slug(key)] = guests[key];
+    });
     return Object.keys(RP.VOICES).length;
+  };
+
+  /** The guest sheet for a character, matched by name. */
+  RP.guestVoice = function (char) {
+    return (char && char.name && RP.GUEST_VOICES[slug(char.name)]) || null;
   };
 
   /** Example dialogue in a Tavern/c.ai card is one block of text with
@@ -841,6 +859,8 @@
     if (!char) return null;
     if (char.voice && typeof char.voice === 'object') return char.voice;
     if (char.id && RP.VOICES[char.id]) return RP.VOICES[char.id];
+    var guest = RP.guestVoice(char);
+    if (guest) return guest;
     var card = char.card || {};
     if (card.mes_example || card.system_prompt) {
       return {
@@ -851,6 +871,73 @@
       };
     }
     return null;
+  };
+
+  /** Where the sheet in use came from, in words for the State panel. */
+  RP.voiceSource = function (char) {
+    if (!char) return 'none';
+    if (char.voice && typeof char.voice === 'object') {
+      return char.voice.by === 'drafted' ? 'drafted by the model' : char.voice.by === 'card' ? 'carried in on their card' : 'written by hand';
+    }
+    if (char.id && RP.VOICES[char.id]) return 'the archive\u2019s sheet';
+    if (RP.guestVoice(char)) return 'the guest sheet in voices.json';
+    var sheet = RP.voiceSheet(char);
+    if (sheet && sheet.fromCard) return 'read out of their card';
+    return 'none yet';
+  };
+
+  /** A character who walked in with nothing to say it in: no sheet at
+   *  all, or a card that gave only a line or two of example dialogue.
+   *  Tried once per character (voiceTried), so a dead model is not
+   *  asked again every turn. */
+  RP.needsVoiceDraft = function (char) {
+    if (!char || !char.name || char.id === RP.PLAYER_ID || char.voiceTried) return false;
+    var sheet = RP.voiceSheet(char);
+    if (!sheet) return true;
+    return Boolean(sheet.fromCard) && !String(sheet.register || '').trim() && (sheet.lines || []).length < 2;
+  };
+
+  /** Ask the model for just the voice part of the card, from whatever the
+   *  character already brought. Read back with RP.parseInvented. */
+  RP.voiceDraftPrompt = function (char, room) {
+    char = char || {};
+    var card = char.card || {};
+    var known = [
+      char.title ? 'WHO: ' + clip(char.title, 160) : '',
+      (char.description || char.summary) ? 'ABOUT: ' + clip(char.description || char.summary, 700) : '',
+      char.look ? 'LOOK: ' + clip(char.look, 200) : '',
+      card.system_prompt ? 'THEIR CARD SAYS: ' + clip(card.system_prompt, 400) : '',
+      card.mes_example ? 'EXAMPLE DIALOGUE: ' + clip(card.mes_example, 500) : '',
+    ].filter(Boolean);
+    return [
+      'You write voice sheets for a roleplay chatroom: how ONE character actually talks, so their lines could be nobody else\u2019s.',
+      'Keep to who they already are \u2014 if they come from an existing story, keep their known manner of speech.',
+      'The character is \u201c' + char.name + '\u201d.',
+      known.join('\n'),
+      (room && room.scene) ? 'THE SCENE THEY ARE IN: ' + clip(room.scene, 400) : '',
+      'Answer with EXACTLY these lines, nothing before or after, no markdown:',
+      'VOICE: how they talk \u2014 register, rhythm, person, tics \u2014 two or three sentences',
+      'SOUNDS LIKE: three or four short phrases or habits, separated by " / "',
+      'NEVER: two or three things they would never say or do, separated by " / "',
+      'LINE: one sample line of theirs, in quotes',
+      'LINE: a second sample line',
+      'LINE: a third sample line',
+      'LINE: a fourth sample line',
+    ].filter(Boolean).join('\n');
+  };
+
+  /** name (lowercased) → studio profile, from every character who has one
+   *  set on them or on their guest sheet. Merged over the settings map. */
+  RP.castTtsMap = function (rooms) {
+    var map = {};
+    (rooms || []).forEach(function (r) {
+      (r.cast || []).forEach(function (c) {
+        var guest = RP.guestVoice(c);
+        var profile = c.ttsVoice || (guest && guest.tts) || '';
+        if (profile && c.name) map[String(c.name).toLowerCase()] = profile;
+      });
+    });
+    return map;
   };
 
   /** The prompt section. With a sheet it is the sheet; without one it is
@@ -1118,7 +1205,12 @@
       return visible(m) && !m.muted;
     }).map(function (m) {
       if (m.role === 'user') {
-        return { role: 'user', content: (viewer ? (opts.player || 'The player') + ': ' : '') + RP.textOf(m) };
+        // A turn written under somebody other than whoever is starred now
+        // keeps its own name, so switching ★ does not rewrite who said what.
+        var wrote = m.playedAs !== undefined && m.playedAs !== ((room && room.youPlay) || '');
+        var penned = wrote ? RP.turnPlayer(room, m) : null;
+        var label = wrote ? (penned ? penned.name : 'The player') : (opts && opts.player) || 'The player';
+        return { role: 'user', content: (viewer || wrote ? label + ': ' : '') + RP.textOf(m) };
       }
       if (m.role === 'world') return { role: viewer ? 'user' : 'assistant', content: 'Narration: ' + RP.textOf(m) };
       var name = '';
@@ -6236,11 +6328,31 @@
       version: clip(data.character_version, 20),
     };
     char.look = clip(desc.replace(/\s+/g, ' '), 300);
+    // Our own export carries the voice sheet and studio profile along.
+    var ours = (data.extensions && data.extensions.waluipedia) || {};
+    if (ours.voice && typeof ours.voice === 'object' && (ours.voice.register || (ours.voice.lines || []).length)) {
+      char.voice = {
+        register: clip(ours.voice.register || '', 600),
+        sounds: (ours.voice.sounds || []).slice(0, 6).map(function (v) { return clip(v, 160); }),
+        never: (ours.voice.never || []).slice(0, 5).map(function (v) { return clip(v, 140); }),
+        lines: (ours.voice.lines || []).slice(0, 6).map(function (v) { return clip(v, 240); }),
+        by: 'card',
+      };
+    }
+    if (ours.ttsVoice) char.ttsVoice = clip(ours.ttsVoice, 60);
     // A card carried inside a PNG brings its own portrait; the caller hands
     // it in as a data URL so the face survives into every chat.
     if (card && card.__image) char.image = String(card.__image);
     return char;
   };
+
+  /** The sheet worth carrying out on a card: anything but one that was
+   *  only read out of the card in the first place. */
+  function exportVoice(char) {
+    var sheet = RP.voiceSheet(char);
+    if (!sheet || sheet.fromCard) return undefined;
+    return { register: sheet.register || '', sounds: sheet.sounds || [], never: sheet.never || [], lines: sheet.lines || [] };
+  }
 
   /** Ours → a v2 card other tools will accept. The scenario, greeting and
    *  example dialogue are built from the archive's own material when the
@@ -6269,6 +6381,8 @@
         waluipedia: {
           id: char.id, race: char.race, affiliation: char.affiliation, faction: char.faction,
           status: char.status, fameTier: char.fameTier, keyEvents: (char.keyEvents || []).slice(0, 8),
+          voice: exportVoice(char),
+          ttsVoice: char.ttsVoice || ((RP.guestVoice(char) || {}).tts) || undefined,
         },
       },
     };
@@ -6984,6 +7098,16 @@
   RP.playerCharacter = function (room) {
     if (!room || !room.youPlay) return null;
     return (room.cast || []).filter(function (c) { return c.id === room.youPlay; })[0] || null;
+  };
+
+  /** Who wrote one of the reader's own turns. A turn stamped `playedAs`
+   *  keeps the face it was written under even after ★ moves to somebody
+   *  else ('' = the reader as themself); an old unstamped turn falls back
+   *  to whoever is starred now. */
+  RP.turnPlayer = function (room, msg) {
+    if (!msg || msg.playedAs === undefined) return RP.playerCharacter(room);
+    if (!msg.playedAs) return null;
+    return ((room && room.cast) || []).filter(function (c) { return c.id === msg.playedAs; })[0] || null;
   };
 
   /** Everyone the model may speak as — the player's own character is not
@@ -9373,7 +9497,7 @@
     return ((other && other.messages) || []).filter(function (m) {
       return visible(m) && !m.muted && (m.role === 'user' || m.role === 'char' || m.role === 'world');
     }).slice(-(limit || RP.MEANWHILE_TURNS)).map(function (m) {
-      var who = m.role === 'user' ? you
+      var who = m.role === 'user' ? (m.playedAs !== undefined ? ((RP.turnPlayer(other, m) || {}).name || 'the reader') : you)
         : m.role === 'world' ? 'The scene'
         : (((other.cast || []).filter(function (c) { return c.id === m.charId; })[0] || {}).name || 'Someone');
       return who + ': ' + clip(String(RP.textOf(m)).replace(/\s+/g, ' '), 220);
@@ -9960,7 +10084,7 @@
     var nameOf = function (r) { return r.sceneName || r.title; };
     var who = function (r, m) {
       if (m.role === 'world') return 'Narrator';
-      if (m.role === 'user') { var you = RP.playerCharacter(r); return you ? you.name : (opts.user || 'You'); }
+      if (m.role === 'user') { var you = RP.turnPlayer(r, m); return you ? you.name : (opts.user || 'You'); }
       return ((r.cast || []).filter(function (c) { return c.id === m.charId; })[0] || {}).name || 'Character';
     };
     var all = [];
