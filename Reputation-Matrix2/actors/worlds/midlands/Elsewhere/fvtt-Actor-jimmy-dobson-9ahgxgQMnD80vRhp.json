@@ -1,8 +1,8 @@
 {
-  "_id": "9ahgxgQMnD80vRhp",
-  "name": "Jimmy Dobson",
+  "_id": "QsXeMzkjizaQPhik",
+  "name": "Morag",
   "type": "npc",
-  "img": "portraits/jimmy_dobson.jpg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "abilities": {
       "str": {
@@ -170,7 +170,7 @@
       "senses": {
         "units": "ft",
         "ranges": {
-          "darkvision": 60
+          "darkvision": 0
         },
         "special": ""
       },
@@ -228,11 +228,11 @@
       "alignment": "Neutral",
       "type": {
         "value": "humanoid",
-        "subtype": "elf"
+        "subtype": ""
       },
       "cr": 0.125,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Jimmy Dobson.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Bait With a Button</strong> — Unfiled — a badge, a raid plan, and a handler who has not been named</p><p>Status: Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled</p><p>A lost traveller in the Golden Land who was neither lost nor unarmed: a fast-talking, sarcastic bait with a button in his pocket and a Koopa assault already on its way. He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.</p><h3>Evidence</h3><ul><li><strong>Cannon</strong> — “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</li><li><strong>Unsettling Insight</strong> — “He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.”</li><li><strong>Coin Sense</strong> — “He was bait, he knew it, and he had agreed to be early.”</li></ul><p>Article: <code>#/article/jimmy_dobson</code> (characters). Site sheet: <code>#/sheets/jimmy_dobson</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Morag.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Arch Rama (as named in the house-investigation account)</strong> — Not independently established; participated in the party assembled for Parson Pellinost’s investigation</p><p>Status: Seen with the investigating party at the unnamed house; later status unknown</p><p>Morag is named “Arch Rama” during the later house investigation. The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak. No fuller identity, background, or current status is established.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “Arch Rama (as named in the house-investigation account)”</li><li><strong>Hidden in Plain Sight</strong> — “The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.”</li><li><strong>Light Fingers</strong> — “The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.”</li></ul><p>Article: <code>#/article/morag</code> (characters). Site sheet: <code>#/sheets/morag</code>.</p>",
         "public": ""
       },
       "ideal": "",
@@ -251,8 +251,7 @@
       "size": "med",
       "languages": {
         "value": [
-          "common",
-          "elvish"
+          "common"
         ],
         "custom": "",
         "communication": {}
@@ -575,13 +574,13 @@
     }
   },
   "prototypeToken": {
-    "name": "Jimmy Dobson",
+    "name": "Morag",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/jimmy_dobson.jpg",
+      "src": "icons/svg/mystery-man.svg",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -668,13 +667,13 @@
   },
   "items": [
     {
-      "_id": "HDQDlHk4Jg2WVt5H",
-      "name": "Cannon",
+      "_id": "Y6LDa2Mp2Wa9AgCj",
+      "name": "Rapier",
       "type": "weapon",
-      "img": "icons/weapons/artillery/cannon-engraved.webp",
+      "img": "icons/weapons/swords/sword-guard-brass-worn.webp",
       "system": {
         "description": {
-          "value": "<p>Cannon; ranged weapon attack.</p><p><em>Record:</em> “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</p>",
+          "value": "<p>Rapier; melee weapon attack.</p>",
           "chat": ""
         },
         "source": {
@@ -699,8 +698,8 @@
         "identified": true,
         "cover": null,
         "range": {
-          "value": 60,
-          "long": 240,
+          "value": null,
+          "long": null,
           "units": "ft",
           "reach": null
         },
@@ -727,10 +726,10 @@
           },
           "base": {
             "number": 1,
-            "denomination": 10,
+            "denomination": 8,
             "bonus": "",
             "types": [
-              "bludgeoning"
+              "piercing"
             ],
             "custom": {
               "enabled": false,
@@ -753,12 +752,10 @@
           "conditions": ""
         },
         "properties": [
-          "amm",
-          "lod",
-          "two"
+          "fin"
         ],
         "type": {
-          "value": "martialR",
+          "value": "martialM",
           "baseItem": ""
         },
         "container": null,
@@ -837,7 +834,7 @@
               },
               "flat": false,
               "type": {
-                "value": "ranged",
+                "value": "melee",
                 "classification": "weapon"
               }
             },
@@ -961,13 +958,13 @@
       }
     },
     {
-      "_id": "L5bjYVm1P0qMOhVS",
-      "name": "Unsettling Insight",
+      "_id": "cp9sbwe6DNNaYjfL",
+      "name": "Hidden in Plain Sight",
       "type": "feat",
-      "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
+      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Once per day, after any creature within 60 feet rolls a d20, it can make that roll a 1 or a 20 instead; it must declare the outcome before the result is read aloud, and it always phrases it as a rhyme.</p>",
+          "value": "<p>Advantage on Dexterity (Stealth) checks, and a Deception check made to pass as someone else is made with advantage while the disguise holds.</p>",
           "chat": ""
         },
         "type": {
@@ -1017,13 +1014,13 @@
       }
     },
     {
-      "_id": "AfpzhCZHZVNn3vTj",
-      "name": "Coin Sense",
+      "_id": "CAmyLrJcytORk8yK",
+      "name": "Light Fingers",
       "type": "feat",
-      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
+      "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
       "system": {
         "description": {
-          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
+          "value": "<p>Advantage on Dexterity (Sleight of Hand) checks, and may attempt to take a small object from a creature within 5 feet as a bonus action.</p>",
           "chat": ""
         },
         "type": {
@@ -1087,7 +1084,7 @@
       "source": "tools/build-character-sheets.py"
     },
     "waluipedia-sheets": {
-      "characterId": "jimmy_dobson",
+      "characterId": "morag",
       "generated": true,
       "bespoke": false,
       "role": "noble",
@@ -1097,18 +1094,18 @@
       },
       "evidence": [
         {
-          "feature": "Cannon",
-          "quote": "Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled",
+          "feature": "Rapier",
+          "quote": "Arch Rama (as named in the house-investigation account)",
+          "source": "title"
+        },
+        {
+          "feature": "Hidden in Plain Sight",
+          "quote": "The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.",
           "source": "article"
         },
         {
-          "feature": "Unsettling Insight",
-          "quote": "He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.",
-          "source": "article"
-        },
-        {
-          "feature": "Coin Sense",
-          "quote": "He was bait, he knew it, and he had agreed to be early.",
+          "feature": "Light Fingers",
+          "quote": "The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.",
           "source": "article"
         }
       ],
