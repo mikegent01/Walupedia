@@ -1,8 +1,8 @@
 {
-  "_id": "QsXeMzkjizaQPhik",
-  "name": "Morag",
-  "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "_id": "bUe2bxSKuOsWc5K0",
+  "name": "Mr. T",
+  "type": "character",
+  "img": "portraits/fullbody/mr_t.png",
   "system": {
     "abilities": {
       "str": {
@@ -29,8 +29,8 @@
         }
       },
       "dex": {
-        "value": 11,
-        "proficient": 0,
+        "value": 15,
+        "proficient": 1,
         "bonuses": {
           "check": "",
           "save": ""
@@ -52,7 +52,7 @@
         }
       },
       "con": {
-        "value": 11,
+        "value": 12,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -75,8 +75,8 @@
         }
       },
       "int": {
-        "value": 13,
-        "proficient": 0,
+        "value": 14,
+        "proficient": 1,
         "bonuses": {
           "check": "",
           "save": ""
@@ -99,7 +99,7 @@
       },
       "wis": {
         "value": 13,
-        "proficient": 1,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -121,8 +121,8 @@
         }
       },
       "cha": {
-        "value": 16,
-        "proficient": 1,
+        "value": 8,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -146,16 +146,16 @@
     },
     "attributes": {
       "ac": {
-        "flat": 10,
+        "flat": 14,
         "calc": "natural",
         "formula": ""
       },
       "hp": {
-        "value": 4,
-        "max": 4,
-        "formula": "1d8",
+        "value": 33,
+        "max": 33,
         "temp": null,
-        "tempmax": null
+        "tempmax": 0,
+        "bonuses": {}
       },
       "movement": {
         "walk": "30",
@@ -170,7 +170,7 @@
       "senses": {
         "units": "ft",
         "ranges": {
-          "darkvision": 0
+          "darkvision": null
         },
         "special": ""
       },
@@ -216,39 +216,36 @@
           "save": ""
         }
       },
-      "price": {
-        "value": null,
-        "denomination": "gp"
-      },
-      "spell": {
-        "level": 0
-      }
+      "inspiration": false
     },
     "details": {
       "alignment": "Neutral",
-      "type": {
-        "value": "humanoid",
-        "subtype": ""
-      },
-      "cr": 0.125,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Morag.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Arch Rama (as named in the house-investigation account)</strong> — Not independently established; participated in the party assembled for Parson Pellinost’s investigation</p><p>Status: Seen with the investigating party at the unnamed house; later status unknown</p><p>Morag is named “Arch Rama” during the later house investigation. The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak. No fuller identity, background, or current status is established.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “Arch Rama (as named in the house-investigation account)”</li><li><strong>Hidden in Plain Sight</strong> — “The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.”</li><li><strong>Light Fingers</strong> — “The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.”</li></ul><p>Article: <code>#/article/morag</code> (characters). Site sheet: <code>#/sheets/morag</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Mr. T.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1 as a operative. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Courier Who Cleans the Laundry</strong> — Wario's Enterprise / Waluigi's Audit Desk (Courier &amp; Back-Room Cleaner)</p><p>Status: Active — followed Wario and the Contract of Accord into the Star Hill corridor on 3 Aethel, 1035 BF after watching Beta Luigi walk out with an Archive Hall volume</p><p>A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts. He slid Waluigi the 'Wario Bowser / Wawario' lyric sheet, fell asleep beneath the Archive Hall's leaking vault, pulled Wario's real backup ledgers off the shelf at random, and proved he had flagged the Treasury of Wonders discrepancy months earlier with 'AUDIT REQUIRED - WARIO' in the corner.</p><h3>Evidence</h3><ul><li><strong>Dagger</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Keen Records</strong> — “He opens the night of 3 Aethel, 1035 BF by sliding a transcribed song sheet across the Archive Hall table to Waluigi — &quot;Mario, Luigi, Wario, Waluigi, Bowser, and Wario Bowser&quot; — and pressing him deadpan on whether”</li><li><strong>Courier's Pace</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Coin Sense</strong> — “A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts.”</li></ul><p>Article: <code>#/article/mr_t</code> (characters). Site sheet: <code>#/sheets/mr_t</code>.</p><p><em>Promoted from an NPC statblock to a player character sheet on 2026-11-20 (Waluipedia sheets suite). Rogue 5 (Thief), Human, background Courier.</em></p><ul><li>Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.</li><li>Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.</li><li>Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.</li><li>Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background).</li></ul>",
         "public": ""
       },
+      "race": "CJ6cBFfIOgGO2yas",
+      "background": "MfpleehU8Q0APAYw",
+      "originalClass": "1afENc2qBC3kolZ0",
+      "xp": {
+        "value": 6500
+      },
+      "trait": "",
       "ideal": "",
       "bond": "",
       "flaw": "",
-      "race": null,
-      "habitat": {
-        "value": [],
-        "custom": ""
-      },
-      "treasure": {
-        "value": []
-      }
+      "appearance": "",
+      "eyes": "",
+      "hair": "",
+      "skin": "",
+      "height": "",
+      "weight": "",
+      "age": "",
+      "gender": "",
+      "faith": ""
     },
     "traits": {
-      "size": "med",
+      "size": "sm",
       "languages": {
         "value": [
           "common"
@@ -258,7 +255,8 @@
       },
       "ci": {
         "value": [],
-        "custom": ""
+        "custom": "",
+        "bypasses": []
       },
       "di": {
         "value": [],
@@ -279,7 +277,22 @@
         "amount": {},
         "bypasses": []
       },
-      "important": false
+      "weaponProf": {
+        "value": [
+          "sim"
+        ],
+        "custom": "",
+        "mastery": {
+          "value": [],
+          "bonus": []
+        }
+      },
+      "armorProf": {
+        "value": [
+          "lgt"
+        ],
+        "custom": ""
+      }
     },
     "skills": {
       "acr": {
@@ -322,7 +335,7 @@
         }
       },
       "ath": {
-        "value": 0,
+        "value": 1,
         "ability": "str",
         "roll": {
           "min": null,
@@ -335,7 +348,7 @@
         }
       },
       "dec": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -348,7 +361,7 @@
         }
       },
       "his": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "roll": {
           "min": null,
@@ -387,7 +400,7 @@
         }
       },
       "inv": {
-        "value": 0,
+        "value": 1,
         "ability": "int",
         "roll": {
           "min": null,
@@ -426,7 +439,7 @@
         }
       },
       "prc": {
-        "value": 0,
+        "value": 1,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -452,7 +465,7 @@
         }
       },
       "per": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -478,7 +491,7 @@
         }
       },
       "slt": {
-        "value": 0,
+        "value": 1,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -491,7 +504,7 @@
         }
       },
       "ste": {
-        "value": 0,
+        "value": 1,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -529,58 +542,24 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {
-      "mwak": {
-        "attack": "",
-        "damage": ""
-      },
-      "rwak": {
-        "attack": "",
-        "damage": ""
-      },
-      "msak": {
-        "attack": "",
-        "damage": ""
-      },
-      "rsak": {
-        "attack": "",
-        "damage": ""
-      },
-      "abilities": {
-        "check": "",
-        "save": "",
-        "skill": ""
-      },
-      "spell": {
-        "dc": ""
-      }
-    },
+    "bonuses": {},
     "tools": {},
     "spells": {},
-    "resources": {
-      "legact": {
-        "max": 0,
-        "spent": 0
-      },
-      "legres": {
-        "max": 0,
-        "spent": 0
-      },
-      "lair": {
-        "value": false,
-        "initiative": null,
-        "inside": false
-      }
+    "resources": {},
+    "favorites": [],
+    "bastion": {
+      "name": "",
+      "description": ""
     }
   },
   "prototypeToken": {
-    "name": "Morag",
+    "name": "Mr. T",
     "displayName": 0,
-    "actorLink": false,
+    "actorLink": true,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "portraits/fullbody/mr_t.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -599,81 +578,165 @@
     },
     "bar2": {
       "attribute": null
-    },
-    "depth": 1,
-    "light": {
-      "negative": false,
-      "priority": 0,
-      "alpha": 0.5,
-      "angle": 360,
-      "bright": 0,
-      "color": null,
-      "coloration": 1,
-      "dim": 0,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "animation": {
-        "type": null,
-        "speed": 5,
-        "intensity": 5,
-        "reverse": false
-      },
-      "darkness": {
-        "min": 0,
-        "max": 1
-      }
-    },
-    "sight": {
-      "enabled": false,
-      "range": 0,
-      "angle": 360,
-      "visionMode": "basic",
-      "color": null,
-      "attenuation": 0.1,
-      "brightness": 0,
-      "saturation": 0,
-      "contrast": 0
-    },
-    "detectionModes": {},
-    "occludable": {
-      "radius": 0
-    },
-    "ring": {
-      "enabled": false,
-      "colors": {
-        "ring": null,
-        "background": null
-      },
-      "effects": 1,
-      "subject": {
-        "scale": 1,
-        "texture": null
-      }
-    },
-    "turnMarker": {
-      "mode": 1,
-      "animation": null,
-      "src": null,
-      "disposition": false
-    },
-    "movementAction": null,
-    "flags": {},
-    "randomImg": false,
-    "appendNumber": false,
-    "prependAdjective": false
+    }
   },
   "items": [
     {
-      "_id": "Y6LDa2Mp2Wa9AgCj",
-      "name": "Rapier",
-      "type": "weapon",
-      "img": "icons/weapons/swords/sword-guard-brass-worn.webp",
+      "_id": "1afENc2qBC3kolZ0",
+      "name": "Rogue",
+      "type": "class",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Rapier; melee weapon attack.</p>",
+          "value": "<p>Rogue — the class this sheet reads the record as. Levels follow the XP ledger.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "rogue",
+        "levels": 5,
+        "hd": {
+          "denomination": "d8",
+          "spent": 0,
+          "additional": ""
+        },
+        "advancement": [],
+        "startingEquipment": [],
+        "properties": [],
+        "primaryAbility": {
+          "value": [],
+          "all": true
+        },
+        "spellcasting": {
+          "progression": "none",
+          "ability": "",
+          "preparation": {
+            "formula": ""
+          }
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "HgaDjkHPrGom50OC",
+      "name": "Thief",
+      "type": "subclass",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "system": {
+        "description": {
+          "value": "<p>Thief (Rogue).</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "thief",
+        "classIdentifier": "rogue",
+        "advancement": [],
+        "spellcasting": {
+          "progression": "none",
+          "ability": "",
+          "preparation": {
+            "formula": ""
+          }
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "CJ6cBFfIOgGO2yas",
+      "name": "Human",
+      "type": "race",
+      "img": "icons/environment/people/group.webp",
+      "system": {
+        "description": {
+          "value": "<p>Human, as the article files it.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "human",
+        "advancement": [],
+        "movement": {
+          "walk": "30",
+          "units": "ft",
+          "hover": false,
+          "ignoredDifficultTerrain": []
+        },
+        "senses": {
+          "units": "ft",
+          "special": "",
+          "ranges": {
+            "darkvision": null,
+            "blindsight": null,
+            "tremorsense": null,
+            "truesight": null
+          }
+        },
+        "type": {
+          "value": "humanoid",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 300000,
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "MfpleehU8Q0APAYw",
+      "name": "Courier",
+      "type": "background",
+      "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
+      "system": {
+        "description": {
+          "value": "<p>Courier — the life the article describes before the table.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "courier",
+        "advancement": [],
+        "startingEquipment": []
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 400000,
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "PTaCi49FYcWN43PI",
+      "name": "Dagger",
+      "type": "weapon",
+      "img": "icons/weapons/daggers/dagger-simple-black.webp",
+      "system": {
+        "description": {
+          "value": "<p>Dagger; melee weapon attack.</p>",
           "chat": ""
         },
         "source": {
@@ -698,8 +761,8 @@
         "identified": true,
         "cover": null,
         "range": {
-          "value": null,
-          "long": null,
+          "value": 20,
+          "long": 60,
           "units": "ft",
           "reach": null
         },
@@ -726,7 +789,7 @@
           },
           "base": {
             "number": 1,
-            "denomination": 8,
+            "denomination": 4,
             "bonus": "",
             "types": [
               "piercing"
@@ -752,10 +815,12 @@
           "conditions": ""
         },
         "properties": [
-          "fin"
+          "fin",
+          "lgt",
+          "thr"
         ],
         "type": {
-          "value": "martialM",
+          "value": "simpleM",
           "baseItem": ""
         },
         "container": null,
@@ -853,124 +918,35 @@
               "requireIdentification": false,
               "requireMagic": false
             },
-            "img": null,
-            "useConditionText": "",
-            "useConditionReason": "",
-            "effectConditionText": "",
-            "otherActivityId": null,
-            "macroData": {
-              "name": "",
-              "command": ""
-            },
-            "ignoreTraits": {
-              "idi": false,
-              "idr": false,
-              "idv": false,
-              "ida": false,
-              "idm": false
-            },
-            "midiProperties": {
-              "ignoreTraits": [],
-              "triggeredActivityId": "none",
-              "triggeredActivityConditionText": "",
-              "triggeredActivityTargets": "targets",
-              "triggeredActivityRollAs": "self",
-              "triggeredActivityConsume": true,
-              "triggeredActivityConfigure": true,
-              "autoConsume": false,
-              "forceConsumeDialog": "default",
-              "forceRollDialog": "default",
-              "forceDamageDialog": "default",
-              "confirmTargets": "default",
-              "autoTargetType": "any",
-              "autoTargetAction": "default",
-              "automationOnly": false,
-              "otherActivityCompatible": true,
-              "otherActivityAsParentType": true,
-              "identifier": "",
-              "displayActivityName": false,
-              "rollMode": "default",
-              "chooseEffects": false,
-              "toggleEffect": false,
-              "ignoreFullCover": false,
-              "removeChatButtons": "default",
-              "magicEffect": false,
-              "magicDamage": false,
-              "noConcentrationCheck": false,
-              "skipConcentrationCheck": false,
-              "autoCEEffects": "default"
-            },
-            "isOverTimeFlag": false,
-            "overTimeProperties": {
-              "saveRemoves": true,
-              "rollAs": "target",
-              "preRemoveConditionText": "",
-              "postRemoveConditionText": ""
-            },
-            "regionBehavior": {
-              "enabled": false,
-              "dispositionFilter": -1,
-              "excludeSource": true,
-              "oncePerTurn": true,
-              "wallRestriction": "none",
-              "regionVisibility": 2,
-              "attachToken": "default",
-              "rules": []
-            },
-            "regionLight": {
-              "enabled": false,
-              "dim": 0,
-              "bright": 0,
-              "color": null,
-              "alpha": 0.5,
-              "luminosity": 0.5,
-              "animationType": "",
-              "animationSpeed": 5,
-              "animationIntensity": 5
-            },
-            "otherActivityAsParentType": true,
-            "attackMode": "oneHanded",
-            "ammunition": "",
-            "otherActivityUuid": "",
-            "attackRollPerTarget": "default",
-            "fumbleThreshold": 1
+            "img": null
           }
-        },
-        "unidentified": {
-          "description": ""
         }
       },
       "effects": [],
       "flags": {},
-      "sort": 100000,
-      "folder": null,
+      "sort": 500000,
       "ownership": {
         "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238055069,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     },
     {
-      "_id": "cp9sbwe6DNNaYjfL",
-      "name": "Hidden in Plain Sight",
+      "_id": "ZD8QX5QvxB84jZlH",
+      "name": "Keen Records",
       "type": "feat",
-      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+      "img": "icons/tools/scribal/ink-quill-pink.webp",
       "system": {
         "description": {
-          "value": "<p>Advantage on Dexterity (Stealth) checks, and a Deception check made to pass as someone else is made with advantage while the disguise holds.</p>",
+          "value": "<p>Has advantage on Intelligence (History) and (Investigation) checks about anything it has filed, and can recall any document it has read in the last year word for word.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
+        "activation": {},
+        "duration": {},
+        "target": {},
+        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -984,49 +960,33 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
+        }
       },
       "effects": [],
       "flags": {},
-      "sort": 200000,
-      "folder": null,
+      "sort": 600000,
       "ownership": {
         "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238055069,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     },
     {
-      "_id": "CAmyLrJcytORk8yK",
-      "name": "Light Fingers",
+      "_id": "wh6qGuc8i1VoKlen",
+      "name": "Courier's Pace",
       "type": "feat",
-      "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+      "img": "icons/skills/movement/figure-running-gray.webp",
       "system": {
         "description": {
-          "value": "<p>Advantage on Dexterity (Sleight of Hand) checks, and may attempt to take a small object from a creature within 5 feet as a bonus action.</p>",
+          "value": "<p>Speed increased by 10 feet; opportunity attacks against it are made with disadvantage while it is carrying a package.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
+        "activation": {},
+        "duration": {},
+        "target": {},
+        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -1040,98 +1000,122 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
+        }
       },
       "effects": [],
       "flags": {},
-      "sort": 300000,
-      "folder": null,
+      "sort": 700000,
       "ownership": {
         "default": 0
+      }
+    },
+    {
+      "_id": "UM0WSLcg1uHdP6T5",
+      "name": "Coin Sense",
+      "type": "feat",
+      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
+      "system": {
+        "description": {
+          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activation": {},
+        "duration": {},
+        "target": {},
+        "range": {},
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {},
+        "source": {
+          "custom": "Waluipedia campaign",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2024"
+        }
       },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238055069,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
+      "effects": [],
+      "flags": {},
+      "sort": 800000,
+      "ownership": {
+        "default": 0
       }
     }
   ],
   "effects": [],
-  "folder": "7eA2RknXeZ96vDQo",
+  "folder": null,
   "ownership": {
-    "default": 0,
-    "7BMT1Aux3QVtq027": 3
+    "default": 0
   },
   "flags": {
     "waluipedia-mass-import": {
       "folderPath": [
-        "Elsewhere"
+        "The Feywild House"
       ],
-      "source": "tools/build-character-sheets.py"
+      "source": "tools/build-session-party.py"
     },
     "waluipedia-sheets": {
-      "characterId": "morag",
-      "generated": true,
-      "bespoke": false,
-      "role": "noble",
-      "ledger": {
-        "level": null,
-        "powerLevel": null
-      },
-      "evidence": [
-        {
-          "feature": "Rapier",
-          "quote": "Arch Rama (as named in the house-investigation account)",
-          "source": "title"
+      "promoted": {
+        "on": "2026-11-20",
+        "mode": "convert",
+        "tool": "tools/promote-player-sheets.py",
+        "ledger": "mr_t",
+        "why": "player sheet for the session the_feywild_house (docs/sessions/feywild-mansion-plan.md)",
+        "from": {
+          "type": "npc",
+          "cr": 1
         },
-        {
-          "feature": "Hidden in Plain Sight",
-          "quote": "The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.",
-          "source": "article"
+        "build": {
+          "class": "Rogue",
+          "subclass": "Thief",
+          "level": 5,
+          "hitDie": "d8",
+          "formula": "5d8 + 5",
+          "species": "Human",
+          "background": "Courier"
         },
-        {
-          "feature": "Light Fingers",
-          "quote": "The account says Morag chooses to accompany Dan on a stealth approach, is later told to join Dan and Marcus as muscle, fires magical bolts during the interrogation, and casts a spell that lets a dead captive speak.",
-          "source": "article"
-        }
-      ],
-      "tags": [
-        "Elsewhere",
-        "npc",
-        "humanoid"
-      ],
-      "color": "#6C757D",
-      "organized": {
-        "path": [
-          "Elsewhere"
+        "scores": {
+          "str": 10,
+          "dex": 15,
+          "con": 12,
+          "int": 14,
+          "wis": 13,
+          "cha": 8
+        },
+        "saves": [
+          "dex",
+          "int"
         ],
-        "basis": "website",
-        "from": null
-      }
+        "skills": [
+          "ath",
+          "ins",
+          "inv",
+          "prc",
+          "slt",
+          "ste"
+        ],
+        "hp": 33,
+        "xp": 6500,
+        "ledgerLevel": 5,
+        "removedFlags": [],
+        "assumptions": [
+          "Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.",
+          "Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.",
+          "Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.",
+          "Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background)."
+        ]
+      },
+      "characterId": "mr_t",
+      "sessionParty": "the_feywild_house",
+      "base": "Reputation-Matrix2/actors/cast/fvtt-Actor-mr_t.json"
     }
-  },
-  "_stats": {
-    "coreVersion": "14.367",
-    "systemId": "dnd5e",
-    "systemVersion": "5.3.3",
-    "compendiumSource": null,
-    "duplicateSource": null,
-    "createdTime": 1795238055069,
-    "exportSource": null
-  },
-  "sort": 0
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "_id": "dxH3RpF07tL0jkHI",
-  "name": "Hena",
+  "_id": "Tfnk13TMvsw3Wkoj",
+  "name": "Funky Kong",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
   "system": {
@@ -215,13 +215,6 @@
         "bonuses": {
           "save": ""
         }
-      },
-      "price": {
-        "value": null,
-        "denomination": "gp"
-      },
-      "spell": {
-        "level": 0
       }
     },
     "details": {
@@ -232,19 +225,8 @@
       },
       "cr": 0.125,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Hena.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Serpent (as named in the house-investigation account)</strong> — Not independently established; participated in the party assembled for Parson Pellinost’s investigation</p><p>Status: Seen with the investigating party at the unnamed house; later status unknown</p><p>Hena is called “the Serpent” during the later house investigation. The account says Hena searches both rooms, uses a lightning bolt during the confrontation, helps carry the injured Dan to the main room, and continues searching and questioning after the confrontation. No fuller identity, background, or current status is established.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “The Serpent (as named in the house-investigation account)”</li><li><strong>As Filed</strong> — “The Serpent (as named in the house-investigation account)”</li></ul><p>Article: <code>#/article/hena</code> (characters). Site sheet: <code>#/sheets/hena</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Funky Kong.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Funky Kong</strong> — Kongo Bongo</p><p>Status: Under suspicion: in a call heard by the dying Donkey Kong he said, 'I let that Chunky thing happen, man.'</p><p>Once unable to account for 8% of a giant shipment shortly before buying a new jetpack. His call to Donkey Kong's office is the only confession in the record: the Chunky thing, and that the shooting 'played into my hand'.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “Funky Kong”</li><li><strong>As Filed</strong> — “Funky Kong”</li></ul><p>Article: <code>#/article/funky_kong</code> (characters). Site sheet: <code>#/sheets/funky_kong</code>.</p>",
         "public": ""
-      },
-      "ideal": "",
-      "bond": "",
-      "flaw": "",
-      "race": null,
-      "habitat": {
-        "value": [],
-        "custom": ""
-      },
-      "treasure": {
-        "value": []
       }
     },
     "traits": {
@@ -258,7 +240,8 @@
       },
       "ci": {
         "value": [],
-        "custom": ""
+        "custom": "",
+        "bypasses": []
       },
       "di": {
         "value": [],
@@ -529,52 +512,13 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {
-      "mwak": {
-        "attack": "",
-        "damage": ""
-      },
-      "rwak": {
-        "attack": "",
-        "damage": ""
-      },
-      "msak": {
-        "attack": "",
-        "damage": ""
-      },
-      "rsak": {
-        "attack": "",
-        "damage": ""
-      },
-      "abilities": {
-        "check": "",
-        "save": "",
-        "skill": ""
-      },
-      "spell": {
-        "dc": ""
-      }
-    },
+    "bonuses": {},
     "tools": {},
     "spells": {},
-    "resources": {
-      "legact": {
-        "max": 0,
-        "spent": 0
-      },
-      "legres": {
-        "max": 0,
-        "spent": 0
-      },
-      "lair": {
-        "value": false,
-        "initiative": null,
-        "inside": false
-      }
-    }
+    "resources": {}
   },
   "prototypeToken": {
-    "name": "Hena",
+    "name": "Funky Kong",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
@@ -599,75 +543,11 @@
     },
     "bar2": {
       "attribute": null
-    },
-    "depth": 1,
-    "light": {
-      "negative": false,
-      "priority": 0,
-      "alpha": 0.5,
-      "angle": 360,
-      "bright": 0,
-      "color": null,
-      "coloration": 1,
-      "dim": 0,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "animation": {
-        "type": null,
-        "speed": 5,
-        "intensity": 5,
-        "reverse": false
-      },
-      "darkness": {
-        "min": 0,
-        "max": 1
-      }
-    },
-    "sight": {
-      "enabled": false,
-      "range": 0,
-      "angle": 360,
-      "visionMode": "basic",
-      "color": null,
-      "attenuation": 0.1,
-      "brightness": 0,
-      "saturation": 0,
-      "contrast": 0
-    },
-    "detectionModes": {},
-    "occludable": {
-      "radius": 0
-    },
-    "ring": {
-      "enabled": false,
-      "colors": {
-        "ring": null,
-        "background": null
-      },
-      "effects": 1,
-      "subject": {
-        "scale": 1,
-        "texture": null
-      }
-    },
-    "turnMarker": {
-      "mode": 1,
-      "animation": null,
-      "src": null,
-      "disposition": false
-    },
-    "movementAction": null,
-    "flags": {},
-    "randomImg": false,
-    "appendNumber": false,
-    "prependAdjective": false
+    }
   },
   "items": [
     {
-      "_id": "VnAkOYhk5aBUOEED",
+      "_id": "e1zdUh0RKW452uLp",
       "name": "Rapier",
       "type": "weapon",
       "img": "icons/weapons/swords/sword-guard-brass-worn.webp",
@@ -853,124 +733,35 @@
               "requireIdentification": false,
               "requireMagic": false
             },
-            "img": null,
-            "useConditionText": "",
-            "useConditionReason": "",
-            "effectConditionText": "",
-            "otherActivityId": null,
-            "macroData": {
-              "name": "",
-              "command": ""
-            },
-            "ignoreTraits": {
-              "idi": false,
-              "idr": false,
-              "idv": false,
-              "ida": false,
-              "idm": false
-            },
-            "midiProperties": {
-              "ignoreTraits": [],
-              "triggeredActivityId": "none",
-              "triggeredActivityConditionText": "",
-              "triggeredActivityTargets": "targets",
-              "triggeredActivityRollAs": "self",
-              "triggeredActivityConsume": true,
-              "triggeredActivityConfigure": true,
-              "autoConsume": false,
-              "forceConsumeDialog": "default",
-              "forceRollDialog": "default",
-              "forceDamageDialog": "default",
-              "confirmTargets": "default",
-              "autoTargetType": "any",
-              "autoTargetAction": "default",
-              "automationOnly": false,
-              "otherActivityCompatible": true,
-              "otherActivityAsParentType": true,
-              "identifier": "",
-              "displayActivityName": false,
-              "rollMode": "default",
-              "chooseEffects": false,
-              "toggleEffect": false,
-              "ignoreFullCover": false,
-              "removeChatButtons": "default",
-              "magicEffect": false,
-              "magicDamage": false,
-              "noConcentrationCheck": false,
-              "skipConcentrationCheck": false,
-              "autoCEEffects": "default"
-            },
-            "isOverTimeFlag": false,
-            "overTimeProperties": {
-              "saveRemoves": true,
-              "rollAs": "target",
-              "preRemoveConditionText": "",
-              "postRemoveConditionText": ""
-            },
-            "regionBehavior": {
-              "enabled": false,
-              "dispositionFilter": -1,
-              "excludeSource": true,
-              "oncePerTurn": true,
-              "wallRestriction": "none",
-              "regionVisibility": 2,
-              "attachToken": "default",
-              "rules": []
-            },
-            "regionLight": {
-              "enabled": false,
-              "dim": 0,
-              "bright": 0,
-              "color": null,
-              "alpha": 0.5,
-              "luminosity": 0.5,
-              "animationType": "",
-              "animationSpeed": 5,
-              "animationIntensity": 5
-            },
-            "otherActivityAsParentType": true,
-            "attackMode": "oneHanded",
-            "ammunition": "",
-            "otherActivityUuid": "",
-            "attackRollPerTarget": "default",
-            "fumbleThreshold": 1
+            "img": null
           }
-        },
-        "unidentified": {
-          "description": ""
         }
       },
       "effects": [],
       "flags": {},
       "sort": 100000,
-      "folder": null,
       "ownership": {
         "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238054940,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     },
     {
-      "_id": "uwNmTce144NvkIkp",
+      "_id": "hWNf5Wmg7OEbW2tZ",
       "name": "As Filed",
       "type": "feat",
       "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
       "system": {
         "description": {
-          "value": "<p>The archive records Hena as The Serpent (as named in the house-investigation account); nothing in the article describes a fighting trick, so this sheet carries none. Treat the numbers as a baseline.</p>",
+          "value": "<p>The archive records Funky Kong as Funky Kong; nothing in the article describes a fighting trick, so this sheet carries none. Treat the numbers as a baseline.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
+        "activation": {},
+        "duration": {},
+        "target": {},
+        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -984,41 +775,20 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
+        }
       },
       "effects": [],
       "flags": {},
       "sort": 200000,
-      "folder": null,
       "ownership": {
         "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238054940,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     }
   ],
   "effects": [],
-  "folder": "7eA2RknXeZ96vDQo",
+  "folder": null,
   "ownership": {
-    "default": 0,
-    "7BMT1Aux3QVtq027": 3
+    "default": 0
   },
   "flags": {
     "waluipedia-mass-import": {
@@ -1028,7 +798,7 @@
       "source": "tools/build-character-sheets.py"
     },
     "waluipedia-sheets": {
-      "characterId": "hena",
+      "characterId": "funky_kong",
       "generated": true,
       "bespoke": false,
       "role": "noble",
@@ -1039,38 +809,30 @@
       "evidence": [
         {
           "feature": "Rapier",
-          "quote": "The Serpent (as named in the house-investigation account)",
+          "quote": "Funky Kong",
           "source": "title"
         },
         {
           "feature": "As Filed",
-          "quote": "The Serpent (as named in the house-investigation account)",
+          "quote": "Funky Kong",
           "source": "title"
         }
       ],
       "tags": [
         "Elsewhere",
         "npc",
-        "humanoid"
+        "noble",
+        "humanoid",
+        "generated"
       ],
-      "color": "#6C757D",
-      "organized": {
-        "path": [
-          "Elsewhere"
-        ],
-        "basis": "website",
-        "from": null
-      }
+      "color": "#6C757D"
     }
   },
   "_stats": {
-    "coreVersion": "14.367",
+    "coreVersion": "14.365",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,
-    "duplicateSource": null,
-    "createdTime": 1795238054940,
-    "exportSource": null
-  },
-  "sort": 0
+    "duplicateSource": null
+  }
 }

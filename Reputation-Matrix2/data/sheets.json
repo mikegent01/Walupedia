@@ -9,9 +9,9 @@
     "folderScheme": "actors/folders.json",
     "castImport": "actors/cast/import.json",
     "counts": {
-      "characters": 274,
-      "sheets": 268,
-      "generated": 1,
+      "characters": 276,
+      "sheets": 270,
+      "generated": 3,
       "eras": 3,
       "existing": 267,
       "party": 18,
@@ -468,7 +468,7 @@
       "title": "The Brother Left Alone",
       "sheetName": "Beta Luigi",
       "source": "live",
-      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-beta-luigi-GV0KIVS1ArnixpQa.json",
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-beta-luigi-GV0KIVS1ArnixpQa.json",
       "alternates": [
         {
           "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-beta-luigi-F08mNA7heIs0C25J.json",
@@ -2301,8 +2301,8 @@
       "name": "Funky Kong",
       "title": "Funky Kong",
       "sheetName": "Funky Kong",
-      "source": "live",
-      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-funky-kong-Tfnk13TMvsw3Wkoj.json",
+      "source": "generated",
+      "file": "actors/cast/fvtt-Actor-funky_kong.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -2312,6 +2312,20 @@
         "level": null,
         "powerLevel": null
       },
+      "role": "noble",
+      "bespoke": false,
+      "evidence": [
+        {
+          "feature": "Rapier",
+          "quote": "Funky Kong",
+          "source": "title"
+        },
+        {
+          "feature": "As Filed",
+          "quote": "Funky Kong",
+          "source": "title"
+        }
+      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -2936,6 +2950,40 @@
       "versions": []
     },
     {
+      "id": "hena",
+      "name": "Hena",
+      "title": "The Serpent (as named in the house-investigation account)",
+      "sheetName": "Hena",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-funky-kong-Tfnk13TMvsw3Wkoj.json",
+      "alternates": [],
+      "party": false,
+      "partyWhy": "",
+      "group": "Elsewhere",
+      "portrait": "",
+      "ledger": {
+        "level": null,
+        "powerLevel": null
+      },
+      "kind": "npc",
+      "abilities": {
+        "str": 10,
+        "dex": 11,
+        "con": 11,
+        "int": 13,
+        "wis": 13,
+        "cha": 16
+      },
+      "hp": 4,
+      "speed": "30",
+      "size": "med",
+      "items": 2,
+      "ac": 10,
+      "cr": 0.125,
+      "type": "humanoid",
+      "versions": []
+    },
+    {
       "id": "high_inquisitor_vale",
       "name": "High Inquisitor Vale",
       "title": "Needs Faction Review — XP Ledger Stub",
@@ -3181,8 +3229,8 @@
       "name": "Jimmy Dobson",
       "title": "The Bait With a Button",
       "sheetName": "Jimmy Dobson",
-      "source": "live",
-      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-jimmy-dobson-9ahgxgQMnD80vRhp.json",
+      "source": "generated",
+      "file": "actors/cast/fvtt-Actor-jimmy_dobson.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -3192,6 +3240,25 @@
         "level": null,
         "powerLevel": null
       },
+      "role": "noble",
+      "bespoke": false,
+      "evidence": [
+        {
+          "feature": "Cannon",
+          "quote": "Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled",
+          "source": "article"
+        },
+        {
+          "feature": "Unsettling Insight",
+          "quote": "He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.",
+          "source": "article"
+        },
+        {
+          "feature": "Coin Sense",
+          "quote": "He was bait, he knew it, and he had agreed to be early.",
+          "source": "article"
+        }
+      ],
       "kind": "npc",
       "abilities": {
         "str": 10,
@@ -3284,7 +3351,7 @@
       "title": "Hired Off a Noticeboard",
       "sheetName": "Jory Dobbs",
       "source": "live",
-      "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-jory-dobbs-47xxAbjGMPXXpTjY.json",
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-jory-dobbs-47xxAbjGMPXXpTjY.json",
       "alternates": [
         {
           "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-jory-dobbs-aMiR0gNRryTWWWlB.json",
@@ -4799,6 +4866,40 @@
       "versions": []
     },
     {
+      "id": "morag",
+      "name": "Morag",
+      "title": "Arch Rama (as named in the house-investigation account)",
+      "sheetName": "Morag",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-jimmy-dobson-9ahgxgQMnD80vRhp.json",
+      "alternates": [],
+      "party": false,
+      "partyWhy": "",
+      "group": "Elsewhere",
+      "portrait": "",
+      "ledger": {
+        "level": null,
+        "powerLevel": null
+      },
+      "kind": "npc",
+      "abilities": {
+        "str": 10,
+        "dex": 11,
+        "con": 11,
+        "int": 13,
+        "wis": 13,
+        "cha": 16
+      },
+      "hp": 4,
+      "speed": "30",
+      "size": "med",
+      "items": 3,
+      "ac": 10,
+      "cr": 0.125,
+      "type": "humanoid",
+      "versions": []
+    },
+    {
       "id": "mossy",
       "name": "Mossy",
       "title": "The Stolen Construct",
@@ -4917,7 +5018,7 @@
       "title": "The Courier Who Cleans the Laundry",
       "sheetName": "Mr. T",
       "source": "live",
-      "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-mr-t-bUe2bxSKuOsWc5K0.json",
+      "file": "actors/worlds/midlands/The Feywild House/fvtt-Actor-mr-t-bUe2bxSKuOsWc5K0.json",
       "alternates": [
         {
           "file": "actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-mr-t-Au2Fc3mCGCtyqUND.json",
