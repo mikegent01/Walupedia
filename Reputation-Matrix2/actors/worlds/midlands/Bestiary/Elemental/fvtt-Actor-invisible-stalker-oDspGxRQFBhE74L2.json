@@ -1398,10 +1398,13 @@
       "folder": null
     }
   ],
-  "folder": "3CzC16XOOaYgwwP9",
+  "folder": "eVpB9Sx7Zgz3jqIZ",
   "flags": {
     "core": {},
     "dnd5e": {},
+    "midi-qol": {
+      "onUseMacroParts": {}
+    },
     "waluipedia-mass-import": {
       "folderPath": [
         "Bestiary",
@@ -1426,6 +1429,24 @@
           "Phandelver and Below",
           "Chapter 8"
         ]
+      }
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "fearless",
+          "brute",
+          "summoner"
+        ],
+        "reasons": [
+          "Creature type \"elemental\" → fearless",
+          "High HP (104) melee combatant → brute/frontliner",
+          "Keyword \"summoner\" in name/biography → summoner"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1795832112489,
+        "manuallyOverridden": false
       }
     }
   },

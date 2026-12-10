@@ -549,7 +549,7 @@
         "override": null
       },
       "spell1": {
-        "value": 6,
+        "value": 4,
         "override": null
       },
       "spell2": {
@@ -598,7 +598,7 @@
       "hp": {
         "value": 100,
         "max": 100,
-        "temp": null,
+        "temp": 0,
         "tempmax": 0,
         "bonuses": {}
       },
@@ -1860,7 +1860,7 @@
           "revision": 1
         },
         "identifier": "silver-bullets",
-        "quantity": 11,
+        "quantity": 9,
         "weight": {
           "value": 0,
           "units": "lb"
@@ -5097,6 +5097,16 @@
           "page": "items.html",
           "source": "XPHB",
           "hash": "unarmed%20strike_xphb"
+        },
+        "dnd5e": {
+          "last": {
+            "Kr5fuW0wtja9OHbX": {
+              "attackMode": "oneHanded",
+              "damageType": {
+                "0": "bludgeoning"
+              }
+            }
+          }
         }
       },
       "effects": [
@@ -5231,7 +5241,10 @@
       "jackOfAllTrades": true
     },
     "midi-qol": {
-      "onUseMacroParts": {}
+      "onUseMacroParts": {},
+      "actions": {
+        "action": false
+      }
     },
     "waluipedia-mass-import": {
       "folderPath": [
