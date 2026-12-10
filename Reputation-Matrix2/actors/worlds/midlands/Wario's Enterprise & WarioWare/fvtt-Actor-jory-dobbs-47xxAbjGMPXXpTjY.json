@@ -1,34 +1,11 @@
 {
-  "_id": "bUe2bxSKuOsWc5K0",
-  "name": "Mr. T",
+  "_id": "47xxAbjGMPXXpTjY",
+  "name": "Jory Dobbs",
   "type": "character",
-  "img": "portraits/fullbody/mr_t.png",
+  "img": "portraits/fullbody/jory_dobbs.png",
   "system": {
     "abilities": {
       "str": {
-        "value": 10,
-        "proficient": 0,
-        "bonuses": {
-          "check": "",
-          "save": ""
-        },
-        "max": null,
-        "check": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        },
-        "save": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        }
-      },
-      "dex": {
         "value": 15,
         "proficient": 1,
         "bonuses": {
@@ -51,53 +28,7 @@
           }
         }
       },
-      "con": {
-        "value": 12,
-        "proficient": 0,
-        "bonuses": {
-          "check": "",
-          "save": ""
-        },
-        "max": null,
-        "check": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        },
-        "save": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        }
-      },
-      "int": {
-        "value": 14,
-        "proficient": 1,
-        "bonuses": {
-          "check": "",
-          "save": ""
-        },
-        "max": null,
-        "check": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        },
-        "save": {
-          "roll": {
-            "min": null,
-            "max": null,
-            "mode": 0
-          }
-        }
-      },
-      "wis": {
+      "dex": {
         "value": 13,
         "proficient": 0,
         "bonuses": {
@@ -120,8 +51,77 @@
           }
         }
       },
-      "cha": {
+      "con": {
+        "value": 14,
+        "proficient": 1,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "max": null,
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "int": {
         "value": 8,
+        "proficient": 0,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "max": null,
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "wis": {
+        "value": 10,
+        "proficient": 0,
+        "bonuses": {
+          "check": "",
+          "save": ""
+        },
+        "max": null,
+        "check": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        },
+        "save": {
+          "roll": {
+            "min": null,
+            "max": null,
+            "mode": 0
+          }
+        }
+      },
+      "cha": {
+        "value": 12,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -146,14 +146,14 @@
     },
     "attributes": {
       "ac": {
-        "flat": 14,
+        "flat": 11,
         "calc": "natural",
         "formula": ""
       },
       "hp": {
-        "value": 33,
-        "max": 33,
-        "temp": null,
+        "value": 28,
+        "max": 28,
+        "temp": 0,
         "tempmax": 0,
         "bonuses": {}
       },
@@ -218,19 +218,19 @@
     "details": {
       "alignment": "Neutral",
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Mr. T.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1 as a operative. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Courier Who Cleans the Laundry</strong> — Wario's Enterprise / Waluigi's Audit Desk (Courier &amp; Back-Room Cleaner)</p><p>Status: Active — followed Wario and the Contract of Accord into the Star Hill corridor on 3 Aethel, 1035 BF after watching Beta Luigi walk out with an Archive Hall volume</p><p>A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts. He slid Waluigi the 'Wario Bowser / Wawario' lyric sheet, fell asleep beneath the Archive Hall's leaking vault, pulled Wario's real backup ledgers off the shelf at random, and proved he had flagged the Treasury of Wonders discrepancy months earlier with 'AUDIT REQUIRED - WARIO' in the corner.</p><h3>Evidence</h3><ul><li><strong>Dagger</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Keen Records</strong> — “He opens the night of 3 Aethel, 1035 BF by sliding a transcribed song sheet across the Archive Hall table to Waluigi — \"Mario, Luigi, Wario, Waluigi, Bowser, and Wario Bowser\" — and pressing him deadpan on whether”</li><li><strong>Courier's Pace</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Coin Sense</strong> — “A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts.”</li></ul><p>Article: <code>#/article/mr_t</code> (characters). Site sheet: <code>#/sheets/mr_t</code>.</p><p><em>Promoted from an NPC statblock to a player character sheet on 2026-11-20 (Waluipedia sheets suite). Rogue 5 (Thief), Human, background Courier.</em></p><ul><li>Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.</li><li>Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.</li><li>Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.</li><li>Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background).</li></ul>",
+        "value": "<p><em>Waluipedia cast sheet — Jory Dobbs.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. XP ledger: level 3, power rating 4 → CR 1/2 as a civilian. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Hired Off a Noticeboard</strong> — Wario's Enterprise (casual labour, one expedition, agreed share of proceeds: none)</p><p>Status: Last seen 18 Aethel 1032 BF aboard the Wariocopter, scalp wound from the crash still unpaid, heading aft for food after the All Clear. He was nearly twenty-three. The One-T file continues.</p><p>Jory Dobbs answered an advertisement for skilled labour, sat through a briefing at which a chair fell over and a vase was destroyed, was offered no share of the treasure whatsoever, pocketed a forged passport in lieu of wages, and found himself in a taped-together charter flying into a storm with a man in a produce sack. He took a bracket to the head in the crash, bled down one side of his face for the rest of the day, tied every knot in the rope chain correctly, and was the first person to say out loud that they had climbed the wrong mountain.</p><h3>Evidence</h3><ul><li><strong>Club</strong> — “Hired Off a Noticeboard”</li><li><strong>Keen Records</strong> — “Waluigi met Jory Dobbs for eighteen hours and can describe him completely: cheap boots with good laces, a woollen hat that did not survive the cave, a kit-bag containing sandwiches, a spare shirt, one stolen passport”</li><li><strong>Loud</strong> — “He asked, at the briefing, about the stories — that those who go up Mount Ebott fall down and never return, and that there are monsters underneath it — and got both denials shouted at a wall.”</li><li><strong>Light Fingers</strong> — “Waluigi met Jory Dobbs for eighteen hours and can describe him completely: cheap boots with good laces, a woollen hat that did not survive the cave, a kit-bag containing sandwiches, a spare shirt, one stolen passport”</li></ul><p>Article: <code>#/article/jory_dobbs</code> (characters). Site sheet: <code>#/sheets/jory_dobbs</code>.</p><p><em>Promoted from an NPC statblock to a player character sheet on 2026-11-20 (Waluipedia sheets suite). Fighter 3 (Champion), Human, background Hireling.</em></p><ul><li>Fighter (Champion) read off the record: hired off a noticeboard, swings a club, loud, light-fingered.</li><li>Level 3, as his record's ledger line gives it.</li><li>Standard array: STR 15, CON 14, DEX 13, CHA 12, WIS 10, INT 8.</li><li>The world's Jory Dobbs NPC statblock stays as it is; this is a second, player-run sheet.</li></ul>",
         "public": ""
       },
-      "race": "CJ6cBFfIOgGO2yas",
-      "background": "MfpleehU8Q0APAYw",
-      "originalClass": "1afENc2qBC3kolZ0",
-      "xp": {
-        "value": 6500
-      },
-      "trait": "",
       "ideal": "",
       "bond": "",
       "flaw": "",
+      "race": "SzByEYYPqvAu79Wq",
+      "background": "MlHBPwrrhteV60Cy",
+      "originalClass": "qlzZkV98WCdgmYKN",
+      "xp": {
+        "value": 900
+      },
+      "trait": "",
       "appearance": "",
       "eyes": "",
       "hair": "",
@@ -242,7 +242,7 @@
       "faith": ""
     },
     "traits": {
-      "size": "sm",
+      "size": "med",
       "languages": {
         "value": [
           "common"
@@ -275,7 +275,8 @@
       },
       "weaponProf": {
         "value": [
-          "sim"
+          "sim",
+          "mar"
         ],
         "custom": "",
         "mastery": {
@@ -285,7 +286,10 @@
       },
       "armorProf": {
         "value": [
-          "lgt"
+          "lgt",
+          "med",
+          "hvy",
+          "shl"
         ],
         "custom": ""
       }
@@ -370,7 +374,7 @@
         }
       },
       "ins": {
-        "value": 1,
+        "value": 0,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -396,7 +400,7 @@
         }
       },
       "inv": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "roll": {
           "min": null,
@@ -448,7 +452,7 @@
         }
       },
       "prf": {
-        "value": 0,
+        "value": 1,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -500,7 +504,7 @@
         }
       },
       "ste": {
-        "value": 1,
+        "value": 0,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -591,13 +595,13 @@
     }
   },
   "prototypeToken": {
-    "name": "Mr. T",
+    "name": "Jory Dobbs",
     "displayName": 0,
     "actorLink": true,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/fullbody/mr_t.png",
+      "src": "portraits/fullbody/jory_dobbs.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -684,13 +688,13 @@
   },
   "items": [
     {
-      "_id": "1afENc2qBC3kolZ0",
-      "name": "Rogue",
+      "_id": "qlzZkV98WCdgmYKN",
+      "name": "Fighter",
       "type": "class",
       "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Rogue — the class this sheet reads the record as. Levels follow the XP ledger.</p>",
+          "value": "<p>Fighter — the class this sheet reads the record as. Levels follow the XP ledger.</p>",
           "chat": ""
         },
         "source": {
@@ -698,10 +702,10 @@
           "revision": 1,
           "rules": "2024"
         },
-        "identifier": "rogue",
-        "levels": 5,
+        "identifier": "fighter",
+        "levels": 3,
         "hd": {
-          "denomination": "d8",
+          "denomination": "d10",
           "spent": 0,
           "additional": ""
         },
@@ -731,20 +735,20 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
+        "createdTime": 1795238069717,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "HgaDjkHPrGom50OC",
-      "name": "Thief",
+      "_id": "UnrCjX55izRgt0xI",
+      "name": "Champion",
       "type": "subclass",
       "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
       "system": {
         "description": {
-          "value": "<p>Thief (Rogue).</p>",
+          "value": "<p>Champion (Fighter).</p>",
           "chat": ""
         },
         "source": {
@@ -752,8 +756,8 @@
           "revision": 1,
           "rules": "2024"
         },
-        "identifier": "thief",
-        "classIdentifier": "rogue",
+        "identifier": "champion",
+        "classIdentifier": "fighter",
         "advancement": {},
         "spellcasting": {
           "progression": "none",
@@ -774,14 +778,14 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
+        "createdTime": 1795238069717,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "CJ6cBFfIOgGO2yas",
+      "_id": "SzByEYYPqvAu79Wq",
       "name": "Human",
       "type": "race",
       "img": "icons/environment/people/group.webp",
@@ -829,20 +833,20 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
+        "createdTime": 1795238069717,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "MfpleehU8Q0APAYw",
-      "name": "Courier",
+      "_id": "MlHBPwrrhteV60Cy",
+      "name": "Hireling",
       "type": "background",
       "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
       "system": {
         "description": {
-          "value": "<p>Courier — the life the article describes before the table.</p>",
+          "value": "<p>Hireling — the life the article describes before the table.</p>",
           "chat": ""
         },
         "source": {
@@ -850,7 +854,7 @@
           "revision": 1,
           "rules": "2024"
         },
-        "identifier": "courier",
+        "identifier": "hireling",
         "advancement": {},
         "startingEquipment": []
       },
@@ -865,22 +869,32 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
+        "createdTime": 1795238069717,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "PTaCi49FYcWN43PI",
-      "name": "Dagger",
-      "type": "weapon",
-      "img": "icons/weapons/daggers/dagger-simple-black.webp",
+      "_id": "sbDFehI5XIKsNCFp",
+      "name": "Keen Records",
+      "type": "feat",
+      "img": "icons/tools/scribal/ink-quill-pink.webp",
       "system": {
         "description": {
-          "value": "<p>Dagger; melee weapon attack.</p>",
+          "value": "<p>Has advantage on Intelligence (History) and (Investigation) checks about anything it has filed, and can recall any document it has read in the last year word for word.</p>",
           "chat": ""
         },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {},
         "source": {
           "custom": "Waluipedia campaign",
           "book": "",
@@ -889,91 +903,228 @@
           "revision": 1,
           "rules": "2024"
         },
-        "quantity": 1,
-        "weight": {
-          "value": 0,
-          "units": "lb"
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
         },
-        "price": {
-          "value": 0,
-          "denomination": "gp"
+        "properties": [],
+        "requirements": ""
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 600000,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069717,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "K6irBeuBb8Ah2jFK",
+      "name": "Loud",
+      "type": "feat",
+      "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+      "system": {
+        "description": {
+          "value": "<p>Can be heard clearly up to 300 feet away. As an action, forces one creature within 30 feet to make a DC 12 Constitution save or be deafened until the end of its next turn.</p>",
+          "chat": ""
         },
-        "attunement": "",
-        "rarity": "",
-        "identified": true,
-        "cover": null,
-        "range": {
-          "value": 20,
-          "long": 60,
-          "units": "ft",
-          "reach": null
+        "type": {
+          "value": "monster",
+          "subtype": ""
         },
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "damage": {
-          "versatile": {
-            "number": null,
-            "denomination": null,
-            "bonus": "",
-            "types": [],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          },
-          "base": {
-            "number": 1,
-            "denomination": 4,
-            "bonus": "",
-            "types": [
-              "piercing"
-            ],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          }
+        "activities": {},
+        "source": {
+          "custom": "Waluipedia campaign",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2024"
         },
-        "armor": {
-          "value": 10
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
         },
-        "hp": {
+        "properties": [],
+        "requirements": ""
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 700000,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069717,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "mV30dIzyywLntqoD",
+      "name": "Light Fingers",
+      "type": "feat",
+      "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+      "system": {
+        "description": {
+          "value": "<p>Advantage on Dexterity (Sleight of Hand) checks, and may attempt to take a small object from a creature within 5 feet as a bonus action.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {},
+        "source": {
+          "custom": "Waluipedia campaign",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 800000,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069717,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "6dHcyPm62VgmMreV",
+      "name": "Mugfist Knuckles",
+      "type": "weapon",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "TPC'24",
+          "page": "0",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--2\"><p>These brass knuckles are plated with cheap faux gold that wouldn't fool even the most casual observer.</p><p>You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. When you score a @variantrule[Critical Hit|XPHB] against an enemy with this magic weapon, you gain GP equal to the creature's @variantrule[Challenge Rating|XPHB] (or level if it does not have a @variantrule[Challenge Rating|XPHB]). Creatures with a @variantrule[Challenge Rating|XPHB] less than 1 count as 0.</p><div data-roll-name-ancestor=\"Mastery: Push\" data-source=\"XPHB\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner ve-help-subtle\" title=\"Source: Player’s Handbook (2024), p214\">Mastery: Push.</span></span> If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.</p></div></div>",
+          "chat": ""
+        },
+        "proficient": null,
+        "quantity": 1,
+        "weight": {
           "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
+          "units": "lb"
         },
-        "properties": [
-          "fin",
-          "lgt",
-          "thr"
-        ],
+        "price": {
+          "value": 400,
+          "denomination": "gp"
+        },
+        "attuned": true,
+        "identified": true,
+        "equipped": true,
+        "rarity": "uncommon",
         "type": {
           "value": "simpleM",
           "baseItem": ""
         },
-        "container": null,
-        "equipped": true,
-        "proficient": null,
-        "identifier": "",
-        "attuned": false,
-        "ammunition": {},
-        "crew": {
-          "value": []
+        "range": {
+          "value": null,
+          "long": null,
+          "reach": 5,
+          "units": "ft"
         },
+        "properties": [
+          "lgt",
+          "mgc"
+        ],
+        "attunement": "required",
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "magicalBonus": "+1",
+        "damage": {
+          "base": {
+            "types": [
+              "bludgeoning"
+            ],
+            "number": 1,
+            "denomination": 4,
+            "bonus": "",
+            "scaling": {
+              "mode": "",
+              "number": 1
+            },
+            "custom": {
+              "enabled": false
+            }
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "ammunition": {
+          "type": ""
+        },
+        "mastery": "push",
         "activities": {
           "dnd5eactivity000": {
             "_id": "dnd5eactivity000",
@@ -985,65 +1136,48 @@
               "override": false
             },
             "consumption": {
-              "targets": [],
               "scaling": {
-                "allowed": false,
-                "max": ""
+                "allowed": false
               },
-              "spellSlot": true
+              "spellSlot": true,
+              "targets": []
             },
-            "description": {
-              "chatFlavor": ""
-            },
+            "description": {},
             "duration": {
-              "concentration": false,
-              "value": "",
               "units": "inst",
-              "special": "",
+              "concentration": false,
               "override": false
             },
-            "effects": [],
             "range": {
-              "units": "ft",
-              "special": "",
+              "units": "self",
               "override": false
             },
             "target": {
               "template": {
-                "count": "",
                 "contiguous": false,
-                "type": "",
-                "size": "",
-                "width": "",
-                "height": "",
-                "units": "ft",
-                "stationary": false
+                "stationary": false,
+                "units": "ft"
               },
               "affects": {
-                "count": "",
-                "type": "",
-                "choice": false,
-                "special": ""
+                "choice": false
               },
-              "prompt": true,
-              "override": false
+              "override": false,
+              "prompt": true
             },
             "uses": {
               "spent": 0,
-              "max": "",
               "recovery": []
             },
             "attack": {
-              "ability": "dex",
-              "bonus": "",
               "critical": {
                 "threshold": null
               },
-              "flat": false,
               "type": {
                 "value": "melee",
                 "classification": "weapon"
-              }
+              },
+              "bonus": "",
+              "flat": false
             },
             "damage": {
               "critical": {
@@ -1052,7 +1186,9 @@
               "includeBase": true,
               "parts": []
             },
+            "img": null,
             "sort": 0,
+            "effects": [],
             "flags": {},
             "visibility": {
               "level": {},
@@ -1060,7 +1196,6 @@
               "requireIdentification": false,
               "requireMagic": false
             },
-            "img": null,
             "useConditionText": "",
             "useConditionReason": "",
             "effectConditionText": "",
@@ -1143,205 +1278,50 @@
             "fumbleThreshold": 1
           }
         },
+        "identifier": "mugfist-knuckles",
         "unidentified": {
           "description": ""
-        }
+        },
+        "container": null,
+        "crew": {
+          "value": []
+        },
+        "armor": {}
       },
-      "effects": [],
+      "img": "systems/dnd5e/icons/svg/items/weapon.svg",
+      "ownership": {
+        "default": 0,
+        "7BMT1Aux3QVtq027": 3
+      },
       "flags": {
+        "plutonium": {
+          "page": "items.html",
+          "source": "Pugilist2024",
+          "hash": "mugfist%20knuckles_pugilist2024"
+        },
         "dnd5e": {
           "last": {
             "dnd5eactivity000": {
               "attackMode": "oneHanded",
               "damageType": {
-                "0": "piercing"
+                "0": "bludgeoning"
               }
             }
           }
         }
       },
-      "sort": 500000,
-      "folder": null,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    {
-      "_id": "ZD8QX5QvxB84jZlH",
-      "name": "Keen Records",
-      "type": "feat",
-      "img": "icons/tools/scribal/ink-quill-pink.webp",
-      "system": {
-        "description": {
-          "value": "<p>Has advantage on Intelligence (History) and (Investigation) checks about anything it has filed, and can recall any document it has read in the last year word for word.</p>",
-          "chat": ""
-        },
-        "type": {
-          "value": "monster",
-          "subtype": ""
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "activities": {},
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
-      },
       "effects": [],
-      "flags": {},
-      "sort": 600000,
-      "folder": null,
-      "ownership": {
-        "default": 0
-      },
       "_stats": {
+        "systemVersion": "5.3.3",
         "coreVersion": "14.367",
         "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
+        "createdTime": 1795832794677,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
-      }
-    },
-    {
-      "_id": "wh6qGuc8i1VoKlen",
-      "name": "Courier's Pace",
-      "type": "feat",
-      "img": "icons/skills/movement/figure-running-gray.webp",
-      "system": {
-        "description": {
-          "value": "<p>Speed increased by 10 feet; opportunity attacks against it are made with disadvantage while it is carrying a package.</p>",
-          "chat": ""
-        },
-        "type": {
-          "value": "monster",
-          "subtype": ""
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "activities": {},
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
       },
-      "effects": [],
-      "flags": {},
-      "sort": 700000,
       "folder": null,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    {
-      "_id": "UM0WSLcg1uHdP6T5",
-      "name": "Coin Sense",
-      "type": "feat",
-      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
-      "system": {
-        "description": {
-          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
-          "chat": ""
-        },
-        "type": {
-          "value": "monster",
-          "subtype": ""
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "activities": {},
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
-        },
-        "advancement": {},
-        "identifier": "",
-        "crewed": false,
-        "enchant": {},
-        "prerequisites": {
-          "items": [],
-          "repeatable": false
-        },
-        "properties": [],
-        "requirements": ""
-      },
-      "effects": [],
-      "flags": {},
-      "sort": 800000,
-      "folder": null,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1795238069975,
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
+      "sort": 0
     }
   ],
   "effects": [
@@ -1350,7 +1330,7 @@
       "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
       "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
       "transfer": false,
-      "_id": "mghju4ws9XrOjBc4",
+      "_id": "5SxbWRUjBuN5TZ3X",
       "type": "base",
       "system": {
         "changes": []
@@ -1371,7 +1351,7 @@
       "flags": {
         "dae": {
           "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
-          "actor": "Actor.bUe2bxSKuOsWc5K0",
+          "actor": "Actor.47xxAbjGMPXXpTjY",
           "specialDuration": []
         },
         "midi-qol": {
@@ -1392,7 +1372,68 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795841453194,
+        "createdTime": 1795841453169,
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "folder": null
+    },
+    {
+      "name": "Etherealness",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
+      "transfer": false,
+      "_id": "R6BA7pUm4goD7CO9",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "ethereal"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
+          "actor": "Actor.47xxAbjGMPXXpTjY",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 7,
+            "castLevel": 1,
+            "scaling": -6,
+            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841466178,
         "exportSource": null
       },
       "showIcon": 2,
@@ -1421,11 +1462,11 @@
       "disabled": false,
       "start": {
         "time": 30,
-        "combat": "KnIQ6hpseSZO7GfR",
-        "combatant": "zqkrKwRLaBNKrJIJ",
-        "initiative": 6,
-        "round": 2,
-        "turn": 3
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
       },
       "duration": {
         "value": null,
@@ -1449,72 +1490,157 @@
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795841453231,
+        "createdTime": 1795842690232,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "name": "Etherealness",
-      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
-      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
-      "transfer": false,
-      "_id": "LuLz77neGdJHQLcH",
+      "name": "Prone",
+      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "_id": "dnd5eprone000000",
+      "statuses": [
+        "prone"
+      ],
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.QxCrRcgMdUd3gfzz inline]",
       "type": "base",
       "system": {
         "changes": []
       },
       "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
       "duration": {
-        "value": 28800,
+        "value": null,
         "units": "seconds",
-        "expiry": "turnStart",
+        "expiry": null,
         "expired": false
       },
-      "description": "",
+      "origin": null,
       "tint": "#ffffff",
-      "statuses": [
-        "ethereal"
-      ],
+      "transfer": false,
+      "folder": null,
       "sort": 0,
       "flags": {
         "dae": {
-          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
-          "actor": "Actor.bUe2bxSKuOsWc5K0",
           "specialDuration": []
-        },
-        "midi-qol": {
-          "castData": {
-            "baseLevel": 7,
-            "castLevel": 1,
-            "scaling": -6,
-            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
-          }
-        },
-        "dnd5e": {
-          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
         }
       },
       "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795841466194,
+        "createdTime": 1795842693043,
+        "compendiumSource": null,
+        "duplicateSource": null,
         "exportSource": null
-      },
+      }
+    },
+    {
+      "name": "Unconscious",
+      "img": "systems/dnd5e/icons/svg/statuses/unconscious.svg",
+      "statuses": [
+        "unconscious",
+        "incapacitated"
+      ],
+      "_id": "dnd5eunconscious",
       "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.fZCRaKEJd4KoQCqH inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
       "start": {
         "time": 30,
-        "combat": "KnIQ6hpseSZO7GfR",
-        "combatant": "zqkrKwRLaBNKrJIJ",
-        "initiative": 6,
-        "round": 2,
-        "turn": 3
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
       },
-      "folder": null
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795842693062,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Incapacitated",
+      "img": "systems/dnd5e/icons/svg/statuses/incapacitated.svg",
+      "_id": "dnd5eincapacitat",
+      "statuses": [
+        "incapacitated"
+      ],
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.4i3G895hy99piand inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "autoCreated": true,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795842693083,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
     }
   ],
   "folder": "63KQf7NhDC6O6lC0",
@@ -1525,86 +1651,88 @@
   "flags": {
     "waluipedia-mass-import": {
       "folderPath": [
-        "Bestiary",
-        "Humanoid"
+        "Wario's Enterprise & WarioWare"
       ],
       "source": "tools/build-session-party.py"
+    },
+    "scene-packer": {
+      "hash": "9705a3c7c3194c55b3acb3510fb4a8f15b9861fc"
+    },
+    "midi-qol": {
+      "onUseMacroParts": {},
+      "actions": {
+        "action": false
+      }
     },
     "waluipedia-sheets": {
       "promoted": {
         "on": "2026-11-20",
         "mode": "convert",
         "tool": "tools/promote-player-sheets.py",
-        "ledger": "mr_t",
+        "ledger": "jory_dobbs",
         "why": "player sheet for the session the_feywild_house (docs/sessions/feywild-mansion-plan.md)",
         "from": {
           "type": "npc",
-          "cr": 1
+          "cr": 0.5
         },
         "build": {
-          "class": "Rogue",
-          "subclass": "Thief",
-          "level": 5,
-          "hitDie": "d8",
-          "formula": "5d8 + 5",
+          "class": "Fighter",
+          "subclass": "Champion",
+          "level": 3,
+          "hitDie": "d10",
+          "formula": "3d10 + 6",
           "species": "Human",
-          "background": "Courier"
+          "background": "Hireling"
         },
         "scores": {
-          "str": 10,
-          "dex": 15,
-          "con": 12,
-          "int": 14,
-          "wis": 13,
-          "cha": 8
+          "str": 15,
+          "dex": 13,
+          "con": 14,
+          "int": 8,
+          "wis": 10,
+          "cha": 12
         },
         "saves": [
-          "dex",
-          "int"
+          "str",
+          "con"
         ],
         "skills": [
           "ath",
-          "ins",
-          "inv",
           "prc",
-          "slt",
-          "ste"
+          "prf",
+          "slt"
         ],
-        "hp": 33,
-        "xp": 6500,
-        "ledgerLevel": 5,
-        "removedFlags": [],
+        "hp": 28,
+        "xp": 900,
+        "ledgerLevel": 3,
+        "removedFlags": [
+          "5e-npc-combat-automation"
+        ],
         "assumptions": [
-          "Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.",
-          "Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.",
-          "Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.",
-          "Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background)."
+          "Fighter (Champion) read off the record: hired off a noticeboard, swings a club, loud, light-fingered.",
+          "Level 3, as his record's ledger line gives it.",
+          "Standard array: STR 15, CON 14, DEX 13, CHA 12, WIS 10, INT 8.",
+          "The world's Jory Dobbs NPC statblock stays as it is; this is a second, player-run sheet."
         ]
       },
-      "characterId": "mr_t",
+      "characterId": "jory_dobbs",
       "sessionParty": "the_feywild_house",
-      "base": "Reputation-Matrix2/actors/cast/fvtt-Actor-mr_t.json",
+      "base": "Reputation-Matrix2/actors/worlds/midlands/Wario's Enterprise & WarioWare/fvtt-Actor-jory-dobbs-aMiR0gNRryTWWWlB.json",
       "tags": [
-        "Bestiary",
+        "Wario's Enterprise & WarioWare",
         "npc",
         "humanoid",
         "The Feywild House"
       ],
-      "color": "#4682B4",
+      "color": "#FFAC1C",
       "organized": {
         "path": [
-          "Bestiary",
-          "Humanoid"
+          "Wario's Enterprise & WarioWare"
         ],
-        "basis": "bestiary",
+        "basis": "website",
         "from": [
           "The Feywild House"
         ]
-      }
-    },
-    "midi-qol": {
-      "actions": {
-        "action": false
       }
     }
   },
@@ -1613,7 +1741,7 @@
     "coreVersion": "14.367",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
-    "createdTime": 1795238069975,
+    "createdTime": 1795238069717,
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": null
