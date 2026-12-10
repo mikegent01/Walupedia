@@ -1,8 +1,8 @@
 {
-  "_id": "eO3Xfl4cZPIl1D2G",
-  "name": "Thornbury",
-  "type": "npc",
-  "img": "portraits/thornbury.jpg",
+  "_id": "bUe2bxSKuOsWc5K0",
+  "name": "Mr. T",
+  "type": "character",
+  "img": "portraits/fullbody/mr_t.png",
   "system": {
     "abilities": {
       "str": {
@@ -29,7 +29,7 @@
         }
       },
       "dex": {
-        "value": 16,
+        "value": 15,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -75,7 +75,7 @@
         }
       },
       "int": {
-        "value": 13,
+        "value": 14,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -121,7 +121,7 @@
         }
       },
       "cha": {
-        "value": 12,
+        "value": 8,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -151,11 +151,11 @@
         "formula": ""
       },
       "hp": {
-        "value": 27,
-        "max": 27,
-        "formula": "5d8 + 5",
+        "value": 33,
+        "max": 33,
         "temp": null,
-        "tempmax": null
+        "tempmax": 0,
+        "bonuses": {}
       },
       "movement": {
         "walk": "30",
@@ -170,7 +170,7 @@
       "senses": {
         "units": "ft",
         "ranges": {
-          "darkvision": 0
+          "darkvision": null
         },
         "special": ""
       },
@@ -201,9 +201,6 @@
         "limit": 1
       },
       "loyalty": {},
-      "hd": {
-        "spent": 0
-      },
       "death": {
         "roll": {
           "min": null,
@@ -216,39 +213,36 @@
           "save": ""
         }
       },
-      "price": {
-        "value": null,
-        "denomination": "gp"
-      },
-      "spell": {
-        "level": 0
-      }
+      "inspiration": false
     },
     "details": {
       "alignment": "Neutral",
-      "type": {
-        "value": "humanoid",
-        "subtype": "human"
-      },
-      "cr": 1,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Thornbury.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. XP ledger: level 2, power rating 5 → CR 1 as a operative. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Quartermaster Spy Who Itemized The Apocalypse</strong> — Mages' Guild</p><p>Status: Active — operating with the Mages' Guild, recently ear-dragged, still tracking receipts somehow</p><p>Thornbury is a stuffy, penny-pinching Mages' Guild operative who charged Archie 2,000 gold for a broken rope. He later brought Archie and Bones rubber duckies for a bubble bath, only to be dragged away by the ear by a disgruntled noblewoman. He left behind a notebook proving he was spying on the party the entire time. Waluigi has zero respect for a spy who is defeated by a bath time interruption. Thornbury is the Mages' Guild operative who proves that evil does not always arrive with a death ray, a monologue, or even decent posture. Sometimes evil arrives with a ledger, a rope, and a reimbursement policy. He accompanied Agent L, Luigi, and Archie through the ruined manor while secretly gathering intelligence on the party, cataloguing environmental anomalies, pocketing suspicious rings, uncovering hidden stashes, and charging Archie 2,062 gold pieces and 5 silver for breaking a single rope. He is a field spy, quartermaster, scavenger, emergency supplier, expense auditor, and apparently a man who believes no supernatural catastrophe is too urgent for itemized billing. He brought practical supplies to dangerous situations, helped navigate the manor, provided rope, potions, a Sending scroll, and a tensor box, and then managed to undermine all professional credibility by getting caught taking a heated luxury bath while soldiers suffered outside. Byscilla Danos dragged him away by the ear like an embarrassing child, and in his haste he left behind field notes proving he had been spying on everyone the entire time. Waluigi despises nearly everything about Thornbury on principle. Unfortunately, historical accuracy requires admitting that the man is actually COMPETENT, which is infuriating. WAH.</p><h3>Evidence</h3><ul><li><strong>Dagger</strong> — “The Quartermaster Spy Who Itemized The Apocalypse”</li><li><strong>Hidden in Plain Sight</strong> — “His field pack was notably well-stocked: - Adventurer's basics: bedroll, mess kit, tinderbox, torches, rations, waterskin - Healer's kit with multiple uses remaining - Two potions of healing - One potion of invisibility”</li><li><strong>Sneak Attack</strong> — “He is not the one making strategic decisions about planar fractures, expendable assets, or assassination cover-ups.”</li><li><strong>Silver Tongue</strong> — “She did not negotiate.”</li></ul><p>Article: <code>#/article/thornbury</code> (characters). Site sheet: <code>#/sheets/thornbury</code>.</p>",
+        "value": "<p><em>Waluipedia cast sheet — Mr. T.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1 as a operative. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Courier Who Cleans the Laundry</strong> — Wario's Enterprise / Waluigi's Audit Desk (Courier &amp; Back-Room Cleaner)</p><p>Status: Active — followed Wario and the Contract of Accord into the Star Hill corridor on 3 Aethel, 1035 BF after watching Beta Luigi walk out with an Archive Hall volume</p><p>A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts. He slid Waluigi the 'Wario Bowser / Wawario' lyric sheet, fell asleep beneath the Archive Hall's leaking vault, pulled Wario's real backup ledgers off the shelf at random, and proved he had flagged the Treasury of Wonders discrepancy months earlier with 'AUDIT REQUIRED - WARIO' in the corner.</p><h3>Evidence</h3><ul><li><strong>Dagger</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Keen Records</strong> — “He opens the night of 3 Aethel, 1035 BF by sliding a transcribed song sheet across the Archive Hall table to Waluigi — \"Mario, Luigi, Wario, Waluigi, Bowser, and Wario Bowser\" — and pressing him deadpan on whether”</li><li><strong>Courier's Pace</strong> — “The Courier Who Cleans the Laundry”</li><li><strong>Coin Sense</strong> — “A gaunt, exhausted courier and back-room bookkeeper who writes Wario's daily reports, cleans Waluigi's financial laundry, and knows too much about both men's gambling debts.”</li></ul><p>Article: <code>#/article/mr_t</code> (characters). Site sheet: <code>#/sheets/mr_t</code>.</p><p><em>Promoted from an NPC statblock to a player character sheet on 2026-11-20 (Waluipedia sheets suite). Rogue 5 (Thief), Human, background Courier.</em></p><ul><li>Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.</li><li>Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.</li><li>Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.</li><li>Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background).</li></ul>",
         "public": ""
       },
+      "race": "CJ6cBFfIOgGO2yas",
+      "background": "MfpleehU8Q0APAYw",
+      "originalClass": "1afENc2qBC3kolZ0",
+      "xp": {
+        "value": 6500
+      },
+      "trait": "",
       "ideal": "",
       "bond": "",
       "flaw": "",
-      "race": null,
-      "habitat": {
-        "value": [],
-        "custom": ""
-      },
-      "treasure": {
-        "value": []
-      }
+      "appearance": "",
+      "eyes": "",
+      "hair": "",
+      "skin": "",
+      "height": "",
+      "weight": "",
+      "age": "",
+      "gender": "",
+      "faith": ""
     },
     "traits": {
-      "size": "med",
+      "size": "sm",
       "languages": {
         "value": [
           "common"
@@ -279,7 +273,22 @@
         "amount": {},
         "bypasses": []
       },
-      "important": false
+      "weaponProf": {
+        "value": [
+          "sim"
+        ],
+        "custom": "",
+        "mastery": {
+          "value": [],
+          "bonus": []
+        }
+      },
+      "armorProf": {
+        "value": [
+          "lgt"
+        ],
+        "custom": ""
+      }
     },
     "skills": {
       "acr": {
@@ -322,7 +331,7 @@
         }
       },
       "ath": {
-        "value": 0,
+        "value": 1,
         "ability": "str",
         "roll": {
           "min": null,
@@ -335,7 +344,7 @@
         }
       },
       "dec": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -361,7 +370,7 @@
         }
       },
       "ins": {
-        "value": 0,
+        "value": 1,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -387,7 +396,7 @@
         }
       },
       "inv": {
-        "value": 0,
+        "value": 1,
         "ability": "int",
         "roll": {
           "min": null,
@@ -491,7 +500,7 @@
         }
       },
       "ste": {
-        "value": 2,
+        "value": 1,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -516,11 +525,6 @@
           "passive": ""
         }
       }
-    },
-    "source": {
-      "custom": "Waluipedia campaign",
-      "revision": 1,
-      "rules": "2024"
     },
     "currency": {
       "pp": 0,
@@ -558,29 +562,42 @@
     "tools": {},
     "spells": {},
     "resources": {
-      "legact": {
+      "primary": {
+        "value": 0,
         "max": 0,
-        "spent": 0
+        "sr": false,
+        "lr": false,
+        "label": ""
       },
-      "legres": {
+      "secondary": {
+        "value": 0,
         "max": 0,
-        "spent": 0
+        "sr": false,
+        "lr": false,
+        "label": ""
       },
-      "lair": {
-        "value": false,
-        "initiative": null,
-        "inside": false
+      "tertiary": {
+        "value": 0,
+        "max": 0,
+        "sr": false,
+        "lr": false,
+        "label": ""
       }
+    },
+    "favorites": [],
+    "bastion": {
+      "name": "",
+      "description": ""
     }
   },
   "prototypeToken": {
-    "name": "Thornbury",
+    "name": "Mr. T",
     "displayName": 0,
-    "actorLink": false,
+    "actorLink": true,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/thornbury.jpg",
+      "src": "portraits/fullbody/mr_t.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -592,7 +609,7 @@
     "lockRotation": false,
     "rotation": 0,
     "alpha": 1,
-    "disposition": 0,
+    "disposition": 1,
     "displayBars": 0,
     "bar1": {
       "attribute": "attributes.hp"
@@ -627,7 +644,7 @@
       }
     },
     "sight": {
-      "enabled": false,
+      "enabled": true,
       "range": 0,
       "angle": 360,
       "visionMode": "basic",
@@ -667,7 +684,195 @@
   },
   "items": [
     {
-      "_id": "BqHagY55kpcXmypc",
+      "_id": "1afENc2qBC3kolZ0",
+      "name": "Rogue",
+      "type": "class",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "system": {
+        "description": {
+          "value": "<p>Rogue — the class this sheet reads the record as. Levels follow the XP ledger.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "rogue",
+        "levels": 5,
+        "hd": {
+          "denomination": "d8",
+          "spent": 0,
+          "additional": ""
+        },
+        "advancement": {},
+        "startingEquipment": [],
+        "properties": [],
+        "primaryAbility": {
+          "value": [],
+          "all": true
+        },
+        "spellcasting": {
+          "progression": "none",
+          "ability": "",
+          "preparation": {
+            "formula": ""
+          }
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 100000,
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069975,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "HgaDjkHPrGom50OC",
+      "name": "Thief",
+      "type": "subclass",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "system": {
+        "description": {
+          "value": "<p>Thief (Rogue).</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "thief",
+        "classIdentifier": "rogue",
+        "advancement": {},
+        "spellcasting": {
+          "progression": "none",
+          "ability": "",
+          "preparation": {
+            "formula": ""
+          }
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 200000,
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069975,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "CJ6cBFfIOgGO2yas",
+      "name": "Human",
+      "type": "race",
+      "img": "icons/environment/people/group.webp",
+      "system": {
+        "description": {
+          "value": "<p>Human, as the article files it.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "human",
+        "advancement": {},
+        "movement": {
+          "walk": "30",
+          "units": "ft",
+          "hover": false,
+          "ignoredDifficultTerrain": []
+        },
+        "senses": {
+          "units": "ft",
+          "special": "",
+          "ranges": {
+            "darkvision": null,
+            "blindsight": null,
+            "tremorsense": null,
+            "truesight": null
+          }
+        },
+        "type": {
+          "value": "humanoid",
+          "subtype": ""
+        }
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 300000,
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069975,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "MfpleehU8Q0APAYw",
+      "name": "Courier",
+      "type": "background",
+      "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
+      "system": {
+        "description": {
+          "value": "<p>Courier — the life the article describes before the table.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identifier": "courier",
+        "advancement": {},
+        "startingEquipment": []
+      },
+      "effects": [],
+      "flags": {},
+      "sort": 400000,
+      "folder": null,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795238069975,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "PTaCi49FYcWN43PI",
       "name": "Dagger",
       "type": "weapon",
       "img": "icons/weapons/daggers/dagger-simple-black.webp",
@@ -943,30 +1148,41 @@
         }
       },
       "effects": [],
-      "flags": {},
-      "sort": 100000,
+      "flags": {
+        "dnd5e": {
+          "last": {
+            "dnd5eactivity000": {
+              "attackMode": "oneHanded",
+              "damageType": {
+                "0": "piercing"
+              }
+            }
+          }
+        }
+      },
+      "sort": 500000,
+      "folder": null,
       "ownership": {
         "default": 0
       },
-      "folder": null,
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1791171680324,
+        "createdTime": 1795238069975,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "VbcjJcGpRmMBIXap",
-      "name": "Hidden in Plain Sight",
+      "_id": "ZD8QX5QvxB84jZlH",
+      "name": "Keen Records",
       "type": "feat",
-      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+      "img": "icons/tools/scribal/ink-quill-pink.webp",
       "system": {
         "description": {
-          "value": "<p>Advantage on Dexterity (Stealth) checks, and a Deception check made to pass as someone else is made with advantage while the disguise holds.</p>",
+          "value": "<p>Has advantage on Intelligence (History) and (Investigation) checks about anything it has filed, and can recall any document it has read in the last year word for word.</p>",
           "chat": ""
         },
         "type": {
@@ -1000,29 +1216,29 @@
       },
       "effects": [],
       "flags": {},
-      "sort": 200000,
+      "sort": 600000,
+      "folder": null,
       "ownership": {
         "default": 0
       },
-      "folder": null,
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1791171680324,
+        "createdTime": 1795238069975,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "bQgkH52hJ2hbYeaR",
-      "name": "Sneak Attack",
+      "_id": "wh6qGuc8i1VoKlen",
+      "name": "Courier's Pace",
       "type": "feat",
-      "img": "icons/weapons/daggers/dagger-simple-black.webp",
+      "img": "icons/skills/movement/figure-running-gray.webp",
       "system": {
         "description": {
-          "value": "<p>Once per turn, deals an extra 1d6 damage with a weapon attack against a creature it has advantage against, or that is within 5 feet of one of its allies.</p>",
+          "value": "<p>Speed increased by 10 feet; opportunity attacks against it are made with disadvantage while it is carrying a package.</p>",
           "chat": ""
         },
         "type": {
@@ -1056,29 +1272,29 @@
       },
       "effects": [],
       "flags": {},
-      "sort": 300000,
+      "sort": 700000,
+      "folder": null,
       "ownership": {
         "default": 0
       },
-      "folder": null,
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1791171680324,
+        "createdTime": 1795238069975,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     },
     {
-      "_id": "QUBy7E8OTGcrpOdD",
-      "name": "Silver Tongue",
+      "_id": "UM0WSLcg1uHdP6T5",
+      "name": "Coin Sense",
       "type": "feat",
-      "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
       "system": {
         "description": {
-          "value": "<p>Advantage on Charisma (Persuasion) and (Deception) checks made to broker, stall or sell. Once per day it can make one hostile creature treat it as indifferent for 1 minute (DC 12 Wisdom save negates).</p>",
+          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
           "chat": ""
         },
         "type": {
@@ -1112,24 +1328,196 @@
       },
       "effects": [],
       "flags": {},
-      "sort": 400000,
+      "sort": 800000,
+      "folder": null,
       "ownership": {
         "default": 0
       },
-      "folder": null,
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1791171680324,
+        "createdTime": 1795238069975,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }
     }
   ],
-  "effects": [],
-  "folder": "Cdp9oOZJz8mNmOmh",
+  "effects": [
+    {
+      "name": "Etherealness",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
+      "transfer": false,
+      "_id": "mghju4ws9XrOjBc4",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "ethereal"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
+          "actor": "Actor.bUe2bxSKuOsWc5K0",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 7,
+            "castLevel": 1,
+            "scaling": -6,
+            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841453194,
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "folder": null
+    },
+    {
+      "name": "Ethereal",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "_id": "dnd5eethereal000",
+      "statuses": [
+        "ethereal"
+      ],
+      "showIcon": 2,
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "autoCreated": true,
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841453231,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Etherealness",
+      "img": "systems/dnd5e/icons/svg/statuses/ethereal.svg",
+      "origin": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K",
+      "transfer": false,
+      "_id": "LuLz77neGdJHQLcH",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 28800,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "ethereal"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "activity": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.Activity.goIEUkL18XKPxbiu",
+          "actor": "Actor.bUe2bxSKuOsWc5K0",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 7,
+            "castLevel": 1,
+            "scaling": -6,
+            "itemUuid": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.2a6YjtlDIZkIAwM0.Item.IGAiZnxtC5EU65Qm.ActiveEffect.louTI4Z9bNUYBa8K"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795841466194,
+        "exportSource": null
+      },
+      "showIcon": 2,
+      "start": {
+        "time": 30,
+        "combat": "KnIQ6hpseSZO7GfR",
+        "combatant": "zqkrKwRLaBNKrJIJ",
+        "initiative": 6,
+        "round": 2,
+        "turn": 3
+      },
+      "folder": null
+    }
+  ],
+  "folder": "63KQf7NhDC6O6lC0",
   "ownership": {
     "default": 0,
     "7BMT1Aux3QVtq027": 3
@@ -1137,88 +1525,97 @@
   "flags": {
     "waluipedia-mass-import": {
       "folderPath": [
-        "Mages' Guild"
+        "Bestiary",
+        "Humanoid"
       ],
-      "source": "tools/build-character-sheets.py"
+      "source": "tools/build-session-party.py"
     },
     "waluipedia-sheets": {
-      "characterId": "thornbury",
-      "generated": true,
-      "bespoke": false,
-      "role": "rogue",
-      "ledger": {
-        "level": 2,
-        "powerLevel": 5
+      "promoted": {
+        "on": "2026-11-20",
+        "mode": "convert",
+        "tool": "tools/promote-player-sheets.py",
+        "ledger": "mr_t",
+        "why": "player sheet for the session the_feywild_house (docs/sessions/feywild-mansion-plan.md)",
+        "from": {
+          "type": "npc",
+          "cr": 1
+        },
+        "build": {
+          "class": "Rogue",
+          "subclass": "Thief",
+          "level": 5,
+          "hitDie": "d8",
+          "formula": "5d8 + 5",
+          "species": "Human",
+          "background": "Courier"
+        },
+        "scores": {
+          "str": 10,
+          "dex": 15,
+          "con": 12,
+          "int": 14,
+          "wis": 13,
+          "cha": 8
+        },
+        "saves": [
+          "dex",
+          "int"
+        ],
+        "skills": [
+          "ath",
+          "ins",
+          "inv",
+          "prc",
+          "slt",
+          "ste"
+        ],
+        "hp": 33,
+        "xp": 6500,
+        "ledgerLevel": 5,
+        "removedFlags": [],
+        "assumptions": [
+          "Rogue (Thief) read off the record: the courier who moves fast, keeps records and has a sense for coin.",
+          "Level 5, the party's level (Waluigi 5, Wario 6); Mr. T has no XP ledger row.",
+          "Standard array: DEX 15, INT 14, WIS 13, CON 12, STR 10, CHA 8.",
+          "Saving throws DEX and INT (Rogue); skills Stealth, Sleight of Hand, Investigation, Perception (class), Athletics, Insight (background)."
+        ]
       },
-      "evidence": [
-        {
-          "feature": "Dagger",
-          "quote": "The Quartermaster Spy Who Itemized The Apocalypse",
-          "source": "title"
-        },
-        {
-          "feature": "Hidden in Plain Sight",
-          "quote": "His field pack was notably well-stocked: - Adventurer's basics: bedroll, mess kit, tinderbox, torches, rations, waterskin - Healer's kit with multiple uses remaining - Two potions of healing - One potion of invisibility",
-          "source": "article"
-        },
-        {
-          "feature": "Sneak Attack",
-          "quote": "He is not the one making strategic decisions about planar fractures, expendable assets, or assassination cover-ups.",
-          "source": "article"
-        },
-        {
-          "feature": "Silver Tongue",
-          "quote": "She did not negotiate.",
-          "source": "article"
-        }
-      ],
+      "characterId": "mr_t",
+      "sessionParty": "the_feywild_house",
+      "base": "Reputation-Matrix2/actors/cast/fvtt-Actor-mr_t.json",
       "tags": [
-        "Mages' Guild",
+        "Bestiary",
         "npc",
-        "rogue",
-        "humanoid"
+        "humanoid",
+        "The Feywild House"
       ],
-      "color": "#8A2BE2",
+      "color": "#4682B4",
       "organized": {
         "path": [
-          "Mages' Guild"
+          "Bestiary",
+          "Humanoid"
         ],
-        "basis": "gm-group",
-        "from": null
+        "basis": "bestiary",
+        "from": [
+          "The Feywild House"
+        ]
       }
     },
-    "scene-packer": {
-      "hash": "2e13be899b81eee7304c75afd0bc55f5128f3b5d"
-    },
     "midi-qol": {
-      "onUseMacroParts": {}
-    },
-    "5e-npc-combat-automation": {
-      "aiProfile": {
-        "archetypes": [
-          "assassin",
-          "pack-hunter"
-        ],
-        "reasons": [
-          "Sneak Attack detected",
-          "Keyword \"pack\" in name/biography → pack-hunter",
-          "Keyword \"spy\" in name/biography → assassin"
-        ],
-        "confidence": 1,
-        "version": 3,
-        "timestamp": 1791175337048,
-        "manuallyOverridden": false
+      "actions": {
+        "action": false
       }
     }
   },
+  "sort": 0,
   "_stats": {
     "coreVersion": "14.367",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
+    "createdTime": 1795238069975,
     "compendiumSource": null,
     "duplicateSource": null,
-    "createdTime": 1791171680324,
     "exportSource": null
-  },
-  "sort": 0
+  }
 }
