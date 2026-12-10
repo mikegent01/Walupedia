@@ -237,3 +237,15 @@ Checked against the must-appear lists, plate by plate:
 ## Run report
 
 `docs/run-reports/2026-12-10-party-current-states.md` — this file.
+
+## Follow-up: transparent full-body game-sync sprites
+
+Per follow-up request, all seven main-cast full-body sprites linked by `characters.json` (`fullBody`) and the Foundry game sync were updated with matching current-event transparent-background PNGs (1024×1024 RGBA, generated on flat `#DCDCDC` and cut with `tools/cutout-fullbody.py`, verified on a dark-checker contact sheet with two anchors):
+
+- `Reputation-Matrix2/portraits/player/fullbody/archie_miser.png`
+- `Reputation-Matrix2/portraits/player/fullbody/remi_akamatsu_full_backstory.png`
+- `Reputation-Matrix2/portraits/player/fullbody/markop.png`
+- `Reputation-Matrix2/portraits/player/fullbody/bowser.png` (also synced to `portraits/fullbody/bowser.png`)
+- `Reputation-Matrix2/portraits/player/fullbody/eager.png`
+- `Reputation-Matrix2/portraits/player/fullbody/dan_the_toad.png` (also synced to `portraits/fullbody/dan.png`)
+- `Reputation-Matrix2/portraits/player/fullbody/hjumpik.png`
