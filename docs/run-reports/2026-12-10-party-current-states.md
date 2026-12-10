@@ -208,7 +208,7 @@ Checked against the must-appear lists, plate by plate:
 
 | Plate | Verdict |
 |---|---|
-| archie-breakfast | ✓ hooded armour, spellbook of crossings-out, poison-check gesture, stall lantern, soot. **Miss:** third eye hidden by the hood (documented, not regenerated — composition is right and the canon lead plate also shadows the brow) |
+| archie-breakfast | ✓ hooded armour, spellbook of crossings-out, poison-check gesture, stall lantern, soot (Archie does not have a third eye — confirmed by GM) |
 | remi-staff | ✓ chin-length red hair, sunflower, **teal** skirt, chain shirt, bedrolls, glowing-staff, chocolate wrapper, parchment backdrop |
 | markop-rivers | ✓ horse-headed centaur (not human-headed), dapple grey, blonde mane, scratches, hogtied white-cap Toad on his back, rope coil. Deviation: street backdrop instead of plain — it serves the "engine-room run" beat; kept |
 | eager-spy | ✓ white cap/red spots, bandage on cap, olive tunic, satchel, creeping stride, cream backdrop, no dizzy stars |
