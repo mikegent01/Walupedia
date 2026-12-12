@@ -202,17 +202,19 @@ def next_tasks(count: int) -> list[Task]:
     tasks: list[Task] = []
     # Ladder order: the neediest tier first, but never only one tier.
     index = 0
+    emitted = {rarity: 0 for rarity, _ in deficits}
     while len(tasks) < count:
         progressed = False
         for rarity, shortfall in deficits:
             if len(tasks) >= count:
                 break
-            if index >= shortfall:
+            if emitted[rarity] >= shortfall:
                 continue
             progressed = True
             slug = f"wz_gen_{rarity}_{index:04d}"
             if slug in existing:
                 continue
+            emitted[rarity] += 1
             tasks.append(
                 Task(
                     system_id="shop_items",
@@ -222,7 +224,7 @@ def next_tasks(count: int) -> list[Task]:
                 )
             )
         index += 1
-        if not progressed or index > 5000:
+        if not progressed or index > 10000:
             break
     return tasks
 
