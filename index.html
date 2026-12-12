@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/ui-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/reputation-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/commerce-event-fixes.css?v=rep-lede1">
-  <link rel="stylesheet" href="Reputation-Matrix2/app/styles/wahwire.css?v=ww6-topics">
+  <link rel="stylesheet" href="Reputation-Matrix2/app/styles/wahwire.css?v=ww8-rail">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/crisis-reputation-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/clean-pass.css">
   <!-- Battlefield-specific styles (Wikipedia-style military conflict theme) -->
@@ -15311,11 +15311,6 @@ function wwPostCard(p,opts){
         <div class="ww-reply-text">${esc(top.content||'')}</div>
       </div></div>`; })():'';
   const replies=comments.length?`
-    <button type="button" class="ww-replies-toggle" aria-expanded="false"
-      onclick="const d=document.getElementById('${cid}');d.classList.toggle('is-open');
-               const on=d.classList.contains('is-open');this.setAttribute('aria-expanded',on);
-               this.textContent=on?'Hide ${comments.length} ${comments.length===1?'reply':'replies'}':'${comments.length} ${comments.length===1?'reply':'replies'}';">
-      ${comments.length} ${comments.length===1?'reply':'replies'}</button>
     <div class="ww-replies" id="${cid}">${comments.map(c=>{
       const ca=wwAuthor(c.author);
       return `<div class="ww-reply">
@@ -15329,29 +15324,104 @@ function wwPostCard(p,opts){
   const badge=WW_TYPE_BADGE[p.type||'text'];
   const unread=!!opts.unread;
   const canFollow=!draft&&!p._anno&&_wwState.author!==a.id&&!wwIsFollowing(a.id);
+  /* Feed layout: avatar in a gutter, everything else in one column beside it,
+     one-line header, and an action row under the post. Likes and saves are
+     the reader's own (localStorage), added on top of the filed count. */
+  const pid=String(p.id||'');
+  const liked=!!pid&&wwMarkSet('likes').has(pid), saved=!!pid&&wwMarkSet('saved').has(pid);
+  const canAct=!!pid&&!draft&&!p._anno;
+  const I=WW_ICON;
+  const actions=`<div class="ww-actions">
+      ${comments.length?`<button type="button" class="ww-act ww-act-reply" aria-expanded="false" title="Replies"
+        onclick="const d=document.getElementById('${cid}');const on=d.classList.toggle('is-open');this.setAttribute('aria-expanded',on);this.classList.toggle('on',on)">
+        <span class="ww-act-ic">${I.reply}</span>${comments.length}</button>`
+        :`<span class="ww-act ww-act-reply is-idle"><span class="ww-act-ic">${I.reply}</span></span>`}
+      ${canAct?`<button type="button" class="ww-act ww-act-like${liked?' on':''}" data-base="${likes}" title="Like"
+        onclick="wwToggleMark('likes','${esc(pid)}',this)"><span class="ww-act-ic">${I.like}</span><span class="ww-act-n">${(likes+(liked?1:0)).toLocaleString()}</span></button>`
+        :`<span class="ww-act ww-act-like is-idle"><span class="ww-act-ic">${I.like}</span>${likes.toLocaleString()}</span>`}
+      ${canAct?`<button type="button" class="ww-act ww-act-share" title="Copy this post"
+        onclick="wwSharePost('${esc(pid)}',this)"><span class="ww-act-ic">${I.share}</span><span class="ww-act-n">Share</span></button>`:''}
+      ${canAct?`<button type="button" class="ww-act ww-act-save${saved?' on':''}" title="${saved?'Remove from Saved':'Save'}"
+        onclick="wwToggleMark('saved','${esc(pid)}',this)"><span class="ww-act-ic">${I.save}</span></button>`:''}
+    </div>`;
   return `<article class="ww-post ww-t-${esc(p.type||'text')}${draft?' is-draft':''}${unread?' is-unread':''}" id="wwp_${esc(p.id||'')}"${unread?` data-order="${Number(p.order)}"`:''} style="--ww-tone:${esc(rx.tone||'#8b90a8')}">
+    <div class="ww-gutter">${wwAvatar(a,'',` onclick="wwOpenProfile('${esc(a.id)}',event)" title="${esc(a.name)}'s profile"`)}</div>
+    <div class="ww-main">
     <div class="ww-post-head">
-      ${wwAvatar(a,'',` onclick="wwOpenProfile('${esc(a.id)}',event)" title="${esc(a.name)}'s profile"`)}
       <div class="ww-ident">
-        <div class="ww-name"><span class="ww-name-link" onclick="wwOpenProfile('${esc(a.id)}',event)">${esc(a.name)}</span>
-          <span class="ww-handle">@${esc(a.id)}</span>${unread?'<span class="ww-new-dot" title="New since you last read the wire">new</span>':''}</div>
-        <div class="ww-time">${esc(p.timestamp||p.date||'undated')}${badge?` <span class="ww-type-badge">${badge.g} ${esc(badge.l)}</span>`:''}</div>
+        <div class="ww-id-top">
+          <span class="ww-name"><span class="ww-name-link" onclick="wwOpenProfile('${esc(a.id)}',event)">${esc(a.name)}</span></span>
+          <span class="ww-tone" title="${esc(rx.label)}">${rx.glyph} ${esc(rx.label)}</span>
+          ${badge?`<span class="ww-type-badge">${badge.g} ${esc(badge.l)}</span>`:''}
+          ${unread?'<span class="ww-new-dot" title="New since you last read the wire">new</span>':''}
+        </div>
+        <div class="ww-id-sub">
+          <span class="ww-handle">@${esc(a.id)}</span>
+          <span class="ww-time" title="${esc(p.timestamp||p.date||'undated')}">· ${esc(wwShortTime(p.timestamp||p.date||'undated'))}</span>
+        </div>
       </div>
       ${canFollow?wwFollowBtn(a.id,true):''}
-      <span class="ww-tone" title="${esc(rx.label)}">${rx.glyph} ${esc(rx.label)}</span>
     </div>
     ${p._anno&&p._quote?`<blockquote class="ww-anno-quote" onclick="openId('${esc(p._articleId)}')" title="Open ${esc(p._articleName)}">${esc(String(p._quote).slice(0,240))}${String(p._quote).length>240?'…':''}</blockquote>`:''}
     ${wwPostBody(p)}
-    ${(p.links&&p.links.length)?`<div class="ww-links">${wwLinkChips(p.links)}</div>`:''}
     ${(p.tags&&p.tags.length)?`<div class="ww-tags">${p.tags.map(t=>`<span class="ww-tag" onclick="_wwState.q='${esc(t)}';view_wahwire()">#${esc(t)}</span>`).join('')}</div>`:''}
+    ${(p.links&&p.links.length)?`<div class="ww-links">${wwLinkChips(p.links)}</div>`:''}
     ${topHtml}
-    <div class="ww-foot">
-      <span class="ww-likes" title="In-world engagement">♥ ${likes.toLocaleString()}</span>
-      ${replies?`<span class="ww-foot-sep">·</span>`:''}${replies}
-      ${draft?`<span class="ww-draft-badge" title="Saved in this browser only. Never written to posts.json.">DRAFT — this browser only</span>
-        <button type="button" class="ww-draft-del" onclick="wwDeleteDraft('${esc(p.id)}')">delete</button>`:''}
+    ${draft?`<div class="ww-foot"><span class="ww-draft-badge" title="Saved in this browser only. Never written to posts.json.">DRAFT — this browser only</span>
+        <button type="button" class="ww-draft-del" onclick="wwDeleteDraft('${esc(p.id)}')">delete</button></div>`:actions}
+    ${replies}
     </div>
   </article>`;
+}
+
+/* Header timestamp: filed timestamps are often a sentence of provenance.
+   Keep the in-world date (and hour, if given); the full text is the tooltip. */
+function wwShortTime(t){
+  t=String(t||'');
+  const d=t.match(/\d{1,2}\s+[A-Z][a-z]+,?\s+\d{3,4}\s*BF/);
+  if(d){ const h=t.slice(d.index+d[0].length).match(/^\s*[—–-]\s*(\d{1,2}:\d{2})/); return d[0]+(h?' · '+h[1]:''); }
+  const y=t.match(/\b\d{3,4}\s*BF\b/); if(y) return y[0];
+  const head=t.split(/\s[—–]\s|;/)[0].trim();
+  return head.length>26?head.slice(0,25)+'…':head;
+}
+
+/* Line icons for the action row (stroke = currentColor, so hover colours
+   apply; the like heart fills when .on via CSS). */
+const WW_ICON=(()=>{
+  const sv=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  return {
+    reply:sv('<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 1 1 21 11.5z"/>'),
+    like:sv('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'),
+    share:sv('<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'),
+    save:sv('<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>')
+  };
+})();
+
+/* The reader's own likes and saves: localStorage only, never canon. Too many
+   ids for a cookie, so these skip wwCkSet. */
+function wwMarkSet(kind){
+  try{ const r=JSON.parse(localStorage.getItem('waluipedia-ww_'+kind)||'[]'); return new Set(Array.isArray(r)?r:[]); }
+  catch(e){ return new Set(); }
+}
+function wwToggleMark(kind,id,btn){
+  const s=wwMarkSet(kind); const on=!s.has(id);
+  on?s.add(id):s.delete(id);
+  try{ localStorage.setItem('waluipedia-ww_'+kind,JSON.stringify([...s])); }catch(e){}
+  if(!btn) return;
+  btn.classList.toggle('on',on);
+  if(kind==='likes'){
+    btn.querySelector('.ww-act-n').textContent=(Number(btn.dataset.base||0)+(on?1:0)).toLocaleString();
+  } else {
+    btn.title=on?'Remove from Saved':'Save';
+    if(!on&&_wwState.sort==='saved') view_wahwire();
+  }
+}
+function wwSharePost(id,btn){
+  const p=(WAHWIRE&&WAHWIRE.posts||[]).find(x=>String(x.id)===id); if(!p) return;
+  const a=wwAuthor(p.author);
+  const text=`${a.name} (@${a.id}) on WAHwire: ${p.content||''}\n${location.href.split('#')[0]}#/wahwire`;
+  const done=()=>{ const n=btn&&btn.querySelector('.ww-act-n'); if(n){ n.textContent='Copied'; setTimeout(()=>{n.textContent='Share';},1400);} };
+  try{ navigator.clipboard.writeText(text).then(done,done); }catch(e){ done(); }
 }
 
 function wwDeleteDraft(id){
@@ -15523,7 +15593,7 @@ function wwProfileHeader(id){
 
 const WW_TABS=[
   {k:'foryou',l:'For you'},{k:'following',l:'Following'},{k:'latest',l:'Latest'},
-  {k:'top',l:'Top'},{k:'unread',l:'Unread'}
+  {k:'top',l:'Top'},{k:'unread',l:'Unread'},{k:'saved',l:'Saved'}
 ];
 const _wwState={q:'',author:'',reaction:'',record:'',type:'',topic:'',
   sort:(WW_TABS.some(t=>t.k===wwCkGet(WW_CK.tab))?wwCkGet(WW_CK.tab):'foryou'),compose:false};
@@ -15607,7 +15677,7 @@ function wwTopicStrip(W){
     const n=W.posts.filter(p=>wwTopicHas(t,p)).length;
     return {t,n,heat:n*10+i*3};
   }).sort((a,b)=>b.heat-a.heat).slice(0,6);
-  return `<div class="ww-topics"><div class="ww-trending-lab">News topics</div>
+  return `<div class="ww-topics ww-side-box"><div class="ww-side-head">What's happening</div>
     <div class="ww-topic-row">${scored.map(({t,n},i)=>`
       <div class="ww-topic${_wwState.topic===t.id?' on':''}" onclick="_wwState.topic=(_wwState.topic==='${esc(t.id)}'?'':'${esc(t.id)}');view_wahwire()">
         <div class="ww-topic-cat">${WW_TOPIC_GLYPH[t.category]||'📰'} ${esc(t.category||'news')}${i<3?' · trending':''}</div>
@@ -15645,6 +15715,7 @@ async function view_wahwire(arg){
   const newest=(a,b)=>(a._anno?-1:Number(a.order||0))>(b._anno?-1:Number(b.order||0))?-1:1;
   if(tab==='following') all=all.filter(p=>!p._draft&&follows.has(p.author));
   if(tab==='unread') all=all.filter(p=>wwIsUnread(p,seen));
+  if(tab==='saved'){ const sv=wwMarkSet('saved'); all=all.filter(p=>sv.has(String(p.id||''))); }
   const drafts_=all.filter(p=>p._draft), rest=all.filter(p=>!p._draft);
   if(tab==='foryou') all=[...drafts_,...wwRankForYou(rest,seen,follows)];
   else if(tab==='top') all=[...drafts_,...rest.sort((a,b)=>Number(b.likes||0)-Number(a.likes||0))];
@@ -15664,6 +15735,7 @@ async function view_wahwire(arg){
     ${unreadTotal?`<span class="ww-markread" onclick="wwMarkAllRead()">Mark all read</span>`:''}</div>`;
   const emptyMsg=tab==='following'&&!follows.size?'You are not following anyone yet. Pick a few accounts above.'
     :tab==='unread'?'You are all caught up. Nothing new on the wire.'
+    :tab==='saved'?'Nothing saved yet. Tap 🔖 on a post to keep it here.'
     :'Nothing on the wire matches that.';
 
   const authors=[...new Set(W.posts.map(p=>p.author))].sort((x,y)=>wwAuthor(x).name.localeCompare(wwAuthor(y).name));
@@ -15714,13 +15786,27 @@ async function view_wahwire(arg){
     .sort((a,b)=>b[1]-a[1]).slice(0,10)
     .map(([t,n])=>`<span class="ww-trend" onclick="_wwState.q='${esc(t)}';view_wahwire()">#${esc(t)} <b>${n}</b></span>`).join('');
 
+  const filterCount=[_wwState.author,_wwState.reaction,_wwState.type].filter(Boolean).length;
+  /* Right rail: who to follow, the news topics, trending tags. Sticky beside
+     the feed on wide screens; stacks above it on narrow ones. */
+  const sideFollow=_wwState.author?[]:wwSuggestions(follows,5);
+  const sideHtml=`
+      ${sideFollow.length?`<div class="ww-side-box">
+        <div class="ww-side-head">Who to follow</div>
+        ${sideFollow.map(id=>{ const sa=wwAuthor(id);
+          return `<div class="ww-side-row" onclick="wwOpenProfile('${esc(id)}',event)">
+            ${wwAvatar(sa,'sm')}<div class="ww-side-who"><b>${esc(sa.name)}</b><span class="ww-handle">@${esc(id)}</span></div>
+            ${wwFollowBtn(id,true)}</div>`; }).join('')}
+      </div>`:''}
+      ${wwTopicStrip(W)}
+      ${trending?`<div class="ww-side-box"><div class="ww-side-head">Trending tags</div><div class="ww-side-tags">${trending}</div></div>`:''}
+      <div class="ww-side-foot">${W.posts.length} filed posts · ${authors.length} accounts · every link a real record</div>`;
   el('content').innerHTML=`
-    <div class="ww-page">
+    <div class="ww-page ww-layout"><div class="ww-col-main">
       <div class="ww-hero">
         <div>
           <h1>📡 WAHwire</h1>
-          <p class="ww-sub">The archive's public wire. ${W.posts.length} filed posts across
-            ${authors.length} accounts — every one of them in world, and every link a real record.</p>
+          <p class="ww-sub">The archive's public wire — every post in world.</p>
         </div>
         <div class="ww-hero-actions">
           <button type="button" class="ww-btn primary" onclick="_wwState.compose=!_wwState.compose;view_wahwire()">✍️ Post</button>
@@ -15731,10 +15817,13 @@ async function view_wahwire(arg){
       ${_wwState.author?wwProfileHeader(_wwState.author):''}
       ${composer}
       ${tabsHtml}
-      ${suggestHtml}
+      ${(tab==='following'&&!follows.size)?suggestHtml:''}
       <div class="ww-controls">
         <input class="ww-input ww-search" placeholder="Search the wire…" value="${esc(_wwState.q)}"
           oninput="_wwState.q=this.value;clearTimeout(window.__wwT);window.__wwT=setTimeout(view_wahwire,220)">
+        <details class="ww-filters"${_wwState.filtersOpen?' open':''} ontoggle="_wwState.filtersOpen=this.open">
+          <summary class="ww-filters-btn">⚙ Filters${filterCount?` <b class="ww-tab-n">${filterCount}</b>`:''}</summary>
+          <div class="ww-filter-panel">
         <select class="ww-input" onchange="_wwState.author=this.value;view_wahwire()">
           <option value="">All accounts</option>
           ${authors.map(a=>`<option value="${esc(a)}"${_wwState.author===a?' selected':''}>${esc(wwAuthor(a).name)}</option>`).join('')}
@@ -15743,16 +15832,17 @@ async function view_wahwire(arg){
           <option value="">Every tone</option>
           ${tones.map(t=>`<option value="${esc(t)}"${_wwState.reaction===t?' selected':''}>${wwReaction(t).glyph} ${esc(wwReaction(t).label)}</option>`).join('')}
         </select>
+            <div class="ww-formats">${typeChips}</div>
+          </div>
+        </details>
       </div>
-      ${wwTopicStrip(W)}
       ${topicSel?`<div class="ww-topic-scope">${WW_TOPIC_GLYPH[topicSel.category]||'📰'} Following the story: <b>${esc(topicSel.title||'')}</b>
         <span class="ww-scope-clear" onclick="_wwState.topic='';view_wahwire()">✕ clear</span></div>`:''}
-      <div class="ww-formats">${typeChips}</div>
-      ${trending?`<div class="ww-trending"><span class="ww-trending-lab">Trending</span>${trending}</div>`:''}
       <div class="ww-count">${all.length} post${all.length===1?'':'s'}${draftCount?` · ${draftCount} of them yours`:''}</div>
       <div class="ww-feed">${all.length?all.map(p=>wwPostCard(p,{unread:wwIsUnread(p,seen)})).join('')
         :'<div class="card">'+esc(emptyMsg)+' <span class="ww-scope-clear" onclick="_wwState.q=\'\';_wwState.author=\'\';_wwState.reaction=\'\';_wwState.record=\'\';_wwState.type=\'\';_wwState.topic=\'\';view_wahwire()">Reset filters</span></div>'}</div>
-    </div>`;
+    </div>
+    <aside class="ww-col-side">${sideHtml}</aside></div>`;
   window.scrollTo(0,0);
   wwWatchReads();
 }

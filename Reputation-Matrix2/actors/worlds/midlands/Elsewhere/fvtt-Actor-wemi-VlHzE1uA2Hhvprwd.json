@@ -1,12 +1,11 @@
 {
-  "_id": "9ahgxgQMnD80vRhp",
-  "name": "Jimmy Dobson",
+  "name": "Wemi",
   "type": "npc",
-  "img": "portraits/jimmy_dobson.jpg",
+  "img": "portraits/player/fullbody/wemi.png",
   "system": {
     "abilities": {
       "str": {
-        "value": 10,
+        "value": 12,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -29,7 +28,7 @@
         }
       },
       "dex": {
-        "value": 11,
+        "value": 16,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -52,7 +51,7 @@
         }
       },
       "con": {
-        "value": 11,
+        "value": 14,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -75,7 +74,7 @@
         }
       },
       "int": {
-        "value": 13,
+        "value": 14,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -98,7 +97,7 @@
         }
       },
       "wis": {
-        "value": 13,
+        "value": 12,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -121,8 +120,8 @@
         }
       },
       "cha": {
-        "value": 16,
-        "proficient": 1,
+        "value": 15,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -146,25 +145,20 @@
     },
     "attributes": {
       "ac": {
-        "flat": 10,
-        "calc": "natural",
-        "formula": ""
+        "flat": 15,
+        "calc": "natural"
       },
       "hp": {
-        "value": 4,
-        "max": 4,
-        "formula": "1d8",
-        "temp": null,
-        "tempmax": null
+        "value": 52,
+        "max": 52,
+        "temp": 0,
+        "tempmax": 0,
+        "formula": "8d8 + 16"
       },
       "movement": {
         "walk": "30",
         "units": "ft",
         "hover": false,
-        "burrow": "0",
-        "climb": "0",
-        "fly": "0",
-        "swim": "0",
         "ignoredDifficultTerrain": []
       },
       "senses": {
@@ -215,34 +209,53 @@
         "bonuses": {
           "save": ""
         }
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      },
+      "spell": {
+        "level": 0
       }
     },
     "details": {
-      "alignment": "Neutral",
+      "alignment": "chaotic neutral",
       "type": {
         "value": "humanoid",
-        "subtype": "elf"
+        "subtype": "Kivotan",
+        "swarm": "",
+        "custom": ""
       },
-      "cr": 0.125,
+      "cr": 3,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Jimmy Dobson.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>The Bait With a Button</strong> — Unfiled — a badge, a raid plan, and a handler who has not been named</p><p>Status: Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled</p><p>A lost traveller in the Golden Land who was neither lost nor unarmed: a fast-talking, sarcastic bait with a button in his pocket and a Koopa assault already on its way. He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.</p><h3>Evidence</h3><ul><li><strong>Cannon</strong> — “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</li><li><strong>Unsettling Insight</strong> — “He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.”</li><li><strong>Coin Sense</strong> — “He was bait, he knew it, and he had agreed to be early.”</li></ul><p>Article: <code>#/article/jimmy_dobson</code> (characters). Site sheet: <code>#/sheets/jimmy_dobson</code>.</p>",
+        "value": "<p><strong>Wemi</strong> is a Kivotan academy student and direct rival to Remi Akamatsu. Wearing a dark charcoal-and-plum uniform with gold trim, a thorny flower clip, and a glowing purple geometric halo, she fights with a sleek tactical carbine and treats every encounter with Remi as a score to settle.</p>",
         "public": ""
+      },
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "treasure": {
+        "value": []
       }
     },
     "traits": {
-      "size": "med",
+      "size": "sm",
       "languages": {
         "value": [
           "common",
-          "elvish"
+          "sylvan"
         ],
         "custom": "",
         "communication": {}
       },
       "ci": {
         "value": [],
-        "custom": "",
-        "bypasses": []
+        "custom": ""
       },
       "di": {
         "value": [],
@@ -293,7 +306,7 @@
         }
       },
       "arc": {
-        "value": 0,
+        "value": 1,
         "ability": "int",
         "roll": {
           "min": null,
@@ -332,7 +345,7 @@
         }
       },
       "his": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "roll": {
           "min": null,
@@ -384,7 +397,7 @@
         }
       },
       "med": {
-        "value": 0,
+        "value": 2,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -410,7 +423,7 @@
         }
       },
       "prc": {
-        "value": 0,
+        "value": 1,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -436,7 +449,7 @@
         }
       },
       "per": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -475,7 +488,7 @@
         }
       },
       "ste": {
-        "value": 0,
+        "value": 1,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -513,19 +526,58 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {},
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
     "tools": {},
     "spells": {},
-    "resources": {}
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    }
   },
   "prototypeToken": {
-    "name": "Jimmy Dobson",
+    "name": "Wemi",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/jimmy_dobson.jpg",
+      "src": "portraits/player/fullbody/wemi.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -537,34 +589,337 @@
     "lockRotation": false,
     "rotation": 0,
     "alpha": 1,
-    "disposition": 0,
+    "disposition": -1,
     "displayBars": 0,
     "bar1": {
       "attribute": "attributes.hp"
     },
     "bar2": {
       "attribute": null
-    }
+    },
+    "depth": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
   },
   "items": [
     {
-      "_id": "HDQDlHk4Jg2WVt5H",
-      "name": "Cannon",
-      "type": "weapon",
-      "img": "icons/weapons/artillery/cannon-engraved.webp",
+      "name": "Kivotan Halo",
+      "type": "feat",
+      "img": "icons/magic/light/orb-beams-green.webp",
       "system": {
         "description": {
-          "value": "<p>Cannon; ranged weapon attack.</p><p><em>Record:</em> “Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled”</p>",
+          "value": "<p>Wemi's glowing purple geometric halo grants her Kivotan resilience: she has advantage on saving throws against being stunned or knocked unconscious, and once per encounter when reduced to 0 HP she drops to 1 HP instead.</p>",
           "chat": ""
         },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "advancement": {},
+        "identifier": "",
         "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
           "revision": 1,
           "rules": "2024"
         },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
+      },
+      "_id": "AtdnHfc37QmmVOUZ",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797036801162,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Tactical Carbine",
+      "type": "weapon",
+      "img": "icons/weapons/guns/rifle-bayonet.webp",
+      "system": {
+        "description": {
+          "value": "<p>Ranged Weapon Attack: +5 to hit, range 80/240 ft., one target. Hit: 10 (2d6 + 3) piercing damage.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": ""
+        },
+        "equipped": true,
+        "proficient": 1,
+        "range": {
+          "value": 80,
+          "long": 240,
+          "units": "ft"
+        },
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [
+          "amm",
+          "two"
+        ],
+        "activities": {
+          "tFKteicKSSTdFgIv": {
+            "type": "attack",
+            "_id": "tFKteicKSSTdFgIv",
+            "img": null,
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "attack": {
+              "critical": {},
+              "flat": false,
+              "type": {}
+            },
+            "damage": {
+              "critical": {},
+              "includeBase": true,
+              "parts": []
+            },
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": "none",
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "confirmTargets": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "automationOnly": false,
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "identifier": "",
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true,
+            "attackMode": "oneHanded",
+            "ammunition": "",
+            "otherActivityUuid": "",
+            "attackRollPerTarget": "default",
+            "fumbleThreshold": 1
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
         "quantity": 1,
         "weight": {
           "value": 0,
@@ -574,313 +929,136 @@
           "value": 0,
           "denomination": "gp"
         },
-        "attunement": "",
         "rarity": "",
-        "identified": true,
-        "cover": null,
-        "range": {
-          "value": 60,
-          "long": 240,
-          "units": "ft",
-          "reach": null
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "damage": {
-          "versatile": {
-            "number": null,
-            "denomination": null,
-            "bonus": "",
-            "types": [],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          },
-          "base": {
-            "number": 1,
-            "denomination": 10,
-            "bonus": "",
-            "types": [
-              "bludgeoning"
-            ],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          }
-        },
-        "armor": {
-          "value": 10
-        },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
-        "properties": [
-          "amm",
-          "lod",
-          "two"
-        ],
-        "type": {
-          "value": "martialR",
-          "baseItem": ""
-        },
-        "container": null,
-        "equipped": true,
-        "proficient": null,
-        "identifier": "",
+        "attunement": "",
         "attuned": false,
-        "ammunition": {},
         "crew": {
           "value": []
         },
-        "activities": {
-          "dnd5eactivity000": {
-            "_id": "dnd5eactivity000",
-            "type": "attack",
-            "activation": {
-              "type": "action",
-              "value": 1,
-              "condition": "",
-              "override": false
-            },
-            "consumption": {
-              "targets": [],
-              "scaling": {
-                "allowed": false,
-                "max": ""
-              },
-              "spellSlot": true
-            },
-            "description": {
-              "chatFlavor": ""
-            },
-            "duration": {
-              "concentration": false,
-              "value": "",
-              "units": "inst",
-              "special": "",
-              "override": false
-            },
-            "effects": [],
-            "range": {
-              "units": "ft",
-              "special": "",
-              "override": false
-            },
-            "target": {
-              "template": {
-                "count": "",
-                "contiguous": false,
-                "type": "",
-                "size": "",
-                "width": "",
-                "height": "",
-                "units": "ft",
-                "stationary": false
-              },
-              "affects": {
-                "count": "",
-                "type": "",
-                "choice": false,
-                "special": ""
-              },
-              "prompt": true,
-              "override": false
-            },
-            "uses": {
-              "spent": 0,
-              "max": "",
-              "recovery": []
-            },
-            "attack": {
-              "ability": "dex",
-              "bonus": "",
-              "critical": {
-                "threshold": null
-              },
-              "flat": false,
-              "type": {
-                "value": "ranged",
-                "classification": "weapon"
-              }
-            },
-            "damage": {
-              "critical": {
-                "bonus": ""
-              },
-              "includeBase": true,
-              "parts": []
-            },
-            "sort": 0,
-            "flags": {},
-            "visibility": {
-              "level": {},
-              "requireAttunement": false,
-              "requireIdentification": false,
-              "requireMagic": false
-            },
-            "img": null
-          }
-        }
+        "ammunition": {},
+        "armor": {}
       },
+      "_id": "eiyGn4IPSSiZ5EnS",
       "effects": [],
-      "flags": {},
-      "sort": 100000,
+      "folder": null,
+      "sort": 0,
       "ownership": {
         "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797036801162,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     {
-      "_id": "L5bjYVm1P0qMOhVS",
-      "name": "Unsettling Insight",
+      "name": "Rival's Mark",
       "type": "feat",
-      "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
+      "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
       "system": {
         "description": {
-          "value": "<p>Once per day, after any creature within 60 feet rolls a d20, it can make that roll a 1 or a 20 instead; it must declare the outcome before the result is read aloud, and it always phrases it as a rhyme.</p>",
+          "value": "<p><strong>Bonus Action.</strong> Wemi singles out one creature she can see within 60 feet (preferring Remi Akamatsu if present). Until the start of her next turn, her ranged attacks against that target deal an extra 1d6 damage and ignore half cover.</p>",
           "chat": ""
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
+        "activities": {},
         "uses": {
           "spent": 0,
-          "max": "",
           "recovery": []
         },
-        "activities": {},
+        "advancement": {},
+        "identifier": "",
         "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
           "revision": 1,
           "rules": "2024"
-        }
+        },
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
       },
+      "_id": "5GYOvxUnUrGNVufK",
       "effects": [],
-      "flags": {},
-      "sort": 200000,
+      "folder": null,
+      "sort": 0,
       "ownership": {
         "default": 0
-      }
-    },
-    {
-      "_id": "AfpzhCZHZVNn3vTj",
-      "name": "Coin Sense",
-      "type": "feat",
-      "img": "icons/commodities/currency/coins-plain-stack-gold.webp",
-      "system": {
-        "description": {
-          "value": "<p>Knows the market value of anything it can see or hold, and has advantage on Wisdom (Insight) checks to tell whether an offer is a lie.</p>",
-          "chat": ""
-        },
-        "type": {
-          "value": "monster",
-          "subtype": ""
-        },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "activities": {},
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
-        }
       },
-      "effects": [],
       "flags": {},
-      "sort": 300000,
-      "ownership": {
-        "default": 0
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797036801162,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     }
   ],
   "effects": [],
-  "folder": null,
+  "folder": "7eA2RknXeZ96vDQo",
   "ownership": {
-    "default": 0
+    "default": 0,
+    "7BMT1Aux3QVtq027": 3
   },
   "flags": {
     "waluipedia-mass-import": {
       "folderPath": [
         "Elsewhere"
-      ],
-      "source": "tools/build-character-sheets.py"
+      ]
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "sniper"
+        ],
+        "reasons": [
+          "Long-range weapon with no melee option → sniper"
+        ],
+        "confidence": 0.3333333333333333,
+        "version": 3,
+        "timestamp": 1797036823560,
+        "manuallyOverridden": false
+      }
     },
     "waluipedia-sheets": {
-      "characterId": "jimmy_dobson",
-      "generated": true,
-      "bespoke": false,
-      "role": "noble",
-      "ledger": {
-        "level": null,
-        "powerLevel": null
-      },
-      "evidence": [
-        {
-          "feature": "Cannon",
-          "quote": "Active — fired out of a Koopa airship's cannon into the mouth of GB Mario, 20 Harvestide, 1040 BF; whether he came out is unfiled",
-          "source": "article"
-        },
-        {
-          "feature": "Unsettling Insight",
-          "quote": "He copes with fear by being rude, commits to a plan out loud at the worst possible moment, and finished the day by climbing into a cannon and immediately asking to be taken back out.",
-          "source": "article"
-        },
-        {
-          "feature": "Coin Sense",
-          "quote": "He was bait, he knew it, and he had agreed to be early.",
-          "source": "article"
-        }
-      ],
       "tags": [
         "Elsewhere",
         "npc",
-        "noble",
-        "humanoid",
-        "generated"
+        "humanoid"
       ],
-      "color": "#6C757D"
+      "color": "#6C757D",
+      "organized": {
+        "path": [
+          "Elsewhere"
+        ],
+        "basis": "gm-group",
+        "from": null
+      }
     }
   },
   "_stats": {
-    "coreVersion": "14.365",
+    "coreVersion": "14.367",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,
-    "duplicateSource": null
-  }
+    "duplicateSource": null,
+    "createdTime": 1797036801162,
+    "exportSource": null
+  },
+  "_id": "VlHzE1uA2Hhvprwd",
+  "sort": 0
 }
