@@ -54490,5 +54490,3942 @@ export const ITEMS_WORLD_GENERATED = {
     "_quality": {
       "validator": "shop-v2"
     }
+  },
+  "wz_gen_common_0877": {
+    "id": "wz_gen_common_0877",
+    "name": "Gloom-Grin Goblet",
+    "description": "A dented ceramic mug that forces anyone who drinks from it to laugh at their own misfortune. It is reliable for morale, but the laughter leaves your throat raw and your eyes watery.",
+    "price": 45,
+    "category": "curiosities",
+    "rarity": "common",
+    "icon": "🍷",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Only adults can tolerate the intensity of self-deprecating hilarity without vomiting.",
+    "effectDetails": [
+      {
+        "title": "Forced Joy",
+        "rules": "As a bonus action when holding the goblet, you or one creature you touch must make a Wisdom save against DC 10. On a failure, they laugh uncontrollably for 1 round and cannot take reactions; on a success, they gain Advantage on their next saving throw."
+      },
+      {
+        "title": "Self-Deprecating Resilience",
+        "rules": "While you hold the goblet, whenever you are reduced to 0 hit points but not incapacitated, roll a d20. On a result of 5 or lower, you immediately rise as if from full healing and your next attack deals +1d4 damage."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "8 hours after first sip",
+      "endsWhen": "when the liquid is exhausted or the goblet drops below half-full",
+      "charges": "single-use until refilled; refilling requires any non-spell liquid"
+    },
+    "warning": "The laughter amplifies whatever insecurity the drinker currently possesses, and prolonged use can cause spontaneous comedy routines in inappropriate settings.",
+    "vendorReason": "Wario stocks it because morale is more valuable than muscle, especially when enemies are closing in.",
+    "shippingDetail": "Packed inside a crate of crushed ice to prevent thermal expansion from warping the ceramic glaze.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:45:48+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0881": {
+    "id": "wz_gen_common_0881",
+    "name": "Magma-Molten Mallet",
+    "description": "A short-handled hammer whose head is permanently fused to a block of semi-solid lava. It deals minor thermal damage but makes the wielder's fingers feel perpetually numb.",
+    "price": 60,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to swing without melting your grip off.",
+    "effectDetails": [
+      {
+        "title": "Lava Strike",
+        "rules": "On a hit, the target takes 1d4 fire damage and must make a DC 12 Strength save or be knocked prone."
+      },
+      {
+        "title": "Heat Soak",
+        "rules": "The wielder gains resistance to fire damage until the end of their next turn, but their walking speed is reduced by 5 feet while they hold it."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until dropped or removed",
+      "endsWhen": "the hammer falls from the wielder's grasp or is forcibly taken away",
+      "charges": "single-use; cannot be reactivated"
+    },
+    "warning": "If used indoors, there is a 10% chance per swing that it melts through the floor.",
+    "vendorReason": "Wario loves anything that can double as a cooking implement or torture device.",
+    "shippingDetail": "Delivered in an insulated crate with dry ice; arrive scorching hot but safe to handle.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:52:09+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0882": {
+    "id": "wz_gen_common_0882",
+    "name": "Glowing Slime Sock",
+    "description": "A single, slightly translucent sock that radiates a faint neon slime glow and never loses its shape. It grants you a small boost to your first attack of the round but occasionally slides off in awkward situations.",
+    "price": 25,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧦✨",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Even the simplest adventurers need that extra bit of luck when they're tired and hungry.",
+    "effectDetails": [
+      {
+        "title": "Glowy Step",
+        "rules": "When you make your first attack roll on your turn, roll a d6. On a 4 or higher, gain advantage on that roll; on a natural 20, the target must succeed on a DC 10 Dexterity save or be blinded until the start of your next turn."
+      },
+      {
+        "title": "Slime Slip",
+        "rules": "If you move 30 feet or more while wearing this sock in one turn, you must choose: either gain temporary hit points equal to 2d8, or slip and fall prone unless you succeed on a DC 13 Strength saving throw."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until lost or destroyed",
+      "endsWhen": "when the sock is removed from your foot or falls off due to excessive movement",
+      "charges": "one-time use; disappears after triggering both effects"
+    },
+    "warning": "If you wear it while swimming, there is a 25% chance it will inflate into a floating balloon and drag you underwater until someone cuts it open.",
+    "vendorReason": "Wario stocks them because they sell incredibly well to children who think 'glowing' means something magical.",
+    "shippingDetail": "Ships in a waterproof plastic bag labeled 'Do Not Dry Clean—It Will Explode'.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:57:29+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0883": {
+    "id": "wz_gen_common_0883",
+    "name": "Goo-Gloop Grease",
+    "description": "A thick, neon-green lubricant sold in squeeze tubes. It temporarily reduces the friction of any physical interaction by half and makes surfaces dangerously slippery for anyone else.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "😇",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic understanding of leverage to avoid self-slip incidents.",
+    "effectDetails": [
+      {
+        "title": "Friction Reduction",
+        "rules": "Apply a single dose (1 oz) directly to any surface or object. For the next 2 rounds, all sliding, climbing, or grappling checks involving that surface gain advantage on rolls and require half their normal force."
+      },
+      {
+        "title": "Slip Hazard",
+        "rules": "Any creature touching the greased area must succeed at a DC 10 Dexterity saving throw each time they take movement through it or be knocked prone. If standing, they must spend 5 feet of movement to stabilize."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "2 rounds (approximately 4 seconds)",
+      "endsWhen": "wears off naturally or after the affected creature leaves the area entirely",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Goo-Gloop Grease cannot be removed with water alone. Attempting to wash it off requires hot oil and a minimum of three minutes, which may leave residual slipperiness for another round.",
+    "vendorReason": "Wario loves the way customers scream when they realize their shiny new armor just became an ice rink.",
+    "shippingDetail": "Delivered in waterproof squeeze tubes wrapped tightly in bubble wrap; occasionally arrives warm from Wario's kitchen.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:03:14+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0884": {
+    "id": "wz_gen_common_0884",
+    "name": "Gloop-Gloop Grease Jar",
+    "description": "A wobbly jar filled with shimmering, sticky grease that coats metal and wood surfaces. When smeared on a door hinge or gear, it guarantees smooth operation for one hour. The downside is that it smells strongly of burnt toast.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🫙",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Anyone can spread grease on hinges without dropping everything.",
+    "effectDetails": [
+      {
+        "title": "Silent Mechanism",
+        "rules": "Apply to one mechanical interface; next time it is opened or operated within the duration, make no noise and reduce wear by 1d4 rounds of friction damage."
+      },
+      {
+        "title": "Sticky Sealant",
+        "rules": "If a door or window is closed after application, seal against drafts for 30 minutes or until opened with force exceeding 5 lbs."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "1 hour",
+      "endsWhen": "mechanism operates forcefully or grease is washed away by more than 2 quarts of liquid.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Do not smear on anything intended to be cleaned with soap and water within the next 10 minutes, as removal will require a scrub brush and elbow grease.",
+    "vendorReason": "Wario stocks it because squeaky doors are a sign of poor quality control in Warizon's architecture.",
+    "shippingDetail": "Ships in leak-proof glass jars wrapped in wax paper inside cardboard boxes marked 'Do Not Lay Flat'.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:08:35+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0885": {
+    "id": "wz_gen_common_0885",
+    "name": "Glimmer-Gloop Goblet",
+    "description": "A dented ceramic mug that hums when filled with a clear liquid, granting temporary resistance to being knocked over. The liquid occasionally leaks and stains everything it touches.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🥣",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic dexterity to tilt without spilling the magic goo.",
+    "effectDetails": [
+      {
+        "title": "Anti-Tip Field",
+        "rules": "Gives a +1 bonus on Dexterity saving throws against being knocked prone or having items knocked from hands."
+      },
+      {
+        "title": "Sticky Residue",
+        "rules": "After use, the user must succeed on a DC 10 Strength check to remove a layer of shimmering slime that lasts for 1 hour and slows movement by 5 feet."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 minute",
+      "endsWhen": "when the liquid is fully consumed or the goblet breaks",
+      "charges": "One-time use only; must be refilled at a vendor for 20 coins."
+    },
+    "warning": "If more than half the liquid spills, the bonus ends immediately and the user becomes nonmagical until they drink it again.",
+    "vendorReason": "Wario knows adventurers always need something to hold their potions while fighting goblins.",
+    "shippingDetail": "Packed in a crate of sawdust and secured with rubber bands that occasionally snap.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:12:27+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0886": {
+    "id": "wz_gen_common_0886",
+    "name": "Squishy Sludge Mound",
+    "description": "A squashed orange juice pouch that oozes a sticky, citrus-scented gel when squeezed. The gel coats your skin with a temporary layer of extra padding and minor resistance to blunt impact.",
+    "price": 42,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍊",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic strength dexterity to squeeze the pouch without dropping it in mud.",
+    "effectDetails": [
+      {
+        "title": "Cushion Coating",
+        "rules": "Apply gel to any limb using one hand. Gain +2 AC for the next hour or until you take damage, whichever comes first."
+      },
+      {
+        "title": "Slip Hazard",
+        "rules": "If you fall while coated, roll a d4: on 1-3 you slide at least 5 feet uncontrollably toward the nearest vertical surface and stick to it for 1 round."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until the end of your next short rest or until you take damage",
+      "endsWhen": "damage ends it immediately; otherwise lasts 1 hour.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The gel is mildly sticky and will attract small insects if left on exposed skin for more than an hour.",
+    "vendorReason": "Wario stocks it because the packaging shrinks perfectly into his pocket after one use.",
+    "shippingDetail": "Delivered in a sealed plastic bag inside a cardboard box that smells faintly of citrus and regret.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:16:38+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0887": {
+    "id": "wz_gen_common_0887",
+    "name": "Gooey Glue Trap",
+    "description": "A sticky, scented adhesive pad sold as a pet deterrent that instantly bonds to any surface it touches. It adheres with the strength of mild concrete and refuses to release until dissolved by acid or extreme heat.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧼",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Low-level users lack the strength to tear it off without ripping a chunk of skin.",
+    "effectDetails": [
+      {
+        "title": "Initial Bond",
+        "rules": "When adhered, it creates an immediate -5 ft. speed penalty for anyone touching it (DC 10 Strength save or become stuck). A trapped character must succeed on a DC 12 Dexterity check each turn to break free before taking 1d4 bludgeoning damage from the adhesive."
+      },
+      {
+        "title": "Release Time",
+        "rules": "The trap lasts for exactly 3 minutes or until destroyed. It cannot be removed by tearing, burning below 500°F, or standard solvents; only a drop of vinegar (1d6 rounds to dissolve) or an acid splash ends it instantly."
+      }
+    ],
+    "usage": {
+      "activation": "reaction",
+      "duration": "3 minutes",
+      "endsWhen": "destroyed by vinegar/acid, time expired, or successfully removed with a Dexterity check.",
+      "charges": "single-use consumable; once activated it is permanently exhausted."
+    },
+    "warning": "The adhesive bonds to hair, eyelashes, and loose jewelry without fail. If the user fails their first Strength save when stuck, they risk tearing off a fingernail or losing a tooth.",
+    "vendorReason": "Wario loves selling 'self-removing' products that require professional removal services for maximum upsell potential.",
+    "shippingDetail": "Delivered in a sealed jar of lemon-scented goo; if the seal breaks during transit, Wario's couriers charge an additional 20 coins for 'special cleaning fees.'",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:22:31+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0888": {
+    "id": "wz_gen_common_0888",
+    "name": "Gloom-Gobbler Goblet",
+    "description": "A chipped ceramic mug that drinks away minor sadness by sipping your gloom when you hold it to your lips. It works reliably but leaves the user slightly thirsty for actual water afterward.",
+    "price": 47,
+    "category": "curiosities",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Even toddlers understand not to drink from a mug that whispers their insecurities back at them.",
+    "effectDetails": [
+      {
+        "title": "Gloom Drain",
+        "rules": "As an action, you can sip from the goblet. It removes one point of sadness (1d4 Wisdom saving throw to avoid gaining a temporary disadvantage on your next attack roll) and restores 5 feet of movement for the next turn."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "one use per sip, then empty until refilled",
+      "endsWhen": "when you stop drinking from it or when its contents are gone",
+      "charges": "holds exactly three sips; refills only after being submerged in warm milk for one minute."
+    },
+    "warning": "If your gloom exceeds five points, the goblet will start drinking your joy instead—unless you quickly rinse it with lemon juice.",
+    "vendorReason": "Wario stocks it because sad customers buy more snacks when their mood is artificially regulated.",
+    "shippingDetail": "Packed in bubble wrap made from recycled sighs and delivered by a flying pigeon that occasionally stops to gossip.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:26:11+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0889": {
+    "id": "wz_gen_common_0889",
+    "name": "Gnarly Root Plunger",
+    "description": "A gnarled root tumbled in grease and sold as a lucky charm. It grants minor luck to mundane tasks but occasionally sprouts sticky moss where it is worn.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🌱",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic dexterity to handle the slimy surface without dropping it in soup.",
+    "effectDetails": [
+      {
+        "title": "Lucky Root",
+        "rules": "Once per day, roll a d6; on a 4–6 you succeed at your next check or save."
+      },
+      {
+        "title": "Mossy Growth",
+        "rules": "After use, the item gains +1d2 adhesive moss that must be brushed off with a rag before the next activation."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "instant effect on activation; bonus growth persists until cleaned.",
+      "endsWhen": "effect ends when the luck check resolves or moss is fully removed.",
+      "charges": "One-time use only. Recharge requires a full day of soaking in oil."
+    },
+    "warning": "The root may spontaneously release a sharp burst of odor that stings eyes for one round if activated indoors without ventilation.",
+    "vendorReason": "Wario stocks it because customers believe the ‘luck’ justifies the greasy price and it sells faster than actual luck.",
+    "shippingDetail": "Delivered in a waxed cardboard tube wrapped with twine to prevent accidental sprouting during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:30:01+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0890": {
+    "id": "wz_gen_common_0890",
+    "name": "Gobble-Gulp Goblet",
+    "description": "This wobbling paper-cup goblet fills with lukewarm tea whenever you drink from it, granting a small temporary boost. The cup is delightfully unstable and will always leak if tipped more than an inch to the side.",
+    "price": 25,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic dexterity to hold while drinking.",
+    "effectDetails": [
+      {
+        "title": "Slurp Surge",
+        "rules": "As you drink from the goblet, you gain a +1 bonus to Strength checks until your next meal. If you finish in less than one minute, this lasts for an additional one minute."
+      },
+      {
+        "title": "Tingle Tickle",
+        "rules": "The tea causes 1d4 points of temporary damage at the start of each of your turns until it wears off, but also grants resistance to cold damage."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "Until you eat your next meal.",
+      "endsWhen": "Consuming food or finishing the drink's contents ends both effects immediately.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you drop it, the tea will splash in a perfect circle around you for exactly three feet, soaking your shoes and ruining the floor pattern.",
+    "vendorReason": "Wario stocks these because they sell faster than actual food and never spoil in the warehouse.",
+    "shippingDetail": "Delivered via pneumatic tube to any building with a hole big enough for a paper cup; signature not required.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:34:17+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0891": {
+    "id": "wz_gen_common_0891",
+    "name": "Wario's Glittering Gloop",
+    "description": "A vial of shimmering, sticky purple goo that makes the user slightly more convincing when asking for a discount. It does nothing if you don’t have something to haggle over.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "✨",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Only fools and merchants should use it responsibly.",
+    "effectDetails": [
+      {
+        "title": "Bargain Aura",
+        "rules": "For the next 10 minutes, you gain advantage on one Persuasion check to reduce a price by at least 25%, or cause any non-hostile NPC to drop their guard for 1 round."
+      },
+      {
+        "title": "Sticky Aftermath",
+        "rules": "Until the effect ends, all surfaces you touch become -5 feet of traction until wiped clean with soap and warm water."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "10 minutes or until consumed",
+      "endsWhen": "when the vial is empty, you fall asleep from glitter fumes, or a merchant’s glare hits you for more than 3 seconds.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If used on something edible, all consumers within 10 feet will experience a sudden urge to start a food fight immediately.",
+    "vendorReason": "Wario stocks it because he once bought a golden goose for 3 coins when using it at the market stall in Delfino Plaza.",
+    "shippingDetail": "Each vial arrives encased in three layers of bubble wrap and one sealed tin of Wario-brand toothpaste to prevent accidental spills.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:38:23+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0892": {
+    "id": "wz_gen_common_0892",
+    "name": "Grumble-Gut Gloom Jar",
+    "description": "A sealed glass jar filled with swirling gray fog and a single, dead fly. Consuming the contents grants temporary digestive immunity but leaves you temporarily convinced that your stomach is full of rocks.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🤢",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Most people lack the stomach to withstand even one sip without immediate vomiting.",
+    "effectDetails": [
+      {
+        "title": "Rumbling Resistance",
+        "rules": "Until 1d6 hours or until you eat a solid meal, your character cannot be affected by poison damage from food and drink."
+      },
+      {
+        "title": "Stomach Stone",
+        "rules": "You are considered to have full stomachs for the purpose of feats requiring an empty belly. If you attempt to eat anything within 1d4 hours, you must succeed on a DC 13 Constitution save or choke on your own saliva."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1d6 hours",
+      "endsWhen": "eating a solid meal or the duration expires",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The jar must be swallowed whole. Chewing breaks the seal prematurely, causing immediate nausea and a -2 penalty to concentration until fully digested.",
+    "vendorReason": "Wario stocks it because hungry adventurers are easy targets for upselling 'premium' digestive aids.",
+    "shippingDetail": "Delivered in waterproof paper sacks that smell faintly of sulfur and regret.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:40:57+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0894": {
+    "id": "wz_gen_common_0894",
+    "name": "Gloop-Gunk Glider",
+    "description": "A greasy, rubbery disc that attaches to your belt and lets you slide down any sloped surface without slipping. Unfortunately, it leaves a permanent trail of sticky residue wherever you glide.",
+    "price": 65,
+    "category": "curiosities",
+    "rarity": "common",
+    "icon": "🚗",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need basic dexterity to avoid getting stuck mid-slide on vertical surfaces.",
+    "effectDetails": [
+      {
+        "title": "Frictionless Glide",
+        "rules": "On sloped terrain (at least 15 degrees), you gain advantage on Dexterity saves and can ignore difficult terrain from mud, gravel, or grass for up to 30 feet."
+      },
+      {
+        "title": "Sticky Residue",
+        "rules": "Each use leaves a 10-foot-long trail of gunk that imposes disadvantage on Stealth checks until cleaned with soap and warm water (takes one minute per trail)."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until the end of your current turn or when you stop moving for more than two rounds, whichever comes first",
+      "endsWhen": "you take damage, fall off a surface taller than 10 feet, or voluntarily detach it (which breaks it)",
+      "charges": "one-time use; cannot be recharged"
+    },
+    "warning": "The gunk hardens in extreme cold and becomes nearly impossible to remove without industrial solvents.",
+    "vendorReason": "Wario stocks it because the residue makes hiding contraband easier for his customers.",
+    "shippingDetail": "Packed inside a waterproof wax-paper bag that sometimes leaks, requiring the buyer to wear gloves.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:47:44+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0895": {
+    "id": "wz_gen_common_0895",
+    "name": "Gnarled Yarn Ball",
+    "description": "A tightly wound ball of coarse, multicolored yarn that purrs when touched. It allows the user to temporarily reshape soft objects by pulling on its string tether.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧶",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Users must understand leverage and material stress without snapping the yarn mid-use.",
+    "effectDetails": [
+      {
+        "title": "Quick Weave",
+        "rules": "Activate as a bonus action to reshape a soft object within 5 feet. The shape changes last for 1 round or until 3d6 points of force damage are applied to it."
+      },
+      {
+        "title": "Tether Link",
+        "rules": "The yarn extends up to 20 feet when pulled taut, granting the user advantage on Dexterity saving throws against being knocked prone while holding the ball."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 round or until force damage breaks it",
+      "endsWhen": "When the yarn snaps or is cut, whichever comes first.",
+      "charges": "2 charges per day; fully recharged at dawn by wrapping it around a warm object."
+    },
+    "warning": "The yarn becomes permanently knotted after each use and must be unwound with a hairpin to regain its full 10-foot length. If left unattended, the ball will try to roll away.",
+    "vendorReason": "Wario sells them because they make excellent props for his chaotic mail-order demonstrations.",
+    "shippingDetail": "Packed in waterproof sacks and shipped via catapult post from the Wario Factory.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:49:56+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0898": {
+    "id": "wz_gen_common_0898",
+    "name": "Sproing Spring-Springer",
+    "description": "A coiled, brass spring that fits over any boot or shoe and vibrates with a low hum. When you take damage while wearing it, the spring absorbs half the impact as kinetic energy instead of physical harm. The downside is that the vibration becomes addictive after repeated use.",
+    "price": 42,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔧",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic understanding of physics or a childhood love of trampolines.",
+    "effectDetails": [
+      {
+        "title": "Impact Dampening",
+        "rules": "When you take bludgeoning damage while wearing the Spring-Springer, roll a d6. On a result of 4–6 (50%), reduce damage by half and gain temporary hit points equal to your level + 1d4."
+      },
+      {
+        "title": "Vibration Dependency",
+        "rules": "After taking three successful impacts reduced by the Spring-Springer, you must succeed on a DC 8 Constitution saving throw or suffer disadvantage on concentration checks for the next hour due to uncontrollable shivering."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or broken",
+      "endsWhen": "when it detaches, breaks, or is deliberately unbuckled by its owner",
+      "charges": "unlimited"
+    },
+    "warning": "If worn for more than ten consecutive days without a rest day, the spring begins to vibrate independently, increasing your movement speed by 5 feet but making you unable to speak clearly.",
+    "vendorReason": "Wario stocks it because it keeps customers coming back for repairs and replacements faster than any other item in his catalog.",
+    "shippingDetail": "Delivered via pneumatic tube wrapped tightly inside a waterproof sock to prevent accidental activation during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T07:59:09+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0899": {
+    "id": "wz_gen_common_0899",
+    "name": "Mushroom Mold Paste",
+    "description": "A thick, green paste that instantly forms a slimy, protective slime coating on your skin. It provides minor resistance to harm but smells like wet dog and constantly drips onto boots.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍄",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires dexterity enough not to slip while applying it under pressure.",
+    "effectDetails": [
+      {
+        "title": "Slime Shield",
+        "rules": "Grants +1 AC until the end of your next turn or when you take damage from a non-magical slashing weapon."
+      },
+      {
+        "title": "Spore Cloud",
+        "rules": "When hit by a melee attack, release 1d4 green spores that obscure vision within a 5-foot radius for 1 round."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "until end of next turn or damage taken",
+      "endsWhen": "taking non-magical slashing damage",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The slime attracts every spider, roach, and mildew spore within a ten-foot radius.",
+    "vendorReason": "Wario sells it because adventurers pay extra not to get wet or slimy during infiltration missions.",
+    "shippingDetail": "Arrives in a leakproof canister wrapped in three layers of newspaper soaked in lavender oil.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:01:15+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0900": {
+    "id": "wz_gen_common_0900",
+    "name": "Stinky Stomp Boots",
+    "description": "These worn leather boots radiate a pungent odor that subtly boosts the wearer's morale. They grant a slight defensive edge when caught off guard by allowing an extra dodge attempt against unexpected attacks. The soles are perpetually caked in mysterious, slightly oily residue.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "👢",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Only seasoned adventurers can tolerate the smell and maintain proper footing while wearing them.",
+    "effectDetails": [
+      {
+        "title": "Stinky Dodge",
+        "rules": "When an attack targets you from a direction you did not expect, you may use your reaction to roll a d20. On a result of 14 or higher, the attack automatically misses."
+      },
+      {
+        "title": "Odor Aura",
+        "rules": "Enemies within 15 feet must make a DC 13 Constitution saving throw each time they use their turn near you. Failure causes them to hesitate for one round while pinching their nose, granting your allies advantage on the next attack roll against that enemy."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or damaged beyond repair",
+      "endsWhen": "when they are taken off, lost, or disintegrated by magical means",
+      "charges": "continuous effect with no recharge"
+    },
+    "warning": "The boots will stain any fabric it touches irreversibly and attract small flies in humid conditions. Do not attempt to clean them with water; this voids the warranty.",
+    "vendorReason": "Wario stocks these because they sell well among adventurers who value practical combat advantages over aesthetic appeal.",
+    "shippingDetail": "Delivered via pneumatic tube directly into the customer's mailbox, often accompanied by a complimentary sample of boot polish that smells faintly like victory.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:02:56+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0901": {
+    "id": "wz_gen_common_0901",
+    "name": "Gnarly Gloop Glider",
+    "description": "A thick, adhesive slipper made of synthetic slime that temporarily increases foot traction on slick surfaces. It is mildly sticky to the touch and smells faintly of burnt toast.",
+    "price": 75,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🔤",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires a minimum dexterity to avoid getting stuck mid-step when activating.",
+    "effectDetails": [
+      {
+        "title": "Traction Boost",
+        "rules": "Grants advantage on Dexterity (Acrobatics) checks made while running or climbing for the next 1 minute."
+      },
+      {
+        "title": "Slip Hazard",
+        "rules": "If the wearer fails a DC 12 Strength saving throw, they must make an AC check; failing results in them sliding uncontrollably for 3 rounds."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 minute",
+      "endsWhen": "the duration ends or the adhesive wears off upon contact with water",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If applied to dry surfaces in temperatures below 40 degrees Fahrenheit, it hardens into a brittle shell that may shatter under pressure.",
+    "vendorReason": "Wario stocks these for his own clumsy attempts at parkour and occasional emergency escapes from the police.",
+    "shippingDetail": "Packed in biodegradable slime-containment pouches and delivered via pneumatic tube to prevent premature hardening.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:04:43+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0902": {
+    "id": "wz_gen_common_0902",
+    "name": "Gloop-Goo Gargle",
+    "description": "A thick, neon-blue liquid in a squeezable pouch that coats your mouth with temporary protective slime. Swallowing the dose grants resistance to non-magical damage for a short time, though it tastes like burnt marshmallows and regret.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Any being can manage this simple swallowing motion without choking.",
+    "effectDetails": [
+      {
+        "title": "Slime Shield",
+        "rules": "Upon consumption, gain resistance to bludgeoning and piercing damage by 2 for the next 10 minutes. If hit while active, roll a d6; on a 4 or higher, reduce the incoming damage by an additional 1d3."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "10 minutes",
+      "endsWhen": "when the protective slime is washed away by water or neutralized by acid-based substances.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Gargling too much causes your voice to sound like it's coming from inside a hollow pipe for 1d4 hours, and the slime clings stubbornly to fur and fabric alike.",
+    "vendorReason": "Wario sells it because 'health insurance doesn't cover sticky mouths' and he loves neon packaging.",
+    "shippingDetail": "Delivered in leak-proof foil wrappers with a built-in suction cup for attaching directly to any surface.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:07:23+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0903": {
+    "id": "wz_gen_common_0903",
+    "name": "Gloop-Gulp Glug",
+    "description": "A slimy, translucent pouch filled with a viscous blue liquid that claims to make you 'feel better'. When swallowed, it grants a minor boost to your next physical action but leaves you sticky for hours.",
+    "price": 25,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥣",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Any living thing can handle the taste; no skill needed other than not choking on the first glug.",
+    "effectDetails": [
+      {
+        "title": "Slippery Advantage",
+        "rules": "On your next physical attack or acrobatic maneuver within one round, gain advantage and add +2 to the roll."
+      },
+      {
+        "title": "Sticky Aftermath",
+        "rules": "You remain coated in Gloop for 10 minutes; any grapple check made against you has disadvantage while this duration persists."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "lasts until the end of your next turn or 10 minutes, whichever comes first",
+      "endsWhen": "the effect expires naturally when time runs out.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you swallow it without a straw or spoon, the liquid will attempt to climb out of your ears in exchange for 'freedom'.",
+    "vendorReason": "Wario stocks it because 'health is overrated; fun is mandatory' and customers love complaining about the sticky aftermath.",
+    "shippingDetail": "Packed in sealed wax cups that occasionally leak blue goo onto the warehouse floor, which Wario proudly calls 'free sample marketing.'",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:09:08+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0904": {
+    "id": "wz_gen_common_0904",
+    "name": "Gloop Gasket Grip",
+    "description": "A thick, rubberized gauntlet with a permanent suction cup on the palm and a tiny piston valve in the wrist. It clamps onto slippery surfaces or living things without glue or nails.",
+    "price": 48,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧤",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Fumbling this thing often requires dexterity you don't have yet.",
+    "effectDetails": [
+      {
+        "title": "Adhesive Suction",
+        "rules": "Attach the palm to any surface with a firm grip for up to 3 rounds. On each round, gain advantage on one Strength or Dexterity saving throw made against being pushed or knocked away from that point."
+      },
+      {
+        "title": "Piston Release",
+        "rules": "As a bonus action, trigger the wrist valve once per day. This releases a burst of pressurized gloop that propels you 10 feet backward in a straight line, or pulls an adjacent creature toward you by dragging it 5 feet."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or until the suction fails due to damage",
+      "endsWhen": "damage equal to twice your level, successful removal attempt (DC 12), or after a short rest when you are not actively gripping",
+      "charges": "unlimited charges for attaching and releasing; piston release has one use per day that recharges on a long rest"
+    },
+    "warning": "The gloop is mildly adhesive to skin and hair, and the suction can become so strong it requires two hands to remove after more than three rounds of continuous grip.",
+    "vendorReason": "Wario stocks this because every delivery driver needs something that sticks even on greasy crates.",
+    "shippingDetail": "Packed in a vacuum-sealed polybag with two spare wrist straps and a warning label written entirely in Comic Sans.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:11:20+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0905": {
+    "id": "wz_gen_common_0905",
+    "name": "Rusty Rivet Wrench",
+    "description": "A small, grease-stained wrench that feels warm in the hand. When struck against a metal surface three times within ten seconds it loosens any rusted fastener up to one inch in diameter. The handle is perpetually cold and leaks faint oil even when idle.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔧",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic dexterity to time the strikes correctly without dropping it.",
+    "effectDetails": [
+      {
+        "title": "Rust Release",
+        "rules": "Strike metal surface three times within ten seconds. Roll a d6; on a 4 or higher the target fastener loosens by one size category up to one inch in diameter."
+      },
+      {
+        "title": "Grip Boost",
+        "rules": "While holding the wrench, your Strength saving throws gain a +1 bonus for ten minutes or until you drop it."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "ten minutes",
+      "endsWhen": "until you drop the wrench or the duration expires",
+      "charges": "one-time use; must be discarded after activation"
+    },
+    "warning": "The wrench will rust further if left in damp conditions, and striking it on a surface twice instead of three triggers a minor electrical shock for one round.",
+    "vendorReason": "Wario loves tools that look used but perform reliably enough to avoid returns.",
+    "shippingDetail": "Packed inside an oil-soaked newspaper with two extra rusted washers as padding.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:12:40+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0906": {
+    "id": "wz_gen_common_0906",
+    "name": "Boulder-Back Bandana",
+    "description": "A rugged cotton bandana printed with cartoon boulders that grants temporary protection when taken as a hard hit. The print occasionally smears if you get too close to actual rocks.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧢",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Younger adventurers lack the neck strength to keep it from choking them during sudden movements.",
+    "effectDetails": [
+      {
+        "title": "Boulder Buffer",
+        "rules": "If you take damage equal to or greater than your current HP (a 'hard hit'), roll a d4; on a 3 or 4, immediately regain 3 HP instead of dying."
+      },
+      {
+        "title": "Rocky Resistance",
+        "rules": "While wearing it, the first time you take falling damage per round, reduce that damage by an amount equal to your level × 2."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or until it becomes saturated with actual rock dust",
+      "endsWhen": "removal, death, or saturation",
+      "charges": "unlimited"
+    },
+    "warning": "The bandana becomes permanently stained gray after absorbing one hard hit per day; if it gets too dusty, you must wash it in acid to restore the print.",
+    "vendorReason": "Wario stocks this because adventurers who survive near cliffs are more likely to tip him later with a shiny trinket found nearby.",
+    "shippingDetail": "Shipped via standard mail but arrives wrapped in three layers of plastic and two layers of newspaper soaked in oil so it never wrinkles during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:14:36+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0907": {
+    "id": "wz_gen_common_0907",
+    "name": "Mud-Crusted Lobster Claw",
+    "description": "A preserved, rock-hard lobster claw from the Wario-Zone marshes. When gnawed on during a meal or combat pause, it grants temporary grip and strength but leaves your fingers permanently sticky.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🦞",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "No special skill needed; anyone with teeth can chew through the shell.",
+    "effectDetails": [
+      {
+        "title": "Grimy Grasp",
+        "rules": "Until the end of your next turn, you gain +2 to Strength checks and Athletics rolls. When making an attack roll with a melee weapon, add a d4 bonus."
+      },
+      {
+        "title": "Sticky Aftertaste",
+        "rules": "You must make a DC 10 Constitution saving throw after eating; on failure, you are considered to have one limb encased in mud until the start of your next turn."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "ends at end of next turn",
+      "endsWhen": "when you eat another consumable or take a long rest",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The mud residue adheres to your skin and armor for 1 hour; remove it with soap or water, both of which cost money.",
+    "vendorReason": "Wario loves the idea that a simple snack can turn into an advantage in a fight.",
+    "shippingDetail": "Delivered via slow barge from the Wario-Zone marshes, arriving wrapped in waterproof oilcloth.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:16:48+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0908": {
+    "id": "wz_gen_common_0908",
+    "name": "Barnacle-Bound Bottle",
+    "description": "A small glass vial sealed with a thick layer of marine barnacles, it contains one dose of concentrated seawater alchemy. When cracked open on the ground, it instantly hardens into temporary armor plating that shields you from slashing damage.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🐚",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "The user must be able to recognize barnacle density and seal integrity before activation.",
+    "effectDetails": [
+      {
+        "title": "Barnacle Shell",
+        "rules": "Creates 1d6+3 temporary hit points that absorb slashing damage. The effect lasts for exactly 5 minutes or until you take any non-magical damage, whichever comes first."
+      },
+      {
+        "title": "Crack Risk",
+        "rules": "On a failed DC 12 Strength save when cracking the bottle, the vial shatters harmlessly but grants no benefit and wastes the consumable."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "5 minutes or until non-magical damage is taken",
+      "endsWhen": "effect expires naturally, user takes non-magical damage, or bottle fails structural integrity check",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If used near a water source, barnacles may detach and clog drainage pipes for an entire neighborhood.",
+    "vendorReason": "Wario loves selling items that sound like they belong in a pirate’s locker but function as tactical gear.",
+    "shippingDetail": "Bottles are packed in sand-filled crates to prevent glass breakage during Wario’s signature barrel-throwing transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:18:32+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0910": {
+    "id": "wz_gen_common_0910",
+    "name": "Sticky Gum Bandage",
+    "description": "This bandage is made from extra-chewy mint gum and sticks to wounds with surprising force. It seals small cuts instantly but leaves a lingering sweet taste in the mouth.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🩹",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic medical knowledge to apply without trapping debris under the adhesive layer.",
+    "effectDetails": [
+      {
+        "title": "Instant Seal",
+        "rules": "Roll a d4; on a 3 or higher, the wound is sealed as if by surgical suture. On a failure, it only dulls pain for 1 minute."
+      },
+      {
+        "title": "Minty Numbness",
+        "rules": "Until the bandage falls off, you gain resistance to slashing damage but must succeed on a DC 12 Constitution saving throw each hour or feel your limbs turn cold and stiff."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "8 hours",
+      "endsWhen": "when the bandage detaches naturally or is forcibly removed",
+      "charges": "single use; cannot be reapplied to the same wound until 24 hours have passed"
+    },
+    "warning": "If left on too long, it will harden into a brittle shell that cracks when you move quickly.",
+    "vendorReason": "Wario stocks it because dentists hate wasting gum and adventurers love cheap first aid.",
+    "shippingDetail": "Packed in foil wrappers to prevent premature sticking; shipped via airship so the scent reaches its destination intact.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:22:31+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0912": {
+    "id": "wz_gen_common_0912",
+    "name": "Gloop-Glue Goblet",
+    "description": "A chipped ceramic goblet that pours a thick, adhesive slime when tipped. The slime hardens on contact with skin to form a temporary shield, but it tastes like regret and leaves you slightly sticky.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "A beginner must learn how not to choke on the goop while using it.",
+    "effectDetails": [
+      {
+        "title": "Sticky Shield",
+        "rules": "When activated, the user gains a +2 AC bonus for 1 round. If they take damage during that time, they make a DC 10 Strength saving throw or are restrained until freed."
+      },
+      {
+        "title": "Slip Hazard",
+        "rules": "After use, the user's footing becomes hazardous; any movement speed is halved for 1 minute unless they succeed on a Dexterity check (DC 8)."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 round of shielding effect; adhesive residue lasts 1 minute.",
+      "endsWhen": "Shield ends after 1 round or when the user takes damage. Residue fades naturally after 1 minute.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The slime hardens instantly on warm skin and is extremely difficult to scrape off without tools; removal attempts require a DC 12 Strength check.",
+    "vendorReason": "Wario loves it because it doubles as an improvised sealant for leaky sacks when nothing else is available.",
+    "shippingDetail": "Packed in layers of crushed sawdust and wrapped in bubble-wrap made from recycled raincoats.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:26:57+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0913": {
+    "id": "wz_gen_common_0913",
+    "name": "Sizzle-Squish Sponge",
+    "description": "A porous kitchen sponge that hisses with trapped steam when squeezed. Applying it to a wound or hot surface releases a puff of scalding fog, then instantly deflates into a damp rag.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧽",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to apply the foam without burning your hand on release.",
+    "effectDetails": [
+      {
+        "title": "Steam Burst",
+        "rules": "When squeezed, forces a single cloud of superheated vapor covering 5 feet radius. Every creature in the area must make a DC 12 Dexterity saving throw or take 2d6 fire damage."
+      },
+      {
+        "title": "Sticky Residue",
+        "rules": "After use, the sponge is permanently saturated with a fast-drying adhesive that costs the user 5 feet of movement until washed in cold water (which requires spending 10 minutes)."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "instantaneous for damage, permanent residue effect",
+      "endsWhen": "steam burst dissipates after one round; adhesive ends when washed.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Repeated squeezing may cause the sponge to spontaneously combust at a volume of exactly two cups, leaving you holding a small inferno and a very wet hand.",
+    "vendorReason": "Wario stocks it because customers love claiming they are ‘disinfecting’ wounds with industrial-grade kitchen steam.",
+    "shippingDetail": "Packed in wax paper inside a heat-proof container to prevent premature activation during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:28:39+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0914": {
+    "id": "wz_gen_common_0914",
+    "name": "Mud-Sludge Grease Trap",
+    "description": "This jar contains thick, glistening sludge that forms a sticky coating around your boots when applied. It grants minor traction on slick surfaces but leaves you smelling perpetually of wet earth and regret.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💩",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Basic coordination required to avoid slipping while spreading it evenly.",
+    "effectDetails": [
+      {
+        "title": "Slip Resistance",
+        "rules": "On the first round of use, you gain +1 AC against falling when moving on slippery surfaces (ice, polished floors, mud). On subsequent rounds, if a creature attempts to grapple or shove you, roll 1d6; on a 4+, they must succeed at a Strength check or be stuck for one turn."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until the next long rest or until used up completely",
+      "endsWhen": "when you take your first fall of more than 5 feet, when you successfully slip on a safe surface, or when the jar is empty.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The sludge hardens after one hour if not fully activated, turning into brittle mud that cracks your boots and leaves sharp shards embedded in your soles. If you fall while wearing it, there is a 50% chance the jar bursts open inside your boot.",
+    "vendorReason": "Wario stocks it because customers return with muddy footprints on his rug every single time.",
+    "shippingDetail": "Packed in wax-sealed clay jars labeled 'Do Not Open Unless You Want To Suck On A Toilet Plunger'",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:30:54+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0919": {
+    "id": "wz_gen_common_0919",
+    "name": "Gnarled Root Lantern",
+    "description": "A lantern carved from a twisted, ancient root that glows with an eerie amber light. It illuminates dark corners and reveals hidden surfaces, but occasionally flickers in sync with the user’s heartbeat.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🎃",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough maturity to understand how roots sense vibrations and fear.",
+    "effectDetails": [
+      {
+        "title": "Root Glow",
+        "rules": "As a bonus action, the lantern’s light shifts from amber to blinding white for 1 round, allowing you to see normally in darkness or dim light. This effect can be used 3 times before needing rest."
+      },
+      {
+        "title": "Root Whispers",
+        "rules": "While lit, there is a 20% chance per minute that the root whispers a random fact about nearby flora or fauna. If you choose to listen, you gain advantage on one Perception check until your next short rest."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "indefinite",
+      "endsWhen": "when the lantern is extinguished or broken",
+      "charges": "3 uses per day; recharges after a long rest"
+    },
+    "warning": "If you stare directly into the root glow for more than 1 round, your eyes will briefly take on an amber tint that attracts small vermin.",
+    "vendorReason": "Wario stocks it because glowing roots are rare, and he loves anything that hums with organic mystery.",
+    "shippingDetail": "Packed in a waterproof sack to prevent premature germination during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:40:33+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0920": {
+    "id": "wz_gen_common_0920",
+    "name": "Gloopy Green Glue",
+    "description": "A small vial of shimmering, neon-green adhesive that clings to surfaces and weapons alike. When applied to an object or body part, it creates a temporary bond strong enough to hold together even the most chaotic situations—literally.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💧",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Only those with at least two years of survival experience know how not to get stuck forever.",
+    "effectDetails": [
+      {
+        "title": "Adhesive Bond",
+        "rules": "The gluing agent hardens after being touched for 3 seconds. It creates a secure bond that lasts until broken by force equal to or greater than a d6+4 successful Strength check."
+      },
+      {
+        "title": "Sticky Grip",
+        "rules": "When applied to hands, the user gains advantage on grapple checks and cannot be pushed away without a DC 12 Dexterity saving throw. The effect lasts for 1 minute or until washed off with soap and hot water."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until broken or duration expires",
+      "endsWhen": "broken by force exceeding d6+4 Strength check or removed via cleaning",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If left unattended for more than five minutes, the glue begins to absorb ambient moisture and starts expanding up to three inches in volume.",
+    "vendorReason": "Wario sees it as a perfect gag gift that doubles as a practical tool when you need someone stuck to the wall.",
+    "shippingDetail": "Packed inside sealed plastic bags with silica gel packets labeled 'Do Not Eat Under Any Circumstances'.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:45:42+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0921": {
+    "id": "wz_gen_common_0921",
+    "name": "Grubbly Goo-Gloop Glaze",
+    "description": "A viscous jar of shimmering amber glaze that, when smeared on a weapon or shield, hardens instantly into a temporary coating. It grants minor resistance to blunt force but tastes faintly of burnt marshmallows and leaves a sticky residue.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍯",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "The application requires enough dexterity to coat uneven surfaces without dripping on yourself.",
+    "effectDetails": [
+      {
+        "title": "Impact Cushioning",
+        "rules": "For the next 10 minutes or until broken off, you gain a +2 bonus to AC against bludgeoning damage. Each time this absorbs damage, make a d6 roll: on a 4-6 the coating cracks and peels away; on a 1-3 it remains intact."
+      },
+      {
+        "title": "Gooey Slip",
+        "rules": "Once per activation while in melee range, you can smear glaze onto the ground as an action. The next creature that steps on this square must succeed on a DC 12 Strength saving throw or slide back 5 feet."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "10 minutes",
+      "endsWhen": "coating breaks off, you fall unconscious, or the item is destroyed",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The glaze never fully dries and will attract ants within three minutes unless kept in a sealed tin.",
+    "vendorReason": "Wario loves a product that sounds sticky enough to sell itself.",
+    "shippingDetail": "Packed in wax-sealed paper sacks with extra packing peanuts shaped like tiny W logos.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:47:24+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0922": {
+    "id": "wz_gen_common_0922",
+    "name": "Bramble-Tooth Harpoon",
+    "description": "A cheap, mass-produced harpoon with a toothy bramble tip that jabs into soft surfaces for instant purchase. When thrown it buries itself in flesh or fabric and cannot be cleanly removed without leaving a visible puncture wound. The metal shank is also known to rust within three days if left exposed to the air.",
+    "price": 18,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🪓",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic motor control to aim before it locks onto the nearest soft object.",
+    "effectDetails": [
+      {
+        "title": "Instant Anchor",
+        "rules": "On a successful throw roll of 10 or higher on d20, the harpoon embeds in any target within 30 feet and cannot be dislodged without dealing 1d4 piercing damage to remover."
+      },
+      {
+        "title": "False Purchase",
+        "rules": "If thrown at an inanimate object or creature with armor rating of 5 or higher, the harpoon ricochets off on a d20 roll of 9 or lower and deals no damage but still counts as used."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "instant effect with lingering wound",
+      "endsWhen": "harpoon is fully embedded in a target or it falls to the ground after ricochet",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The bramble tip continues to expand slowly over time if left inside soft tissue, causing minor discomfort and eventual infection if not removed within seven days.",
+    "vendorReason": "Wario stocks it because the rusted shanks make excellent temporary tent pegs for his mobile market stalls.",
+    "shippingDetail": "Delivered in bulk crates that arrive slightly damp from being stored near Wario's coal-fired boiler.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:49:37+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0923": {
+    "id": "wz_gen_common_0923",
+    "name": "Squishy Muck Pudding",
+    "description": "A warm, vibrating tub of slimy pudding that sticks to your boots. It reduces falling damage by half and makes you slightly harder to see in mud or fog. The smell attracts local scavengers who might eat the puddle mid-fight.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍮",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "A beginner needs this; an expert would have better footing anyway.",
+    "effectDetails": [
+      {
+        "title": "Falling Protection",
+        "rules": "When you take falling damage, reduce it by half. Example: 10 damage becomes 5."
+      },
+      {
+        "title": "Obscure Presence",
+        "rules": "While the pudding is on your boots, enemies have disadvantage on Perception checks to spot you in mud or fog for up to 2 minutes."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "1 hour",
+      "endsWhen": "You enter a clean, non-muddy environment.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you stand still for more than three rounds, the pudding hardens and must be pried off with bare hands.",
+    "vendorReason": "It keeps customers moving through swampy levels while they avoid falling damage.",
+    "shippingDetail": "Shipped in a reinforced tin box because standard sacks dissolve when wet.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:51:09+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0924": {
+    "id": "wz_gen_common_0924",
+    "name": "Glowing Sludge Glider",
+    "description": "A vial of iridescent slime that coats your boots for five minutes. It grants slippery footing on any surface, but leaves a faint trail of footprints glowing like neon lights.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Level 2 is needed to recognize the correct activation trigger without slipping mid-swing.",
+    "effectDetails": [
+      {
+        "title": "Greased Footing",
+        "rules": "Until duration ends, when you move 10 feet or more in a straight line, you make a Dexterity saving throw against DC 12; on success, your next footstep causes any creature within 5 feet to be knocked prone if they have only one leg."
+      },
+      {
+        "title": "Glowing Trail",
+        "rules": "While active, all footprints left behind emit light equal to a Dim light source and last for 1 minute after the effect ends, marking the path until wiped by rain or mud."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "5 minutes",
+      "endsWhen": "when the vial is empty, you step in something sticky that absorbs it, or you voluntarily wash your boots.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The slime adheres to metal surfaces for one hour, potentially short-circuiting traps, electronics, and Wario's own cash registers if placed too close.",
+    "vendorReason": "Wario stocks it because the glowing footprints make lost deliveries instantly obvious to his tracking drones.",
+    "shippingDetail": "Packaged in a sealed plastic bag inside an insulated styrofoam box with dry ice pellets to keep the glue from hardening mid-transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:53:03+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0925": {
+    "id": "wz_gen_common_0925",
+    "name": "Wumpa-Wad Wrench",
+    "description": "A battered, banana-scented wrench that doubles as a modestly effective grappling hook. It lets you swing across chasms or secure yourself to surfaces with surprising reliability for its size, though it is perpetually sticky and smells like overripe fruit.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🪛",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic physical coordination and the ability to ignore being covered in mushy pulp.",
+    "effectDetails": [
+      {
+        "title": "Grappling Swing",
+        "rules": "As an action, you hurl the wrench up to 60 feet away; it anchors instantly with a d8+2 lbs of pull strength. You can then make a Strength (Athletics) check against DC 13 to swing or hang freely for up to 3 rounds."
+      },
+      {
+        "title": "Sticky Surface",
+        "rules": "If you touch a surface while holding the wrench, it adheres with adhesive strength equal to your Constitution modifier (minimum +1) for 1 minute or until you make an Athletics check vs DC 10 to break free."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "3 rounds for swinging, 1 minute for adhering",
+      "endsWhen": "successful Athletics check against the listed DC or when you let go of the wrench.",
+      "charges": "Unlimited uses; no recharge mechanic."
+    },
+    "warning": "The wrench retains a thin layer of Wumpa fruit residue that can cause minor irritation if left in direct contact with skin for more than ten minutes.",
+    "vendorReason": "Wario stocks it because it turns every escape into a messy spectacle, which he finds amusing and profitable.",
+    "shippingDetail": "Delivered via pneumatic tubes wrapped in banana skins to prevent the wrench from becoming stuck mid-flight.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:55:30+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0926": {
+    "id": "wz_gen_common_0926",
+    "name": "Squelch-Squawk Sludge",
+    "description": "A translucent jar of bubbling green sludge that hums faintly when shaken. Pouring a single drop onto any surface instantly drenches the immediate area in slippery goo, forcing anyone standing there to make a Dexterity saving throw or slip uncontrollably for one round.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💧",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Even toddlers understand that slipping on green slime is not the best way to start your day.",
+    "effectDetails": [
+      {
+        "title": "Greasey Ground",
+        "rules": "Upon application, all creatures within a 5-foot radius must make a DC 12 Dexterity saving throw. On a failure, they fall prone and cannot take reactions until their next turn."
+      },
+      {
+        "title": "Squawk Spray",
+        "rules": "When the sludge touches fabric or skin, it releases a sudden burst of compressed air. Creatures wearing clothing made of cotton or linen must make a Strength saving throw (DC 12) or be pushed back by 3 feet."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "instantaneous effect, no ongoing duration.",
+      "endsWhen": "the effects end immediately after the affected creatures act on their next turn.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The label warns not to drink it directly because 'it tastes like regret and pennies.'",
+    "vendorReason": "Wario stocks this because slipping is hilarious, especially on a wet dock.",
+    "shippingDetail": "Packaged in waterproof barrels with extra padding; occasionally leaks into the next crate.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:57:00+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0927": {
+    "id": "wz_gen_common_0927",
+    "name": "Gloop-Grumble Glue",
+    "description": "A vial of thick, shimmering adhesive that temporarily seals minor wounds or closes small leaks in armor. While functional, the glue has a mind of its own and occasionally reopens sealed areas at inconvenient moments.",
+    "price": 85,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Users must understand basic anatomy to avoid sealing critical nerve clusters or essential gear hinges by accident.",
+    "effectDetails": [
+      {
+        "title": "Seal Minor Injury",
+        "rules": "As an action, apply the glue to a wound up to 4 inches long. It immediately seals if a d6 roll is 5 or higher; otherwise it fails and drips harmlessly."
+      },
+      {
+        "title": "Sticky Armor Patch",
+        "rules": "Squirt onto a cracked plate or torn leather. If the glue adheres (d8 ≥ 7), it acts as a temporary patch until the next turn ends, preventing further damage."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "until the next enemy's turn begins or until used up completely",
+      "endsWhen": "when all adhesive is consumed or when the sealed area rips again due to excessive stress",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The glue hardens into a brittle shell that cracks if exposed to extreme heat, cold, or direct impact exceeding 30 pounds of force.",
+    "vendorReason": "Wario stocks it because adventurers keep forgetting their first aid kits and he loves selling things that work half the time but look cool when they do.",
+    "shippingDetail": "Packed in a reinforced bubble-wrap box to prevent accidental activation during transit, often arriving with a stray label that says 'DO NOT OPEN'.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T08:59:08+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0928": {
+    "id": "wz_gen_common_0928",
+    "name": "Muck-Swamp Mud Bath",
+    "description": "A greasy, lukewarm jar of swamp muck that makes you feel clean for exactly one scene. The scent is unmistakable and the texture reminds you of something alive.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧴",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Stronger noses are needed to appreciate its subtle aroma without gagging immediately.",
+    "effectDetails": [
+      {
+        "title": "Smell Shield",
+        "rules": "Grants resistance against smell-based attacks for 10 minutes. If you succeed on a DC 12 Constitution save, the effect doubles to 20 minutes."
+      },
+      {
+        "title": "Mud Coating",
+        "rules": "Leaves a thin layer of muck on your skin that absorbs 3 points of slashing damage per minute while active."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "10 minutes, up to 20 if saving",
+      "endsWhen": "natural end or immersion in clean water",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you fall asleep while covered in the muck, it hardens into a shell that requires a Strength check to remove.",
+    "vendorReason": "Wario stocks it because it doubles as an excellent bait for catching particularly stubborn rats.",
+    "shippingDetail": "Arrives in a waterproof clay pot with instructions to store upside down so the smell doesn't escape.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:05:02+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0929": {
+    "id": "wz_gen_common_0929",
+    "name": "Squeak-Sock Slippers",
+    "description": "A pair of fuzzy, one-time-use slipper socks that grant temporary speed when worn. They squeak loudly with every step and feel uncomfortably tight around the ankles.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧦",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Only those with basic dexterity can fit them on their feet without tripping immediately.",
+    "effectDetails": [
+      {
+        "title": "Squeaky Sprint",
+        "rules": "Activate as a bonus action: you gain +3 to your Speed stat for exactly 2 rounds, but must make a Dexterity saving throw (DC 10) each round or suffer -1 disadvantage on all stealth checks."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "2 rounds",
+      "endsWhen": "when the duration ends, when you remove the slippers, or if you take a short rest.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The squeak volume increases with your Speed bonus; loud enough to alert guards unless you’re already under cover.",
+    "vendorReason": "Perfect for running away from customers who don’t pay on time.",
+    "shippingDetail": "Packed in biodegradable bubble wrap that smells faintly of old cheese.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:07:12+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0930": {
+    "id": "wz_gen_common_0930",
+    "name": "Dullhammer Grease",
+    "description": "A jar of thick, iridescent oil that temporarily dulls any metal surface it contacts. Applying it makes the material harder to strike or slice for a short time, but also prevents it from conducting heat well.",
+    "price": 35,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Anyone can spread grease on something and see the immediate dulling effect without training.",
+    "effectDetails": [
+      {
+        "title": "Impact Resistance",
+        "rules": "For 2 minutes or until washed off with water, any metal object treated gains a +1 bonus to AC against blunt force damage. If hit by a non-magical weapon dealing bludgeoning damage, there is a 40% chance the blow glances off and deals only half its normal damage instead."
+      },
+      {
+        "title": "Heat Insulation",
+        "rules": "The treated item resists heat for 1 minute. While affected, fire-based spells or effects dealing 1d8 points of fire damage are reduced to 1 point each; it does not extinguish the source."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "2 minutes",
+      "endsWhen": "washed off with water or when duration ends",
+      "charges": "single use until purchased again"
+    },
+    "warning": "Grease makes the treated item extremely slippery; any attempt to grip it without gloves requires a DC 10 Strength save or results in dropping the object immediately.",
+    "vendorReason": "Wario stocks this because swordsmiths refuse to sell weapons that don't feel 'alive' when struck, and he knows dullness sells for more than sharpness.",
+    "shippingDetail": "Delivered via pneumatic tube through Wario's warehouse walls in a canister labeled 'DO NOT INGEST (WE AREN'T RESPONSIBLE FOR SQUINTING EYES)",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:11:16+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0931": {
+    "id": "wz_gen_common_0931",
+    "name": "Sticky Soggy Pudding",
+    "description": "A single-serving jar of warm, custard-like pudding that hardens into an adhesive seal when exposed to air. It reliably sticks together broken objects or fills small gaps but leaves a residue that attracts flies.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍮",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic dexterity to apply the pudding without making a mess.",
+    "effectDetails": [
+      {
+        "title": "Adhesive Bond",
+        "rules": "Apply to two surfaces; they become stuck together until one uses a Strength check of 10 or cuts them apart. The bond lasts for up to 3 hours."
+      },
+      {
+        "title": "Gap Filler",
+        "rules": "Squirt into a hole no larger than 2 inches wide; it hardens in 4 rounds and seals the opening completely."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "3 hours or until broken",
+      "endsWhen": "severed by force, cut with a blade, or washed away by running water.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The pudding becomes extremely sticky on skin and can trap fingers for up to 10 minutes if not removed promptly.",
+    "vendorReason": "It’s cheap, useful for quick repairs, and the residue is a great excuse to sell cleaning cloths later.",
+    "shippingDetail": "Arrives in a waterproof tin box that smells faintly of vanilla and mildew.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:13:32+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0932": {
+    "id": "wz_gen_common_0932",
+    "name": "Gloop-Gobbler Grease",
+    "description": "A sticky jar of shimmering brown paste that coats your skin and grants temporary adhesive strength. While active, you can grab slippery or oiled surfaces without slipping, though the smell attracts every fly within three miles.",
+    "price": 75,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍯",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Even a novice knows how to apply sticky stuff properly before it congeals into a hard shell.",
+    "effectDetails": [
+      {
+        "title": "Adhesive Grip",
+        "rules": "As an action, smear the grease on your hands. You gain advantage on all Dexterity checks involving grip or balance for the next 1 minute."
+      },
+      {
+        "title": "Sticky Release",
+        "rules": "At the end of each of your turns, you may make one Dexterity saving throw (DC 12). On a success, the grease evaporates harmlessly. On a failure, it hardens into a 1-inch layer that lasts until removed by a Strength check (DC 14) or dissolved with 5 minutes of warm water."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 minute",
+      "endsWhen": "hardens if not evaporated, or when its effects end naturally",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If applied to an open wound, it seals instantly but turns black and smells like burnt caramel for three days.",
+    "vendorReason": "Wario stocks this because it doubles as a quick fix for spilled ink or sticky fingers in his own warehouse",
+    "shippingDetail": "Packed inside sealed lead-lined bags because the smell is known to attract local wasp colonies.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:15:33+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0933": {
+    "id": "wz_gen_common_0933",
+    "name": "Dilly-Dally Duster",
+    "description": "A frayed feather duster with glittery bristles that temporarily slows dust motes in your immediate vicinity. It keeps surfaces spotless by repelling particles, but the magic is flimsy and fades after a few minutes.",
+    "price": 25,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧹",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Anyone can recognize when they are being slowed down by floating dust.",
+    "effectDetails": [
+      {
+        "title": "Dust Repel Field",
+        "rules": "When activated, all airborne particles within a 5-foot radius move at half speed for 10 minutes. Roll a d6; on a 4 or higher the effect lasts the full duration, otherwise it ends after 3 rounds."
+      },
+      {
+        "title": "Static Shock",
+        "rules": "If you touch a metallic surface while this is active, take 1d4 force damage and become stuck to that surface for 1 round unless you make a Strength check (DC 12)."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "10 minutes or until particles return to normal speed",
+      "endsWhen": "when the duster is dropped, broken, or when you step into a strong draft",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If used near an open flame, the dust particles ignite into harmless but persistent sparklers.",
+    "vendorReason": "Wario stocks it because he needs to keep his gold coins from tarnishing in humid warehouses.",
+    "shippingDetail": "Delivered by a pack mule wearing tiny goggles and carrying a spare broom.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:17:34+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0934": {
+    "id": "wz_gen_common_0934",
+    "name": "Mud-Caked Mallet",
+    "description": "A short, iron-headed maul with a handle wrapped in rawhide that has been permanently stained by swamp mud. When struck against stone or metal it deals minor blunt force damage and slightly loosens stuck objects.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need coordination to swing a heavy mallet without dropping it on your own foot.",
+    "effectDetails": [
+      {
+        "title": "Loose the Bolt",
+        "rules": "Hit a stuck door hinge or lock mechanism with flat side; roll d6. On a 4+ the object unlocks immediately."
+      },
+      {
+        "title": "Minor Thwack",
+        "rules": "When swung at a target, deal 1d4 blunt damage plus an additional 2 points if the mallet strikes stone first."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "Until broken or discarded",
+      "endsWhen": "Only when shattered from impact",
+      "charges": "Unlimited uses while intact"
+    },
+    "warning": "The mud coating is mildly corrosive and will eat through leather boots within three weeks of constant use.",
+    "vendorReason": "Wario stocks it because clumsy adventurers keep buying it to break down doors in the lower districts.",
+    "shippingDetail": "Ships wrapped in burlap and sealed with pitch so it does not leak swamp residue onto other parcels.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:21:50+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0935": {
+    "id": "wz_gen_common_0935",
+    "name": "Gooey Glaze Grease",
+    "description": "A small tube of slimy lubricant that makes surfaces dangerously slick for one minute. It is effective on wood, metal, and stone but turns to harmless soap suds if exposed to boiling water.",
+    "price": 18,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧼",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic dexterity to apply without slipping immediately.",
+    "effectDetails": [
+      {
+        "title": "Slick Surface",
+        "rules": "Apply to a flat surface. The next creature that touches the area must succeed on a DC 13 Dexterity saving throw or slide 5 feet in a random direction."
+      },
+      {
+        "title": "Slip Hazard",
+        "rules": "If the user falls while holding an object treated with grease, they lose grip and drop it unless they make a Strength (Athletics) check versus a DC of 12."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 minute",
+      "endsWhen": "dissipates when the surface dries or is wiped clean",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The grease stains fabric permanently and cannot be removed with standard detergents.",
+    "vendorReason": "Wario stocks it because customers constantly ask for 'that thing that makes floors slide' and he refuses refunds on accidents.",
+    "shippingDetail": "Packed in a sealed bag of sawdust to prevent accidental activation during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:24:56+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0936": {
+    "id": "wz_gen_common_0936",
+    "name": "Mushroom Cap Slippers",
+    "description": "These plush slippers are sewn from the soft, glowing cap of a giant fantasy toadstool. They make you slightly faster and quieter on wet ground, but they retain damp moss that makes your socks smell like an old swamp.",
+    "price": 80,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🍄",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Only those with at least two levels can walk without tripping over their own toes.",
+    "effectDetails": [
+      {
+        "title": "Mushroom Grip",
+        "rules": "Passive: While wearing the slippers, you have advantage on Dexterity checks to avoid slipping. On a failed check, roll a d4; if it shows 1 or 2, fall prone instead of just stumbling."
+      },
+      {
+        "title": "Spore Step",
+        "rules": "Bonus action: You can teleport up to 5 feet in any direction, provided the destination tile is covered by grass, moss, or damp earth. The slippers vanish into the ground for a moment and reappear at the new location."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "while worn",
+      "endsWhen": "when you take off the slippers or they are destroyed",
+      "charges": "Mushroom Grip is always active. Spore Step has one charge per day, recharging after sunrise."
+    },
+    "warning": "The spores occasionally cause a faint green glow under your feet; in dim areas this can be mistaken for a magical aura and attract unwanted attention.",
+    "vendorReason": "Wario likes the way they squeak when you run away from him during returns.",
+    "shippingDetail": "Packed inside a hollowed-out pumpkin, then delivered by a flying toad courier who charges extra if your address is in the mountains.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:27:49+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0937": {
+    "id": "wz_gen_common_0937",
+    "name": "Gloop-Globber Glaze",
+    "description": "A thick, amber jar of sticky glaze that coats armor and weapons. It grants a temporary boost to physical resistance but makes you incredibly difficult to clean off.",
+    "price": 50,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍯",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Most adventurers can handle the stickiness without losing their balance.",
+    "effectDetails": [
+      {
+        "title": "Sticky Defense",
+        "rules": "When you are hit by a melee attack, roll a d6. On a 1-2, the attack's damage is reduced by exactly 4 points due to the glaze absorbing impact energy."
+      },
+      {
+        "title": "Tangled Grasp",
+        "rules": "If an enemy successfully grapples or restrains you while this item is active, they must succeed on a Strength check of at least 12 to maintain control for more than one round."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "1 hour after application",
+      "endsWhen": "wears off naturally or is washed off with soap and warm water",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The glaze hardens into a rock-like seal if left on for more than three hours, requiring a hammer or heavy axe to remove without damaging clothing.",
+    "vendorReason": "Wario keeps it in stock because adventurers always ask how much an ounce of extra defense costs.",
+    "shippingDetail": "Packaged in a wax-sealed tin with 'Do Not Shake' printed on the side in bright red letters.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:31:01+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0938": {
+    "id": "wz_gen_common_0938",
+    "name": "Magma-Glow Tongs",
+    "description": "These insulated tongs glow an angry orange and let you grab burning objects without getting burned. They work well until someone drops them, at which point they start melting the floor.",
+    "price": 35,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔥",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to handle hot metal without sweating through your gloves",
+    "effectDetails": [
+      {
+        "title": "Heat Resistance Grip",
+        "rules": "While held in a hand, the tongs grant resistance to fire damage equal to 1d4 + 2 for 8 rounds."
+      },
+      {
+        "title": "Emergency Torch Mode",
+        "rules": "If dropped or released, they ignite a flame 3 feet tall that burns for 1 minute or until extinguished by water or sand."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until dropped or until the user is knocked unconscious",
+      "endsWhen": "when the tongs are discarded, broken beyond repair, or submerged in liquid",
+      "charges": "unlimited"
+    },
+    "warning": "Do not attempt to use them on anything colder than room temperature; they will shatter instantly and scatter hot shards across a five-foot radius.",
+    "vendorReason": "Wario stocks these because 'fry-friends need grip, and I need cash'",
+    "shippingDetail": "Ships via express thermal van with ice packs to prevent premature activation during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:33:21+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0939": {
+    "id": "wz_gen_common_0939",
+    "name": "Squeak-Spin Spooler",
+    "description": "This spool holds a length of thread that squeaks when pulled, granting you one guaranteed critical hit on the next attack if you make noise while winding it. The tension is calibrated for exactly three uses before the core snaps irreparably.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧵",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need dexterity to handle the thread without tangling yourself into a knot mid-combat.",
+    "effectDetails": [
+      {
+        "title": "Critical Squeak",
+        "rules": "On your next attack after winding the spool for one round, if you make at least 5 decibels of noise (clapping, whistling, or screaming), roll a d20; if it is 19–20, the attack automatically scores a critical hit regardless of other modifiers."
+      },
+      {
+        "title": "Thread Fray",
+        "rules": "After three activations, the spool emits a sharp snap and becomes useless immediately. Any user who attempts to reuse it after this point takes 1d4 piercing damage from flying thread fragments."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "immediate effect on attack",
+      "endsWhen": "consumed upon snap or third activation",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If the thread gets caught on armor, weapon, or clothing, you are restrained until Wario’s delivery drone arrives to cut it free.",
+    "vendorReason": "Wario stocks this because adventurers who fail a critical hit can always blame their equipment for being out of tune.",
+    "shippingDetail": "Delivered in a vacuum-sealed tin by pneumatic tube; the thread is lubricated with synthetic goose grease so it never rusts during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:35:05+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0940": {
+    "id": "wz_gen_common_0940",
+    "name": "Gloop-Glob Grinder",
+    "description": "A bulbous glass vial containing swirling purple gloop and a miniature grinding wheel. Swallowing one grants temporary resistance to the next minor physical blow you take, at the cost of immediate flatulence.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires a digestive system capable of processing volatile gloop without exploding.",
+    "effectDetails": [
+      {
+        "title": "Gloop Shield",
+        "rules": "The next time you are hit by an attack with damage 3 or less, the vial detonates inside your stomach. You take no damage and make a +2 Strength saving throw; on failure, the gloop leaks out as 1d4+1 rounds of uncontrollable burping."
+      },
+      {
+        "title": "Glowing Aftermath",
+        "rules": "After activation, you glow faintly purple for 5 minutes or until you bathe in cold water. Any creature within 10 feet who looks at your face must succeed on a DC 12 Wisdom save or be distracted by the sight of floating bubbles."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "effect ends immediately after detonation",
+      "endsWhen": "consumed upon next minor hit or when duration expires",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Do not open near a campfire, as the gloop ignites into harmless but extremely loud green smoke. Refunds are impossible once ingested.",
+    "vendorReason": "Wario stocks it because customers love the surprise noise when their next punch lands.",
+    "shippingDetail": "Delivered in insulated clay pots to prevent premature fizzing during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:36:23+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0941": {
+    "id": "wz_gen_common_0941",
+    "name": "Gooey Magma Mallet",
+    "description": "This hand-held hammer is made from cooled magma wrapped in sticky volcanic resin, making it incredibly heavy and difficult to grip. When swung it deals normal physical damage plus burns the target for 2d4 fire points of damage. The handle constantly weeps hot goo that can scald anyone holding it loosely.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires sufficient strength to wield without being crushed by its own weight.",
+    "effectDetails": [
+      {
+        "title": "Magma Impact",
+        "rules": "On a hit, the target must succeed on a DC 13 Dexterity saving throw or be pushed back 5 feet and take an additional 2d4 fire damage."
+      },
+      {
+        "title": "Sticky Grip Hazard",
+        "rules": "The wielder takes 1 point of acid damage at the start of each turn if they are not holding it with both hands firmly."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "as long as held",
+      "endsWhen": "when dropped or discarded",
+      "charges": "unlimited"
+    },
+    "warning": "The magma core occasionally leaks, requiring immediate cleanup with soap and water to avoid blisters.",
+    "vendorReason": "Wario stocks it because brawlers love the extra fire damage and he can sell it for twice the cost.",
+    "shippingDetail": "Delivered in a reinforced crate lined with asbestos cloth to prevent accidental scalding during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:37:51+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0942": {
+    "id": "wz_gen_common_0942",
+    "name": "Dust-Bucket Gloom Jar",
+    "description": "A small glass jar filled with gray dust that, when shaken into a room, coats the air in temporary gloom. This dampens all sound by half for its duration and makes conversation slightly harder to hear.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🗑️",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Only those who understand how light interacts with particulate matter may safely handle this jar without coughing up glass.",
+    "effectDetails": [
+      {
+        "title": "Silent Dust",
+        "rules": "Upon activation, all sounds in the room are reduced by -50% for 1 minute. Any creature attempting to speak must succeed on a DC 8 Wisdom saving throw or be unable to form coherent words beyond single syllables."
+      },
+      {
+        "title": "Gloom Coating",
+        "rules": "The dust settles on surfaces, making them visually dimmer by -2 penalty on Perception checks for the next hour. Cleaning requires at least one minute of scrubbing per square yard affected."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 minute",
+      "endsWhen": "dissipates naturally or if shaken again beyond its capacity",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The jar will leak a small amount of dust into your inventory pouch within three days regardless of usage, attracting tiny pests that multiply rapidly without proper sealing.",
+    "vendorReason": "Wario stocks it because the gloom makes merchandise displays appear more mysterious and less like a discount bin.",
+    "shippingDetail": "Packed in oversized boxes to prevent shattering during transit through Wario’s chaotic warehouse network.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:39:57+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0943": {
+    "id": "wz_gen_common_0943",
+    "name": "Sizzle-Pop Skillet",
+    "description": "A battered, nonstick skillet that permanently heats to exactly 450°F whenever touched. It reliably burns any food placed inside within one round, and the handle is so hot it sticks firmly to your palm.",
+    "price": 85,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🍳",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires dexterity to avoid dropping it while trying to eat the burnt results.",
+    "effectDetails": [
+      {
+        "title": "Instant Burn",
+        "rules": "When a creature holds the skillet and places food inside, the food is automatically destroyed (0 HP remaining) after 1 round."
+      },
+      {
+        "title": "Hot Handle Grip",
+        "rules": "The handle deals 1d4 fire damage to the holder at the start of their turn. This damage cannot be reduced by resistance or immunity, only by a successful Strength save (DC 12)."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until destroyed or lost",
+      "endsWhen": "when the skillet is dropped in water or completely filled with nonflammable liquid",
+      "charges": "unlimited"
+    },
+    "warning": "Do not attempt to cook anything other than charred bread; even oil explodes if heated above 460°F.",
+    "vendorReason": "Perfect for Wario's 'Emergency Emergency Rations' line—customers love the free fire damage buff.",
+    "shippingDetail": "Packed in a heat-resistant crate with dry ice, but the crate itself catches fire on delivery.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:41:30+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0944": {
+    "id": "wz_gen_common_0944",
+    "name": "Gloom-Gloop Grunt",
+    "description": "A small, slimy pouch containing a concentrated dose of temporary gloom that can be applied to any object or creature. When activated, it creates a localized zone of mild melancholy that discourages aggressive behavior but also dampens enthusiasm and energy.",
+    "price": 75,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🌧️",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough maturity to appreciate the subtle art of gloomy ambiance without immediately trying to eat it.",
+    "effectDetails": [
+      {
+        "title": "Sadness Aura",
+        "rules": "Apply as a bonus action. Creates a 10-foot radius zone that lasts for 1 minute or until the pouch is consumed entirely."
+      },
+      {
+        "title": "Mood Suppression",
+        "rules": "Any creature within range who makes an attack roll must succeed on a DC 12 Wisdom save or have disadvantage on that roll due to sudden feelings of doom."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 minute or until pouch is fully used",
+      "endsWhen": "Time expires, all creatures leave the area, or the pouch is empty.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Overexposure causes unintended bouts of depressive contemplation for up to an hour afterward. Prolonged contact may stain fabric permanently with a faint gray hue.",
+    "vendorReason": "Wario stocks it as a counter-measure against his own over-enthusiastic sales tactics during late-night promotions.",
+    "shippingDetail": "Pouches are vacuum-sealed in biodegradable slime sacks to prevent accidental activation during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:43:06+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0945": {
+    "id": "wz_gen_common_0945",
+    "name": "Mushroom Slap Hammer",
+    "description": "A small, squat hammer made from the tough stem of a giant puffball fungus. The head is wrapped in rubber and emits a faint green glow when struck. It's surprisingly heavy for its size and leaves a lingering, earthy scent wherever it lands.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧱",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic strength to wield without dropping it on your own foot.",
+    "effectDetails": [
+      {
+        "title": "Mushroom Slam",
+        "rules": "On a hit, deal 1d6 bludgeoning damage. If the target is surprised or flat-footed this round, they must succeed on a DC 13 Strength saving throw or be knocked prone until their next turn."
+      },
+      {
+        "title": "Spore Cloud",
+        "rules": "When you make a critical hit with it, release a cloud of spores that forces all creatures within 5 feet to succeed on a DC 12 Constitution saving throw or become blinded for 1 round."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "until damaged beyond repair",
+      "endsWhen": "when the hammer breaks, is lost, or falls into boiling water.",
+      "charges": "no charges; used continuously until destroyed."
+    },
+    "warning": "The rubber head degrades after about a dozen strikes on stone surfaces, leaving it dangerously slick and prone to flying off mid-swing unless wrapped in duct tape.",
+    "vendorReason": "Wario stocks this because he claims it 'packs more punch than a bag of rice' and sells well to bouncers who need something that looks harmless but hits like a mallet.",
+    "shippingDetail": "Packed inside a hollowed-out pumpkin crate with three layers of bubble wrap, then sealed in a waterproof tin to survive the trip through Wario's volcano-powered mail chute.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:45:06+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0946": {
+    "id": "wz_gen_common_0946",
+    "name": "Gnarly Grotto Gear",
+    "description": "A lumpy, moss-slicked climbing harness that smells faintly of swamp water and old cheese. It provides a reliable minor boost to scrambling over uneven terrain or scaling slippery surfaces with ease.",
+    "price": 35,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🦵",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic coordination to avoid slipping off while wearing it.",
+    "effectDetails": [
+      {
+        "title": "Grip Boost",
+        "rules": "+2 to climbing checks. If you fail by 1 or less, the gear automatically pulls you up one full foot."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "worn continuously until removed",
+      "endsWhen": "removed from wearer or broken after taking 5 damage",
+      "charges": "10 charges; each time it auto-pulls you up consumes one charge. Recharges slowly: gains 3 charges per hour of rest."
+    },
+    "warning": "If you touch any water surface while wearing it, the gear becomes buoyant and floats away with you unless you hold on tightly.",
+    "vendorReason": "Wario stocks it because swamp-gymnastics training is mandatory for his elite delivery pilots.",
+    "shippingDetail": "Delivered in a waterproof crate sealed with wax stamped by a giant toad.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:46:39+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0947": {
+    "id": "wz_gen_common_0947",
+    "name": "Rust-Scab Hammer",
+    "description": "This hammerhead is permanently fused to a rusted handle, forcing you to wield it as-is. It deals minor extra damage to metal objects but threatens to snap if used with excessive force.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic physical coordination and tolerance for jagged edges near the knuckles",
+    "effectDetails": [
+      {
+        "title": "Metal Smasher",
+        "rules": "On a hit against metal objects or constructs, deal an additional 1d4 damage. On a miss, you have disadvantage on your next attack until your next turn."
+      },
+      {
+        "title": "Handle Grip Penalty",
+        "rules": "If the hammer's head is struck with force greater than 2d6, it has a 50% chance to shatter permanently. This cannot be repaired."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until broken or dropped",
+      "endsWhen": "when the hammerhead detaches or you discard it",
+      "charges": "no charges"
+    },
+    "warning": "Using this hammer on non-metal surfaces significantly increases the risk of handle fragmentation. Do not attempt to polish the rust; it will smear onto your hands and clothing.",
+    "vendorReason": "Wario stocks these because they sell like hotcakes in mining colonies and construction zones where metal durability matters more than aesthetics.",
+    "shippingDetail": "The package arrives wrapped in three layers of oil-soaked burlap to keep the rust from spilling out during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:48:28+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0948": {
+    "id": "wz_gen_common_0948",
+    "name": "Gloop-Grump Glaze",
+    "description": "A slimy, neon-green paste that coats your skin with a temporary forcefield of gooey resilience. It absorbs one minor impact and grants a small boost to physical defense for the duration. The residue leaves you feeling perpetually sticky and slightly annoyed.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires basic dexterity to apply evenly without missing your own face.",
+    "effectDetails": [
+      {
+        "title": "Goo Shield",
+        "rules": "Upon activation, roll a d6. On a result of 4 or higher, you gain temporary hit points equal to 3 + your level for the next round."
+      },
+      {
+        "title": "Sticky Defense",
+        "rules": "While the paste remains on your skin, you add +1 to AC against physical attacks. This ends when a creature successfully grapples or shoves you, breaking the coating with a Strength check (DC 12)."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 hour",
+      "endsWhen": "when the paste dries completely or is washed off",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If exposed to direct flame, the glaze turns into a volatile aerosol that causes temporary blindness and coughing for all nearby creatures.",
+    "vendorReason": "Wario stocks it because customers keep asking for something 'gross but useful' at the same time every day.",
+    "shippingDetail": "Delivered in a pressurized tube with an extra cap, packed between two layers of bubble wrap filled with dried peas to prevent leakage.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:49:53+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0949": {
+    "id": "wz_gen_common_0949",
+    "name": "Mushroom-Button Umbrella",
+    "description": "A cheerful umbrella with a giant toadstool button on the handle that protects against rain and minor magical dampness. It refuses to open if it detects serious danger, and its canopy occasionally sprouts harmless spores. The button is surprisingly sturdy but squeaks loudly when tapped.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🍄",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need basic dexterity or common sense to wield a non-standard umbrella properly.",
+    "effectDetails": [
+      {
+        "title": "Rain Shield",
+        "rules": "When activated as an action, creates a dry bubble around you and your immediate companion for up to 1 hour. The bubble ends if you take damage from fire, or after the duration expires."
+      },
+      {
+        "title": "Spore Sprout",
+        "rules": "As a bonus action, press the mushroom button once to release a harmless puff of glowing spores that cover a 5-foot radius for 3 rounds. These spores cause anyone inside to roll d4s each round; on a 1 they must make an AC check or sneeze uncontrollably until their next turn."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "up to 1 hour for the bubble, 3 rounds for spores",
+      "endsWhen": "fire damage triggers end; duration expires naturally",
+      "charges": "one-time use per umbrella"
+    },
+    "warning": "The mushroom button will not open if you’re holding it upside down, and anyone caught under the canopy during a thunderstorm must make a DC 10 Con save or get mildly electrocuted.",
+    "vendorReason": "Wario loves practical items that double as conversation starters while selling rain protection.",
+    "shippingDetail": "Packaged in waterproof mail sacks to prevent premature spore release during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:51:25+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0950": {
+    "id": "wz_gen_common_0950",
+    "name": "Gloom-Gobble Goblet",
+    "description": "A chipped paper cup filled with a fizzy, neon-purple liquid that grants temporary luck but tastes like burnt pennies. The drink vanishes after one sip, leaving no physical trace or reusable vessel.",
+    "price": 75,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Level 2 is needed to resist the immediate nausea and metallic taste upon drinking it.",
+    "effectDetails": [
+      {
+        "title": "Lucky Sip",
+        "rules": "Immediately after drinking, roll a d6; on a result of 4 or higher you gain advantage on your next ability check within the same turn."
+      },
+      {
+        "title": "Gloom Refund",
+        "rules": "If the first d6 roll is a 1, instead of gaining advantage you must choose to either take 2 points of psychic damage or lose the effect entirely (no refund possible)."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "immediate and instantaneous",
+      "endsWhen": "effect resolves after one use, no lingering properties remain.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you spit out the drink instead of swallowing it, the effect fizzles and the cup becomes sticky enough to trap a finger for an hour.",
+    "vendorReason": "Wario stocks it because customers who lose can always order another cheap goblet from their next Wario Mail shipment.",
+    "shippingDetail": "Each goblet arrives in its own sealed plastic bag; if the liquid leaks during transit, the whole package dissolves into harmless goo.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:53:00+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0951": {
+    "id": "wz_gen_common_0951",
+    "name": "Mudmuncher Mallet",
+    "description": "A battered, mud-caked club that claims to 'cleanse' surfaces. It smoothes out rough textures and fills tiny cracks by forcing the material to conform. Unfortunately, it leaves a sticky residue wherever you hit.",
+    "price": 50,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "A delicate touch is required to avoid smashing what you're trying to fix.",
+    "effectDetails": [
+      {
+        "title": "Mud-Smooth Strike",
+        "rules": "When you make a melee attack with it that hits, the target's surface becomes smooth and free of small debris for 1 round. Roll a d4; on a 4, an additional 2d6 scratches are filled."
+      },
+      {
+        "title": "Sticky Aftermath",
+        "rules": "At the end of your turn while holding it, you must make a DC 10 Strength saving throw or become coated in mud until your next short rest. This costs you -5 feet of movement speed for that round if you fail."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "Lasts for the entire encounter unless removed by washing with clean water.",
+      "endsWhen": "Dissipates after a successful DC 13 Strength save or being submerged in running water.",
+      "charges": "Has 2 charges; it regains all charges when you hit a soft surface like mud, grass, or wet sand."
+    },
+    "warning": "If used on living tissue, the 'smoothing' effect causes temporary numbness and a sensation of being lightly glued together.",
+    "vendorReason": "Wario stocks it because customers love to bring home 'repaired' furniture, even if they can't explain why their chairs now squeak in harmony.",
+    "shippingDetail": "Arrives wrapped in oilcloth to prevent the mud from drying out during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:54:34+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0952": {
+    "id": "wz_gen_common_0952",
+    "name": "Gloop-Grub Goo",
+    "description": "A thick, shimmering paste that coats your boots to reduce slipping. It grants a +2 bonus on footwork checks for one minute but smells faintly of burnt rubber and regret.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Wario’s mailroom staff can operate the dispensing nozzles without choking.",
+    "effectDetails": [
+      {
+        "title": "Slip-Proof Grip",
+        "rules": "For the next 60 seconds or until you leave the current area, you cannot fall due to slick floors. If you fail a saving throw against grease (DC 12), your bonus becomes +1 and you must roll d6 to see if you slide unexpectedly."
+      },
+      {
+        "title": "Smell Penalty",
+        "rules": "You gain disadvantage on any Stealth check made while wearing this goo until it washes off. The smell is so strong that NPCs within 30 feet will automatically attempt a Wisdom save (DC 14) or begin sniffing you suspiciously."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "60 seconds or until the next area change",
+      "endsWhen": "when the duration ends, when you enter a new location, or if the paste dries completely due to extreme heat.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If exposed to direct sunlight for more than three minutes, the goo hardens into brittle rubber that must be scraped off with a dull knife.",
+    "vendorReason": "Wario keeps it because his own shoes are perpetually greased by accident; he knows what people need.",
+    "shippingDetail": "Packed in insulated styrofoam boxes to prevent premature drying, then sealed inside a crate lined with rubberized padding.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:56:25+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0953": {
+    "id": "wz_gen_common_0953",
+    "name": "Gargantua's Gravy Bowl",
+    "description": "A chipped earthenware bowl stamped with Wario’s face, filled to the brim with steaming, suspiciously thick gravy. It grants temporary fullness and minor protection against being pushed over during combat. The flavor is questionable enough that most adventurers refuse to eat it.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍲",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "A child would choke before they could understand the gravy’s protective properties.",
+    "effectDetails": [
+      {
+        "title": "Fullness",
+        "rules": "Until the end of your next turn, you cannot fall prone unless reduced to 0 HP. If you are already prone at the start of your turn, roll a d6; on a 1–3 you remain prone until the end of your next turn."
+      },
+      {
+        "title": "Gravy Shield",
+        "rules": "Once per use, when you would take damage from being pushed or shoved (including falling effects), roll 1d4; subtract the result from that damage. The maximum reduction is 3 points."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "Until the end of your next turn, or until you eat an additional meal within 2 hours.",
+      "endsWhen": "You finish eating another hot meal (soup, stew, porridge, etc.) or the duration expires.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The gravy is mildly adhesive. If you take no physical action for more than 10 minutes after drinking from it, your clothes will stick together until washed.",
+    "vendorReason": "Wario stocks this because it’s cheap, sells fast during meal breaks, and the leftovers can be used as bait in his underground traps.",
+    "shippingDetail": "Packed inside a waterproof oilcloth sack that leaks exactly one drop per hour to ensure freshness upon delivery.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:58:10+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0954": {
+    "id": "wz_gen_common_0954",
+    "name": "Muddy Mud Masher",
+    "description": "A hand-pumped, pedal-driven mud-squirter that blasts a thick wall of suds at any surface it touches. The foam cleans grime instantly but also traps scorpions and other small pests inside the bubbles until they pop.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧼",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "The pedals require surprising leg strength to operate under pressure.",
+    "effectDetails": [
+      {
+        "title": "Suds Burst",
+        "rules": "Activate with an action. Spray a 10-foot cone of thick foam that lasts for 3 minutes or until the mud dries completely."
+      },
+      {
+        "title": "Pest Pop",
+        "rules": "Any creature caught inside the suds must succeed on a DC 12 Strength save each round, or take 1d4 damage as its shell cracks under the pressure. Save DC increases by +1 per charge used in that day."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "3 minutes or until mud dries completely",
+      "endsWhen": "mud dries completely",
+      "charges": "3 charges; recharge by pumping the handle for 1 round per charge"
+    },
+    "warning": "If you use all three charges before the foam dries, the next person to touch your skin will slip and fall back 5 feet.",
+    "vendorReason": "Wario loves it because customers can clean their armor with their own legs while he watches them struggle on the pedals.",
+    "shippingDetail": "Arrives wrapped in bubble wrap made from actual soap bubbles that burst when you open the box.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T09:59:26+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0955": {
+    "id": "wz_gen_common_0955",
+    "name": "Bazzle Bop Boomerang",
+    "description": "A lightweight wooden boomerang that always returns to your hand if thrown within twenty feet. It adds a tiny bit of speed when you run and can be used for minor distractions in tight spots.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🪃",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need basic coordination to throw it without dropping it mid-air.",
+    "effectDetails": [
+      {
+        "title": "Return Guarantee",
+        "rules": "If thrown within twenty feet and not caught by an enemy, the boomerang automatically returns in one round. On a successful d8 roll of 6+, it deals 1d4 bludgeoning damage on impact."
+      },
+      {
+        "title": "Quick Step Boost",
+        "rules": "While held, you gain a +2 feet bonus to walking speed and can move an extra ten feet as part of your movement without provoking opportunity attacks once per round."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until dropped or broken",
+      "endsWhen": "if thrown beyond twenty feet, caught by another creature, or reduced to splinters",
+      "charges": "infinite"
+    },
+    "warning": "If you throw it while angry, the boomerang gains a mind of its own and may return three rounds later from an unexpected direction.",
+    "vendorReason": "Wario stocks it because he loves anything that can be used as a makeshift weapon or a throwing distraction in a warehouse brawl.",
+    "shippingDetail": "It arrives wrapped in bubble wrap that squeaks loudly when opened, giving away your presence before you even get the item out.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:01:05+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0956": {
+    "id": "wz_gen_common_0956",
+    "name": "Barnacle-Buckle Belt",
+    "description": "A rugged leather strap encased in salt-crusted iron buckles that permanently attaches to your waist. When you grapple or pull an object toward yourself, it adds a small but guaranteed advantage by anchoring you against recoil. The buckle occasionally rusts mid-combat and requires polishing with lemon oil to function reliably.",
+    "price": 95,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔗",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires dexterity enough to wrestle a heavy chain without breaking your own fingers.",
+    "effectDetails": [
+      {
+        "title": "Anchored Pull",
+        "rules": "When you make a Strength (Athletics) or Dexterity (Acrobatics) check to pull, drag, or grapple an object toward yourself within 10 feet, add +2 to the roll. The item must remain on your waist; if removed during use, the bonus is lost until reattached."
+      },
+      {
+        "title": "Rust Penalty",
+        "rules": "After three uses of Anchored Pull in a single day without maintenance, all future checks with this belt are made with disadvantage until polished or replaced. Maintenance requires 1 minute and one lemon per rusted buckle segment."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed",
+      "endsWhen": "if the buckle breaks, is forced off by a successful DC 15 Strength push, or if you voluntarily unclip it.",
+      "charges": "unlimited"
+    },
+    "warning": "The belt cannot be used underwater; saltwater corrodes the iron faster than lemon oil can restore it. Additionally, attempting to use Anchored Pull while carrying more than 15 pounds of gear causes the buckle to snap shut around your belt loops instead of the target object.",
+    "vendorReason": "Wario stocks this because its rust penalty is a perfect excuse for returning unsatisfied customers who simply forgot their lemon oil.",
+    "shippingDetail": "Delivered via WarioMail Express in a waterproof crate lined with crushed seashells to prevent further corrosion during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:02:21+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0957": {
+    "id": "wz_gen_common_0957",
+    "name": "Glow-Weave Lumen Cape",
+    "description": "A shimmering, neon-lined cloak that hums faintly when worn. It grants a small defensive boost against physical harm but occasionally emits distracting sparks in crowded rooms.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧣",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Wearing it requires enough dexterity to avoid tripping over its own glowing hem.",
+    "effectDetails": [
+      {
+        "title": "Luminous Ward",
+        "rules": "When you are hit by a melee weapon, roll a d6; on a result of 4 or higher, reduce the damage taken by 1 point."
+      },
+      {
+        "title": "Sparking Distraction",
+        "rules": "Whenever you make an attack within 5 feet of another creature, there is a 20% chance that your cape emits a sudden burst of light. This forces all creatures within 15 feet to succeed on a DC 10 Constitution saving throw or be blinded until the start of their next turn."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or destroyed",
+      "endsWhen": "the cape is torn, soaked in oil, or discarded by its wearer",
+      "charges": "unlimited"
+    },
+    "warning": "The cape cannot be hidden under normal clothing; it will always glow faintly blue even when you are trying to sneak.",
+    "vendorReason": "Wario stocks it because he sells 'glow-garments' and this is the cheapest version of his line.",
+    "shippingDetail": "Packed in a waterproof, odor-resistant bag with extra batteries for its internal LED strip.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:03:14+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0958": {
+    "id": "wz_gen_common_0958",
+    "name": "Squishy Slime Sack",
+    "description": "A translucent pouch filled with wobbly blue gel that absorbs blunt impacts. On use, it grants temporary impact resistance by redistributing force across the wearer's body.",
+    "price": 65,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧃",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Understanding how kinetic energy transfers helps avoid accidental self-injury when using this item.",
+    "effectDetails": [
+      {
+        "title": "Impact Redistribution",
+        "rules": "When subjected to physical contact damage, the wearer makes a DC 12 Strength saving throw. On success, take only half damage from that instance and gain 5 temporary hit points."
+      },
+      {
+        "title": "Absorption Decay",
+        "rules": "The slime begins to thicken after absorbing 3 separate impacts or upon reaching the end of its duration."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 hour",
+      "endsWhen": "upon exhausting all charges, being consumed by impact damage exceeding your maximum level, or if exposed to extreme heat.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The slime is mildly acidic and will stain skin blue for 24 hours; do not attempt to drink it even if it looks appealing.",
+    "vendorReason": "Wario stocks this because it makes his merchandise look like it can actually protect your body from getting squished.",
+    "shippingDetail": "Arrives in a padded envelope that smells faintly of bubblegum and wet pavement.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:03:57+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0959": {
+    "id": "wz_gen_common_0959",
+    "name": "Gargle-Goblet of Grump",
+    "description": "A chipped ceramic goblet that forces anyone who drinks from it to spit out all swallowed food for one minute. It is sturdy but smells perpetually like sour milk and regret.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🥤",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "The spitting reflex is physically taxing on untrained throats.",
+    "effectDetails": [
+      {
+        "title": "Gargle Reflex",
+        "rules": "When the drinker takes a long rest, they must spend 30 seconds forcefully expelling all swallowed food. This requires an ability check: Dexterity (Athletics) DC 12 or lose one full day of rations."
+      },
+      {
+        "title": "Sour Aftertaste",
+        "rules": "Until the effect ends, any creature within 5 feet must succeed on a Constitution saving throw against the drinker's current Strength modifier +4 or have their attack rolls reduced by one until they leave that area."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "1 minute after drinking",
+      "endsWhen": "when the effect expires, when no food remains to expel, or when the drinker falls unconscious",
+      "charges": "unlimited per day"
+    },
+    "warning": "If you swallow your own spit during the reflex phase, you immediately vomit instead of spitting.",
+    "vendorReason": "Perfect for prank shops and cheap morale boosters who want to feel clever without spending coin on actual magic.",
+    "shippingDetail": "Packaged in a sealed wax bag because Wario’s warehouse rats have been known to raid unguarded ceramic stock.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:04:53+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0960": {
+    "id": "wz_gen_common_0960",
+    "name": "Glimmer-Weave Broom",
+    "description": "A common broom made from shimmering, lightweight fabric that sweeps up loose coin, fallen gems, and stray magical sparks. It is delightfully useless for cleaning actual dirt or grime.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧹",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Even a child can hold the handle without dropping it immediately.",
+    "effectDetails": [
+      {
+        "title": "Spark Sweep",
+        "rules": "Once per day when you drop or scatter more than 50 gold coins worth of small change, you may use this item as an action to sweep all loose metallic items within a 15-foot radius back into neat piles. This effect only works on actual metal objects, not paper bills."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "instantaneous",
+      "endsWhen": "use is complete or the metallic items are collected",
+      "charges": "1 use per day, recharged by sleeping in a room with at least one window facing east"
+    },
+    "warning": "The broom will aggressively sweep up any loose coins you attempt to hide under your mattress for later spending.",
+    "vendorReason": "Wario loves items that make finding lost money feel like an adventure rather than a chore.",
+    "shippingDetail": "Arrives wrapped in bubble wrap made of woven copper wire, which occasionally makes low-level static shocks when touched.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:05:44+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0961": {
+    "id": "wz_gen_common_0961",
+    "name": "Giggle-Gulp Granola",
+    "description": "A box of sugar-glazed oats that bursts into harmless gurgling laughter when eaten. The eater gains a tiny burst of morale but feels slightly jittery afterward.",
+    "price": 75,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥣",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires a stomach strong enough to handle sudden bursts of gaseous joy without vomiting.",
+    "effectDetails": [
+      {
+        "title": "Joyful Stiffness",
+        "rules": "Gains +1d4 temporary HP for 1 round. At the start of your next turn, you must roll a d20; on a 1-5, you make an unnecessary loud noise instead of taking your normal action."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "lasts until end of your next turn or until the laughter ends prematurely (rare)",
+      "endsWhen": "when the box is empty or if you eat more than one in a day without water",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you inhale while eating, the granola turns into sticky gum that lasts until brushed off with salt.",
+    "vendorReason": "Wario stocks it because laughing customers are less likely to demand refunds on defective mail-order armor.",
+    "shippingDetail": "Boxes arrive inflated like party balloons and require puncturing at delivery.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:06:26+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0962": {
+    "id": "wz_gen_common_0962",
+    "name": "Gutter-Glitter Grappler",
+    "description": "A knotted rope dipped in sticky glitter glue, wrapped around a Wario-brand brass buckle. When pulled with force, it sheds a sudden shower of shimmering dust that confuses enemies for a brief moment. The adhesive residue on your skin is extremely difficult to remove without soap.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "✨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough grip strength to yank the rope in one continuous motion.",
+    "effectDetails": [
+      {
+        "title": "Glitter Confusion",
+        "rules": "Deals no damage. As a reaction when you are hit by an attack, trigger this: make a Dexterity saving throw (DC 10) or be blinded for 1 round and take 2 force damage from the glitter glue."
+      },
+      {
+        "title": "Tangled Limb",
+        "rules": "As a bonus action while holding the item, wrap it around an adjacent creature's limb. The target must succeed on a Strength check (DC 14) or be restrained until you use your next action to unwrap it."
+      }
+    ],
+    "usage": {
+      "activation": "reaction",
+      "duration": "1 round of blindness; restraint lasts until actively removed.",
+      "endsWhen": "The blinded effect ends after 1 round unless the target is restrained and cannot make a Strength check. The restraint ends when you use an action to unwrap it or the rope breaks (50% chance on a failed roll).",
+      "charges": "One-time use only."
+    },
+    "warning": "The glitter adheres to fur, feathers, and metal alike; if used outdoors in sunlight, the reflection attracts wasps. If swallowed while tangled, you must pay an extra 20 coins for removal.",
+    "vendorReason": "Wario stocks it because the packaging is cheap plastic that never gets returned.",
+    "shippingDetail": "Packed inside a hollowed-out tin can with a rubber stopper; occasionally arrives upside down and covered in mud.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:07:29+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0963": {
+    "id": "wz_gen_common_0963",
+    "name": "Gloop-Guzzle Glaze",
+    "description": "A thick, shimmering paste that coats your tongue and throat for five minutes. It temporarily reduces the damage from fire or acid by one-quarter of its total value. The flavor is so intensely artificial it makes you feel like a walking advertisement.",
+    "price": 42,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🫙",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Most people can handle the sticky texture without gagging immediately.",
+    "effectDetails": [
+      {
+        "title": "Flame & Acid Shielding",
+        "rules": "For the next five minutes, take 25% less damage from fire or acid attacks. If an attack would deal exactly zero damage after this reduction (e.g., a fireball that deals 4 points of damage), you instead suffer 1 point of damage."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "five minutes",
+      "endsWhen": "you consume food or drink water, or the five minutes expire.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If you swallow even a single drop before the five minutes end, your stomach begins to glow faintly for one hour and you cannot speak without sounding like a broken radio.",
+    "vendorReason": "Perfect for adventurers who expect fiery traps but can't afford real protection gear.",
+    "shippingDetail": "Arrives in a leak-proof plastic container with instructions printed in three languages, including one that is mostly gibberish.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:08:16+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0964": {
+    "id": "wz_gen_common_0964",
+    "name": "Warp-Weave Wristwrap",
+    "description": "A tight-fitting wristband woven from shimmering, slightly sticky warp thread that hums with unstable spatial energy. When activated it grants a momentary burst of movement or defense by briefly warping the space around you.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧵",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "The weave requires dexterity and focus to activate without tangling your limbs.",
+    "effectDetails": [
+      {
+        "title": "Quick Step",
+        "rules": "As a bonus action you may teleport up to 10 feet as a straight line, provided the destination square is empty."
+      },
+      {
+        "title": "Buckle Shield",
+        "rules": "Until your next turn, you gain advantage on one attack roll or saving throw made within 5 feet of you."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "instant for Quick Step; until start of next turn for Buckle Shield",
+      "endsWhen": "the effect resolves or the wristwrap is removed",
+      "charges": "3 charges per day, recharge at dawn"
+    },
+    "warning": "If you activate both effects in the same round you instead become stuck to the nearest wall until a successful Strength save (DC 12).",
+    "vendorReason": "Wario stocks it because 'space-warping accessories are always on trend and make for excellent return gifts'.",
+    "shippingDetail": "Delivered via warp-coil post that occasionally arrives two days early, wrapped in bubble wrap made from dried spider silk.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:09:08+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0965": {
+    "id": "wz_gen_common_0965",
+    "name": "Dizzy-Drift Dinghy",
+    "description": "A tiny, one-time-use cardboard boat that inflates when dropped into any liquid or soft substance. It provides a single burst of buoyant lift to keep the user floating for exactly three rounds.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🛶",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Wario requires users to have at least minimal coordination to avoid drowning during inflation.",
+    "effectDetails": [
+      {
+        "title": "Buoyant Lift",
+        "rules": "When activated by dropping into liquid, the dinghy grants a +4 AC bonus against falling damage or drowning for 3 rounds. The user must succeed on a DC 10 Strength saving throw each round to remain upright; failure causes them to slide face-first toward the bottom."
+      }
+    ],
+    "usage": {
+      "activation": "reaction",
+      "duration": "exactly three rounds",
+      "endsWhen": "the dinghy deflates or is destroyed by impact",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If dropped into acid, gasoline, or boiling water, the dinghy explodes with a minor concussive blast and leaves only a faint smell of burnt glue.",
+    "vendorReason": "Wario stocks it because 'everyone needs something to float on when they're drowning in their own stupidity.'",
+    "shippingDetail": "Packed in sealed plastic bags inside a cardboard crate labeled 'Fragile: Do Not Submerge'.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:09:55+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0966": {
+    "id": "wz_gen_common_0966",
+    "name": "Squishy Splat Puddle",
+    "description": "A slimy, translucent puddle of enchanted gel that adheres to the bottom of your boot. When you step on it, you gain temporary grip and stability in slippery or hazardous terrain for a short time.",
+    "price": 18,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💧",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "A beginner must learn not to laugh while walking through goo.",
+    "effectDetails": [
+      {
+        "title": "Slip-Proof Grip",
+        "rules": "Until the end of your next turn or until you step on a hard surface, you cannot fall prone unless you take damage. If an effect forces you to slip or slide (like grease or ice), roll a d20; on 15+, move normally instead."
+      },
+      {
+        "title": "Gooey Stuckness",
+        "rules": "As a reaction when someone targets you with an attack, you can smear the puddle under their feet. They must succeed on a DC 14 Strength save or their speed is reduced by half until the start of your next turn."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until end of next turn or first hard surface contact",
+      "endsWhen": "you step on stone, metal, or similar non-slippery material",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The puddle is sticky and leaves a faint green residue on your shoes that cannot be scrubbed off with soap.",
+    "vendorReason": "Wario stocks it because the goo tastes like slightly burnt marshmallows, which he claims makes people pay attention to ads.",
+    "shippingDetail": "Delivered in a sealed plastic tub labeled 'Do Not Step On Before Opening' and wrapped in bubble wrap shaped like angry faces.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:10:46+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0967": {
+    "id": "wz_gen_common_0967",
+    "name": "Rustle-Rattle Rattlebag",
+    "description": "A small, battered satchel with jangling brass bells sewn into its hem. When you touch it, the sound of coins and chimes fills the air for a moment, masking your presence or distracting nearby listeners. The straps are made of stiffened chicken wire that occasionally pinches your fingers.",
+    "price": 65,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🎒",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need dexterity to avoid getting tangled in the chicken-wire straps when you first don it.",
+    "effectDetails": [
+      {
+        "title": "Auditory Mask",
+        "rules": "When activated, all audible noise within a 10-foot radius is replaced by the sound of coins and bells for 1 round. This does not silence speech or movement, only replaces it."
+      },
+      {
+        "title": "Slight Weight Penalty",
+        "rules": "The bag adds a +5 lbs weight penalty to your carried total, increasing fatigue after 4 hours of travel."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 round",
+      "endsWhen": "when you stop touching the bag or when it runs out of stored noise (see warning)",
+      "charges": "3 uses per day; charges recharge after a full night's rest"
+    },
+    "warning": "The bag only holds enough sound energy for three activations before needing to be shaken vigorously against the ground to refill its 'acoustic well'—a process that may attract local wildlife.",
+    "vendorReason": "Perfect for street vendors who want to drown out customers asking for change or for scoundrels trying to sneak past guards.",
+    "shippingDetail": "Packed in a crate of dried beans so the rattle doesn't jingle during transit, occasionally spilling bean dust into your inventory.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:11:38+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0968": {
+    "id": "wz_gen_common_0968",
+    "name": "Rust-Pit Pail",
+    "description": "A dented galvanized bucket stamped with a skull and 'Wario’s Fine Rusting' that drips hot, sticky oil when shaken. It absorbs one minor curse or poison effect per use and converts it into harmless, slightly smelly rust flakes.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🌊",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic knowledge of how curses manifest physically to avoid mishandling them.",
+    "effectDetails": [
+      {
+        "title": "Curse Absorption",
+        "rules": "When touched by a cursed object or poisoned drink, make a DC 12 Dexterity save. On success, the effect is neutralized and stored; on failure, you take 1d4 corrosive damage."
+      },
+      {
+        "title": "Rust Release",
+        "rules": "As an action, dump the contents onto one creature or object within 5 feet for 2d6 rust damage (nonlethal). This ends all stored effects and empties the pail until next moonrise."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "instantaneous per effect absorbed or released",
+      "endsWhen": "when both stored effects are used or when the pail is broken",
+      "charges": "One use for absorption, one use for release; recharges after 7 days of storage."
+    },
+    "warning": "The oil stains permanently and will rust any metal gear within 3 feet that isn't magically treated.",
+    "vendorReason": "Wario loves how it turns nasty enchantments into shiny profit margins at scrap yards.",
+    "shippingDetail": "Arrives in a reinforced crate with extra strapping because the pail tries to climb out during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:13:32+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0969": {
+    "id": "wz_gen_common_0969",
+    "name": "Gloop-Glaze Gorget",
+    "description": "A cheap brass collar lined with a slimy, self-healing synthetic membrane. When struck, the Gloop-Glaze Gorget disperses sticky polymer droplets that slow an attacker’s next attack by one step. The membrane eventually dries out and cracks after repeated use.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧪",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Users need enough coordination to swallow the collar without gagging on the first dose of goo.",
+    "effectDetails": [
+      {
+        "title": "Gloop-Step Slow",
+        "rules": "On a successful hit against you, roll d4; if result is 3 or higher, the attacker’s next attack before their next turn has its damage reduced by 1d3."
+      },
+      {
+        "title": "Dried-Out Failure",
+        "rules": "After absorbing three hits, the collar turns brittle and shatters on impact, granting you only a +2 AC bonus for one round instead of slowing attacks."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until it dries out or breaks from repeated impacts",
+      "endsWhen": "when the collar is removed, destroyed by damage, or dried out after three hits",
+      "charges": "no charges; single-use lifetime item"
+    },
+    "warning": "If you swallow while donning the collar, the Gloop-Glaze Gorget hardens around your throat and requires a Strength check to remove.",
+    "vendorReason": "Wario stocks it because the goo is made from recycled gummy bears, so he gets bulk pricing from the candy factories.",
+    "shippingDetail": "Arrives in a plastic clamshell with instructions printed on the lid in fading marker.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:14:20+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0970": {
+    "id": "wz_gen_common_0970",
+    "name": "Barnacle-Bit Brick",
+    "description": "A crude, rusted brick that hums with trapped static energy. When activated it delivers a harmless but jolting charge to anyone touching it.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🪨",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to grip the jagged edges without slipping onto your tongue.",
+    "effectDetails": [
+      {
+        "title": "Static Jolt",
+        "rules": "On activation, any creature within 5 feet must make a DC 10 Dexterity saving throw or take 2d4 nonlethal psychic damage and be unable to use reactions until the end of their next turn."
+      },
+      {
+        "title": "Adhesive Grip",
+        "rules": "While held, this item grants a +3 bonus to Strength checks made to climb smooth surfaces or push against stuck objects for 1 minute."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 minute",
+      "endsWhen": "when the effect ends, you drop it, or it is submerged in pure water.",
+      "charges": "3 charges; regains one charge at dawn if placed on a metal surface."
+    },
+    "warning": "Prolonged contact causes permanent mild tingling sensations and may attract small aquatic creatures from nearby pipes.",
+    "vendorReason": "Sells like hotcakes because adventurers love the jolt and Wario loves watching them get stuck to walls.",
+    "shippingDetail": "Arrives wrapped in oilcloth with a handwritten note warning against licking it.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:15:10+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0971": {
+    "id": "wz_gen_common_0971",
+    "name": "Sticky-Grudge Glue Pot",
+    "description": "A small ceramic pot containing a glistening, foul-smelling adhesive that instantly bonds any surface touched. The glue hardens within seconds and refuses to budge without significant force or time.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧰",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic understanding of material properties and adhesion forces",
+    "effectDetails": [
+      {
+        "title": "Instant Bonding",
+        "rules": "On a touch attack (d20 + Strength modifier vs AC), if successful, the target becomes stuck for 1 minute unless they succeed on a DC 15 Strength check."
+      },
+      {
+        "title": "Hardening Time",
+        "rules": "After application, the substance hardens completely after 3 seconds; during this time it can be scraped off with a metal tool (no damage dealt)."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "Permanent until broken or dissolved by water/acid",
+      "endsWhen": "Broken bond, complete dissolution, or removal of the pot itself",
+      "charges": "1 use per pot; refills only after purchasing a new one"
+    },
+    "warning": "The adhesive bonds skin to stone with equal fervor and leaves a lingering garlic odor that won't wash off for days.",
+    "vendorReason": "Wario loves products that turn embarrassing encounters into literal sticky situations",
+    "shippingDetail": "Packed in waterproof barrels with extra padding to prevent the contents from seeping through shipping containers.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:16:45+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0972": {
+    "id": "wz_gen_common_0972",
+    "name": "Mud-Squash Booties",
+    "description": "These oversized, rubberized booties claim to make you 'mudproof and slip-resistant'. They do exactly that: you walk through muck without getting it on your boots, but the soles are glued together with a sticky adhesive.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🥾",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "You need enough balance to not trip over your own oversized feet when trying to move quickly.",
+    "effectDetails": [
+      {
+        "title": "Mud Resistance",
+        "rules": "While worn, you take no damage from mud splatter or minor terrain hazards. If an effect would push you backward on a muddy surface, you instead slide forward 1d4 feet."
+      },
+      {
+        "title": "Sticky Soles",
+        "rules": "You gain advantage on Dexterity saving throws against being pulled by ropes or tangles. However, after any attack roll of 20 or higher, your boots become stuck to the ground for 1 round unless you use a bonus action to free them."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or until mud clogs the tread holes",
+      "endsWhen": "removed, clogged with debris, or after taking 5 feet of damage from a fall that breaks the sole.",
+      "charges": "single-use; once the adhesive wears out (after three separate uses involving heavy impact), they are permanently stuck to your foot until removed by a blacksmith."
+    },
+    "warning": "If you wear these in water, the rubber will swell and trap you inside for up to an hour. Also, any mud that contacts them hardens into concrete within one minute.",
+    "vendorReason": "Wario loves anything that keeps his own feet from getting dirty during his chaotic expeditions.",
+    "shippingDetail": "Each pair is wrapped in airtight plastic and shipped inside a wooden crate filled with sawdust to prevent the soles from fusing together during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:17:47+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0973": {
+    "id": "wz_gen_common_0973",
+    "name": "Gloop-Clump Sludge",
+    "description": "A sticky, translucent jar of viscous sludge that hardens into a protective armor when smeared on skin. It absorbs minor impacts by distributing force across the treated area but leaves you feeling permanently coated in unpleasant goo.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍯",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Even novices can apply this sticky paste to their limbs and armor.",
+    "effectDetails": [
+      {
+        "title": "Impact Reduction",
+        "rules": "When you take damage while coated, roll a d6; on a 4-6 reduce the damage by half rounded down."
+      },
+      {
+        "title": "Slip Resistance",
+        "rules": "Until it dries (1 minute), walking in mud or rain grants advantage to Dexterity Saving Throws against being knocked prone from slipping."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "until the sludge dries and hardens into a thin shell",
+      "endsWhen": "it cracks under impact exceeding your Strength score or it rains heavily for 2 minutes",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The hardened shell shatters loudly if struck with force equivalent to a club swing, revealing the goo and staining everything within 10 feet.",
+    "vendorReason": "Wario stocks it because every customer complains about the smell but loves how their armor stops getting scratched.",
+    "shippingDetail": "Delivered in waterproof pouches that arrive slightly warmer than promised due to Wario’s oven-heating logistics.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:18:34+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0974": {
+    "id": "wz_gen_common_0974",
+    "name": "Dung-Plastered Tunic",
+    "description": "A wool tunic perpetually stained by a mysterious brown sludge that somehow keeps you warm and dry. It grants minor resistance to cold and slippery surfaces, but never smells like roses.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🧥",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Only someone with calluses from hauling sacks can handle its weight when wet.",
+    "effectDetails": [
+      {
+        "title": "Slip Resistance",
+        "rules": "Gain +1 to Dexterity saving throws against being knocked prone by slippery surfaces or ice. Roll a d4: on a 4, you slip anyway."
+      },
+      {
+        "title": "Cold Shielding",
+        "rules": "Reduce cold damage taken by 2 points per instance, minimum 0. This stacks with other armor's protection but never exceeds the tunic's maximum of +3 AC if worn under plate."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or destroyed",
+      "endsWhen": "if stained by anything cleaner than swamp water, it loses effects permanently.",
+      "charges": "unlimited passive use"
+    },
+    "warning": "The tunic never dries completely; prolonged exposure to direct sunlight causes the fabric to shrink unpredictably and emit a faint ammonia odor when touched.",
+    "vendorReason": "Wario stocks it because peasants buy three each for 'winter protection' before realizing they can't wash it at home.",
+    "shippingDetail": "Packed in oilcloth sacks with dry sawdust, the tunic arrives slightly damp and always smells faintly of fermented cabbage.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:19:33+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0975": {
+    "id": "wz_gen_common_0975",
+    "name": "Gnarly Gnash Gear",
+    "description": "A jagged molar encased in brass that rattles ominously when shaken. It grants temporary grit to any physical task, allowing a character to succeed where others fail by one die of their choice.",
+    "price": 45,
+    "category": "curiosities",
+    "rarity": "common",
+    "icon": "🦷",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic understanding of leverage and impact force",
+    "effectDetails": [
+      {
+        "title": "Grit Roll",
+        "rules": "As a reaction to an attack or obstacle, reroll one die used in the immediate encounter. If the reroll exceeds the original by at least +2, you gain Advantage on your next Strength or Constitution check within the same turn."
+      },
+      {
+        "title": "Rattle Warning",
+        "rules": "The molar vibrates visibly when danger is near. For every full minute of quiet observation after activation, subtract 1 from your AC until the effect ends or you move more than 50 feet."
+      }
+    ],
+    "usage": {
+      "activation": "reaction",
+      "duration": "until end of next turn",
+      "endsWhen": "after use, if successfully rolled, or when you leave a combat zone",
+      "charges": "1 charge per day; recharges fully after sunrise"
+    },
+    "warning": "The molar has been known to bite loose teeth from unsuspecting users; always inspect the socket before insertion.",
+    "vendorReason": "Wario loves items that make noise and cause minor injuries",
+    "shippingDetail": "Packed in a padded box with two spare braces, delivered by oxcart at midnight",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:20:18+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0976": {
+    "id": "wz_gen_common_0976",
+    "name": "Gloom-Gulp Gobble",
+    "description": "A tin canister labeled 'Gloom-Free' that dispenses a single dose of temporary cheer when consumed. It reliably suppresses minor sadness for the duration, though it occasionally tastes like burnt rubber and expired pickles.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🥫",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Level 1 characters are prone to minor mood swings that this item helps stabilize.",
+    "effectDetails": [
+      {
+        "title": "Cheer Boost",
+        "rules": "On consumption, roll a d6; on a 4+, you gain temporary resistance to fear and sadness for 1 hour. On a 2 or 3, the effect works but you must make a Strength saving throw (DC 10) or be temporarily stuck in an awkward dance move."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "1 hour",
+      "endsWhen": "when the duration ends or you eat something savory within 30 minutes",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "If consumed after eating a blueberry muffin, the cheer effect may manifest as uncontrollable giggling for up to 15 minutes.",
+    "vendorReason": "Wario stocks it because sad customers don't buy enough of his other products.",
+    "shippingDetail": "Ships in bulk via cargo airship that occasionally drops boxes into swamps where they float downstream.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:21:14+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0977": {
+    "id": "wz_gen_common_0977",
+    "name": "Droopy Dozer",
+    "description": "A small handheld steam shovel that grants temporary strength through pressurized gas leaks. The handle is made of recycled plastic, and the nozzle occasionally sprays warm water.",
+    "price": 45,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🚜",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to operate without getting tangled in its own hoses.",
+    "effectDetails": [
+      {
+        "title": "Steam Boost",
+        "rules": "As a bonus action, you gain +2 strength until the end of your next turn. On a hit roll using this boost, roll 1d4; on a 4, you push the target 5 feet away."
+      },
+      {
+        "title": "Steam Blast",
+        "rules": "As a reaction when hit by an attack within 10 feet, release a burst of steam that forces all creatures in a 15-foot cone to make a DC 13 Constitution saving throw or be pushed back 6 feet."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "until the end of your next turn",
+      "endsWhen": "being knocked unconscious, taking critical damage, or running out of steam",
+      "charges": "1 charge; recharges when you rest for at least 8 hours"
+    },
+    "warning": "If used while moving faster than a walking pace, the nozzle may detach and spray hot water in your face.",
+    "vendorReason": "Perfect for Wario's 'quick power' customers who want strength without lifting weights.",
+    "shippingDetail": "Ships via express steamship; arrives wrapped in waterproof bubble wrap to prevent accidental activation.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:22:01+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0978": {
+    "id": "wz_gen_common_0978",
+    "name": "Grudge Gadget",
+    "description": "A clunky brass device with a single red button and an angry face stamped on the casing. When activated, it fires one small but surprisingly heavy steel bolt straight ahead for two rounds. The problem is that the bolt has no safety lock and sometimes embeds itself in bystanders instead of targets.",
+    "price": 85,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔩",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic coordination to aim without hitting yourself or your allies.",
+    "effectDetails": [
+      {
+        "title": "Steel Bolt Volley",
+        "rules": "As a bonus action, you fire one bolt. It deals 1d4+1 piercing damage and has a range of 60 feet."
+      },
+      {
+        "title": "Ricochet Hazard",
+        "rules": "If the target is not hit on a d20 roll or if they are beyond 60 feet, the bolt ricochets to the nearest creature within 30 feet, dealing half damage (round down)."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "instantaneous single use",
+      "endsWhen": "the bolt impacts its target or ricochets",
+      "charges": "one-time use; discarded after activation"
+    },
+    "warning": "The bolt has a 15% chance to misfire and explode in your hand if you are not wearing protective goggles.",
+    "vendorReason": "Wario stocks it because people keep buying more bolts than they can safely use, boosting repeat purchases.",
+    "shippingDetail": "Arrives in a rusted tin box that sometimes leaks grease onto the buyer’s floor.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:22:58+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0979": {
+    "id": "wz_gen_common_0979",
+    "name": "Dingy Dust Rag",
+    "description": "A frayed cloth soaked in cheap grease that wipes away grime and minor stains. It grants one-time cleaning benefits but leaves a faint oily film on everything it touches.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🧹",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires enough dexterity to handle the sticky residue without dropping it into your shoe.",
+    "effectDetails": [
+      {
+        "title": "Grease Shield",
+        "rules": "While held, you gain resistance to slashing damage equal to 1d4 + 2. The effect ends if the rag slips from your hand."
+      },
+      {
+        "title": "Spot Clean",
+        "rules": "Use as a bonus action: roll a d6; on a 5 or higher, remove one instance of disadvantage caused by environmental hazards (e.g., mud, rain)."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "lasts until used or dropped",
+      "endsWhen": "when the rag is discarded or falls from your hand",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The grease residue attracts insects and can make metal tools temporarily slippery if left uncleaned.",
+    "vendorReason": "Wario stocks it because even his royal cleaning crew needs a quick fix for muddy boots before meetings.",
+    "shippingDetail": "Arrives in a greased cardboard box that slides across doorframes unless you secure it with tape.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:23:46+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0980": {
+    "id": "wz_gen_common_0980",
+    "name": "Gloop-Glitch Grime",
+    "description": "A jar of iridescent, bubbling goo that coats your gear in a slippery shield. When struck, it absorbs one hit and propels the attacker five feet backward with a sickening splash. The residue dries into stubborn stains that refuse to come out no matter how much soap you use.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💩",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Requires enough coordination to smear it evenly on your armor without slipping immediately.",
+    "effectDetails": [
+      {
+        "title": "Slip Shield",
+        "rules": "When you are hit while coated, the first source of damage is negated. The attacker rolls a d6; on a 4–6, they are shoved backward 5 feet as the grime explodes outward."
+      },
+      {
+        "title": "Sticky Defense",
+        "rules": "While active, your AC increases by +1 because enemies struggle to get a firm grip on you during their attacks."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "8 hours",
+      "endsWhen": "It dissipates after absorbing one direct hit or when you take damage from acid.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The grime is mildly adhesive to fabric; if left too long it hardens into a layer that slows movement by half until scrubbed off with boiling water and elbow grease.",
+    "vendorReason": "Wario stocks this as an entry-level defensive splurge for adventurers who prefer sticky protection over shiny armor.",
+    "shippingDetail": "Packed in sealed jars inside crates of sawdust to prevent leakage during Wario’s notoriously bumpy delivery routes.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:24:51+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0981": {
+    "id": "wz_gen_common_0981",
+    "name": "Glowy Gumdrop",
+    "description": "A sugar-coated candy that crackles with faint neon light when bitten. It grants temporary resistance to blinding effects, but leaves your breath smelling of ozone and burnt marshmallows for an hour.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🍬",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Mundane candy requires no skill; the glow is a marketing gimmick only.",
+    "effectDetails": [
+      {
+        "title": "Dazzle Deflection",
+        "rules": "As a reaction when you are blinded or dazzled, roll a d6. On a 4–6, your eyes adjust instantly and you ignore the effect for that round."
+      },
+      {
+        "title": "Glow Duration",
+        "rules": "The neon coating persists for 10 minutes after use, visible in total darkness but harmless to others."
+      }
+    ],
+    "usage": {
+      "activation": "reaction",
+      "duration": "10 minutes of ambient glow; the blinding resistance lasts only one round per use.",
+      "endsWhen": "The effect ends when you eat another glowing item, drink hot liquid, or sleep for an hour.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "Chewing gum drops that are older than six months turn into sticky sludge and taste like regret. Do not swallow the neon coating; it will fluoresce your stomach for days.",
+    "vendorReason": "Glowy Gumdrop sells because kids love shiny things, and Wario loves shiny profit margins.",
+    "shippingDetail": "Packed in wax paper bags and wrapped around copper wire to prevent static discharge during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:26:26+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0982": {
+    "id": "wz_gen_common_0982",
+    "name": "Glow-Whisker Lantern",
+    "description": "A brass lantern with a fuzzy, cat-like whisker protruding from the top. It emits a steady beam of warm light that doubles as a minor defensive ward against non-metallic threats.",
+    "price": 75,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🪔",
+    "stock": 3,
+    "levelRequirement": 1,
+    "levelRequirementReason": "Anyone can hold this lantern; it’s practically sold on street corners for travelers.",
+    "effectDetails": [
+      {
+        "title": "Lantern Light",
+        "rules": "Provides illumination in a 20-foot radius. When attacked by a creature with no metal armor or weapon, the attacker must succeed on a DC 12 Dexterity saving throw (rolled by Warizon staff) or be blinded for one round."
+      },
+      {
+        "title": "Whisker Glow",
+        "rules": "Once per hour while lit, you can press your palm to the brass rim and roll 1d4. On a result of 3 or higher, all allies within 10 feet gain advantage on their next saving throw against fear."
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until extinguished, dropped, or broken",
+      "endsWhen": "if the lantern is knocked over in a rough environment for more than one minute without being righted",
+      "charges": "unlimited"
+    },
+    "warning": "The fuzzy whisker will occasionally attract actual alley cats that try to bat at it; if they touch the lantern while lit, its brightness dims by 50% until the cat is shooed away.",
+    "vendorReason": "Wario keeps it because it’s cheap, sells fast, and the cats make for great marketing footage in his catalog videos.",
+    "shippingDetail": "Packed in a cardboard box with three extra batteries and a small bottle of 'Cat-Repellent Spray' (not included unless ordered). Shipments are marked 'Fragile: Contains Living Fur.'",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:27:31+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0983": {
+    "id": "wz_gen_common_0983",
+    "name": "Rustle-Rat Rattlebox",
+    "description": "A tin box filled with hollow ceramic rat teeth that rattle when shaken, granting a small luck boost. The rattles sometimes emit an unsettling squeaking noise that distracts nearby creatures.",
+    "price": 85,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "🐀",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic dexterity to coordinate shaking without dropping the tin.",
+    "effectDetails": [
+      {
+        "title": "Rattle Luck",
+        "rules": "Activate as a bonus action by shaking the box three times in succession. Roll a d6; on a 4 or higher, gain advantage on one ability check within the next round."
+      },
+      {
+        "title": "Squeak Distraction",
+        "rules": "If a creature succeeds its saving throw against your attack while you are shaking the box, it must make a new Wisdom saving throw at disadvantage due to the unsettling noise; on a failure, it is distracted for 1 round."
+      }
+    ],
+    "usage": {
+      "activation": "bonus action",
+      "duration": "Lasts until the next turn or when all charges are expended.",
+      "endsWhen": "Cessation of shaking or exhaustion of uses.",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The box may spontaneously rattle louder than intended, giving away your position to stealthy enemies within 30 feet. Additionally, the ceramic teeth inside are fragile and will shatter if dropped from a height greater than 10 feet.",
+    "vendorReason": "Wario stocks it because the squeaking noise is oddly catchy for his jingles.",
+    "shippingDetail": "Packaged in waterproof mailbags that occasionally get stuck on conveyor belts, adding random delays to delivery times.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:28:21+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0984": {
+    "id": "wz_gen_common_0984",
+    "name": "Splish Splash Sludge",
+    "description": "A slimy vial of rainbow goo that grants temporary water resistance. Apply it to your skin and ignore one source of blinding water damage within the next minute, but you become visibly sticky.",
+    "price": 45,
+    "category": "consumables",
+    "rarity": "common",
+    "icon": "💧",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires basic understanding of liquid displacement and slippery surfaces.",
+    "effectDetails": [
+      {
+        "title": "Water Damage Negation",
+        "rules": "On activation, roll a d6; if the result is 4 or higher, you ignore one instance of water damage equal to your Constitution modifier (minimum 1) within the next minute."
+      },
+      {
+        "title": "Sticky Penalty",
+        "rules": "Until the effect ends, moving more than 5 feet requires a successful Dexterity saving throw against DC 10 or you move at half speed due to clinging residue."
+      }
+    ],
+    "usage": {
+      "activation": "action",
+      "duration": "1 minute",
+      "endsWhen": "or until you touch a dry surface",
+      "charges": "1 use — consumed on use"
+    },
+    "warning": "The sludge stains fabric permanently and attracts small aquatic creatures within a 5-foot radius.",
+    "vendorReason": "Customers love the novelty of feeling like an amphibian for five minutes straight.",
+    "shippingDetail": "Delivered in waterproof glass vials lined with non-slip foam to prevent accidental splatters during transit.",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:29:08+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
+  },
+  "wz_gen_common_0985": {
+    "id": "wz_gen_common_0985",
+    "name": "Sizzle-Skin Slapjack",
+    "description": "A scorching-hot rubber glove that grants temporary heat resistance. It protects you from minor burns and hot surfaces but feels like wearing a live salamander in your hand.",
+    "price": 35,
+    "category": "equipment",
+    "rarity": "common",
+    "icon": "🔥",
+    "stock": 3,
+    "levelRequirement": 2,
+    "levelRequirementReason": "Requires dexterity to handle the scorching grip without dropping it mid-swing",
+    "effectDetails": [
+      {
+        "title": "Heat Shield",
+        "rules": "Grants +4 AC against fire-based attacks; reduces non-magical burn damage by half"
+      },
+      {
+        "title": "Glow Warning",
+        "rules": "If the wearer enters a temperature exceeding 150°F, the glove flares red and alerts others with a faint sizzle sound"
+      }
+    ],
+    "usage": {
+      "activation": "passive",
+      "duration": "until removed or until 24 hours of continuous heat exposure",
+      "endsWhen": "when removed, when the glove cools to ambient temperature, or if it reaches maximum saturation with smoke particles",
+      "charges": "single-use; degrades after one intense thermal event"
+    },
+    "warning": "Do not touch boiling oil directly; the heat transfer may cause steam burns that bypass this protection entirely",
+    "vendorReason": "Wario stocks this because it's perfect for his scalding soup promotions and keeps customers from dropping their bowls in panic",
+    "shippingDetail": "Arrives in a reusable thermal bag that doubles as an emergency warm-up mitt",
+    "status": "generated",
+    "_generated": {
+      "by": "tools/genkit",
+      "system": "shop_items",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T10:32:02+00:00"
+    },
+    "_quality": {
+      "validator": "shop-v2"
+    }
   }
 };

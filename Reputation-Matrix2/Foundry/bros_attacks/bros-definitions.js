@@ -273,5 +273,44 @@ const BROS_DEFINITIONS = [
         "icon": "⚗️"
       }
     ]
+  },
+  {
+    "id": "giddy_tug_bros_attack",
+    "name": "Giddy Tug Bros Attack",
+    "school": "misdirection",
+    "partnerA": "Azure",
+    "partnerB": "Hjumpik",
+    "description": "A and B practice a surprise arm-tug while maintaining balance in one step",
+    "brief": "During a theater performance in the manor's small alcove, Azure and Hjumpik coordinated an impulsive physical connection when Azure, overcome by theatrical excitement, seized Hjumpik's arm. The move was effective because it used sudden, high-strength force against a dwarf whose arms are durable but not immovable, creating immediate displacement. Their timing exploited the distraction of the fairy theater performance to initiate motion without warning.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Anchor grip",
+        "instruction": "Grasp partner's upper arm at shoulder height exactly when they signal.",
+        "gesture": "aim",
+        "icon": "🤝"
+      },
+      {
+        "actor": "B",
+        "title": "Absorb pull",
+        "instruction": "Lean slightly into the tug instead of resisting; move with it.",
+        "gesture": "down",
+        "icon": "📉"
+      },
+      {
+        "actor": "A",
+        "title": "Release fast",
+        "instruction": "Let go immediately after the initial shove to avoid overcommitting.",
+        "gesture": "tap",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Recover stance",
+        "instruction": "Step back into a balanced posture within one second of release.",
+        "gesture": "up",
+        "icon": "🪜"
+      }
+    ]
   }
 ];
