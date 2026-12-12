@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/ui-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/reputation-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/commerce-event-fixes.css?v=rep-lede1">
-  <link rel="stylesheet" href="Reputation-Matrix2/app/styles/wahwire.css?v=ww4-margins">
+  <link rel="stylesheet" href="Reputation-Matrix2/app/styles/wahwire.css?v=ww6-topics">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/crisis-reputation-fixes.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/styles/clean-pass.css">
   <!-- Battlefield-specific styles (Wikipedia-style military conflict theme) -->
@@ -9117,6 +9117,7 @@ function renderSidebar(active){
     navLink({emoji:'🛰️',label:'Mission Control',go:"Router.go('#/mission-control')",active:active==='mission-control'}),
     navLink({emoji:'🔍',label:'Investigations',go:"Router.go('#/investigations')",active:active==='investigations',count:(((DATA.investigations||{}).investigations)||[]).length}),
     navLink({emoji:'🎰',label:"Wario's Casino",go:"location.href='Reputation-Matrix2/app/pages/crime-and-punishment/crime-and-punishment.html'",count:((DATA.injuries&&DATA.injuries.entries)||[]).length,title:'Sentencing reel, death saves and the d100 consequence table — everything rollable'}),
+    navLink({emoji:'🩸',label:'Injury Desk',go:"Router.go('#/injuries')",active:active==='injuries',count:((DATA.injuries&&DATA.injuries.entries)||[]).length,title:'Death saving throws and the d100 injury table'}),
     navLink({emoji:'🗣️',label:'The Wahbabel',go:"Router.go('#/wahbabel')",active:active==='wahbabel',count:(WAHBABEL&&WAHBABEL.languages?WAHBABEL.languages.length:7),title:'Translation desk — ciphers, dictionaries and glyphs'}),
     
   ];
@@ -15155,9 +15156,10 @@ async function loadWahwire(){
     try{ const r=await fetch(pathPrefix+'data/wahwire/'+n+'.json',{cache:'no-cache'});
       return r.ok?await r.json():null; }catch(e){ return null; }
   };
-  const [p,pr,rx]=await Promise.all([grab('posts'),grab('profiles'),grab('reactions')]);
+  const [p,pr,rx,tp]=await Promise.all([grab('posts'),grab('profiles'),grab('reactions'),grab('topics')]);
   WAHWIRE={
     posts:(p&&p.posts)||[],
+    topics:(tp&&tp.topics)||[],
     profiles:(pr&&pr.profiles)||{},
     reactions:(rx&&rx.reactions)||{}
   };
@@ -15325,16 +15327,17 @@ function wwPostCard(p,opts){
     }).join('')}</div>`:'';
 
   const badge=WW_TYPE_BADGE[p.type||'text'];
-  return `<article class="ww-post ww-t-${esc(p.type||'text')}${draft?' is-draft':''}" id="wwp_${esc(p.id||'')}" style="--ww-tone:${esc(rx.tone||'#8b90a8')}">
+  const unread=!!opts.unread;
+  const canFollow=!draft&&!p._anno&&_wwState.author!==a.id&&!wwIsFollowing(a.id);
+  return `<article class="ww-post ww-t-${esc(p.type||'text')}${draft?' is-draft':''}${unread?' is-unread':''}" id="wwp_${esc(p.id||'')}"${unread?` data-order="${Number(p.order)}"`:''} style="--ww-tone:${esc(rx.tone||'#8b90a8')}">
     <div class="ww-post-head">
-      ${wwAvatar(a,'',a.hasRecord?` onclick="openId('${esc(a.id)}')" title="Open ${esc(a.name)}'s record"`:'')}
+      ${wwAvatar(a,'',` onclick="wwOpenProfile('${esc(a.id)}',event)" title="${esc(a.name)}'s profile"`)}
       <div class="ww-ident">
-        <div class="ww-name">${a.hasRecord
-          ? `<span class="ww-name-link" onclick="openId('${esc(a.id)}')">${esc(a.name)}</span>`
-          : esc(a.name)}
-          <span class="ww-handle">@${esc(a.id)}</span></div>
+        <div class="ww-name"><span class="ww-name-link" onclick="wwOpenProfile('${esc(a.id)}',event)">${esc(a.name)}</span>
+          <span class="ww-handle">@${esc(a.id)}</span>${unread?'<span class="ww-new-dot" title="New since you last read the wire">new</span>':''}</div>
         <div class="ww-time">${esc(p.timestamp||p.date||'undated')}${badge?` <span class="ww-type-badge">${badge.g} ${esc(badge.l)}</span>`:''}</div>
       </div>
+      ${canFollow?wwFollowBtn(a.id,true):''}
       <span class="ww-tone" title="${esc(rx.label)}">${rx.glyph} ${esc(rx.label)}</span>
     </div>
     ${p._anno&&p._quote?`<blockquote class="ww-anno-quote" onclick="openId('${esc(p._articleId)}')" title="Open ${esc(p._articleName)}">${esc(String(p._quote).slice(0,240))}${String(p._quote).length>240?'…':''}</blockquote>`:''}
@@ -15367,7 +15370,164 @@ function wwExportDrafts(){
   setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
 
-const _wwState={q:'',author:'',reaction:'',record:'',type:'',sort:'new',compose:false};
+/* ---- the reader's own wire: follows, read marks, feed tabs ---------------
+   Kept in cookies (localStorage as a fallback when cookies are off), never
+   in the stores: who a reader follows and what they have read is theirs, not
+   canon. A canon post's `order` is unique and only ever grows with filing, so
+   it doubles as the "newer than" key and as the read-mark id. Read marks are
+   range-encoded ("1-40.42.50-60") so the whole wire fits in one cookie. */
+const WW_CK={follow:'ww_follow',seen:'ww_seen',tab:'ww_tab'};
+function wwCkGet(k){
+  const m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));
+  if(m) return decodeURIComponent(m[1]);
+  try{ return localStorage.getItem('waluipedia-'+k)||''; }catch(e){ return ''; }
+}
+function wwCkSet(k,v){
+  try{ document.cookie=k+'='+encodeURIComponent(v)+'; max-age=31536000; path=/; SameSite=Lax'; }catch(e){}
+  try{ localStorage.setItem('waluipedia-'+k,v); }catch(e){}
+}
+function wwFollows(){ return new Set(wwCkGet(WW_CK.follow).split('|').filter(Boolean)); }
+function wwIsFollowing(id){ return wwFollows().has(id); }
+function wwToggleFollow(id,ev){
+  if(ev) ev.stopPropagation();
+  const f=wwFollows();
+  f.has(id)?f.delete(id):f.add(id);
+  wwCkSet(WW_CK.follow,[...f].join('|'));
+  view_wahwire();
+}
+function wwSeenSet(){
+  const out=new Set();
+  wwCkGet(WW_CK.seen).split('.').forEach(part=>{
+    const [a,b]=part.split('-').map(Number);
+    if(!Number.isFinite(a)) return;
+    for(let n=a;n<=(Number.isFinite(b)?b:a);n++) out.add(n);
+  });
+  return out;
+}
+function wwSaveSeen(set){
+  const n=[...set].filter(Number.isFinite).sort((x,y)=>x-y), parts=[];
+  for(let i=0;i<n.length;){
+    let j=i; while(j+1<n.length&&n[j+1]===n[j]+1) j++;
+    parts.push(i===j?String(n[i]):n[i]+'-'+n[j]); i=j+1;
+  }
+  wwCkSet(WW_CK.seen,parts.join('.'));
+}
+/* Only canon posts carry read state; drafts and margin comments never count. */
+function wwIsUnread(p,seen){ return !p._draft&&!p._anno&&Number.isFinite(p.order)&&!seen.has(p.order); }
+function wwMarkAllRead(){
+  const s=wwSeenSet();
+  ((WAHWIRE&&WAHWIRE.posts)||[]).forEach(p=>{ if(Number.isFinite(p.order)) s.add(p.order); });
+  wwSaveSeen(s);
+  view_wahwire();
+}
+/* A post counts as read once most of it has sat on screen for a moment. The
+   dot fades in place rather than re-rendering, so the feed never jumps. */
+function wwWatchReads(){
+  if(window.__wwIO){ window.__wwIO.disconnect(); window.__wwIO=null; }
+  if(!('IntersectionObserver' in window)) return;
+  const timers=new Map();
+  const io=new IntersectionObserver(entries=>entries.forEach(en=>{
+    const node=en.target;
+    if(en.isIntersecting){
+      if(timers.has(node)) return;
+      timers.set(node,setTimeout(()=>{
+        const o=Number(node.getAttribute('data-order'));
+        const s=wwSeenSet(); s.add(o); wwSaveSeen(s);
+        node.classList.remove('is-unread'); node.classList.add('was-unread');
+        io.unobserve(node); timers.delete(node);
+        const b=document.getElementById('wwUnreadBadge');
+        if(b){ const left=Math.max(0,Number(b.textContent||0)-1); b.textContent=left; if(!left) b.remove(); }
+      },900));
+    }else if(timers.has(node)){ clearTimeout(timers.get(node)); timers.delete(node); }
+  }),{threshold:0.6});
+  document.querySelectorAll('.ww-post.is-unread[data-order]').forEach(n=>io.observe(n));
+  window.__wwIO=io;
+}
+
+/* "For you": engagement, freshness, who you follow and who they follow, and
+   whether you have seen it, then a diversity pass so one loud account cannot
+   fill the top of the feed. Margin comments carry no filing order, so they
+   sit at middling freshness rather than jumping to the top. */
+function wwRankForYou(posts,seen,follows){
+  const orders=posts.filter(p=>!p._anno&&!p._draft&&Number.isFinite(p.order)).map(p=>p.order);
+  const lo=Math.min(...orders,0), hi=Math.max(...orders,1), span=Math.max(1,hi-lo);
+  const near=new Map();
+  follows.forEach(f=>(((WAHWIRE.profiles[f]||{}).follows)||[]).forEach(x=>{ if(!follows.has(x)) near.set(x,(near.get(x)||0)+1); }));
+  const scored=posts.map(p=>{
+    const fresh=p._anno?0.5:(Number.isFinite(p.order)?(p.order-lo)/span:0.5);
+    let s=Math.log10(Number(p.likes||0)+1)+fresh*3+Math.min((p.comments||[]).length,8)*0.08;
+    if(follows.has(p.author)) s+=2.5;
+    else if(near.has(p.author)) s+=0.6*Math.min(near.get(p.author),2);
+    if(wwIsUnread(p,seen)) s+=1.5; else if(!p._draft) s-=1;
+    return {p,s};
+  }).sort((a,b)=>b.s-a.s);
+  const placed={};
+  scored.forEach(x=>{ const k=placed[x.p.author]||0; x.s-=0.9*k; placed[x.p.author]=k+1; });
+  return scored.sort((a,b)=>b.s-a.s).map(x=>x.p);
+}
+/* Accounts worth following: the people your follows follow, then the
+   accounts the wire engages with most. */
+function wwSuggestions(follows,limit){
+  const score=new Map();
+  follows.forEach(f=>(((WAHWIRE.profiles[f]||{}).follows)||[]).forEach(x=>score.set(x,(score.get(x)||0)+10)));
+  WAHWIRE.posts.forEach(p=>score.set(p.author,(score.get(p.author)||0)+Math.log10(Number(p.likes||0)+1)));
+  return [...score.entries()].filter(([id])=>!follows.has(id)&&WAHWIRE.posts.some(p=>p.author===id))
+    .sort((a,b)=>b[1]-a[1]).slice(0,limit||5).map(([id])=>id);
+}
+function wwFollowBtn(id,small){
+  const on=wwIsFollowing(id);
+  return `<button type="button" class="ww-follow${on?' on':''}${small?' sm':''}"
+    onclick="wwToggleFollow('${esc(id)}',event)">${on?'Following':'Follow'}</button>`;
+}
+function wwOpenProfile(id,ev){
+  if(ev) ev.stopPropagation();
+  _wwState.author=id; _wwState.compose=false;
+  view_wahwire();
+}
+function wwProfileHeader(id){
+  const a=wwAuthor(id), prof=a.prof||{};
+  const posts=WAHWIRE.posts.filter(p=>p.author===id);
+  const likes=posts.reduce((n,p)=>n+Number(p.likes||0),0);
+  const following=(prof.follows||[]);
+  const followers=Object.entries(WAHWIRE.profiles).filter(([k,v])=>k!==id&&(v.follows||[]).includes(id)).map(([k])=>k);
+  const youFollow=wwIsFollowing(id);
+  const chip=f=>{ const fa=wwAuthor(f);
+    return `<span class="ww-pchip" onclick="wwOpenProfile('${esc(f)}',event)"
+      title="${esc((prof.followReasons||{})[f]||fa.name)}">${wwAvatar(fa,'xs')} ${esc(fa.name)}</span>`; };
+  return `<div class="ww-profile">
+    <div class="ww-profile-top">
+      ${wwAvatar(a,'lg')}
+      <div class="ww-ident">
+        <div class="ww-profile-name">${esc(a.name)}</div>
+        <div class="ww-handle">@${esc(id)}</div>
+      </div>
+      ${wwFollowBtn(id)}
+    </div>
+    ${prof.bio?`<div class="ww-profile-bio">${esc(prof.bio)}</div>`:''}
+    <div class="ww-profile-meta">
+      ${prof.location?`<span>📍 ${esc(prof.location)}</span>`:''}
+      ${prof.joined?`<span>🗓️ Joined ${esc(prof.joined)}</span>`:''}
+      ${a.hasRecord?`<span class="ww-scope-clear" onclick="openId('${esc(id)}')">📖 Open archive record</span>`:''}
+    </div>
+    <div class="ww-profile-stats">
+      <span><b>${posts.length}</b> posts</span>
+      <span><b>${likes.toLocaleString()}</b> likes</span>
+      <span><b>${following.length}</b> following</span>
+      <span><b>${followers.length+(youFollow?1:0)}</b> followers${youFollow?' · incl. you':''}</span>
+    </div>
+    ${following.length?`<div class="ww-profile-row"><span class="ww-trending-lab">Follows</span>${following.map(chip).join('')}</div>`:''}
+    ${followers.length?`<div class="ww-profile-row"><span class="ww-trending-lab">Followed by</span>${followers.slice(0,12).map(chip).join('')}</div>`:''}
+    <span class="ww-scope-clear" onclick="_wwState.author='';view_wahwire()">← back to the feed</span>
+  </div>`;
+}
+
+const WW_TABS=[
+  {k:'foryou',l:'For you'},{k:'following',l:'Following'},{k:'latest',l:'Latest'},
+  {k:'top',l:'Top'},{k:'unread',l:'Unread'}
+];
+const _wwState={q:'',author:'',reaction:'',record:'',type:'',topic:'',
+  sort:(WW_TABS.some(t=>t.k===wwCkGet(WW_CK.tab))?wwCkGet(WW_CK.tab):'foryou'),compose:false};
+function wwSetTab(k){ _wwState.sort=k; wwCkSet(WW_CK.tab,k); view_wahwire(); }
 
 function wwSubmitDraft(){
   const body=(document.getElementById('wwComposeBody')||{}).value||'';
@@ -15426,6 +15586,37 @@ function wwAnnotationPosts(){
   }catch(e){}
   return out;
 }
+/* ---- news topics ------------------------------------------------------
+   data/wahwire/topics.json is written by the news desk generator
+   (genkit/systems/wahwire_topics.py): stories that group several events
+   under one headline and one tag. A post belongs to a topic when it says so
+   (`topic`), carries the tag, or links one of the topic's events. Heat is
+   how much the wire is saying about it, nudged toward the newest stories. */
+const WW_TOPIC_GLYPH={war:'⚔️',politics:'🏛️',crime:'🕵️',arcana:'🔮',economy:'💰',
+  society:'🗣️',expedition:'🧭',disaster:'🔥'};
+function wwTopicHas(t,p){
+  if(p.topic===t.id) return true;
+  if(t.tag&&(p.tags||[]).includes(t.tag)) return true;
+  const ids=t.eventIds||[];
+  return (p.links||[]).some(l=>ids.includes((l&&typeof l==='object')?l.id:l));
+}
+function wwTopicStrip(W){
+  const list=(W.topics||[]);
+  if(!list.length) return '';
+  const scored=list.map((t,i)=>{
+    const n=W.posts.filter(p=>wwTopicHas(t,p)).length;
+    return {t,n,heat:n*10+i*3};
+  }).sort((a,b)=>b.heat-a.heat).slice(0,6);
+  return `<div class="ww-topics"><div class="ww-trending-lab">News topics</div>
+    <div class="ww-topic-row">${scored.map(({t,n},i)=>`
+      <div class="ww-topic${_wwState.topic===t.id?' on':''}" onclick="_wwState.topic=(_wwState.topic==='${esc(t.id)}'?'':'${esc(t.id)}');view_wahwire()">
+        <div class="ww-topic-cat">${WW_TOPIC_GLYPH[t.category]||'📰'} ${esc(t.category||'news')}${i<3?' · trending':''}</div>
+        <div class="ww-topic-title">${esc(t.title||'')}</div>
+        <div class="ww-topic-blurb">${esc(t.blurb||'')}</div>
+        <div class="ww-topic-foot">${t.tag?'#'+esc(t.tag)+' · ':''}${n} post${n===1?'':'s'}</div>
+      </div>`).join('')}</div></div>`;
+}
+
 async function view_wahwire(arg){
   renderSidebar('wahwire');
   const W=await loadWahwire();
@@ -15439,12 +15630,41 @@ async function view_wahwire(arg){
   if(_wwState.author) all=all.filter(p=>p.author===_wwState.author);
   if(_wwState.reaction) all=all.filter(p=>p.reaction===_wwState.reaction);
   if(_wwState.type) all=all.filter(p=>(p.type||'text')===_wwState.type);
+  const topicSel=_wwState.topic&&(W.topics||[]).find(t=>t.id===_wwState.topic);
+  if(topicSel) all=all.filter(p=>wwTopicHas(topicSel,p));
   if(_wwState.q){
     const q=_wwState.q.toLowerCase();
     all=all.filter(p=>(String(p.content||'')+' '+String(p.author||'')+' '+(p.tags||[]).join(' ')).toLowerCase().includes(q));
   }
-  all.sort((a,b)=> a._draft&&!b._draft ? -1 : (!a._draft&&b._draft ? 1 :
-    (_wwState.sort==='top' ? Number(b.likes||0)-Number(a.likes||0) : Number(a.order||999)-Number(b.order||999))));
+  /* Feed tabs. `order` grows with filing, so Latest is order descending;
+     margin comments have no filing order and trail the canon posts. A
+     profile view is always that account's posts, newest first. */
+  const seen=wwSeenSet(), follows=wwFollows();
+  const unreadTotal=W.posts.filter(p=>wwIsUnread(p,seen)).length;
+  const tab=_wwState.author?'latest':_wwState.sort;
+  const newest=(a,b)=>(a._anno?-1:Number(a.order||0))>(b._anno?-1:Number(b.order||0))?-1:1;
+  if(tab==='following') all=all.filter(p=>!p._draft&&follows.has(p.author));
+  if(tab==='unread') all=all.filter(p=>wwIsUnread(p,seen));
+  const drafts_=all.filter(p=>p._draft), rest=all.filter(p=>!p._draft);
+  if(tab==='foryou') all=[...drafts_,...wwRankForYou(rest,seen,follows)];
+  else if(tab==='top') all=[...drafts_,...rest.sort((a,b)=>Number(b.likes||0)-Number(a.likes||0))];
+  else all=[...drafts_,...rest.sort(newest)];
+
+  const suggest=(!_wwState.author&&(tab==='foryou'||tab==='following'))?wwSuggestions(follows,tab==='following'&&!follows.size?8:5):[];
+  const suggestHtml=suggest.length?`<div class="ww-suggest">
+      <div class="ww-trending-lab">${follows.size?'Who to follow':'Follow some accounts to build your feed'}</div>
+      <div class="ww-suggest-row">${suggest.map(id=>{ const sa=wwAuthor(id);
+        return `<div class="ww-suggest-card" onclick="wwOpenProfile('${esc(id)}',event)">
+          ${wwAvatar(sa,'sm')}<div class="ww-suggest-name">${esc(sa.name)}<span class="ww-handle">@${esc(id)}</span></div>
+          ${wwFollowBtn(id,true)}</div>`; }).join('')}</div></div>`:'';
+  const tabsHtml=_wwState.author?'':`<div class="ww-tabs">${WW_TABS.map(t=>
+    `<span class="ww-tab${tab===t.k?' on':''}" onclick="wwSetTab('${t.k}')">${esc(t.l)}${
+      t.k==='unread'&&unreadTotal?` <b class="ww-tab-badge" id="wwUnreadBadge">${unreadTotal}</b>`:''}${
+      t.k==='following'&&follows.size?` <b class="ww-tab-n">${follows.size}</b>`:''}</span>`).join('')}
+    ${unreadTotal?`<span class="ww-markread" onclick="wwMarkAllRead()">Mark all read</span>`:''}</div>`;
+  const emptyMsg=tab==='following'&&!follows.size?'You are not following anyone yet. Pick a few accounts above.'
+    :tab==='unread'?'You are all caught up. Nothing new on the wire.'
+    :'Nothing on the wire matches that.';
 
   const authors=[...new Set(W.posts.map(p=>p.author))].sort((x,y)=>wwAuthor(x).name.localeCompare(wwAuthor(y).name));
   const tones=[...new Set(W.posts.map(p=>p.reaction))].filter(Boolean).sort();
@@ -15508,7 +15728,10 @@ async function view_wahwire(arg){
         </div>
       </div>
       ${recordChip}
+      ${_wwState.author?wwProfileHeader(_wwState.author):''}
       ${composer}
+      ${tabsHtml}
+      ${suggestHtml}
       <div class="ww-controls">
         <input class="ww-input ww-search" placeholder="Search the wire…" value="${esc(_wwState.q)}"
           oninput="_wwState.q=this.value;clearTimeout(window.__wwT);window.__wwT=setTimeout(view_wahwire,220)">
@@ -15520,18 +15743,18 @@ async function view_wahwire(arg){
           <option value="">Every tone</option>
           ${tones.map(t=>`<option value="${esc(t)}"${_wwState.reaction===t?' selected':''}>${wwReaction(t).glyph} ${esc(wwReaction(t).label)}</option>`).join('')}
         </select>
-        <div class="ww-sorts">
-          <span class="ww-sort${_wwState.sort==='new'?' on':''}" onclick="_wwState.sort='new';view_wahwire()">Newest</span>
-          <span class="ww-sort${_wwState.sort==='top'?' on':''}" onclick="_wwState.sort='top';view_wahwire()">Most liked</span>
-        </div>
       </div>
+      ${wwTopicStrip(W)}
+      ${topicSel?`<div class="ww-topic-scope">${WW_TOPIC_GLYPH[topicSel.category]||'📰'} Following the story: <b>${esc(topicSel.title||'')}</b>
+        <span class="ww-scope-clear" onclick="_wwState.topic='';view_wahwire()">✕ clear</span></div>`:''}
       <div class="ww-formats">${typeChips}</div>
       ${trending?`<div class="ww-trending"><span class="ww-trending-lab">Trending</span>${trending}</div>`:''}
       <div class="ww-count">${all.length} post${all.length===1?'':'s'}${draftCount?` · ${draftCount} of them yours`:''}</div>
-      <div class="ww-feed">${all.length?all.map(p=>wwPostCard(p)).join('')
-        :'<div class="card">Nothing on the wire matches that. <span class="ww-scope-clear" onclick="_wwState.q=\'\';_wwState.author=\'\';_wwState.reaction=\'\';_wwState.record=\'\';_wwState.type=\'\';view_wahwire()">Reset filters</span></div>'}</div>
+      <div class="ww-feed">${all.length?all.map(p=>wwPostCard(p,{unread:wwIsUnread(p,seen)})).join('')
+        :'<div class="card">'+esc(emptyMsg)+' <span class="ww-scope-clear" onclick="_wwState.q=\'\';_wwState.author=\'\';_wwState.reaction=\'\';_wwState.record=\'\';_wwState.type=\'\';_wwState.topic=\'\';view_wahwire()">Reset filters</span></div>'}</div>
     </div>`;
   window.scrollTo(0,0);
+  wwWatchReads();
 }
 
 /* The article rail strip. Renders only when the record actually has wire

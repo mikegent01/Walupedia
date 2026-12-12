@@ -160,6 +160,17 @@
 .ww-trend{font-size:12px;color:var(--link);cursor:pointer;font-weight:600}
 .ww-trend b{color:var(--muted);font-weight:700;font-size:10.5px}
 .ww-trend:hover{color:var(--accent2)}
+/* News topics strip: stories from data/wahwire/topics.json. */
+.ww-topics{margin-bottom:10px}
+.ww-topic-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:6px}
+.ww-topic{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);cursor:pointer}
+.ww-topic:hover{border-color:var(--accent)}
+.ww-topic.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ww-topic-cat{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ww-topic-title{font-weight:800;font-size:13.5px;color:var(--text);margin:3px 0}
+.ww-topic-blurb{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ww-topic-foot{font-size:11px;color:var(--link);font-weight:700;margin-top:5px}
+.ww-topic-scope{font-size:12.5px;margin-bottom:9px;padding:7px 11px;border-radius:10px;background:var(--panel2);border:1px solid var(--border)}
 
 /* ---------- thread ---------- */
 .ww-thread{list-style:none;margin:11px 0 0;padding:0;counter-reset:ww}
@@ -223,3 +234,53 @@
 
 /* A correction should look like a correction. */
 .ww-post.ww-t-correction{border-left-style:double;border-left-width:6px}
+
+/* ---------- the reader's wire: tabs, unread, follows, profiles ----------
+   Reader state lives in cookies; see the "reader's own wire" block in
+   index.html. Nothing here is canon. */
+.ww-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:12px;padding:4px;
+  border:1px solid var(--border);border-radius:999px;background:var(--panel2)}
+.ww-tab{font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.ww-tab:hover{color:var(--link)}
+.ww-tab.on{background:var(--accent2);color:#1a1405}
+.ww-tab-badge,.ww-tab-n{font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:999px;margin-left:3px;
+  background:var(--accent);color:#fff}
+.ww-tab-n{background:var(--bg2);color:var(--muted);border:1px solid var(--border)}
+.ww-tab.on .ww-tab-n{background:rgba(0,0,0,.12);color:#1a1405;border-color:transparent}
+.ww-markread{margin-left:auto;margin-right:8px;font-size:12px;font-weight:700;color:var(--link);cursor:pointer}
+.ww-markread:hover{color:var(--accent2)}
+
+.ww-post.is-unread{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 55%),var(--panel2)}
+.ww-new-dot{font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-left:7px;
+  padding:1px 7px;border-radius:999px;background:var(--accent);color:#fff;vertical-align:1px;transition:opacity .6s}
+.ww-post.was-unread .ww-new-dot{opacity:.25}
+
+.ww-follow{font:inherit;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--accent2);background:var(--accent2);color:#1a1405;white-space:nowrap}
+.ww-follow.sm{font-size:11px;padding:3px 10px}
+.ww-follow.on{background:transparent;color:var(--text);border-color:var(--border)}
+.ww-follow.on:hover{border-color:#c0392b;color:#e74c3c}
+.ww-follow.on:hover::after{content:' ✕'}
+
+.ww-suggest{margin-bottom:12px;padding:11px 13px;border:1px solid var(--border);border-radius:14px;background:var(--panel2)}
+.ww-suggest-row{display:flex;gap:8px;overflow-x:auto;padding-top:8px}
+.ww-suggest-card{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);
+  border-radius:12px;background:var(--bg2);cursor:pointer}
+.ww-suggest-card:hover{border-color:var(--accent)}
+.ww-suggest-name{font-size:12.5px;font-weight:800;display:flex;flex-direction:column;line-height:1.25}
+.ww-suggest-name .ww-handle{margin-left:0;font-size:11px}
+
+.ww-profile{padding:16px 18px;margin-bottom:14px;border:1px solid var(--border);border-radius:16px;
+  background:linear-gradient(135deg,rgba(138,75,255,.12),transparent 60%),var(--panel2);box-shadow:var(--shadow)}
+.ww-profile-top{display:flex;align-items:center;gap:13px}
+.ww-avatar.lg{width:64px;height:64px;flex:0 0 64px;font-size:22px}
+.ww-profile-name{font-size:20px;font-weight:900}
+.ww-profile .ww-handle{margin-left:0}
+.ww-profile-bio{margin-top:11px;font-size:13.5px;line-height:1.6}
+.ww-profile-meta,.ww-profile-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.ww-profile-stats b{color:var(--text)}
+.ww-profile-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ww-pchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px 3px 3px;
+  border:1px solid var(--border);border-radius:999px;background:var(--bg2);cursor:pointer}
+.ww-pchip:hover{border-color:var(--accent);color:var(--link)}
+.ww-profile>.ww-scope-clear{display:inline-block;margin-top:12px}

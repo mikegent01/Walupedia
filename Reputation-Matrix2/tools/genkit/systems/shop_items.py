@@ -403,6 +403,70 @@ PRICE_BANDS = {
     "mythic": (25000, 120000), "godly": (60000, 900000),
 }
 
+ACTIVATIONS = ("action", "bonus action", "reaction", "passive", "1 minute ritual")
+CONSUMABLE_CHARGES = "1 use — consumed on use"
+
+
+def item_schema(rarity: str) -> dict[str, Any]:
+    """JSON Schema LM Studio enforces while decoding: the enums (department,
+    activation) and the price band cannot come back wrong, so those rejections
+    stop costing whole generations."""
+    low, high = PRICE_BANDS[rarity]
+    text = {"type": "string"}
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["name", "icon", "category", "description", "price", "levelRequirement",
+                     "levelRequirementReason", "effectDetails", "usage", "warning",
+                     "vendorReason", "shippingDetail"],
+        "properties": {
+            "name": text,
+            "icon": text,
+            "category": {"type": "string", "enum": list(DEPARTMENTS)},
+            "description": text,
+            "price": {"type": "integer", "minimum": low, "maximum": high},
+            "levelRequirement": {"type": "integer", "minimum": 1, "maximum": 20},
+            "levelRequirementReason": text,
+            "effectDetails": {
+                "type": "array", "minItems": 1, "maxItems": 2,
+                "items": {
+                    "type": "object", "additionalProperties": False,
+                    "required": ["title", "rules"],
+                    "properties": {"title": text, "rules": text},
+                },
+            },
+            "usage": {
+                "type": "object", "additionalProperties": False,
+                "required": ["activation", "duration", "endsWhen", "charges"],
+                "properties": {
+                    "activation": {"type": "string", "enum": list(ACTIVATIONS)},
+                    "duration": text, "endsWhen": text, "charges": text,
+                },
+            },
+            "warning": text,
+            "vendorReason": text,
+            "shippingDetail": text,
+        },
+    }
+
+
+def _normalize_activation(value: str) -> str:
+    """Map near-misses ("1 action", "Bonus", "free") onto the legal set; '' if unreadable."""
+    low = " ".join(str(value or "").lower().replace("-", " ").split())
+    if low in ACTIVATIONS:
+        return low
+    if "ritual" in low or "minute" in low:
+        return "1 minute ritual"
+    if "bonus" in low:
+        return "bonus action"
+    if "reaction" in low:
+        return "reaction"
+    if any(w in low for w in ("passive", "always", "constant", "worn", "equipped", "none", "free", "continuous")):
+        return "passive"
+    if "action" in low or low in {"use", "activate", "standard"}:
+        return "action"
+    return ""
+
 
 def generate(task: Task, client: Any, temperature: float) -> dict[str, Any]:
     rarity = task.payload["rarity"]
@@ -448,7 +512,8 @@ def generate(task: Task, client: Any, temperature: float) -> dict[str, Any]:
         system_prompt, user_prompt = build_prompt(task)
         if task.last_error:
             user_prompt += f"\n\nYOUR PREVIOUS ATTEMPT FAILED: {task.last_error}\nFix this."
-        return client.complete_json(system_prompt, user_prompt, temperature=temperature)
+        return client.complete_json(system_prompt, user_prompt, temperature=temperature,
+                                    schema=item_schema(rarity))
         
     if prog: prog(f"Selected name: {chosen_name}")
     
@@ -459,7 +524,8 @@ def generate(task: Task, client: Any, temperature: float) -> dict[str, Any]:
     if task.last_error:
         user_prompt += f"\n\nYOUR PREVIOUS ATTEMPT FAILED: {task.last_error}\nFix this in your next attempt."
         
-    raw = client.complete_json(system_prompt, user_prompt, temperature=temperature)
+    raw = client.complete_json(system_prompt, user_prompt, temperature=temperature,
+                               schema=item_schema(rarity))
     raw["name"] = chosen_name # force it just in case
     return raw
 
@@ -569,15 +635,17 @@ def validate(task: Task, raw: dict[str, Any]) -> dict[str, Any]:
         field: " ".join(str(usage_in.get(field, "")).split())
         for field in ("activation", "duration", "endsWhen", "charges")
     }
-    allowed_activation = {"action", "bonus action", "reaction", "passive", "1 minute ritual"}
-    if usage["activation"].lower() not in allowed_activation:
-        raise ValidationError(f"usage.activation must be one of {sorted(allowed_activation)}")
-    charges = usage["charges"].lower()
+    usage["activation"] = _normalize_activation(usage["activation"])
+    if not usage["activation"]:
+        raise ValidationError(f"usage.activation must be one of {sorted(ACTIVATIONS)}")
     if category == "consumables":
-        if any(word in charges for word in ("recharg", "unlimited", "per day", "rest")):
+        # A consumable is single-use by definition, so the field is set rather
+        # than policed: the old phrase-matching rejected ~1 in 4 good items.
+        # Rules text that still claims recharges is a real contradiction.
+        if any(re.search(r"\brecharg|\bunlimited\b|\bper (long |short )?rest\b|\bper day\b", e["rules"], re.I)
+               for e in effect_details):
             raise ValidationError("a consumable is expended and cannot recharge or be unlimited")
-        if not any(word in charges for word in ("1 use", "one use", "consumed", "expended")):
-            raise ValidationError("a consumable must say it has one use and is consumed")
+        usage["charges"] = CONSUMABLE_CHARGES
     elif not usage["charges"]:
         raise ValidationError("usage.charges missing")
 

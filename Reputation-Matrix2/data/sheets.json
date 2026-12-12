@@ -9,11 +9,11 @@
     "folderScheme": "actors/folders.json",
     "castImport": "actors/cast/import.json",
     "counts": {
-      "characters": 276,
-      "sheets": 270,
+      "characters": 277,
+      "sheets": 271,
       "generated": 1,
       "eras": 3,
-      "existing": 269,
+      "existing": 270,
       "party": 18,
       "skipped": 6
     },
@@ -399,9 +399,16 @@
       "name": "Azure (Rakasha)",
       "title": "The Intoxicated Mystic",
       "sheetName": "Azure (Feywild Theater State)",
-      "source": "intake",
-      "file": "actors/fvtt-Actor-azure-(feywild-theater-state)-w91f2PNO3PJN2SS9.json",
-      "alternates": [],
+      "source": "live",
+      "file": "actors/worlds/midlands/Rakasha & the Feywild/fvtt-Actor-azure-feywild-theater-state-ffeungiJTYZhc1My.json",
+      "alternates": [
+        {
+          "file": "actors/fvtt-Actor-azure-(feywild-theater-state)-w91f2PNO3PJN2SS9.json",
+          "name": "Azure (Feywild Theater State)",
+          "source": "intake",
+          "kind": "npc"
+        }
+      ],
       "party": false,
       "partyWhy": "",
       "group": "Rakasha & the Feywild",
@@ -5243,9 +5250,16 @@
       "name": "Orange T",
       "title": "The Toad Who Is Always Already There",
       "sheetName": "Orange T",
-      "source": "intake",
-      "file": "actors/fvtt-Actor-orange-t.json",
-      "alternates": [],
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-orange-t-1QDtiRbjdXie4s9w.json",
+      "alternates": [
+        {
+          "file": "actors/fvtt-Actor-orange-t.json",
+          "name": "Orange T",
+          "source": "intake",
+          "kind": "npc"
+        }
+      ],
       "party": false,
       "partyWhy": "",
       "group": "Elsewhere",
@@ -9925,6 +9939,47 @@
       "ac": 14,
       "cr": 0.5,
       "type": "humanoid (goblinoid)",
+      "versions": []
+    },
+    {
+      "id": "wemi",
+      "name": "Wemi",
+      "title": "Remi's Rival from Kivotos",
+      "sheetName": "Wemi",
+      "source": "live",
+      "file": "actors/worlds/midlands/Elsewhere/fvtt-Actor-wemi-VlHzE1uA2Hhvprwd.json",
+      "alternates": [
+        {
+          "file": "actors/fvtt-Actor-wemi.json",
+          "name": "Wemi",
+          "source": "intake",
+          "kind": "npc"
+        }
+      ],
+      "party": false,
+      "partyWhy": "",
+      "group": "Elsewhere",
+      "portrait": "portraits/wemi.jpg",
+      "ledger": {
+        "level": null,
+        "powerLevel": null
+      },
+      "kind": "npc",
+      "abilities": {
+        "str": 12,
+        "dex": 16,
+        "con": 14,
+        "int": 14,
+        "wis": 12,
+        "cha": 15
+      },
+      "hp": 52,
+      "speed": "30",
+      "size": "sm",
+      "items": 3,
+      "ac": 15,
+      "cr": 3,
+      "type": "humanoid (Kivotan)",
       "versions": []
     },
     {

@@ -1128,6 +1128,25 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "pack-hunter",
+          "assassin",
+          "disciplined"
+        ],
+        "reasons": [
+          "Pack Tactics detected",
+          "Sneak Attack detected",
+          "Keyword \"guard\" in name/biography → disciplined",
+          "Keyword \"pack\" in name/biography → pack-hunter"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1797049358402,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

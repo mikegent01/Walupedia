@@ -16,6 +16,7 @@ from . import (
     reputation,
     shop_items,
     wahwire,
+    wahwire_topics,
 )
 
 
@@ -35,6 +36,8 @@ def all_systems() -> list[SystemSpec]:
         crafting.SPEC,
         wahwire.DISCUSS_SPEC,    # participant + evidence gated
         wahwire.PROFILE_SPEC,    # bios + the follow graph, 13 accounts
+        wahwire_topics.TOPICS_SPEC,   # news desk: events -> trending topics
+        wahwire_topics.FORMATS_SPEC,  # polls/threads/ledgers/quotes per topic
         bros_attacks.SPEC,       # only source beats naming both partners
         desk.INJURY_SPEC,        # rewrite the temporary d100 table in place
         desk.LOCATION_SPEC,      # append reviewed location cards

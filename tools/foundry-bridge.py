@@ -936,12 +936,17 @@ def combine(dirs, folder_prefix=None, world=None, ignore_dirs=False, scheme=None
     dedupe = (len(dirs) > 1) if dedupe is None else bool(dedupe)
     rows, omitted = [], []
     seen_names, seen_src_ids = {}, {}
+    intake = None
     for base_index, base in enumerate(dirs):
         export_ms = stripped_export_ms(base)
         for path, rel_parts in actor_files([base]):
             doc = load_actor_file(path)
             if doc is None:
                 continue
+            if os.path.isfile(base):
+                intake = intake_sheets() if intake is None else intake
+                if os.path.abspath(path) in intake:
+                    adopt_intake(doc, path, intake[os.path.abspath(path)])
             if export_ms and not (doc.get("_stats") or {}).get("modifiedTime"):
                 # the mirror's copy is as old as its export: the module keeps a
                 # world actor that changed after that, exactly as before
@@ -1060,6 +1065,41 @@ def party_sprites(characters_path=DEFAULT_CHARACTERS):
                 out[rec["id"]] = body
         _PARTY_SPRITES = (key, out)
     return _PARTY_SPRITES[1]
+
+
+SHEETS_INDEX = os.path.join(RM, "data", "sheets.json")
+
+
+def intake_sheets(index_path=None):
+    """{absolute path: website group} for the hand-made sheets loose in actors/
+    (fvtt-Actor-wemi.json …) that data/sheets.json uses as a character's sheet
+    (source "intake"). No export ever carried them, so no packet did either:
+    the site showed the character and Foundry never got it."""
+    index_path = index_path or SHEETS_INDEX
+    try:
+        index = read_json(index_path)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for e in (index or {}).get("sheets") or []:
+        rel = str(e.get("file") or "").replace("\\", "/") if isinstance(e, dict) else ""
+        if e and e.get("source") == "intake" and rel.startswith("actors/") and rel.count("/") == 1:
+            path = os.path.join(RM, *rel.split("/"))
+            if os.path.isfile(path):
+                out[os.path.abspath(path)] = str(e.get("group") or "").strip()
+    return out
+
+
+def adopt_intake(doc, path, group):
+    """A loose intake sheet joins the packet as a world actor: a stable id
+    (the file's path, so every Sync updates the same actor) and, unless the
+    sheet names one, the website group as its folder."""
+    if not doc.get("_id"):
+        doc["_id"] = sid("intake", os.path.relpath(path, RM).replace(os.sep, "/"))
+    has_flag = isinstance(((doc.get("flags") or {}).get(MODULE_ID) or {}).get("folderPath"), list)
+    if group and not has_flag and not doc.get("folder"):
+        set_folder_flag(doc, [group])
+    return doc
 
 
 def roster_sprite(doc, roster=None):

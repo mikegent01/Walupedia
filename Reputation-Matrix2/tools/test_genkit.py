@@ -705,7 +705,7 @@ class _SectionClient:
         self.replies = list(replies)
         self.calls = []
 
-    def complete_json(self, system, user, *, temperature=0.7, attempts=3):
+    def complete_json(self, system, user, *, temperature=0.7, attempts=3, schema=None):
         self.calls.append((system, user, temperature))
         return self.replies.pop(0)
 

@@ -445,6 +445,15 @@ check("roster_sprite: a player character takes its record's fullBody sprite by l
       and fb.roster_sprite({"_id": "pi25oGpjW0lCFtuF", "img": "player/newarchie.webp"}, roster) == "portraits/player/fullbody/archie_miser.png"
       and all(fb.roster_sprite({"_id": aid}, roster) for aid in roster["ids"])
       and fb.roster_sprite({"_id": "zzzzzzzzzzzzzzzz", "name": "Bowser", "type": "character"}, roster) is None)
+_intake = fb.intake_sheets(os.path.join(fb.RM, "data", "sheets.json"))
+_wemi = os.path.abspath(os.path.join(fb.RM, "actors", "fvtt-Actor-wemi.json"))
+_a = fb.adopt_intake({"name": "Wemi", "type": "npc"}, _wemi, "Elsewhere")
+_b = fb.adopt_intake({"name": "Wemi", "type": "npc"}, _wemi, "Elsewhere")
+_c = fb.adopt_intake({"_id": "keepThisId000000", "name": "X", "type": "npc", "flags": {fb.MODULE_ID: {"folderPath": ["Mine"]}}}, _wemi, "Elsewhere")
+check("intake sheets: a hand-made sheet loose in actors/ that sheets.json uses (Wemi) joins the packet with a stable id and the website group as its folder; an id or folder it already has is kept",
+      _intake.get(_wemi) == "Elsewhere" and len(_a["_id"]) == 16 and _a["_id"] == _b["_id"]
+      and _a["flags"][fb.MODULE_ID]["folderPath"] == ["Elsewhere"]
+      and _c["_id"] == "keepThisId000000" and _c["flags"][fb.MODULE_ID]["folderPath"] == ["Mine"], json.dumps({"intake": len(_intake), "a": _a.get("_id")}))
 fb.RM = _rm_was
 check("is_companion: the Steel Defender by id or name; Wario's Motorbike left Players with Wario", fb.is_companion({"_id": "Q8InPZPmhqhpOY7g", "name": "x", "type": "npc"}, roster)
       and fb.is_companion({"_id": "zzzzzzzzzzzzzzzz", "name": "Steel Defender", "type": "npc"}, roster) and not fb.is_companion({"_id": "zzzzzzzzzzzzzzzz", "name": "Kirby", "type": "npc"}, roster)
