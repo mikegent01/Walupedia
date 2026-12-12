@@ -1,0 +1,52 @@
+[
+  {
+    "id": "inv_battle_of_the_cinder_gorge_cliff",
+    "codename": "BATTLE OF THE CINDER GORGE CLIFF",
+    "title": "Aftermath: Battle of the Cinder Gorge Cliff",
+    "subtitle": "The archive requires answers.",
+    "status": "active",
+    "classification": "Generated Investigation",
+    "opened": "Harvestide 17, 892 BF",
+    "archivist": "Waluigi, Auditor-General",
+    "icon": "🕵️",
+    "accent": "#4a9c6d",
+    "plainSummary": [
+      {
+        "point": "Post-operation assessment confirms minimal tactical gain beyond securing a foothold at Cinder Gorge’s northern rim. Casualty reports remain incomplete due to delayed body recovery; Sector 7 alone yielded over forty unaccounted for personnel, including the senior officer whose final orders were corroborated by three surviving recruits. Medical teams triaged approximately twelve hundred wounded before nightfall, but cold exposure compounded infection risks by dawn.\n\nCleanup crews arrived at 0600 hours under strict audit oversight. Official logs classify the engagement as a “contained success,” citing enemy attrition and maintained supply lines. However, internal memos reveal growing concern over morale erosion: veterans describe the operation’s cost as disproportionately high relative to strategic return. The officer’s sacrifice is being quietly memorialized in unit circles rather than official channels, reflecting institutional reluctance to elevate individual heroism above operational metrics.\n\nLogistics teams are reallocating equipment from three forward depots; replacement cycles will extend six months longer than projected. Auditors have flagged the sector as a “high-risk zone,” recommending route diversions that may compromise future offensive tempo. The wind still howls through Cinder Gorge, carrying ash and silence—a reminder that victory here is measured in ledgers, but remembered in blood."
+      }
+    ],
+    "leads": [],
+    "sessions": [
+      {
+        "id": "s_battle_of_the_cinder_gorge_cliff",
+        "label": "Battle of the Cinder Gorge Cliff",
+        "event": "battle_of_the_cinder_gorge_cliff"
+      }
+    ],
+    "relatedEvents": [
+      "battle_of_the_cinder_gorge_cliff"
+    ],
+    "exhibits": [
+      {
+        "id": "ex_cinder_triage_note_04",
+        "propId": "prop_sector7_officer_log",
+        "icon": "🩺",
+        "kind": "note",
+        "category": "evidence",
+        "title": "Sector 7 Triage Incident Log – Cinder Gorge Operation",
+        "secured": "2041-08-15T03:42Z",
+        "custody": "Cinder Valley Field Archive, Vault B (Buried under Sector 6 debris)",
+        "visual": "<div style=\"background:#111;color:#dcdcdc;padding:1em;border-left:4px solid #e74c3c;font-family:'Courier New', monospace\">[SCANNED IMAGE – FROSTED GLASS WINDOW, PORTABLE LAMP GLOW] <br><i>“Officer final act recorded. Sector 7 circle intact until extraction confirmed.”</i></div>",
+        "onRecord": "Triage Team Alpha-9 encountered defensive formation in lower gorge (Sector 7). Group of 12 junior recruits pinned by crossfire; senior officer (ID: O-404) ordered them forward into kill zone to avoid encirclement. Officer confirmed deceased on extraction. Recruits extracted with minor injuries. Incident classified as 'tactical sacrifice' per OP-ORD 89-C. No further narrative required.",
+        "dc": 1842,
+        "analysis": "Another glorified footnote dressed up in bureaucratic shorthand. The 'cold arithmetic' they whisper about? It's just someone else's math problem: you move the bodies first, then file a summary that makes your heroics look like spreadsheet optimization.",
+        "session": "s_battle_of_the_cinder_gorge_cliff",
+        "links": {
+          "events": [
+            "battle_of_the_cinder_gorge_cliff"
+          ]
+        }
+      }
+    ]
+  }
+]

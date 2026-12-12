@@ -695,9 +695,19 @@
       "mario",
       "king_boo"
     ],
-    "reputationChanges": [],
-    "effects": [],
-    "reputationNotes": [],
+    "reputationChanges": {
+      "waluigi": {
+        "flower_kingdom": -3,
+        "liminal_observers": 5
+      }
+    },
+    "effects": {
+      "flower_kingdom": -10,
+      "freelancer_underworld": 8
+    },
+    "reputationNotes": {
+      "waluigi": "Waluigi’s grimoire consultation and magical door-yielding earned Liminal Observers interest, though his objections to explosives slightly cost Flower Kingdom favor."
+    },
     "aftermath": "The party leaves the Archive Hall with the Contract of Accord and reaches an unnamed Feywild house after an unmeasured walk. Wario’s explosives are discussed and handled, but the transcript does not show a charge being thrown or detonated. Jory objects to using them without accounting for who might be inside. Waluigi works the door with ice-magic and reports that its lock yields; the account does not reconcile that report with the earlier beat in which Beta Luigi opens the entrance. The group name is debated, but the transcript does not confirm a submitted or accepted name. Beta Luigi says he wants to help rescue Mario while denying that this makes him brave. No interior search follows in the available scene. Mario is not seen, his location is not established, and the contents of the house remain unknown. The party reaches an open threshold; the rescue remains unresolved.",
     "waluigiAssessment": "1. **A lead is not a location.** I called this house a prison and a tomb, and I read “Feywild Cavern of Despair” from my grimoire. Neither line proves Mario is inside. No one sees him, and no one searches a room. Keep the house as a lead until somebody brings back evidence.\n\n2. **Wario’s priorities are not settled by his speeches.** He says gold cannot bring the dead back, carries the Contract anyway, and proposes explosives at the house. I will not call that a contradiction until we know what the Contract does. I will call it a reason to read the document before we hand him another charge.\n\n3. **Jory asked the necessary question.** He challenged the plan to throw explosives into a house when nobody knew whether Mario was inside. His memory of carrying charges during two charter-plane crashes is his reason for refusing. Wario’s impatience does not make that caution less useful.\n\n4. **Beta Luigi did not claim courage.** He said he wanted to rescue Mario and that this did not make him brave. That is the most reliable statement in the doorway scene. Wario’s deadline may move the party; it does not erase the fear Beta Luigi named.\n\n5. **The party name is still in dispute.** Wario declared “Wario’s Golden Heist,” Jory suggested alternatives, and the tablet’s screen flickered after it hit a crate. I saw no confirmed submission. Nobody should quote the group name as settled—not even Wario, who would charge us for the correction.\n\n6. **The door has two recorded opening beats.** I saw Beta Luigi open it. Later, after Mr. T reached for the lock and I used ice-magic, I heard the tumblers click and said I had opened it. I am not going to invent a shut door to make my own entrance look cleaner. The record does not join those moments. Do not make the missing explanation into a successful entry.\n\n**Recommendation:** treat the house as an active but unverified lead in the Mario search. Keep the Contract, the proposed explosives, and the uncertain door sequence visible in the next filing. The only established endpoint here is an open threshold; Mario remains unlocated.",
     "xpAwards": [],
@@ -763,7 +773,18 @@
         "subtitle": "Waluigi reports that the door yields; the scene stops before entry",
         "overview": "Mr. T asks whether Waluigi opens the door. Waluigi keeps working, sending controlled pulses of frost-magic through the lock while testing the door with careful pressure. He snaps that he is concerned with the door and the grimoire, not with being watched. His breath leaves thin wisps in the cold. Then comes a subtle click: the tumblers give way, and a small triumphant smile crosses his face.\n\n“Ah. The door yields to precision and patience.” Waluigi steps back from the frozen seal, tucks away his pen, and says he has opened it. He tells Wario he can now charge through a stable, functional threshold, then reminds his brother that Waluigi secured it. The satisfaction in his voice is plain. The others have not yet entered.\n\nThere is an earlier opening beat in the same account: Beta Luigi was seen opening the door and standing just inside. Later, Mr. T reaches for the lock and Waluigi reports another click. The scene does not say whether the door shut, whether they are working a different part of the entrance, or how the two openings relate. This filing leaves that sequence unresolved.\n\nThe last report is an open door. No room is shown, no one searches inside, and Mario is not seen. The explosives have not been shown detonating. The party name is not confirmed. Beta Luigi has said he wants to help, but the account stops before the group passes the threshold.\n\n*WAH! I will file the click as a click, the opening as an opening, and the rescue as unfinished. Anyone who wants to change the last one should bring back a witness from inside.*"
       }
-    ]
+    ],
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:26:58+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "feywild_house_treasure_and_the_ghost_bride",

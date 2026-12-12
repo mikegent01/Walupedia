@@ -73,9 +73,28 @@
       "alda_farum",
       "regal_capital_golden_slopes"
     ],
-    "reputationChanges": {},
-    "effects": {},
-    "reputationNotes": {},
+    "reputationChanges": {
+      "archie_miser": {
+        "liberated_toads": -15,
+        "toad_cult": 5
+      },
+      "remi_akamatsu_full_backstory": {
+        "liberated_toads": 2,
+        "mages_guild": -3
+      },
+      "green_t": {
+        "koopa_troop": -6
+      }
+    },
+    "effects": {
+      "liberated_toads": -7,
+      "regal_empire": 1
+    },
+    "reputationNotes": {
+      "archie_miser": "Archie’s betrayal of toad Speaker L by kidnapping and interrogation damaged his reputation among liberated toads.",
+      "remi_akamatsu_full_backstory": "Remi’s vanishing into the rift with Archie suggests a strategic retreat, earning cautious respect from toad allies.",
+      "green_t": "Green T abandoned the frantic Koopa at Darklight Manor, costing him some standing with koopa forces."
+    },
     "aftermath": "The group now occupies a remote accommodation in the Golden Slopes, having secured Venessa's Wand and the Thunder and Lightning Staff. The immediate peril of the manor has faded into silence, but the lingering shadow of an approaching entity suggests this respite will be brief. The frantic Koopa remains outside the portal, abandoned to the heavy air.",
     "waluigiAssessment": "The party secured a room by compromising on the cheaper Whispering Canopy option despite initial hesitation.\nRemi successfully utilized a spinning shell breach to enter the teleporter without direct invitation.\nArchie overcame his 'wuss' tendencies to join Remi, signaling a shift in group resolve.\nThe specific identity and nature of the approaching entity 'he' are currently unestablished.",
     "xpAwards": [],
@@ -97,6 +116,17 @@
       }
     ],
     "sections": [],
-    "arcId": ""
+    "arcId": "",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T05:02:42+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]

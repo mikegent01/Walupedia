@@ -348,10 +348,24 @@
       "toad_liberation_file",
       "the_breakfast_stall_and_the_toadalnaec_claim"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "remi_akamatsu_full_backstory": {
+        "liberated_toads": -18,
+        "pond_patrol": -24
+      },
+      "archie_miser": {
+        "toad_cult": -6,
+        "freelancer_underworld": 3
+      }
+    },
+    "effects": {
+      "liberated_toads": -15,
+      "pond_patrol": -20,
+      "toad_gang": -8
+    },
     "reputationNotes": {
-      "_record": "No numerical reputation changes are filed. Remi's shooting of Perot and her designation as a target are clear; the record does not provide a score or show the whole faction's response. Archie's attempt to aid Perot and Lulu Green's pardon are preserved as actions, not converted into invented standings."
+      "remi_akamatsu_full_backstory": "Remi escaped the Toads' confinement by cutting ship power and shooting Perot, earning a direct declaration of her as their primary target.",
+      "archie_miser": "Archie survived a shocking barrel escape to aid Remi and Perot before fleeing, gaining minor sympathy from the Toad captors."
     },
     "aftermath": "**The blackout is real; the ship's motion is not on the record.** Remi removed X.O.'s staff from the field and the power went out. Nobody establishes whether the TOADALNAEC was still flying, had stopped, or had begun a descent.\n\n**The detention changed hands but did not end.** Eager was questioned and released. Remi remained confined, then escaped the intake drone. Her later escape from the ship is not recorded.\n\n**The Pond Patrol report is a report.** The interrogators said the Patrol had been missing three weeks. Eager said he was sent without a detachment and could not locate Rodger or Toad Lee; Salam also said he had become separated from them. The archive has no independent confirmation that either is missing, where they were sent, or what happened during the interval.\n\n**Perot is wounded; the outcome is unknown.** Remi shot him. Archie tried to stabilize him and did not know whether it worked. No death is recorded.\n\n**Archie left. Remi did not.** Lulu Green pardoned Archie and made Remi the Toads' primary target. Archie passed through a doorway; Remi remained inside the fight.\n\n**The final position is unresolved.** Remi is blinded, surrounded by masked Toads, and invisible. She feels a wall and chooses to go around it. The article ends before she finds a door, a ladder, or an exit. WAH.",
     "waluigiAssessment": "**1. A release from questioning is not a release from the ship.** Eager gets a welcome aboard after explaining that he came without a detachment and cannot find his companions. Remi gets told that she is being held because she trespassed and turned people gold. The distinction the Toads draw is visible. The basis for that distinction is not fully stated.\n\n**2. The missing Pond Patrol is a claim with a witness attached, not a solved disappearance.** Eager does not locate Rodger or Toad Lee; Salam says he was separated from them. That is enough to put the names back on the page. It is not enough to say who sent them, what the mission was, or whether the Toads' three-week figure is true.\n\n**3. The staff was the switch the room had built around.** The Toads explained a week-long drain, set Perot to watch, and put Remi in the field. Remi removed X.O.'s staff and the ship's power went out at once. The record supports that chain; it does not support a claim that the ship stopped flying.\n\n**4. Remi and Archie made opposite choices at Perot.** Remi fired at him; Archie tried to keep him alive. Lulu pardoned Archie and named Remi the target. This is not a clean moral contrast: Archie had been carried in a barrel and shocked, Remi had been confined and was trying to escape, and Perot is still one of the people who stood guard over her. The record leaves the conflict where the choices made it.\n\n**5. 'Our ship' has become the question under every door.** Remi says the Toads took their ship. Archie answers that it is technically the Toads' ship and tries to respect their way of life, then says that way is wrong. Nobody settles the history in the passage. The last filing established who holds the Vigilance; this one shows that possession has not made its passengers agree about ownership.\n\n**6. The dark does not belong to the invisible person.** The Toads have masks that let them see in the blackout. Remi makes herself invisible and assumes the trick works both ways: if she cannot see them, they cannot see her. The tactic is a thought, not a confirmed escape. She feels a wall and goes around. Waluigi will not call that safe, free, or finished. WAH.\n\n**Recommendation:** find out whether Perot lived, whether the engine room can be restored without X.O.'s staff, and where Rodger and Toad Lee were sent. Do not call Remi out of danger until the next filing actually gets her out.",
@@ -425,7 +439,18 @@
         "waluigi_note": "Invisible is not the same as unseen when the searchers have night masks. Around is a direction, not an exit. Waluigi is leaving this account exactly where the record leaves it: Remi still moving, and not yet free. WAH."
       }
     ],
-    "arcId": "toadalnaec_saga"
+    "arcId": "toadalnaec_saga",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:46:20+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "the_breakfast_stall_and_the_toadalnaec_claim",
@@ -515,10 +540,27 @@
       "vigilance_liberation",
       "battle_for_the_vigilance"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "archie_miser": {
+        "iron_legion": -2,
+        "liberated_toads": -3
+      },
+      "markop": {
+        "liberated_toads": -4,
+        "toad_cult": 1
+      },
+      "green_t": {
+        "iron_legion": -5,
+        "liberated_toads": 2
+      }
+    },
+    "effects": {
+      "iron_legion": -3,
+      "liberated_toads": -1
+    },
     "reputationNotes": {
-      "_record": "No numerical faction or reputation change was supplied. Green T’s claims about Rivers and Speaker L, and the Rangers’ recognition of Rivers, are recorded as conflicting statements rather than as an adjudicated political outcome."
+      "archie_miser": "Archie's counsel against rash action earned grudging respect from the Iron Legion while alienating the liberated Toad faction.",
+      "markop": "Markop’s refusal to surrender Rivers and flight at drawn weapons cost him favor with the Toads but hinted at loyalty to the Legion."
     },
     "aftermath": "The TOADALNAEC remains contested; no one wins the ship in this account. Markop leaves after the Toad Rangers recognize Rivers as their leader, and his later custody of Rivers is not stated. The Rangers’ condition remains unknown. Green T’s proposed deal is not resolved. Remi stays with the party for now.",
     "waluigiAssessment": "The breakfast does not resolve the argument left on the gangway. Markop believes Rivers is lying; the Toad Rangers say Rivers is their leader and claim their own form of justice; Green T offers a different account of how Speaker L left power. None of those positions supplies a verified chain of authority.\n\nThe maid’s resemblance to X.O. is worth preserving because the source singled it out. It is not proof of identity. She does not give her name, and this filing does not turn appearance into genealogy.\n\nThe source also labels a passage “The Future” and repeats the same “past” sequence. It appears here once. Finally, one account says five Toads died but names only four. The archive keeps both numbers and leaves the fifth name blank.",
@@ -558,7 +600,18 @@
         "waluigi_note": "Green T’s account of Speaker L’s illness, the vice-presidency, and Rivers’ removal of him is a claim made in the scene, not a separately corroborated finding. The event ends with the ship dispute, Rivers’ custody, and the Rangers’ condition unresolved. Remi’s choice is explicitly “for now.”"
       }
     ],
-    "arcId": "toadalnaec_claim"
+    "arcId": "toadalnaec_claim",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:52:37+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "the_blackout_the_waves_and_the_crooked_tree",

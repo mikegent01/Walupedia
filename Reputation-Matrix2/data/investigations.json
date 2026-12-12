@@ -6282,6 +6282,106 @@
         "the_house_investigation_and_project_iron_ghost"
       ],
       "exhibits": []
+    },
+    {
+      "id": "inv_battle_of_the_cinder_gorge_cliff",
+      "codename": "BATTLE OF THE CINDER GORGE CLIFF",
+      "title": "Aftermath: Battle of the Cinder Gorge Cliff",
+      "subtitle": "The archive requires answers.",
+      "status": "active",
+      "classification": "Generated Investigation",
+      "opened": "Harvestide 17, 892 BF",
+      "archivist": "Waluigi, Auditor-General",
+      "icon": "🕵️",
+      "accent": "#4a9c6d",
+      "plainSummary": [
+        {
+          "point": "Post-operation assessment confirms minimal tactical gain beyond securing a foothold at Cinder Gorge’s northern rim. Casualty reports remain incomplete due to delayed body recovery; Sector 7 alone yielded over forty unaccounted for personnel, including the senior officer whose final orders were corroborated by three surviving recruits. Medical teams triaged approximately twelve hundred wounded before nightfall, but cold exposure compounded infection risks by dawn.\n\nCleanup crews arrived at 0600 hours under strict audit oversight. Official logs classify the engagement as a “contained success,” citing enemy attrition and maintained supply lines. However, internal memos reveal growing concern over morale erosion: veterans describe the operation’s cost as disproportionately high relative to strategic return. The officer’s sacrifice is being quietly memorialized in unit circles rather than official channels, reflecting institutional reluctance to elevate individual heroism above operational metrics.\n\nLogistics teams are reallocating equipment from three forward depots; replacement cycles will extend six months longer than projected. Auditors have flagged the sector as a “high-risk zone,” recommending route diversions that may compromise future offensive tempo. The wind still howls through Cinder Gorge, carrying ash and silence—a reminder that victory here is measured in ledgers, but remembered in blood."
+        }
+      ],
+      "leads": [],
+      "sessions": [
+        {
+          "id": "s_battle_of_the_cinder_gorge_cliff",
+          "label": "Battle of the Cinder Gorge Cliff",
+          "event": "battle_of_the_cinder_gorge_cliff"
+        }
+      ],
+      "relatedEvents": [
+        "battle_of_the_cinder_gorge_cliff"
+      ],
+      "exhibits": [
+        {
+          "id": "ex_cinder_triage_note_04",
+          "propId": "prop_sector7_officer_log",
+          "icon": "🩺",
+          "kind": "note",
+          "category": "evidence",
+          "title": "Sector 7 Triage Incident Log – Cinder Gorge Operation",
+          "secured": "2041-08-15T03:42Z",
+          "custody": "Cinder Valley Field Archive, Vault B (Buried under Sector 6 debris)",
+          "visual": "<div style=\"background:#111;color:#dcdcdc;padding:1em;border-left:4px solid #e74c3c;font-family:'Courier New', monospace\">[SCANNED IMAGE – FROSTED GLASS WINDOW, PORTABLE LAMP GLOW] <br><i>“Officer final act recorded. Sector 7 circle intact until extraction confirmed.”</i></div>",
+          "onRecord": "Triage Team Alpha-9 encountered defensive formation in lower gorge (Sector 7). Group of 12 junior recruits pinned by crossfire; senior officer (ID: O-404) ordered them forward into kill zone to avoid encirclement. Officer confirmed deceased on extraction. Recruits extracted with minor injuries. Incident classified as 'tactical sacrifice' per OP-ORD 89-C. No further narrative required.",
+          "dc": 1842,
+          "analysis": "Another glorified footnote dressed up in bureaucratic shorthand. The 'cold arithmetic' they whisper about? It's just someone else's math problem: you move the bodies first, then file a summary that makes your heroics look like spreadsheet optimization.",
+          "session": "s_battle_of_the_cinder_gorge_cliff",
+          "links": {
+            "events": [
+              "battle_of_the_cinder_gorge_cliff"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv_the_sandstone_rift_skirmish",
+      "codename": "THE SANDSTONE RIFT SKIRMISH",
+      "title": "Aftermath: The Sandstone Rift Skirmish",
+      "subtitle": "The archive requires answers.",
+      "status": "active",
+      "classification": "Generated Investigation",
+      "opened": "Harvestide 17, 998 BF",
+      "archivist": "Waluigi, Auditor-General",
+      "icon": "🕵️",
+      "accent": "#4a9c6d",
+      "plainSummary": [
+        {
+          "point": "Subject: Post-Skirmish Aftermath and Strategic Implications – Incident #892-Alpha\n\nThe immediate tactical outcome was a successful mercenary disengagement facilitated by severe atmospheric interference. While no additional combat casualties were sustained by Coalition forces, the fog provided ideal concealment for unauthorized extraction teams to infiltrate surrounding ravines. This unauthorized movement remains unaccounted for in current operational logs and warrants further intelligence review.\n\nCritically, the militia’s inability to conduct a thorough sweep of the battlefield has left several unexploded ordinance devices and compromised fuel caches scattered near civilian grazing lands. Immediate environmental remediation is required to mitigate risk to local populations and prevent potential secondary explosions or contamination.\n\nFinancially, supply convoy insurance premiums in the western corridor have already spiked by approximately twelve percent due to escalated threat assessments. The disappearance of three critical wagons represents a net loss of roughly 450 standard units, goods now effectively written off as missing from both parties’ inventories. If the Scavenger Syndicate is confirmed as responsible and operating with impunity, this reinforces a troubling regional pattern where conflict serves merely as a catalyst for illicit commerce rather than ideological resolution or territorial consolidation.\n\nThe Audit Bureau will require comprehensive post-battle asset tracking data before issuing final liability adjudications between Coalition forces, militia command, and third-party extraction entities. Preliminary findings suggest the fog of war was exploited by external actors to siphon resources at the expense of all involved parties."
+        }
+      ],
+      "leads": [],
+      "sessions": [
+        {
+          "id": "s_the_sandstone_rift_skirmish",
+          "label": "The Sandstone Rift Skirmish",
+          "event": "the_sandstone_rift_skirmish"
+        }
+      ],
+      "relatedEvents": [
+        "the_sandstone_rift_skirmish"
+      ],
+      "exhibits": [
+        {
+          "id": "ex_fog_of_war_ledger",
+          "propId": "prop_audit_bureau_742",
+          "icon": "📜",
+          "kind": "artifact",
+          "category": "evidence",
+          "title": "Post-Skirmish Financial & Operational Ledger",
+          "secured": "3 days post-battle, ravine extraction zone",
+          "custody": "Audit Bureau Vault C (Sector 9)",
+          "visual": "<div style=\"background:#1a1a2e; color:#00ffcc; padding:8px; border-radius:4px; font-family:'Courier New', monospace;\">[ENCRYPTED LOG: Fog-Event Ledger v.3]\n• Casualty mitigation via atmospheric interference\n• Net goods loss: 450 units (unaccounted wagons)\n• Insurance premium delta: +12%\n• Liability tripartite pending</div>",
+          "onRecord": "Minutes of the post-skirmish debrief indicate that low-visibility atmospheric conditions permitted remaining mercenary units to disengage without sustaining additional casualties while providing cover for unauthorized extraction teams to move undetected into surrounding ravines. The storm compromised militia sweep operations, leaving unexploded ordnance and damaged fuel caches near civilian grazing lands.\n\nFinancial implications include a 12% upward fluctuation in insurance premiums for western corridor convoys due to elevated risk assessments. Three missing wagons represent an approximate loss of 450 standard units in goods absent from both parties' ledgers. If the Scavenger Syndicate operated with impunity, this reinforces regional exploitation patterns where conflict catalyzes illicit commerce rather than ideological or territorial resolution.\n\nThe Audit Bureau requires additional data on post-battle asset tracking protocols before adjudicating liability distribution among the mercenary coalition, militia command structure, and third-party extraction entities.",
+          "dc": 10847293,
+          "analysis": "This ledger is less about accountability and more about monetizing ambiguity. The 'fog of war' becomes a profitable zone for extraction teams and syndicates alike while the Audit Bureau shrugs and waits for 'additional data.' Twelve percent premium hikes on supply convoys? That’s not risk assessment; that’s corporate predation dressed in actuarial language. And let’s be clear: calling it ‘unauthorized extraction’ is polite euphemism for what we call looting with better uniforms.",
+          "session": "s_the_sandstone_rift_skirmish",
+          "links": {
+            "events": [
+              "the_sandstone_rift_skirmish"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

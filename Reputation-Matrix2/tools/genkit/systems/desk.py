@@ -26,6 +26,7 @@ import re
 def _words(text: str) -> int:
     return len(re.findall(r"\b\w+\b", text))
 
+import json
 import re
 import sys
 import threading
@@ -59,6 +60,70 @@ _LOCK = threading.Lock()
 _FOREIGN_SKIP = {
     "mushroom_kingdom", "midlands", "toad_town", "sarasaland",
 }
+
+# Nations where the Auditor-General plausibly stood in person. Everywhere else
+# in the atlas he is the archivist reading the file, never a participant.
+_WALUIGI_HOME = {"regal_empire", "mushroom_kingdom", "midlands", "sarasaland",
+                 "koopa_dominion", "beanbean_kingdom", "isle_delfino", "kongo_bongo"}
+
+# Every atlas nation is a realm of ONE connected in-world multiverse. The model
+# kept reasoning about real games and publishers ("Teyvat is Genshin Impact,
+# so...") and mislabelling atlas places as other franchises. None of that may
+# reach a filed record.
+_REAL_WORLD = re.compile(
+    r"\b(genshin(?: impact)?|hoyoverse|mihoyo|nintendo|final fantasy|square enix|"
+    r"metal gear|konami|mega ?man|capcom|sega|sony|playstation|xbox|"
+    r"video ?games?|game franchise|real[- ]world)\b",
+    re.IGNORECASE,
+)
+
+
+def _reject_real_world(record: dict[str, Any], fields: tuple[str, ...]) -> None:
+    for field in fields:
+        hit = _REAL_WORLD.search(str(record.get(field) or ""))
+        if hit:
+            raise ValidationError(
+                f"{field} names the real world ({hit.group(0)!r}); write it as in-world "
+                "history of an atlas nation, never as a game, franchise or publisher"
+            )
+
+
+def _nation_card(nation_id: str) -> dict[str, Any]:
+    for n in _load_list(NATIONS):
+        if n.get("id") == nation_id:
+            return n
+    return {}
+
+
+def _waluigi_present(client: Any, kind: str, raw: dict[str, Any], task: Task) -> bool:
+    """Atlas-grounded presence check: was the Auditor-General physically there?"""
+    nation_id = str(task.payload.get("nation_id") or "")
+    if nation_id not in _WALUIGI_HOME:
+        # Foreign realm: archivist voice only. No model call, no franchise talk.
+        return False
+    card = _nation_card(nation_id)
+    system = (
+        "You are a Lore Auditor for an in-world archive. Every nation named here is a "
+        "real place in one connected world; never mention games, franchises, publishers "
+        "or the real world. Decide only whether Waluigi, the Auditor-General, would have "
+        "stood there in person given the nation, the date and the scale. "
+        'Return JSON: {"present": true|false, "reason": "<one in-world sentence>"}'
+    )
+    user = (
+        f"{kind.title()}: {raw.get('name')}\nDate: {raw.get('date')}\n"
+        f"Location: {raw.get('location')}\n"
+        f"Nation: {card.get('name') or task.payload.get('nation_name')} — "
+        f"{str(card.get('summary') or '')[:400]}\n\nWas Waluigi physically present?"
+    )
+    try:
+        resp = client.complete_json(system, user, temperature=0.1)
+        present = resp.get("present") is True
+        print(f"Waluigi presence check: {present} - {resp.get('reason')}")
+        return present
+    except Exception as e:  # noqa: BLE001
+        print("Presence check failed:", e)
+        return False
+
 
 _MONTHS = (
     "Firstlight", "Chillwind", "Veridia", "Bloom", "Floria", "Efferd",
@@ -781,17 +846,7 @@ def events_generate(task: Task, client: Any, temperature: float) -> dict[str, An
     if prog: prog("Drafting article sections...")
     
     if prog: prog("Checking Waluigi's historical presence...")
-    presence_sys = "You are a Lore Auditor. Determine if Waluigi (Auditor-General) should logically be physically present at this historical event based on location, era, and scale. Only place him there if it makes strict canon sense (e.g. Regal Empire, Mushroom Kingdom). Return valid JSON: {\"present\": true, \"reason\": \"string\"}"
-    presence_user = f"Event: {raw.get('name')}\nLocation: {raw.get('location')}\nEra: {raw.get('era')}\n\nIs Waluigi physically present at this event? Answer JSON."
-    waluigi_present = False
-    try:
-        pres_resp = client.complete_json(presence_sys, presence_user, temperature=0.1)
-        waluigi_present = pres_resp.get("present", False)
-        print(f"Waluigi presence check: {waluigi_present} - {pres_resp.get('reason')}")
-    except Exception as e:
-        print("Presence check failed:", e)
-        nation_lower = str(raw.get("nation_name", "")).lower()
-        waluigi_present = "regal" in nation_lower or "mushroom" in nation_lower
+    waluigi_present = _waluigi_present(client, "event", raw, task)
 
     if waluigi_present:
         desc_sys = "You are Waluigi, the Auditor-General. You were PHYSICALLY PRESENT at this event. Write the story from your strict, cynical first-person perspective (using 'I' or 'Waluigi'). Include your commentary, grievances, and signature 'WAH'. The story MUST be at least 1000 words long. Write about minor characters and distant regions. Use markdown headers. Never write the name mike."
@@ -964,7 +1019,10 @@ def events_validate(task: Task, raw: dict[str, Any]) -> dict[str, Any]:
         "notableFeatures": _string_list(raw.get("notableFeatures"), min_n=3, field="notableFeatures"),
         "relatedArticles": _string_list(raw.get("relatedArticles") or [], min_n=0, field="relatedArticles"),
     }
-    
+    if task.payload.get("nation_id"):
+        res["nationId"] = task.payload["nation_id"]
+    _reject_real_world(res, ("name", "title", "location", "summary", "description"))
+
     if "participants" in raw:
         res["participants"] = raw["participants"]
     if "xpAwards" in raw:
@@ -1209,17 +1267,7 @@ def battles_generate(task: Task, client: Any, temperature: float) -> dict[str, A
     if prog: prog("Drafting battle sections...")
     
     if prog: prog("Checking Waluigi's historical presence...")
-    presence_sys = "You are a Lore Auditor. Determine if Waluigi (Auditor-General) should logically be physically present at this battle based on location, era, and scale. Only place him there if it makes strict canon sense (e.g. Regal Empire, Mushroom Kingdom). Return valid JSON: {\"present\": true, \"reason\": \"string\"}"
-    presence_user = f"Battle: {raw.get('name')}\nLocation: {raw.get('location')}\nEra: {raw.get('era')}\n\nIs Waluigi physically present at this battle? Answer JSON."
-    waluigi_present = False
-    try:
-        pres_resp = client.complete_json(presence_sys, presence_user, temperature=0.1)
-        waluigi_present = pres_resp.get("present", False)
-        print(f"Waluigi presence check: {waluigi_present} - {pres_resp.get('reason')}")
-    except Exception as e:
-        print("Presence check failed:", e)
-        nation_lower = str(raw.get("nation_name", "")).lower()
-        waluigi_present = "regal" in nation_lower or "mushroom" in nation_lower
+    waluigi_present = _waluigi_present(client, "battle", raw, task)
 
     if waluigi_present:
         desc_sys = "You are Waluigi, the Auditor-General. You were PHYSICALLY PRESENT at this battle. Write the tactical overview from your strict, cynical first-person perspective (using 'I' or 'Waluigi'). Include your commentary, grievances, and signature 'WAH'. The report MUST be at least 1000 words long. Write about minor characters and distant regions. Use markdown headers. Never write the name mike."
@@ -1404,7 +1452,10 @@ def battles_validate(task: Task, raw: dict[str, Any]) -> dict[str, Any]:
         "relatedArticles": _string_list(raw.get("relatedArticles") or [], min_n=0, field="relatedArticles"),
         "status": "Generated — review",
     }
-    
+    if task.payload.get("nation_id"):
+        res["nationId"] = task.payload["nation_id"]
+    _reject_real_world(res, ("name", "location", "result", "summary", "description", "aftermath"))
+
     if "participants" in raw:
         res["participants"] = raw["participants"]
     if "xpAwards" in raw:

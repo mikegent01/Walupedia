@@ -29,11 +29,18 @@ from typing import Iterable
 from .spec import SystemSpec, Task
 
 
+# Relative share when --weights does not name a system (unnamed systems = 1.0).
+# Shop stock is filler with a ~1800-item deficit; archive work comes first.
+# Override with --weights shop_items=1.
+DEFAULT_WEIGHTS: dict[str, float] = {"shop_items": 0.25}
+
+
 class PopcornScheduler:
     def __init__(self, systems: Iterable[SystemSpec], *, seed: int = 0, weights: dict[str, float] | None = None) -> None:
         self.systems = [s for s in systems if s.enabled]
         self._rng = random.Random(seed or None)
-        self._weights = {key: max(0.0, float(value)) for key, value in (weights or {}).items()}
+        merged = {**DEFAULT_WEIGHTS, **(weights or {})}
+        self._weights = {key: max(0.0, float(value)) for key, value in merged.items()}
         self._lock = threading.Lock()
         self._recent: list[str] = []
         self._buffers: dict[str, list[Task]] = {s.id: [] for s in self.systems}
@@ -147,7 +154,11 @@ class PopcornScheduler:
         # come back to life the moment a worker reports, so it is only parked
         # while it is quiet: marking it drained here is what used to retire a
         # system permanently after a run of rejections and strand the stage.
-        if not self._inflight.get(system.id):
+        # A system with tasks still buffered is not drained either: refill is
+        # asked on every pick, and "nothing new beyond what is queued" used to
+        # park every system except the one with the deepest backlog, so a run
+        # served shop items almost exclusively.
+        if not self._inflight.get(system.id) and not self._buffers[system.id]:
             self._drained.add(system.id)
         return False
 
