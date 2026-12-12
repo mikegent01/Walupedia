@@ -733,7 +733,12 @@
       "ironhold"
     ],
     "reputationChanges": {},
-    "effects": {},
+    "effects": {
+      "liberated_toads": -12,
+      "toad_cult": 8,
+      "freelancer_underworld": 5,
+      "unaligned": -3
+    },
     "reputationNotes": {
       "_record": "No numerical reputation changes are stated. The conspirators' plan, Lilystalker's account of the faction split, and the researcher's botanical theory are preserved as attributed statements, not independently verified outcomes."
     },
@@ -742,7 +747,17 @@
     "xpAwards": [],
     "gallery": [],
     "sections": [],
-    "arcId": "toadalnaec_saga"
+    "arcId": "toadalnaec_saga",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:16:26+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects"
+      ]
+    }
   },
   {
     "id": "the_purple_town_haunting_and_the_pure_soul",
@@ -813,10 +828,29 @@
       "speaker_l",
       "regal_capital_golden_slopes"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "archie_miser": {
+        "regal_empire": -3,
+        "purple_legion": 2
+      },
+      "markop": {
+        "regal_empire": -2,
+        "liminal_observers": 1
+      },
+      "remi_akamatsu_full_backstory": {
+        "cosmic_jesters": -1
+      }
+    },
+    "effects": {
+      "regal_empire": -3,
+      "purple_legion": 2,
+      "liminal_observers": 1,
+      "cosmic_jesters": -2
+    },
     "reputationNotes": {
-      "_record": "No numerical reputation changes are supplied. Cornbury's claim about the pond, the air elemental's demand, and the new Toad's identification of Rivers are preserved as attributed statements; none is resolved here."
+      "archie_miser": "Archie and Markop's investigation into the Purple Town haunting was assigned by a formal vote.",
+      "markop": "Markop identified an air elemental with Detect Magic, gaining insight but exposing himself to wind attacks.",
+      "remi_akamatsu_full_backstory": "Remi received emergency fortification duties for the Stonecutters while holding critical airship keys."
     },
     "aftermath": "**The vote is complete; its assignments are not.** Remi is tasked with Stonecutters' fortifications, while Archie and Markop investigate the haunting. The account gives no result for the fortifications.\n\n**The haunting is not confirmed as a haunting.** Cornbury asks for ectoplasm or magical residue, but Markop detects an air elemental. Cornbury's story about fighting at the pond is contradicted by the party's reading of the footprints, though no one proves how he entered the water.\n\n**The newcomer is unidentified.** He appears to come from another plane and says he thought the group had taken Speaker L, while the party is holding Speaker Rivers. His plane, identity, and route to Purple Town are not recorded.\n\n**Rivers is no longer securely tied.** He frees himself in secret while Markop believes him restrained. The elemental, the additional ghosts, the newcomer, and the party remain in an unfinished confrontation.\n\n**Unresolved:** who owns the airship; whether the pond encounter involved Cornbury or a spirit; what the elemental means by Rivers being a pure soul; whether the newcomer serves Rivers or Speaker L; and whether Rivers will escape or be recaptured.",
     "waluigiAssessment": "Waluigi has one assignment to fortify, one haunting that may actually be an air elemental, a Toad from an unknown plane who has the wrong Speaker in mind, and Rivers quietly undoing the rope. No exorcism, arrest, rescue, or escape is complete when the tape cuts. WAH.",
@@ -863,7 +897,18 @@
       }
     ],
     "sections": [],
-    "arcId": ""
+    "arcId": "",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:21:35+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "purple_town_the_portal_room_and_blackbloom_rampart",
@@ -959,15 +1004,39 @@
       "mossy",
       "green_t"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "archie_miser": {
+        "purple_legion": -5,
+        "chaos_dwarfs": -2
+      },
+      "remi_akamatsu_full_backstory": {
+        "pond_patrol": -3,
+        "unidentified_toad_cult": 5
+      }
+    },
+    "effects": {
+      "purple_legion": -4,
+      "pond_patrol": -2
+    },
     "reputationNotes": {
-      "_record": "The account gives 150 reputation as a group distribution but does not identify a faction, recipient, or individual amount. No faction reputation row is changed."
+      "archie_miser": "Archie’s airborne lightning display in the portal room unsettles the Purple Legion while irritating Chaos Dwarves.",
+      "remi_akamatsu_full_backstory": "Remi’s gold-taking from a wishing well after P.S. warns her draws Pond Patrol disapproval but gains Toad Cult favor."
     },
     "aftermath": "**The party reunites.** Mossy and Green T return. The notes record a distribution of 300 gold and 150 reputation, without recipients, individual shares, or a named reputation ledger. No wallet totals or faction standings are recalculated from those group-level figures.\n\n**The confrontation is not fully closed.** Rivers is recaptured, and Thornbury collects an unconscious Toad, but the account does not establish either person’s later custody. Archie casts lightning at the confrontation; the elemental’s ultimate fate is not supplied.\n\n**The Rampart’s evidence is narrow.** Remi takes 30 gold from a wishing well after P.S. warns her. The warning’s content, the well’s owner, and any consequence are not recorded. The furnished room and the route to Blackbloom Rampart remain unidentified.",
     "dateSort": 10400901,
     "xpAwards": [],
-    "waluigiAssessment": "The party reaches a furnished room through a portal, but the room’s address is missing. Rivers is recaptured, Archie casts lightning, and Thornbury collects an unconscious Toad; the account does not close the elemental’s fate or the Toad’s identity. Remi’s thirty gold is a recorded act, not a reason to invent the well’s curse. The group reward remains unallocated. Mossy and Green T return, and Waluigi takes the reunion without pretending every question has been answered. WAH."
+    "waluigiAssessment": "The party reaches a furnished room through a portal, but the room’s address is missing. Rivers is recaptured, Archie casts lightning, and Thornbury collects an unconscious Toad; the account does not close the elemental’s fate or the Toad’s identity. Remi’s thirty gold is a recorded act, not a reason to invent the well’s curse. The group reward remains unallocated. Mossy and Green T return, and Waluigi takes the reunion without pretending every question has been answered. WAH.",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:31:14+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "the_ghost_train_and_the_toads_who_fight_as_one",
@@ -1065,16 +1134,42 @@
       "speaker_rivers",
       "toad_bluey"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "archie_miser": {
+        "toad_cult": -5
+      },
+      "remi_akamatsu_full_backstory": {
+        "liberated_toads": -3
+      },
+      "markop": {
+        "koopa_troop": -4,
+        "unified_toad_faction": 2
+      }
+    },
+    "effects": {
+      "toad_cult": -8
+    },
     "reputationNotes": {
-      "_record": "No XP, reputation change, or individual reward allocation is supplied for this account. The 30 gold and emergency button are reported as finds, but continued possession is not established; no inventory or wallet change is made."
+      "archie_miser": "Archie threw a fireball while disguised as a Toad during the salvage crew’s confrontation.",
+      "remi_akamatsu_full_backstory": "Remi entered the wreck and found gold, earning a brief grudge from the Toads who later fought.",
+      "markop": "Markop struck Rivers but was shocked when a laser-eyed Toad cut his rope and pushed him back."
     },
     "aftermath": "**The wreck remains unexplained.** The notes mainly call it a train, while one reference calls it a crashed plane. The conductor carriage moves and forms a face; the fire is warm. The account does not identify the source of either phenomenon or say what caused the wreck.\n\n**The salvage is not fully accounted for.** The Toads say they are taking parts to repair an airship and claim to have the ghost core, but the core is not described. Remi finds 30 gold and an emergency button; use, ownership, and later possession are not established.\n\n**The confrontation is unfinished.** Green T carries Rivers into the encounter. A laser-eyed Toad cuts Rivers’ rope and skin; Rivers later wakes and Markop strikes him. Bluey falls, Markop is shocked, and the Toad line pushes him back. The ending supplies no victor, final custody, or medical outcome. Archie’s disguise and the name test involving Bones and Skylaa also remain unresolved.",
     "waluigiAssessment": "Remi followed the dog, the train grew a face, and the Toads chanted while shoving Markop backward. That is a cliff edge, not a result. The fire was warm; the ghost core has no description; Rivers was cut and then knocked back unconscious; and a disguise does not answer every question about Bones. Waluigi will not hand out a victory, a train map, or a clean inventory from a transcript that ends mid-push. WAH.",
     "dateSort": 10400901,
     "xpAwards": [],
     "sections": [],
-    "arcId": null
+    "arcId": null,
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:32:24+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]

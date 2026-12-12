@@ -1257,9 +1257,23 @@
       "iron_legion",
       "overgrown_manor"
     ],
-    "reputationChanges": {},
-    "effects": [],
-    "reputationNotes": "No faction change is inferred from a camera, visible logo, or observers alone. The event-only XP below is a preview; authoritative character totals are unchanged.",
+    "reputationChanges": {
+      "waluigi": {
+        "iron_legion": -3,
+        "custodians_of_causality": -2
+      },
+      "hjumpik": {
+        "toad_cult": -1
+      }
+    },
+    "effects": {
+      "iron_legion": 2,
+      "custodians_of_causality": 3
+    },
+    "reputationNotes": {
+      "waluigi": "Waluigi’s magic use in the Bramblefly fight tarnished Iron Legion and Custodian observer reputations through collateral damage.",
+      "hjumpik": "Hjumpik’s failed covert approach with Double B surveillance drew Toad Cult scrutiny for compromised secrecy."
+    },
     "aftermath": "The route home is not confirmed. The Double B recording’s custody and destination are unknown; Cornburary’s observers have no recorded identities or orders. The Bramblefly’s fate and the extent of collateral damage require the source notes or table confirmation. The timer advances through this estimated 3 Aethel, approximately 13:30 FEY filing; from its 01:30 start, the derived display is about 20 days 12 hours remaining.",
     "waluigiAssessment": "A rest was taken, a room was secured, paper was written, and a creature was fought. A card is not a route; a camera is not an identified operator; a visible logo is not an order; and collateral damage without a location is still collateral damage. Waluigi will not confuse an ending to the fight with proof of what happened to the Bramblefly. WAH.",
     "xpAwards": [
@@ -1299,6 +1313,17 @@
     ],
     "itemReport": "No inventory changes filed: the supplied notes do not identify who retained Bowser’s business card or the recording. No authoritative XP totals changed.",
     "image": "assets/images/events/feyward-bramblefly-sequel.png",
-    "imageCaption": "Waluigi, Hjumpik, and Toad Lee approach the Bramblefly through the overgrown manor; the composition uses the archive’s character portraits as likeness references. The observers remain distant because their identities are not recorded."
+    "imageCaption": "Waluigi, Hjumpik, and Toad Lee approach the Bramblefly through the overgrown manor; the composition uses the archive’s character portraits as likeness references. The observers remain distant because their identities are not recorded.",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T06:24:57+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]
