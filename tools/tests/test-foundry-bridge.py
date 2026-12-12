@@ -438,14 +438,6 @@ check("roster_row: by live id whatever the sheet type; by name only for a charac
       and fb.roster_row({"_id": "zzzzzzzzzzzzzzzz", "name": "Bowser", "type": "npc"}, roster) is None
       and fb.roster_row({"_id": "brg7b4npoBbXuB65", "name": "Dan", "type": "npc"}, roster) is None
       and fb.roster_row({"_id": "RSw8hpjH7kIEjAmm", "name": "Kirby", "type": "character"}, roster) is None)
-_rm_was = fb.RM
-fb.RM = os.path.dirname(os.path.dirname(fb.DEFAULT_CHARACTERS))   # the real repo: the sprites and characters.json
-check("roster_sprite: a player character takes its record's fullBody sprite by live id (Markop's upload player/markop.png never stem-matched portraits/player/fullbody/); a same-named copy under another id keeps its own art",
-      fb.roster_sprite({"_id": "le5OCgY5x5nnKvkt", "name": "Markop Judi", "img": "player/markop.png"}, roster) == "portraits/player/fullbody/markop.png"
-      and fb.roster_sprite({"_id": "pi25oGpjW0lCFtuF", "img": "player/newarchie.webp"}, roster) == "portraits/player/fullbody/archie_miser.png"
-      and all(fb.roster_sprite({"_id": aid}, roster) for aid in roster["ids"])
-      and fb.roster_sprite({"_id": "zzzzzzzzzzzzzzzz", "name": "Bowser", "type": "character"}, roster) is None)
-fb.RM = _rm_was
 check("is_companion: the Steel Defender by id or name; Wario's Motorbike left Players with Wario", fb.is_companion({"_id": "Q8InPZPmhqhpOY7g", "name": "x", "type": "npc"}, roster)
       and fb.is_companion({"_id": "zzzzzzzzzzzzzzzz", "name": "Steel Defender", "type": "npc"}, roster) and not fb.is_companion({"_id": "zzzzzzzzzzzzzzzz", "name": "Kirby", "type": "npc"}, roster)
       and not fb.is_companion({"_id": "y1amANPSbK9exY41", "name": "Wario's Motorbike", "type": "vehicle"}, roster))

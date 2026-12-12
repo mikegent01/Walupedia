@@ -1037,39 +1037,6 @@ def fullbody_sprite(path):
     return cand if os.path.isfile(os.path.join(RM, *cand.split("/"))) else None
 
 
-_PARTY_SPRITES = None
-
-
-def party_sprites(characters_path=DEFAULT_CHARACTERS):
-    """Roster character id -> its record's `fullBody` sprite (characters.json),
-    when the file is in the repo. The party's Foundry art is named after
-    whatever the GM uploaded (player/newarchie.webp, npc/dfas.webp), so the
-    stem match in fullbody_sprite() never finds portraits/player/fullbody/."""
-    global _PARTY_SPRITES
-    key = (characters_path, RM)
-    if _PARTY_SPRITES is None or _PARTY_SPRITES[0] != key:
-        out = {}
-        data = read_json(characters_path) if characters_path and os.path.exists(characters_path) else []
-        records = data if isinstance(data, list) else data.get("characters", data)
-        items = records if isinstance(records, list) else list((records or {}).values())
-        for rec in items:
-            if not isinstance(rec, dict) or not rec.get("id"):
-                continue
-            body = str(rec.get("fullBody") or "").replace("\\", "/").lstrip("/")
-            if body and os.path.isfile(os.path.join(RM, *body.split("/"))):
-                out[rec["id"]] = body
-        _PARTY_SPRITES = (key, out)
-    return _PARTY_SPRITES[1]
-
-
-def roster_sprite(doc, roster=None):
-    """A player character's full-body sprite (roster row -> character record), or None.
-    By live actor id only: an era packet's same-named copy keeps its period art."""
-    roster = load_roster() if roster is None else roster
-    row = (roster.get("ids") or {}).get(doc.get("_id")) if isinstance(doc, dict) else None
-    return party_sprites().get(row.get("character")) if row else None
-
-
 def _combine_row(doc, rel_parts, path, prefix, ignore_dirs):
     """(folder path or None, name, id, doc, file) — the folder comes from the
     folderPath flag, else from the directory the file sits in."""
@@ -1103,7 +1070,6 @@ def _combine_payload(rows, scheme, world, omitted):
                             "sort": 0, "color": style.get("color"), "description": style.get("description"),
                             "path": list(chain)})
     actors, seen_ids, dupes = [], {}, []
-    roster = load_roster(scheme)
     unresolved = 0
     for fpath, name, aid, doc, path in rows:
         doc = copy.deepcopy(doc)
@@ -1114,11 +1080,10 @@ def _combine_payload(rows, scheme, world, omitted):
         plate = roster_plate(tok.get("src")) or fullbody_twin(tok.get("src"))
         if plate:
             tok["src"] = plate
-        party = roster_sprite(doc, roster)
-        sprite = party or fullbody_sprite(doc.get("img"))
+        sprite = fullbody_sprite(doc.get("img"))
         if sprite:
             doc["img"] = sprite         # the full-body sprite wins over a face crop
-        sprite = party or fullbody_sprite(tok.get("src"))
+        sprite = fullbody_sprite(tok.get("src"))
         if sprite:
             tok["src"] = sprite
         if fpath is None:
@@ -1655,13 +1620,12 @@ def check_players_block(players, actors, name):
 def install_images(dirs, foundry_data, dry_run=False, force=False):
     copied, skipped, missing = [], [], []
     seen = set()
-    roster = load_roster()
     for path, _ in actor_files(dirs):
         doc = load_actor_file(path)
         if doc is None:
             continue
         paths = [doc.get("img"), ((doc.get("prototypeToken") or {}).get("texture") or {}).get("src")]
-        paths += [fullbody_sprite(p) for p in paths[:2]] + [roster_sprite(doc, roster)]   # combine swaps these in
+        paths += [fullbody_sprite(p) for p in paths[:2]]   # combine swaps these in
         paths += [it.get("img") for it in doc.get("items") or [] if isinstance(it, dict)]
         for p in paths:
             if not isinstance(p, str) or p in seen:
