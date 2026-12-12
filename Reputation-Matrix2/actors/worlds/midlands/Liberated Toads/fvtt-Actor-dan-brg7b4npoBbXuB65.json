@@ -6,7 +6,7 @@
   "system": {
     "currency": {
       "pp": 1,
-      "gp": 6,
+      "gp": 5,
       "ep": 0,
       "sp": 0,
       "cp": 0
@@ -400,9 +400,6 @@
       },
       "spell4": {
         "value": 1
-      },
-      "pact": {
-        "value": 0
       }
     },
     "bonuses": {
@@ -522,9 +519,9 @@
         "formula": ""
       },
       "hp": {
-        "value": 37,
+        "value": 0,
         "max": 37,
-        "temp": null,
+        "temp": 0,
         "tempmax": 0,
         "bonuses": {}
       },
@@ -1169,16 +1166,7 @@
       },
       "effects": [],
       "flags": {
-        "dnd5e": {
-          "last": {
-            "dnd5eactivity000": {
-              "attackMode": "oneHanded",
-              "damageType": {
-                "0": "slashing"
-              }
-            }
-          }
-        }
+        "dnd5e": {}
       },
       "sort": 500000,
       "ownership": {
@@ -1390,7 +1378,7 @@
         "levels": 7,
         "hd": {
           "denomination": "d6",
-          "spent": 7,
+          "spent": 0,
           "additional": ""
         },
         "spellcasting": {
@@ -9712,7 +9700,107 @@
       "_id": "l4uy1TYeWNBPU6ix"
     }
   ],
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dnd5ebloodied000",
+      "img": "systems/dnd5e/icons/svg/statuses/bloodied.svg",
+      "flags": {
+        "dnd5e": {
+          "isTemporary": true
+        },
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "name": "Bloodied",
+      "statuses": [
+        "bloodied"
+      ],
+      "showIcon": 1,
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": "Wv93IrbOD4PSJOej",
+        "combatant": "oObqE6Rmki99AqW3",
+        "initiative": 4,
+        "round": 1,
+        "turn": 2
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795839413492,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Prone",
+      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "_id": "dnd5eprone000000",
+      "statuses": [
+        "prone"
+      ],
+      "showIcon": 2,
+      "description": "@Embed[Compendium.dnd5e.content24.JournalEntry.phbAppendixCRule.JournalEntryPage.QxCrRcgMdUd3gfzz inline]",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 30,
+        "combat": "Wv93IrbOD4PSJOej",
+        "combatant": "oObqE6Rmki99AqW3",
+        "initiative": 21,
+        "round": 2,
+        "turn": 0
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1795839616109,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "FD9q8v7GeArk4FhW",
   "ownership": {
     "default": 0

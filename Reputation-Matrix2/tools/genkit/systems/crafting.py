@@ -41,21 +41,6 @@ def _unclassified() -> list[dict[str, Any]]:
     ]
 
 
-def _find(recipes: list[Any], payload: dict[str, Any]) -> dict[str, Any] | None:
-    """The recipe a task means. Five recipe ids are shared by a potion and an
-    enchantment (fire_resistance, speed, speed_boost, shadow_step, echo_blade),
-    so the id alone found the classified copy: the model was shown the wrong
-    recipe and the write ended "already classified", every cycle. Match the
-    name too; fall back to id only for tasks queued before names were sent."""
-    same_id = [r for r in recipes if isinstance(r, dict) and r.get("id") == payload["id"]]
-    name = payload.get("name")
-    if name is not None:
-        named = [r for r in same_id if r.get("name") == name]
-        if named:
-            return named[0]
-    return same_id[0] if same_id else None
-
-
 def pending() -> int:
     return len(_unclassified())
 
@@ -63,10 +48,6 @@ def pending() -> int:
 def next_tasks(count: int) -> list[Task]:
     # Interleave categories so potions do not monopolise the first 361 turns.
     pool = _unclassified()
-    id_counts: dict[Any, int] = {}
-    for recipe in _load().get("recipes", []):
-        if isinstance(recipe, dict):
-            id_counts[recipe.get("id")] = id_counts.get(recipe.get("id"), 0) + 1
     by_category: dict[str, list[dict[str, Any]]] = {}
     for recipe in pool:
         by_category.setdefault(recipe.get("category") or "other", []).append(recipe)
@@ -84,15 +65,9 @@ def next_tasks(count: int) -> list[Task]:
             tasks.append(
                 Task(
                     system_id="crafting",
-                    # A shared id gets the name in its key too, so its
-                    # checkpoint and quarantine are not the other copy's.
-                    key=(
-                        f"school:{recipe.get('id')}"
-                        if id_counts.get(recipe.get("id"), 0) < 2
-                        else f"school:{recipe.get('id')}:{recipe.get('name')}"
-                    ),
+                    key=f"school:{recipe.get('id')}",
                     label=f"crafting school · {recipe.get('name') or recipe.get('id')}",
-                    payload={"id": recipe.get("id"), "name": recipe.get("name")},
+                    payload={"id": recipe.get("id")},
                 )
             )
         index += 1
@@ -124,7 +99,9 @@ Rules:
 
 
 def build_prompt(task: Task) -> tuple[str, str]:
-    recipe = _find(_load().get("recipes", []), task.payload)
+    recipe = next(
+        (r for r in _load().get("recipes", []) if r.get("id") == task.payload["id"]), None
+    )
     if recipe is None:
         raise ValidationError("recipe vanished")
 
@@ -275,7 +252,9 @@ def repair(task: Task, raw: dict[str, Any], why: str) -> dict[str, Any] | None:
 def apply(task: Task, data: dict[str, Any]) -> TaskResult:
     with _WRITE_LOCK:
         store = _load()
-        recipe = _find(store.get("recipes", []), task.payload)
+        recipe = next(
+            (r for r in store.get("recipes", []) if r.get("id") == task.payload["id"]), None
+        )
         if recipe is None:
             return TaskResult(task=task, ok=False, detail="recipe not found on write")
         if str(recipe.get("school") or "").strip():

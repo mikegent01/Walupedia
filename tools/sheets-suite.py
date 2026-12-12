@@ -629,30 +629,15 @@ def packet_paths(world):
     return os.path.join(base, "import.json"), os.path.join(base, "players-import.json")
 
 
-def intake_files():
-    """The hand-made sheets loose in actors/ that data/sheets.json uses as a
-    character's sheet (source "intake", e.g. fvtt-Actor-wemi.json) — a new
-    character reaches Foundry with the next Sync instead of only the site."""
-    index = read_json_quiet(os.path.join(RM, "data", "sheets.json")) or {}
-    out = []
-    for e in index.get("sheets") or []:
-        rel = str((e or {}).get("file") or "").replace("\\", "/")
-        if e.get("source") == "intake" and rel.startswith("actors/") and rel.count("/") == 1:
-            out.append(os.path.join(RM, *rel.split("/")))
-    return sorted(set(out))
-
-
 def packet_sources(world):
     """The trees one import carries, in precedence order: the world mirror,
-    the generated cast, the intake sheets loose in actors/ (one file each),
-    the committed packets the folder scheme names (the era packets, then
-    `packets` — the Liberated Toads cohorts, Fawful's Forces)."""
+    the generated cast, the committed packets the folder scheme names (the
+    era packets, then `packets` — the Liberated Toads cohorts, Fawful's Forces)."""
     dirs = [os.path.join(WORLDS, world), os.path.join(ACTORS, "cast")]
-    dirs += intake_files()
     scheme = read_json_quiet(os.path.join(ACTORS, "folders.json")) or {}
     dirs += [os.path.join(ACTORS, d) for d in (scheme.get("eras") or {})]
     dirs += [os.path.join(ACTORS, d) for d in (scheme.get("packets") or {})]
-    return [d for d in dirs if os.path.isdir(d) or os.path.isfile(d)]
+    return [d for d in dirs if os.path.isdir(d)]
 
 
 def step_combine(world, write, art_base=None):

@@ -55,10 +55,6 @@ def _is_context_error(detail: str) -> bool:
 
 
 class LMStudioClient:
-    # Set once a server rejects `response_format: json_schema`; from then on
-    # schema-constrained calls fall back to prompt-only JSON for this process.
-    _schema_unsupported = False
-
     def __init__(self, endpoint: str, model: str = "", timeout: int = 240) -> None:
         self.endpoint = endpoint
         self.model = model
@@ -88,50 +84,18 @@ class LMStudioClient:
         temperature: float = 0.7,
         attempts: int = 3,
         max_tokens: int = 2000,
-        schema: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        """`schema` (optional) is a JSON Schema LM Studio enforces while decoding
-        (grammar-constrained), so enum fields cannot come back off-list. Builds
-        that reject it with HTTP 400 are detected once and skipped thereafter."""
-        if schema is not None and not LMStudioClient._schema_unsupported:
-            try:
-                return self._complete_json(system_prompt, user_prompt, temperature=temperature,
-                                           attempts=attempts, max_tokens=max_tokens, schema=schema)
-            except LMStudioError as error:
-                text = str(error)
-                # Only a refusal of the parameter itself means "unsupported". A
-                # 400 from a decoding hiccup ("does not match the expected
-                # format") is a one-off failure and must not switch schemas off
-                # for the rest of an overnight run.
-                if (isinstance(error, ContextExceededError) or "HTTP 400" not in text
-                        or not re.search(r"response_format|json_schema", text)):
-                    raise
-                LMStudioClient._schema_unsupported = True
-                print("LM Studio rejected json_schema; using prompt-only JSON from now on.")
-        return self._complete_json(system_prompt, user_prompt, temperature=temperature,
-                                   attempts=attempts, max_tokens=max_tokens, schema=None)
-
-    def _complete_json(
-        self,
-        system_prompt: str,
-        user_prompt: str,
-        *,
-        temperature: float,
-        attempts: int,
-        max_tokens: int,
-        schema: dict[str, Any] | None,
     ) -> dict[str, Any]:
         import re
-
+        
         match = re.search(r"(\{.*\})", system_prompt, re.DOTALL)
         if match and "For anything else:" not in system_prompt and "For a real faction:" not in system_prompt:
-            template = match.group(1)
+            schema = match.group(1)
             # Make it perfectly valid JSON so the model isn't confused.
-            template = re.sub(r'"<([^>]+)>"', r'"\1"', template)
-            template = re.sub(r':\s*<integer[^>]*>', ': 0', template)
-
+            schema = re.sub(r'"<([^>]+)>"', r'"\1"', schema)
+            schema = re.sub(r':\s*<integer[^>]*>', ': 0', schema)
+            
             # The prompt MUST be extremely clear.
-            user_prompt = user_prompt.strip() + "\n\nCRITICAL INSTRUCTION: You must strictly output the following JSON format. Replace the string descriptions and the '0' values with your actual generated content:\n" + template
+            user_prompt = user_prompt.strip() + "\n\nCRITICAL INSTRUCTION: You must strictly output the following JSON format. Replace the string descriptions and the '0' values with your actual generated content:\n" + schema
 
         messages = [
             {"role": "system", "content": system_prompt},
@@ -144,11 +108,6 @@ class LMStudioClient:
         }
         if self.model:
             payload["model"] = self.model
-        if schema is not None:
-            payload["response_format"] = {
-                "type": "json_schema",
-                "json_schema": {"name": "record", "strict": True, "schema": schema},
-            }
 
         last_error: Exception | None = None
         for attempt in range(attempts):
