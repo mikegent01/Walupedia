@@ -675,7 +675,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/player/fullbody/dan_the_toad.png",
+      "src": "portraits/fullbody/dan.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -777,7 +777,7 @@
           "rules": "2024"
         },
         "identifier": "champion",
-        "classIdentifier": "fighter",
+        "classIdentifier": "wizard",
         "advancement": {},
         "spellcasting": {
           "progression": "none",
@@ -7460,7 +7460,7 @@
         "unidentified": {
           "description": ""
         },
-        "container": "phbagPriestsPack",
+        "container": null,
         "quantity": 1,
         "weight": {
           "value": 4,
@@ -9689,14 +9689,33 @@
       },
       "folder": null,
       "sort": 0
+    },
+    {
+      "name": "Ectoplasm",
+      "type": "loot",
+      "img": "icons/commodities/materials/slime-thick-green.webp",
+      "system": {
+        "description": {
+          "value": "<p>Three glowing wisps of ectoplasm collected after banishing the disguised pirate ghost in the burnt manor house.</p>"
+        },
+        "quantity": 3,
+        "weight": {
+          "value": 0.1,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "rarity": "uncommon"
+      },
+      "_id": "l4uy1TYeWNBPU6ix"
     }
   ],
   "effects": [],
   "folder": "FD9q8v7GeArk4FhW",
   "ownership": {
-    "default": 0,
-    "7BMT1Aux3QVtq027": 3,
-    "p6LsOjpmBsnR9V8p": 3
+    "default": 0
   },
   "flags": {
     "waluipedia-mass-import": {
