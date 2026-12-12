@@ -312,5 +312,668 @@ const BROS_DEFINITIONS = [
         "icon": "🪜"
       }
     ]
+  },
+  {
+    "id": "green_markop_s_pass_volley_1",
+    "name": "Green & Markop's Pass Volley #1",
+    "school": "clearing",
+    "partnerA": "Green T",
+    "partnerB": "Markop",
+    "description": "Green T sets up; Markop finishes.",
+    "brief": "Recorded during The Collapse of Blackfen Pass, this coordinated pair maneuver pairs Green T and Markop in a tight two-beat assault. Green T opens the exchange to draw the target's guard off-line, creating a clean lane for Markop to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Green T steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Markop drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Green T sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Markop finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "gobber_prismari_s_incident_volley_2",
+    "name": "Gobber & Prismari's Incident Volley #2",
+    "school": "lift_carry",
+    "partnerA": "Gobber",
+    "partnerB": "Prismari",
+    "description": "Gobber sets up; Prismari finishes.",
+    "brief": "Recorded during The Estragon Island Incident, this coordinated pair maneuver pairs Gobber and Prismari in a tight two-beat assault. Gobber opens the exchange to draw the target's guard off-line, creating a clean lane for Prismari to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Gobber steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Prismari drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Gobber sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Prismari finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "bowser_fawful_s_stick_volley_3",
+    "name": "Bowser & Fawful's Stick Volley #3",
+    "school": "misdirection",
+    "partnerA": "Bowser",
+    "partnerB": "Fawful",
+    "description": "Bowser sets up; Fawful finishes.",
+    "brief": "Recorded during The Fawthful Narrative — Why It Didn't Stick, this coordinated pair maneuver pairs Bowser and Fawful in a tight two-beat assault. Bowser opens the exchange to draw the target's guard off-line, creating a clean lane for Fawful to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Bowser steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Fawful drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Bowser sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Fawful finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "bowser_fawful_s_of_volley_4",
+    "name": "Bowser & Fawful's Of Volley #4",
+    "school": "shieldwork",
+    "partnerA": "Bowser",
+    "partnerB": "Fawful",
+    "description": "Bowser sets up; Fawful finishes.",
+    "brief": "Recorded during Highsun 1, 955 BF — The Day Of, this coordinated pair maneuver pairs Bowser and Fawful in a tight two-beat assault. Bowser opens the exchange to draw the target's guard off-line, creating a clean lane for Fawful to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Bowser steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Fawful drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Bowser sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Fawful finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "cranky_funky_s_jr_volley_5",
+    "name": "Cranky & Funky's Jr. Volley #5",
+    "school": "support_fire",
+    "partnerA": "Cranky Kong",
+    "partnerB": "Funky Kong",
+    "description": "Cranky Kong sets up; Funky Kong finishes.",
+    "brief": "Recorded during The Funeral of Junimus Gorolini Bongo Jr., this coordinated pair maneuver pairs Cranky Kong and Funky Kong in a tight two-beat assault. Cranky Kong opens the exchange to draw the target's guard off-line, creating a clean lane for Funky Kong to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Cranky Kong steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Funky Kong drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Cranky Kong sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Funky Kong finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "fawful_hammer_s_origin_volley_6",
+    "name": "Fawful & Hammer's Origin Volley #6",
+    "school": "clearing",
+    "partnerA": "Fawful",
+    "partnerB": "Hammer Bro",
+    "description": "Fawful sets up; Hammer Bro finishes.",
+    "brief": "Recorded during The Star Shard Caves and the Tanuki's Origin, this coordinated pair maneuver pairs Fawful and Hammer Bro in a tight two-beat assault. Fawful opens the exchange to draw the target's guard off-line, creating a clean lane for Hammer Bro to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Fawful steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Hammer Bro drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Fawful sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Hammer Bro finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "bones_bowser_s_incident_volley_7",
+    "name": "Bones & Bowser's Incident Volley #7",
+    "school": "lift_carry",
+    "partnerA": "Bones",
+    "partnerB": "Bowser",
+    "description": "Bones sets up; Bowser finishes.",
+    "brief": "Recorded during The Grove of Woe Incident, this coordinated pair maneuver pairs Bones and Bowser in a tight two-beat assault. Bones opens the exchange to draw the target's guard off-line, creating a clean lane for Bowser to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Bones steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Bowser drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Bones sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Bowser finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "michael_waluigi_s_record_volley_8",
+    "name": "Michael & Waluigi's Record Volley #8",
+    "school": "misdirection",
+    "partnerA": "Michael Afton",
+    "partnerB": "Waluigi",
+    "description": "Michael Afton sets up; Waluigi finishes.",
+    "brief": "Recorded during The Seven Nights at Fazbear: A Complete Record, this coordinated pair maneuver pairs Michael Afton and Waluigi in a tight two-beat assault. Michael Afton opens the exchange to draw the target's guard off-line, creating a clean lane for Waluigi to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Michael Afton steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Waluigi drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Michael Afton sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Waluigi finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "corvo_waluigi_s_congress_volley_9",
+    "name": "Corvo & Waluigi's Congress Volley #9",
+    "school": "shieldwork",
+    "partnerA": "Corvo Ammilard",
+    "partnerB": "Waluigi",
+    "description": "Corvo Ammilard sets up; Waluigi finishes.",
+    "brief": "Recorded during The First Glazed Congress, this coordinated pair maneuver pairs Corvo Ammilard and Waluigi in a tight two-beat assault. Corvo Ammilard opens the exchange to draw the target's guard off-line, creating a clean lane for Waluigi to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Corvo Ammilard steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Waluigi drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Corvo Ammilard sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Waluigi finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "bowser_the_s_crisis_volley_10",
+    "name": "Bowser & The's Crisis Volley #10",
+    "school": "support_fire",
+    "partnerA": "Bowser",
+    "partnerB": "The Dark Star",
+    "description": "Bowser sets up; The Dark Star finishes.",
+    "brief": "Recorded during The Blorbs Crisis, this coordinated pair maneuver pairs Bowser and The Dark Star in a tight two-beat assault. Bowser opens the exchange to draw the target's guard off-line, creating a clean lane for The Dark Star to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Bowser steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "The Dark Star drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Bowser sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "The Dark Star finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "cranky_wario_s_testimony_volley_11",
+    "name": "Cranky & Wario's Testimony Volley #11",
+    "school": "clearing",
+    "partnerA": "Cranky Kong",
+    "partnerB": "Wario",
+    "description": "Cranky Kong sets up; Wario finishes.",
+    "brief": "Recorded during The Waiting Room Testimony, this coordinated pair maneuver pairs Cranky Kong and Wario in a tight two-beat assault. Cranky Kong opens the exchange to draw the target's guard off-line, creating a clean lane for Wario to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Cranky Kong steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Wario drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Cranky Kong sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Wario finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "byscilla_darno_s_convergence_volley_12",
+    "name": "Byscilla & Darno's Convergence Volley #12",
+    "school": "lift_carry",
+    "partnerA": "Byscilla Danos",
+    "partnerB": "Darno Spriggon",
+    "description": "Byscilla Danos sets up; Darno Spriggon finishes.",
+    "brief": "Recorded during The Ruined Manor Convergence, this coordinated pair maneuver pairs Byscilla Danos and Darno Spriggon in a tight two-beat assault. Byscilla Danos opens the exchange to draw the target's guard off-line, creating a clean lane for Darno Spriggon to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Byscilla Danos steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Darno Spriggon drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Byscilla Danos sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Darno Spriggon finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "agent_baldi_s_quiz_volley_13",
+    "name": "Agent & Baldi's QUIZ Volley #13",
+    "school": "misdirection",
+    "partnerA": "Agent T",
+    "partnerB": "Baldi",
+    "description": "Agent T sets up; Baldi finishes.",
+    "brief": "Recorded during The Schoolhouse Extraction — Operation POP QUIZ, this coordinated pair maneuver pairs Agent T and Baldi in a tight two-beat assault. Agent T opens the exchange to draw the target's guard off-line, creating a clean lane for Baldi to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Agent T steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Baldi drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Agent T sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Baldi finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "artameer_hjumpik_s_things_volley_14",
+    "name": "Artameer & Hjumpik's Things Volley #14",
+    "school": "shieldwork",
+    "partnerA": "Artameer",
+    "partnerB": "Hjumpik",
+    "description": "Artameer sets up; Hjumpik finishes.",
+    "brief": "Recorded during The Feyward Revel and the Book of Many Things, this coordinated pair maneuver pairs Artameer and Hjumpik in a tight two-beat assault. Artameer opens the exchange to draw the target's guard off-line, creating a clean lane for Hjumpik to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Artameer steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Hjumpik drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Artameer sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Hjumpik finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "bones_ryan_s_raventree_volley_15",
+    "name": "Bones & Ryan's Raventree Volley #15",
+    "school": "support_fire",
+    "partnerA": "Bones",
+    "partnerB": "Ryan",
+    "description": "Bones sets up; Ryan finishes.",
+    "brief": "Recorded during Kaelor Judi, the Witness Line, and the Road to Raventree, this coordinated pair maneuver pairs Bones and Ryan in a tight two-beat assault. Bones opens the exchange to draw the target's guard off-line, creating a clean lane for Ryan to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Bones steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Ryan drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Bones sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Ryan finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "chirneros_herniva_s_manor_volley_16",
+    "name": "Chirneros & Herniva's Manor Volley #16",
+    "school": "clearing",
+    "partnerA": "Chirneros",
+    "partnerB": "Herniva",
+    "description": "Chirneros sets up; Herniva finishes.",
+    "brief": "Recorded during The Hag of Ferngrove Manor, this coordinated pair maneuver pairs Chirneros and Herniva in a tight two-beat assault. Chirneros opens the exchange to draw the target's guard off-line, creating a clean lane for Herniva to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Chirneros steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Herniva drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Chirneros sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Herniva finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
+  },
+  {
+    "id": "elder_princess_s_debacle_volley_17",
+    "name": "Elder & Princess's Debacle) Volley #17",
+    "school": "lift_carry",
+    "partnerA": "Elder Princess Shroob",
+    "partnerB": "Princess Shroob",
+    "description": "Elder Princess Shroob sets up; Princess Shroob finishes.",
+    "brief": "Recorded during The Shroob Temporal Incursion (The 'Partners in Time' Debacle), this coordinated pair maneuver pairs Elder Princess Shroob and Princess Shroob in a tight two-beat assault. Elder Princess Shroob opens the exchange to draw the target's guard off-line, creating a clean lane for Princess Shroob to drive home the decisive follow-through. The timing relies on both partners committing on the same count without hesitation.",
+    "steps": [
+      {
+        "actor": "A",
+        "title": "Opening Feint",
+        "instruction": "Elder Princess Shroob steps in and feints high to draw the guard.",
+        "gesture": "aim",
+        "icon": "⚡"
+      },
+      {
+        "actor": "B",
+        "title": "Flank Strike",
+        "instruction": "Princess Shroob drives a heavy blow into the open lane.",
+        "gesture": "aim",
+        "icon": "💥"
+      },
+      {
+        "actor": "A",
+        "title": "Low Sweep",
+        "instruction": "Elder Princess Shroob sweeps low to keep the target staggered.",
+        "gesture": "aim",
+        "icon": "🌪️"
+      },
+      {
+        "actor": "B",
+        "title": "Clean Break",
+        "instruction": "Princess Shroob finishes the combo and pivots clear.",
+        "gesture": "aim",
+        "icon": "🛡️"
+      }
+    ]
   }
 ];
