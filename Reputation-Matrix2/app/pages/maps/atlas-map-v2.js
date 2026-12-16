@@ -977,7 +977,7 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
       <select data-type><option value="">All types</option>${types.map(t => `<option value="${esc(t)}">${esc(humanize(t))}</option>`).join('')}</select>
       <button type="button" data-action="wiki" title="Show only pins that open a wiki article">📖 Wiki</button>
       ${provinceList.length ? `<button type="button" data-action="plots" class="${plotsOn ? 'active' : ''}" title="Merge the pins into provinces and draw the borders the census can prove">🗺️ Provinces</button>` : ''}
-      ${visibleRoutes.length && !journeyOnly ? `<button type="button" data-action="routes" class="active" title="Show or hide the inferred transport network">🚆 Routes</button>` : ''}
+      ${visibleRoutes.length && !journeyOnly ? `<button type="button" data-action="routes"${opts.routes === true ? ' class="active"' : ''} title="Show or hide the inferred transport network">🚆 Routes</button>` : ''}
       <button type="button" data-action="density" data-density="auto" title="Cycle marker density: auto, every location, key locations only, or clustered">${PIN_DENSITY.auto.label}</button>
       <button type="button" data-action="bigpins" class="active" title="Bigger, easier-to-hit dots (on by default) — click to return to small dots">⬤ Big dots</button>
       <button type="button" data-action="shortlist" title="Rank the pins on this sheet and pick one to act on">🎯 Choose a pin</button>
@@ -1022,7 +1022,7 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
        continent, then region, then town — instead of one flat pile. */
     drill: [],
     scale: 1, tx: 0, ty: 0, box: { left: 0, top: 0, w: 1, h: 1 }, mode: startMode, selected: null, wikiOnly: false,
-    plots: plotsOn, routes: visibleRoutes.length > 0 && !journeyOnly && opts.routes !== false, province: null, board: null, pickIndex: 0, nonce: 0, dragged: false, labelZoom: 1,
+    plots: plotsOn, routes: visibleRoutes.length > 0 && !journeyOnly && opts.routes === true, province: null, board: null, pickIndex: 0, nonce: 0, dragged: false, labelZoom: 1,
     pinDensity: PIN_DENSITY[opts.pinDensity] ? opts.pinDensity : 'auto',
     /* Big-target mode: same dots, bigger hit areas, for touch and for anyone
        who would rather aim at a disc than a point. Opt-in, off by default. */
@@ -1058,6 +1058,10 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
        grow with the ground and the sheet is exactly as crowded at 40x as it
        was at 1x — zooming would move the pile closer rather than spread it. */
     overlay.style.setProperty('--pin-zoom', String(state.scale || 1));
+    /* Routes sit back at the full-sheet view and firm up as you zoom in;
+       junction names only appear once there is room for them. */
+    overlay.style.setProperty('--route-fade', String(Math.min(1, 0.45 + ((state.scale || 1) - 1) * 0.25).toFixed(2)));
+    overlay.classList.toggle('routes-near', (state.scale || 1) >= 2);
     if ((state.scale || 1) !== state.labelZoom) {
       state.labelZoom = state.scale || 1;
       refreshLabels();
@@ -1280,11 +1284,11 @@ export function mountAtlasMapV2(host, mapId, opts = {}) {
       const name = (tr && tr.name) || `${from.name} to ${to.name}`;
       const tip = `${mode.icon} ${name} · ${mode.label} · ${(ROUTE_CAPACITY[cap] || ROUTE_CAPACITY[1]).label} capacity · ${status}`;
       const cls = `atlas-v2-route atlas-v2-route-${esc(route.mode)} cap-${cap} status-${esc(status)}`;
-      /* Line weight follows capacity; rail and road get a dark casing so they
-         read as built lines, with ties / a centre line on top. Sea, air and
-         trail stay dashed and light. */
-      const w = (1.5 + (cap - 1) * 0.8).toFixed(1);
-      const built = route.mode === 'rail' || route.mode === 'road';
+      /* Line weight follows capacity but stays map-thin, so lines don't bury
+         the art. Only rail gets a hairline casing and fine ties; road, sea,
+         air and trail are plain thin lines. */
+      const w = (0.7 + (cap - 1) * 0.35).toFixed(2);
+      const built = route.mode === 'rail';
       return `<g data-route="${esc(route.id)}" style="--w:${w}px">`
         + (built ? `<path class="atlas-v2-route-casing" d="${esc(d)}" vector-effect="non-scaling-stroke"/>` : '')
         + `<path class="${cls}" fill="none" style="--route:${esc(mode.color)};--route-dash:${esc(mode.dash)}" vector-effect="non-scaling-stroke" d="${esc(d)}"><title>${esc(tip)}</title></path>`

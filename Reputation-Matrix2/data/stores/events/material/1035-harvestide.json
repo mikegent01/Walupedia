@@ -764,9 +764,21 @@
       "bowsers_castle",
       "fawful_gala_revelations"
     ],
-    "reputationChanges": {},
-    "effects": {},
-    "reputationNotes": {},
+    "reputationChanges": {
+      "bowser": {
+        "koopa_troop": -5,
+        "fawful_forces": -10,
+        "cosmic_jesters": -3
+      }
+    },
+    "effects": {
+      "koopa_troop": -4,
+      "fawful_forces": 5,
+      "cosmic_jesters": 4
+    },
+    "reputationNotes": {
+      "bowser": "Bowser's sleep was weaponized; his own throne room betrayed him through the false heir."
+    },
     "aftermath": "****The throne room was breached from inside.** The castle was compromised from that seat of power outward.** The altered routes are filed, the garrison's loyalties are not settled, and the throne room is under attack.\n\n**The false Bowser Jr. session had not been an isolated deception.** It was the cover under which the attackers moved people, opened doors, and measured the fortress.\n\n**The next record began at the assault.** The dragon is already part of Fawthful's force, and Bowser has not yet reached the evacuation decision.",
     "waluigiAssessment": "**The joke was a key.** The false heir did not need to fool the whole castle. It needed to keep Bowser looking at one person long enough for other people to move through the doors. That is why the altered routes matter more than the costume.\n\n**The throne room was never the safe room.** Bowser woke in the place that made him feel most like the king and discovered that the room's doors were answering to another command. A throne is not a defence. It is a chair with witnesses.\n\n**Cackletta's timing closes the argument.** The battle began before Bowser had time to sort the traitors from the loyalists. Whoever planned this did not need every guard. They needed confusion, a few opened routes, and a first strike loud enough to make every later order doubtful.",
     "xpAwards": [
@@ -850,7 +862,18 @@
         "overview": "The exact hour is not recorded. The placement is inferred from the existing 18 Harvestide, 1035 BF chain, and the assault follows this throne-room compromise in the recovered sequence. That uncertainty is part of the record, not a reason to put the event on the present 1040 BF page.\n\nThis backfill also explains why the later assault cannot be read as a dragon suddenly appearing outside an otherwise loyal fortress. The dragon was the loud part. The quieter opening was the false heir, the missing seal, and the route that answered before Bowser gave an order. The next filing begins with the wall coming down because the inside had already been made answerable to someone else.",
         "waluigi_note": "Waluigi filed this historical backfill because an empire doesn't collapse from the outside; it rots from the second floor down. WAH."
       }
-    ]
+    ],
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:05:53+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "the_assault_on_bowsers_castle",
@@ -950,9 +973,23 @@
       "koopa_troop",
       "fawful_forces"
     ],
-    "reputationChanges": {},
-    "effects": {},
-    "reputationNotes": {},
+    "reputationChanges": {
+      "bowser": {
+        "koopa_troop": -5,
+        "fawful_forces": -8
+      },
+      "archie_miser": {
+        "fawful_forces": 4
+      }
+    },
+    "effects": {
+      "fawful_forces": 6,
+      "koopa_troop": -3
+    },
+    "reputationNotes": {
+      "bowser": "Ordered evacuation and countered the dragon with fire breath and a ground pound while his garrison fled.",
+      "archie_miser": "Pyromancer lore suggests support for Fawthful’s pressure assault on Bowser’s throne room."
+    },
     "aftermath": "**Bowser’s throne room was breached, but Bowser’s Castle was not surrendered.** The false heir opened the inside and the dragon broke the window and wall; Bowser still ordered the evacuation and returned to the breach. The assault reached the inner routes, and the loyalists evacuated through the lava tunnel while the dragon held the outer approach.\n\n**The garrison was split.** Some troops are loyal, some are traitors, and some are alive because a Magikoopa moved them before anyone could ask whose side the corridor was on.\n\n**Fawthful’s claim was explicit.** The operation is not only a raid on Bowser. It is a bid for a throne, followed by a bid for worship.\n\n**The switch remained untouched.** This is both tactically sound and the least funny outcome available.",
     "waluigiAssessment": "**The retreat was the victory available.** Bowser did not defeat the dragon. He made the dragon spend time looking at him while the small bodies got out of reach. Goombas under the jaw, Koopas locking shells, Magikoopas moving the wounded: the castle survived the first minutes because nobody insisted that survival look heroic.\n\n**The traitors changed the map.** Once the inner gate opened from the wrong side, every corridor became a question. The defenders were no longer choosing between attack and retreat. They were choosing which door had been made safe by somebody who wanted them dead.\n\n**The switch is a perfect castle joke because it is a real command failure.** A self-destruct control with three labels, two identical toggles, and no surviving certainty about which is which is not a plan. Bowser left it alone and got the only decision right that the room could offer.\n\n**Fawthful did not mistake the breach for the end.** The ruler-then-god declaration tells the archive what the dragon and the traitors were for: not destruction, but succession. The castle was the first throne in a larger sentence.",
     "xpAwards": [
@@ -1102,6 +1139,17 @@
         "overview": "The assault was not one clean charge from the outside. It began with the fake Bowser Jr. infiltration of the throne room and continued when the dragon broke into that same room. It was a chain of bad choices, loyal corrections, frightened improvisations, and competing definitions of who the boss was. Bowser’s retreat order saved bodies. The Magikoopas’ block transport made survival look ridiculous. The traitors were stopped but not erased. The Hammer Bros carried their own names into the evacuation. Sir Frankfurt’s story made the dragon hesitate, and the Fawthful drone found a remnant force that no longer knew which destination belonged to the king.\n\nThe historical record therefore ends on movement rather than victory. Bowser is trying to preserve the people and the castle’s future. Fawthful is trying to turn occupation into kingship and kingship into godhood. The dragon is following a contract it does not respect. The surviving Goombas and Koopas are trying to choose a route. The exact hour is unrecorded, but the sequence is clear: the false heir opened the inside, the dragon broke the outside, and the retreat exposed the people who would keep fighting after the castle stopped being one place.",
         "waluigi_note": "A tactical post-mortem of how the greatest fortress in the Dark Lands changed hands before dawn. WAH."
       }
-    ]
+    ],
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:11:58+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]

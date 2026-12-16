@@ -665,7 +665,7 @@ check('pickDataPath opens a folder picker and writes the choice into the url box
   check('1.9.4: resolveUsers matches Foundry user names case-insensitively and trimmed, lists the rest', r1.matched.get('hjumpik')?.id === HJ && r1.matched.get('keaneu')?.id === KE && r1.unmatched.join() === 'Oscar');
   const gm = new Set([GM]);
   check('1.9.4: ownershipUpdate is pure — sets the wanted grants, removes a stale player grant with -=id, puts default at 0, never touches a GM, writes nothing when the world agrees',
-    JSON.stringify(mod.ownershipUpdate({ default: 1, [GM]: 3, [OLD]: 3, [HJ]: 2 }, { [HJ]: 3 }, { gmIds: gm })) === JSON.stringify({ default: 0, [`-=${OLD}`]: null, [HJ]: 3 })
+    JSON.stringify(mod.ownershipUpdate({ default: 1, [GM]: 3, [OLD]: 3, [HJ]: 2 }, { [HJ]: 3 }, { gmIds: gm })) === JSON.stringify({ default: 0, [OLD]: 0, [HJ]: 3 })
     && mod.ownershipUpdate({ default: 0, [GM]: 3, [HJ]: 3 }, { [HJ]: 3 }, { gmIds: gm }) === null
     && JSON.stringify(mod.ownershipUpdate({ default: 0 }, { [KE]: 3, [MA]: 2 }, { gmIds: gm })) === JSON.stringify({ [KE]: 3, [MA]: 2 })
     && mod.ownershipUpdate({ default: 0, 'not-an-id': 3, [OLD]: 0 }, {}, { gmIds: gm }) === null
@@ -685,13 +685,13 @@ check('pickDataPath opens a folder picker and writes the choice into the url box
     permissions: { '9u5pnP0zaqw8AQQv': { Hjumpik: 3 }, VudZ3W313Y4FILs0: { Keaneu: 3, Martir: 2 }, wBy4aV2AGHNqT4l1: { Oscar: 3 }, Q8InPZPmhqhpOY7g: { Oscar: 3 } } };
   const dry = await mod.applyPermissions(players, { dryRun: true });
   check('1.9.4: applyPermissions (dry run) — Bowser loses the old player\'s grant, Eager gets Keaneu owner + Martir observer, the Steel Defender nothing (Oscar is not in this world → reported, with the names the world has), Remi is not in the world yet, the Goomba\'s player grant is listed, nothing written',
-    dry.changed.map((c) => c.actor).join() === 'Bowser,Eager' && JSON.stringify(dry.changed[0].update) === JSON.stringify({ [`-=${OLD}`]: null }) && dry.changed[0].labels.join() === 'Oldplayer → none'
+    dry.changed.map((c) => c.actor).join() === 'Bowser,Eager' && JSON.stringify(dry.changed[0].update) === JSON.stringify({ [OLD]: 0 }) && dry.changed[0].labels.join() === 'Oldplayer → none'
     && JSON.stringify(dry.changed[1].update) === JSON.stringify({ [KE]: 3, [MA]: 2 }) && dry.changed[1].labels.join(', ') === 'keaneu → owner, Martir → observer'
     && dry.unmatched.join() === 'Oscar' && dry.worldUsers.includes('Mike') && dry.missing.map((m) => m.name).join() === 'Remi' && dry.stray.length === 1 && dry.stray[0].actor === 'Goomba' && /Oldplayer \(observer\)/.test(dry.stray[0].users[0])
     && bowser.updates === 0 && eagerP.updates === 0 && dry.written.length === 0 && dry.dryRun === true, JSON.stringify(dry));
   const applied = await mod.applyPermissions(players);
   check('1.9.4: applyPermissions writes exactly that (ownership diffs, render:false), the GM\'s own grant and the Goomba untouched, and a second pass finds nothing to do',
-    applied.written.join() === '9u5pnP0zaqw8AQQv,VudZ3W313Y4FILs0' && bowser.updates === 1 && JSON.stringify(bowser.lastUpdate) === JSON.stringify({ ownership: { [`-=${OLD}`]: null } }) && bowser.lastUpdateOptions?.render === false
+    applied.written.join() === '9u5pnP0zaqw8AQQv,VudZ3W313Y4FILs0' && bowser.updates === 1 && JSON.stringify(bowser.lastUpdate) === JSON.stringify({ ownership: { [OLD]: 0 } }) && bowser.lastUpdateOptions?.render === false
     && eagerP.toObject().ownership[KE] === 3 && eagerP.toObject().ownership[MA] === 2 && eagerP.toObject().ownership[GM] === 3 && goomba.updates === 0
     && (await mod.applyPermissions(players)).changed.length === 0, JSON.stringify([applied, bowser.toObject().ownership, eagerP.toObject().ownership]));
   check('1.9.4: applyPermissions without a players block (an old packet, a plain import) is skipped', (await mod.applyPermissions(null)).skipped === true && (await mod.applyPermissions({ roster: [] })).skipped === true);
@@ -1065,8 +1065,8 @@ check('pickDataPath opens a folder picker and writes the choice into the url box
   check('docDiff: identical documents give an empty update', Object.keys(d({ a: 1, system: { x: [1, 2], y: { z: 'q' } } }, { a: 1, system: { x: [1, 2], y: { z: 'q' } } })).length === 0);
   check('docDiff: only the changed leaf is sent', JSON.stringify(d({ system: { hp: { value: 3, max: 9 }, ac: 12 } }, { system: { hp: { value: 5, max: 9 }, ac: 12 } })) === '{"system":{"hp":{"value":5}}}');
   check('docDiff: schema keys the import lacks are left alone (no deletions)', Object.keys(d({ system: { identifier: 'toad', hp: 1 } }, { system: { hp: 1 } })).length === 0);
-  check('docDiff: flags, ownership and the activities map get -=key deletions', JSON.stringify(d({ flags: { x: { a: 1, b: 2 } }, ownership: { U1aaaaaaaaaaaaaa: 3 }, system: { activities: { A1: { t: 1 }, A2: { t: 2 } } } }, { flags: { x: { a: 1 } }, ownership: {}, system: { activities: { A1: { t: 1 } } } })) === '{"flags":{"x":{"-=b":null}},"ownership":{"-=U1aaaaaaaaaaaaaa":null},"system":{"activities":{"-=A2":null}}}');
-  check('v1.9: docDiff never emits an ownership deletion DocumentOwnershipField refuses (-=default, a non-id key) — the rest of the update survives', JSON.stringify(d({ ownership: { default: 0, u1: 3, U1aaaaaaaaaaaaaa: 3 }, name: 'a' }, { ownership: {}, name: 'b' })) === '{"ownership":{"-=U1aaaaaaaaaaaaaa":null},"name":"b"}');
+  check('docDiff: flags, ownership and the activities map get -=key deletions', JSON.stringify(d({ flags: { x: { a: 1, b: 2 } }, ownership: { U1aaaaaaaaaaaaaa: 3 }, system: { activities: { A1: { t: 1 }, A2: { t: 2 } } } }, { flags: { x: { a: 1 } }, ownership: {}, system: { activities: { A1: { t: 1 } } } })) === '{"flags":{"x":{"-=b":null}},"ownership":{"U1aaaaaaaaaaaaaa":0},"system":{"activities":{"-=A2":null}}}');
+  check('v1.9: docDiff never emits an ownership deletion DocumentOwnershipField refuses (-=default, a non-id key) — the rest of the update survives', JSON.stringify(d({ ownership: { default: 0, u1: 3, U1aaaaaaaaaaaaaa: 3 }, name: 'a' }, { ownership: {}, name: 'b' })) === '{"ownership":{"U1aaaaaaaaaaaaaa":0},"name":"b"}');
   check('v1.9: withoutOwnership / stripEmbeddedOwnership drop ownership from embedded items and effects (and an item\'s own effects), touch nothing else', (() => {
     const a = { name: 'x', ownership: { default: 0 }, items: [{ _id: 'I1', name: 'i', ownership: { default: 0, U1aaaaaaaaaaaaaa: 3 }, effects: [{ _id: 'E1', ownership: { default: 0 } }] }], effects: [{ _id: 'E2', ownership: { '-=default': null } }] };
     mod.stripEmbeddedOwnership(a);
@@ -1425,6 +1425,27 @@ if (process.env.WMI_EXPORT) {
     globalThis.fetch = prevFetch;
     modEntry.version = manifest.version;
   }
+}
+
+// 1.9.5: a second sync of an unchanged packet finds nothing. The live world
+// differs from its stored source in two ways the packet never carries: a
+// module (DAE) adds runtime-only flags (flags.dae) to the live document, and
+// the server stamps ownership/_stats onto effects nested inside items.
+{
+  const fx = { _id: 'Fx1aaaaaaaaaaaaa', name: 'Giggling', type: 'base', disabled: false, _stats: { coreVersion: '14.367', createdTime: 1 } };
+  const pkt = { _id: 'Dr1aaaaaaaaaaaaa', name: 'Copper Drake', type: 'npc', img: 'icons/svg/mystery-man.svg', system: {}, flags: { core: {} },
+    items: [{ _id: 'Gm1aaaaaaaaaaaaa', name: 'Giggling Magic', type: 'feat', system: {}, effects: [fx] }],
+    effects: [{ _id: 'Ae1aaaaaaaaaaaaa', name: 'Aura', type: 'base', ownership: null }] };
+  const drake = await Actor.create(structuredClone(pkt), { keepId: true });
+  drake.flags.dae = {};   // DAE's derived flag: on the live document, never in toObject()
+  const worldFx = drake.items.get('Gm1aaaaaaaaaaaaa')._data.effects[0];
+  worldFx.ownership = { GMaaaaaaaaaaaaaa: 3, default: 0 };
+  worldFx._stats = { coreVersion: '14.367', createdTime: 1, modifiedTime: 99, lastModifiedBy: 'GMaaaaaaaaaaaaaa' };
+  const r1 = await mod.importPayload({ actors: [structuredClone(pkt)] }, { checkImages: false, preferNewer: false });
+  const row = r1.updated.find((u) => u.id === 'Dr1aaaaaaaaaaaaa');
+  check('1.9.5: an unchanged packet against a world with runtime flags.dae and server-stamped item effects reports nothing changed', row && row.changed === false && row.fields.length === 0 && row.embedded.length === 0 && r1.failed.length === 0, JSON.stringify([row?.fields, row?.embedded, r1.failed]));
+  check('1.9.5: nothing is written for it', drake.updates === 0 && !('dae' in (drake._data.flags ?? {})), JSON.stringify([drake.updates, drake.lastUpdate]));
+  game.actors.delete('Dr1aaaaaaaaaaaaa');
 }
 
 console.log(`mass import module: ${ok.length} ok, ${fail.length} failed`);

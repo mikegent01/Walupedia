@@ -1,12 +1,11 @@
 {
-  "_id": "Tfnk13TMvsw3Wkoj",
-  "name": "Funky Kong",
+  "name": "Wemi",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "portraits/fullbody/wemi.png",
   "system": {
     "abilities": {
       "str": {
-        "value": 10,
+        "value": 12,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -29,7 +28,7 @@
         }
       },
       "dex": {
-        "value": 11,
+        "value": 16,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -52,7 +51,7 @@
         }
       },
       "con": {
-        "value": 11,
+        "value": 14,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -75,7 +74,7 @@
         }
       },
       "int": {
-        "value": 13,
+        "value": 14,
         "proficient": 0,
         "bonuses": {
           "check": "",
@@ -98,7 +97,7 @@
         }
       },
       "wis": {
-        "value": 13,
+        "value": 12,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -121,8 +120,8 @@
         }
       },
       "cha": {
-        "value": 16,
-        "proficient": 1,
+        "value": 15,
+        "proficient": 0,
         "bonuses": {
           "check": "",
           "save": ""
@@ -146,31 +145,25 @@
     },
     "attributes": {
       "ac": {
-        "flat": 10,
-        "calc": "natural",
-        "formula": ""
+        "flat": 15,
+        "calc": "natural"
       },
       "hp": {
-        "value": 4,
-        "max": 4,
-        "formula": "1d8",
-        "temp": null,
-        "tempmax": null
+        "value": 52,
+        "max": 52,
+        "temp": 0,
+        "tempmax": 0,
+        "formula": "8d8 + 16"
       },
       "movement": {
-        "walk": "30",
+        "walk": 30,
         "units": "ft",
-        "hover": false,
-        "burrow": "0",
-        "climb": "0",
-        "fly": "0",
-        "swim": "0",
-        "ignoredDifficultTerrain": []
+        "hover": false
       },
       "senses": {
         "units": "ft",
         "ranges": {
-          "darkvision": 0
+          "darkvision": 60
         },
         "special": ""
       },
@@ -218,30 +211,32 @@
       }
     },
     "details": {
-      "alignment": "Neutral",
+      "alignment": "chaotic neutral",
       "type": {
         "value": "humanoid",
-        "subtype": ""
+        "subtype": "Kivotan",
+        "swarm": "",
+        "custom": ""
       },
-      "cr": 0.125,
+      "cr": 3,
       "biography": {
-        "value": "<p><em>Waluipedia cast sheet — Funky Kong.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 1/8 as a noble. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Funky Kong</strong> — Kongo Bongo</p><p>Status: Under suspicion: in a call heard by the dying Donkey Kong he said, 'I let that Chunky thing happen, man.'</p><p>Once unable to account for 8% of a giant shipment shortly before buying a new jetpack. His call to Donkey Kong's office is the only confession in the record: the Chunky thing, and that the shooting 'played into my hand'.</p><h3>Evidence</h3><ul><li><strong>Rapier</strong> — “Funky Kong”</li><li><strong>As Filed</strong> — “Funky Kong”</li></ul><p>Article: <code>#/article/funky_kong</code> (characters). Site sheet: <code>#/sheets/funky_kong</code>.</p>",
+        "value": "<p><strong>Wemi</strong> is a Kivotan academy student and direct rival to Remi Akamatsu. Wearing a dark charcoal-and-plum uniform with gold trim, a thorny flower clip, and a glowing purple geometric halo, she fights with a sleek tactical carbine and treats every encounter with Remi as a score to settle.</p>",
         "public": ""
       }
     },
     "traits": {
-      "size": "med",
+      "size": "sm",
       "languages": {
         "value": [
-          "common"
+          "common",
+          "sylvan"
         ],
         "custom": "",
         "communication": {}
       },
       "ci": {
         "value": [],
-        "custom": "",
-        "bypasses": []
+        "custom": ""
       },
       "di": {
         "value": [],
@@ -292,7 +287,7 @@
         }
       },
       "arc": {
-        "value": 0,
+        "value": 1,
         "ability": "int",
         "roll": {
           "min": null,
@@ -331,7 +326,7 @@
         }
       },
       "his": {
-        "value": 1,
+        "value": 0,
         "ability": "int",
         "roll": {
           "min": null,
@@ -383,7 +378,7 @@
         }
       },
       "med": {
-        "value": 0,
+        "value": 2,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -409,7 +404,7 @@
         }
       },
       "prc": {
-        "value": 0,
+        "value": 1,
         "ability": "wis",
         "roll": {
           "min": null,
@@ -435,7 +430,7 @@
         }
       },
       "per": {
-        "value": 1,
+        "value": 0,
         "ability": "cha",
         "roll": {
           "min": null,
@@ -474,7 +469,7 @@
         }
       },
       "ste": {
-        "value": 0,
+        "value": 1,
         "ability": "dex",
         "roll": {
           "min": null,
@@ -518,13 +513,13 @@
     "resources": {}
   },
   "prototypeToken": {
-    "name": "Funky Kong",
+    "name": "Wemi",
     "displayName": 0,
     "actorLink": false,
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/svg/mystery-man.svg",
+      "src": "portraits/fullbody/wemi.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -536,7 +531,7 @@
     "lockRotation": false,
     "rotation": 0,
     "alpha": 1,
-    "disposition": 0,
+    "disposition": -1,
     "displayBars": 0,
     "bar1": {
       "attribute": "attributes.hp"
@@ -547,242 +542,78 @@
   },
   "items": [
     {
-      "_id": "e1zdUh0RKW452uLp",
-      "name": "Rapier",
-      "type": "weapon",
-      "img": "icons/weapons/swords/sword-guard-brass-worn.webp",
-      "system": {
-        "description": {
-          "value": "<p>Rapier; melee weapon attack.</p>",
-          "chat": ""
-        },
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
-        },
-        "quantity": 1,
-        "weight": {
-          "value": 0,
-          "units": "lb"
-        },
-        "price": {
-          "value": 0,
-          "denomination": "gp"
-        },
-        "attunement": "",
-        "rarity": "",
-        "identified": true,
-        "cover": null,
-        "range": {
-          "value": null,
-          "long": null,
-          "units": "ft",
-          "reach": null
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "damage": {
-          "versatile": {
-            "number": null,
-            "denomination": null,
-            "bonus": "",
-            "types": [],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          },
-          "base": {
-            "number": 1,
-            "denomination": 8,
-            "bonus": "",
-            "types": [
-              "piercing"
-            ],
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "scaling": {
-              "mode": "",
-              "number": null,
-              "formula": ""
-            }
-          }
-        },
-        "armor": {
-          "value": 10
-        },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
-        "properties": [
-          "fin"
-        ],
-        "type": {
-          "value": "martialM",
-          "baseItem": ""
-        },
-        "container": null,
-        "equipped": true,
-        "proficient": null,
-        "identifier": "",
-        "attuned": false,
-        "ammunition": {},
-        "crew": {
-          "value": []
-        },
-        "activities": {
-          "dnd5eactivity000": {
-            "_id": "dnd5eactivity000",
-            "type": "attack",
-            "activation": {
-              "type": "action",
-              "value": 1,
-              "condition": "",
-              "override": false
-            },
-            "consumption": {
-              "targets": [],
-              "scaling": {
-                "allowed": false,
-                "max": ""
-              },
-              "spellSlot": true
-            },
-            "description": {
-              "chatFlavor": ""
-            },
-            "duration": {
-              "concentration": false,
-              "value": "",
-              "units": "inst",
-              "special": "",
-              "override": false
-            },
-            "effects": [],
-            "range": {
-              "units": "ft",
-              "special": "",
-              "override": false
-            },
-            "target": {
-              "template": {
-                "count": "",
-                "contiguous": false,
-                "type": "",
-                "size": "",
-                "width": "",
-                "height": "",
-                "units": "ft",
-                "stationary": false
-              },
-              "affects": {
-                "count": "",
-                "type": "",
-                "choice": false,
-                "special": ""
-              },
-              "prompt": true,
-              "override": false
-            },
-            "uses": {
-              "spent": 0,
-              "max": "",
-              "recovery": []
-            },
-            "attack": {
-              "ability": "dex",
-              "bonus": "",
-              "critical": {
-                "threshold": null
-              },
-              "flat": false,
-              "type": {
-                "value": "melee",
-                "classification": "weapon"
-              }
-            },
-            "damage": {
-              "critical": {
-                "bonus": ""
-              },
-              "includeBase": true,
-              "parts": []
-            },
-            "sort": 0,
-            "flags": {},
-            "visibility": {
-              "level": {},
-              "requireAttunement": false,
-              "requireIdentification": false,
-              "requireMagic": false
-            },
-            "img": null
-          }
-        }
-      },
-      "effects": [],
-      "flags": {},
-      "sort": 100000,
-      "ownership": {
-        "default": 0
-      }
-    },
-    {
-      "_id": "hWNf5Wmg7OEbW2tZ",
-      "name": "As Filed",
+      "name": "Kivotan Halo",
       "type": "feat",
-      "img": "icons/sundries/scrolls/scroll-bound-white-tan.webp",
+      "img": "icons/magic/light/orb-beams-green.webp",
       "system": {
         "description": {
-          "value": "<p>The archive records Funky Kong as Funky Kong; nothing in the article describes a fighting trick, so this sheet carries none. Treat the numbers as a baseline.</p>",
-          "chat": ""
+          "value": "<p>Wemi's glowing purple geometric halo grants her Kivotan resilience: she has advantage on saving throws against being stunned or knocked unconscious, and once per encounter when reduced to 0 HP she drops to 1 HP instead.</p>"
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "activities": {},
-        "source": {
-          "custom": "Waluipedia campaign",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2024"
+        "activation": {
+          "type": "",
+          "cost": null
         }
       },
-      "effects": [],
-      "flags": {},
-      "sort": 200000,
-      "ownership": {
-        "default": 0
-      }
+      "_id": "AtdnHfc37QmmVOUZ"
+    },
+    {
+      "name": "Tactical Carbine",
+      "type": "weapon",
+      "img": "icons/weapons/guns/rifle-bayonet.webp",
+      "system": {
+        "description": {
+          "value": "<p>Ranged Weapon Attack: +5 to hit, range 80/240 ft., one target. Hit: 10 (2d6 + 3) piercing damage.</p>"
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": ""
+        },
+        "equipped": true,
+        "proficient": 1,
+        "range": {
+          "value": 80,
+          "long": 240,
+          "units": "ft"
+        },
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ]
+          }
+        },
+        "properties": [
+          "amm",
+          "two"
+        ]
+      },
+      "_id": "eiyGn4IPSSiZ5EnS"
+    },
+    {
+      "name": "Rival's Mark",
+      "type": "feat",
+      "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
+      "system": {
+        "description": {
+          "value": "<p><strong>Bonus Action.</strong> Wemi singles out one creature she can see within 60 feet (preferring Remi Akamatsu if present). Until the start of her next turn, her ranged attacks against that target deal an extra 1d6 damage and ignore half cover.</p>"
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activation": {
+          "type": "bonus",
+          "cost": 1
+        }
+      },
+      "_id": "5GYOvxUnUrGNVufK"
     }
   ],
   "effects": [],
@@ -790,44 +621,7 @@
   "ownership": {
     "default": 0
   },
-  "flags": {
-    "waluipedia-mass-import": {
-      "folderPath": [
-        "Elsewhere"
-      ],
-      "source": "tools/build-character-sheets.py"
-    },
-    "waluipedia-sheets": {
-      "characterId": "funky_kong",
-      "generated": true,
-      "bespoke": false,
-      "role": "noble",
-      "ledger": {
-        "level": null,
-        "powerLevel": null
-      },
-      "evidence": [
-        {
-          "feature": "Rapier",
-          "quote": "Funky Kong",
-          "source": "title"
-        },
-        {
-          "feature": "As Filed",
-          "quote": "Funky Kong",
-          "source": "title"
-        }
-      ],
-      "tags": [
-        "Elsewhere",
-        "npc",
-        "noble",
-        "humanoid",
-        "generated"
-      ],
-      "color": "#6C757D"
-    }
-  },
+  "flags": {},
   "_stats": {
     "coreVersion": "14.365",
     "systemId": "dnd5e",

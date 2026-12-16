@@ -4192,9 +4192,38 @@
       "princess_daisy",
       "lady_petal_current"
     ],
-    "reputationChanges": {},
-    "reputationNotes": {},
-    "effects": {}
+    "reputationChanges": {
+      "waluigi": {
+        "mushroom_regency": -10,
+        "liberated_toads": -8,
+        "flower_kingdom": -5
+      },
+      "archie_miser": {
+        "iron_legion": 3,
+        "mushroom_regency": -2
+      }
+    },
+    "reputationNotes": {
+      "waluigi": "Archivist Waluigi’s deniable correspondence report inflates suspicion of Rosewood’s constitutional republic plot against Princess Daisy.",
+      "archie_miser": "Pyromancer Archie Miser gains marginal favor from Iron Legion envoys monitoring the destabilizing Mushroom sphere machinations."
+    },
+    "effects": {
+      "liberated_toads": -15,
+      "flower_kingdom": -8,
+      "iron_legion": 4,
+      "mushroom_regency": -3
+    },
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:13:07+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "ebott_mineral_survey",
@@ -4301,8 +4330,7 @@
     "reputationNotes": {},
     "effects": {
       "gamma_division": 10,
-      "iron_legion": 5,
-      "undertale_monsters": -15
+      "iron_legion": 5
     }
   },
   {
@@ -4354,8 +4382,25 @@
       "papyrus",
       "grandpa_semi"
     ],
-    "reputationChanges": {},
-    "reputationNotes": {},
-    "effects": {}
+    "reputationChanges": {
+      "waluigi": {
+        "freelancer_underworld": 8
+      }
+    },
+    "reputationNotes": {
+      "waluigi": "Waluigi records that the Crown's 'wait and see' stance is merely better manners for a first, cowardly option."
+    },
+    "effects": {},
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:19:37+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]

@@ -63,10 +63,18 @@
       "bowser",
       "waluigi"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "bowser": {
+        "koopa_troop": -18,
+        "flower_kingdom": -20
+      }
+    },
+    "effects": {
+      "mushroom_regency": 5,
+      "flower_kingdom": -15
+    },
     "reputationNotes": {
-      "_record": "No standing moved: the Koopa Troop's casualties in the Golden Land are unfiled, the King had no faction, and the one witness who might say who commissioned the raid is inside a monster."
+      "bowser": "Koopa raid collapsed internally; Bowser’s briefing was incomplete and his airship failed to secure the palace."
     },
     "aftermath": "**The Golden Land is coming off the map.** The palace fell, the passages were seen peeling to white, and a grey stain spread from the site across the sky. Nothing in the account says where it stops.\n\n**The Koopa raid came apart on its own orders.** The trooper did not know of an extraction, the pilot did not know of a bait, Bowser said he paid for a conquest and had missed pieces of the briefing. Three people on one ship were told three plans.\n\n**A third Mario has been filed.** GB Mario is not the cape-wearing actor and not the studio's director. He calls himself a memory, explains the colours, and claims the final edit.\n\n**Jimmy Dobson is inside him.** His badge, the button and whoever issued them are unfiled.",
     "waluigiAssessment": "**1. The plan had more authors than the day had hours.** The [[prop:prop_golden_raid_stated_objectives|reconciliation sheet]] is on file. The King expected a traveller, the host promised him, the troopers wanted a treasury, Bowser wanted the King, and the man with the button said it was planned. Nobody in the account saw the same plan twice. Waluigi trusts the button least, because it was the only part of the plan he can see.\n\n**2. The colours are the clue.** The host was bright under the gold and grey in the passage. He said the colours belong to those inside the frame. The ship went grey from the nose back; the needles went to ink. The archive has seen two studios' worth of pixelated feathers. It had not seen the *world* lose its own pigment.\n\n**3. 'Final edit' and 'master cut' arrive in the same afternoon.** One is the creature's own word, the other is the sky's. Waluigi has the Director on file with a remote and Evil Mario on file with a cape. This one has neither. He needs neither.\n\n**4. 'I paid for a conquest.'** The most expensive sentence in the file. Whoever Bowser paid, they are not in the account.\n\n**Recommendation:** find the badge. Find the briefing. Ask Bowser, separately, what he thought he bought. And do not fire anyone into a mouth again until somebody has read the label on the cannonball.",
@@ -197,7 +205,18 @@
         "date": "20 Harvestide, 1040 BF",
         "dateSort": 10400820
       }
-    ]
+    ],
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:22:54+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   },
   {
     "id": "bones_cottage_hypno_helmet_and_goblin_dragon",
@@ -307,7 +326,13 @@
       "the_assault_on_bowsers_castle"
     ],
     "reputationChanges": {},
-    "effects": {},
+    "effects": {
+      "fawful_forces": -15,
+      "toad_cult": -3,
+      "beanbean_kingdom": 2,
+      "emerald_enclave": 4,
+      "greenskins": 6
+    },
     "reputationNotes": "No numerical standing changes are filed. The Enclave affiliation, the ritual's outcome, the fox-eared Toad's identity, the dragon's identity, and the camp passenger's identity remain unresolved.",
     "sections": [
       {
@@ -428,6 +453,16 @@
         "date": "2 Aethel, 1040 BF",
         "dateSort": 10400200
       }
-    ]
+    ],
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:29:54+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects"
+      ]
+    }
   }
 ]

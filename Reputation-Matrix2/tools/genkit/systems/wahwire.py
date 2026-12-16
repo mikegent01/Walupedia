@@ -169,7 +169,19 @@ def _uncovered_records(limit: int = 400) -> list[dict[str, Any]]:
     """Records that no post talks about yet — the stage-1 backlog."""
     covered: set[str] = set()
     for post in _posts():
+        # `_author_apply` refuses to write `wahwire_<rid>` twice, so a record
+        # that already has its post is covered whatever that post's status.
+        # Without this, old unvetted posts kept their record pending forever:
+        # every cycle spent up to three model calls on it, then hit
+        # "post already exists".
+        pid = str(post.get("id") or "")
+        if pid.startswith("wahwire_"):
+            covered.add(pid[len("wahwire_"):])
         if post.get("status") != "canon" and not _is_vetted(post):
+            continue
+        # A topic's poll or thread links every event in the story; it is not
+        # any one event's own post (wahwire_topics.py).
+        if post.get("topic"):
             continue
         for link in post.get("links") or []:
             if isinstance(link, dict) and link.get("id"):

@@ -104,10 +104,26 @@
       "luigi",
       "princess_peach"
     ],
-    "reputationChanges": {},
-    "effects": {},
+    "reputationChanges": {
+      "bowser": {
+        "flower_kingdom": -18,
+        "fawful_forces": 5,
+        "koopa_troop": 3
+      },
+      "waluigi": {
+        "mushroom_regency": -20,
+        "beanbean_kingdom": 4,
+        "chaos_dwarfs": 1
+      }
+    },
+    "effects": {
+      "flower_kingdom": -15,
+      "mages_guild": 6,
+      "fawful_forces": 7
+    },
     "reputationNotes": {
-      "_record": "No 1040 standing moves on a 955 filing: the guard is not on the matrix, the Guild of this night is eighty-five years from the Guild that bills the capital, and Fawful's shop no longer trades. What the record books is older than standing — it is the first dated night the archive has of a hall of Toads cheering the Mages' Guild inside Peach's Castle, and of the Chamberlain giving the Guild a kill order out loud."
+      "bowser": "His surprise invasion failed after one orb, but he kept Peach's castle in flames and distracted Mario.",
+      "waluigi": "He manipulated a Koopa prisoner into walking straight into the ambush that would have cost him his life."
     },
     "aftermath": "By the time the account stops, the castle has been on fire, the brothers are in it, and the Chamberlain has not been asked a single question. John Lee is in a bean shop with the prisoner who led him into the ambush, two Guild operatives, one Goomba and Fawful in a borrowed cloak, and the conversation has moved from whether he will join to how he will be escorted. His son is wherever the Guild keeps the children it is protecting. The vacuum shroom has not been used yet; the fat vial has not been opened; Bowser is awake somewhere under the castle and the ground is shaking.\n\nThe capital file takes the night as its first witnessed session — see the Who Signed file, where the night posting, the letter and the shop card are filed as exhibits and argued over. The night posting is the one document in the archive that puts a named guard on a named post at the hour the journals' 'positions were cleared' is supposed to describe, and it is a month early, which is either the rehearsal or the thing itself.\n\nWhat the account does not tell us: what happened to Marilyn; whether the hooded figure in the corridor was one of the three in the dungeon; who killed the escort; what the Guild's small orb was; where the Koopa got the fat vial; and whether the ceremonial guard took the escort or went for his son alone. The next account, if there is one, starts at the shop door.",
     "waluigiAssessment": "**1. The Arrangement has a corridor now.** For fifteen years this file has argued about a journal. Tonight it has a witness who watched a Koopa walk out of an unlocked cell, shake Fawful's hand, and be joined by three hoods who said the Guild was already in place. He did not know what the Arrangement was. He still does not. That is the strongest kind of witness there is, and I am filing him before anybody with a motive gets to him first — which, given who told the Guild to shoot him, has already been tried once.\n\n**2. The Chamberlain gave a kill order out loud, in front of Toads, and the Toads cheered the people he gave it to.** Read that twice. The orb had just put Bowser down; the hall was grateful; and into that gratitude a Toad in a new suit said *dispatch of them* about a ceremonial guard, and nobody in the hall said no. The journals say *the positions were cleared.* The account shows you how a position gets cleared: you make the Guild loved first.\n\n**3. Bowser did not know Fawful.** The official history of Highsun 1 needs Bowser and Fawful on the same side of the door. A month before, by this account, Bowser came through a wall to a meeting he had not been invited to, asked for Peach, and had never heard of the bean in the dungeon. Two villains in one castle on one night is not a conspiracy. It is a coincidence somebody later found useful.\n\n**4. The prisoner was never a prisoner.** Unlocked cell. Greeted the door expecting a friend. Led the escort into an ambush. Alerted the castle to Bowser's attack — which means the castle knew Bowser was coming and the only thing that surprised anybody was the timing. Reached the bean shop before the man who crawled there for five hours. The Koopa is the Arrangement's courier, and he is holding a fat vial, and I would like very much to know what is in it.\n\n**5. The son.** The Guild has a small boy and calls it protection, in a sentence that volunteers the word *trafficked* without being asked. I am not going to editorialise on that sentence. I am going to leave it on the record exactly as it was said, because the people who said it chose the word. The boy grows up to read a diary in a Feyward attic while stronger people argue about doors; the archive now knows where he learned that a room full of adults can be wrong at once.\n\n**6. The honest limit.** One witness. No second account. The guard's own telling, in his order, with his omissions. I have not been able to check a single name against the palace roll because the palace roll of Efferd 955 is in whatever vault the Regency keeps the forty-seven minutes in. If a second account of this night exists, it is in a Guild file, and the Guild has no comment on matters under ongoing historical review. WAH.",
@@ -352,6 +368,17 @@
           "beat": "The Bean Badge",
           "detail": "The Koopa is already there and admits the ambush and the warning. 'Your son is being taken care of.' Bowser waking under the castle, the ground shaking, the brothers busy. Recruitment. Fawful in a Guild cloak: the vacuum shroom, the fat vial, 'dispatch of this finkrat and takeover kingdom'. John Lee asks for escorts to his son: 'Are you stupid? You just said you don't trust us. We're protecting your son.'"
         }
+      ]
+    },
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:20:41+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
       ]
     }
   }

@@ -71,6 +71,14 @@
  *            stale player grants removed, GMs untouched, a name the world
  *            lacks reported with the names it has, actors outside Players
  *            only listed). Counted in the question like any other write.
+ *            1.9.5: a sync right after a sync finds nothing. Flags are merged
+ *            from the stored source, not the live document (DAE's runtime
+ *            flags.dae made every actor "changed"), and effects nested in an
+ *            item are compared without the ownership / _stats the server
+ *            stamps on them (every such item was rewritten on every sync).
+ *            1.9.6: a stale player grant is set to none (0), not deleted:
+ *            Foundry 14 validates ownership before resolving `-=<id>` keys
+ *            and refused the whole permissions update.
  *
  * Buttons appear in the Actors sidebar header for the GM; the same functions
  * are on game.modules.get("waluipedia-mass-import").api for macros. All Foundry
@@ -80,7 +88,7 @@
 
 export const MODULE_ID = "waluipedia-mass-import";
 /** Must match module.json — Sync compares the two to catch a world still running old code. */
-export const MODULE_VERSION = "1.9.4";
+export const MODULE_VERSION = "1.9.6";
 export const FORMAT = "waluipedia-actors/1";
 export const RAW_BASE = "https://raw.githubusercontent.com/mikegent01/bik/gh-pages/";
 /** The repo's ready-made import-all files (the Import dialog lists them). */
@@ -151,9 +159,10 @@ export function docDiff(before, after, path = "") {
   if (FREEFORM.test(path)) {
     for (const k of Object.keys(b)) {
       if (k in a || k.startsWith("-=")) continue;
-      // DocumentOwnershipField takes a deletion only for a user id (never
-      // `-=default`) — anything else fails validation and the whole update
-      if (path === "ownership" && !USER_ID.test(k)) continue;
+      // DocumentOwnershipField refuses every deletion: Foundry 14 validates
+      // the ownership map BEFORE it resolves `-=` keys, and `-=<id>: null` is
+      // neither a user id nor a level. A grant that goes away is set to none.
+      if (path === "ownership") { if (USER_ID.test(k) && (b[k] ?? 0) !== 0) out[k] = 0; continue; }
       out[`-=${k}`] = null;
     }
   }
@@ -174,6 +183,18 @@ export function withoutOwnership(d) {
   if (!isPlain(d) || !("ownership" in d)) return d;
   const { ownership, ...rest } = d;
   return rest;
+}
+/**
+ * An embedded item as the diff should see it: no ownership, and the effects
+ * nested inside it without ownership or _stats. The server stamps both onto
+ * every world copy of a nested effect (the creating user, modified times);
+ * the packet never has them, and `effects` is an array compared whole — so
+ * the item looked changed on every sync and was written again forever.
+ */
+export function comparableEmbedded(d) {
+  const out = withoutOwnership(d);
+  if (!isPlain(out) || !Array.isArray(out.effects)) return out;
+  return { ...out, effects: out.effects.map((e) => { if (!isPlain(e)) return e; const { ownership, _stats, ...rest } = e; return rest; }) };
 }
 /** `data` (an actor) with ownership stripped from every embedded item / effect. */
 export function stripEmbeddedOwnership(data) {
@@ -992,7 +1013,7 @@ export function leafPaths(obj, prefix = "", out = []) {
  * changes[]} — `changes` in words ("~ Toad [race] (system.identifier)").
  */
 export function planEmbedded(existing, incoming, replace) {
-  const wanted = (incoming ?? []).filter((d) => d && !isCachedSpell(d)).map(withoutOwnership);
+  const wanted = (incoming ?? []).filter((d) => d && !isCachedSpell(d)).map(comparableEmbedded);
   const incomingIds = new Set(wanted.filter((d) => d._id).map((d) => d._id));
   const plan = { batch: [], solo: [], invalid: [], toCreate: [], toDelete: [], unchanged: 0, changes: [] };
   plan.toDelete = replace ? [...existing.keys()].filter((id) => !incomingIds.has(id)) : [];
@@ -1000,7 +1021,7 @@ export function planEmbedded(existing, incoming, replace) {
   for (const d of wanted) {
     if (!d._id || !existing.has(d._id)) { plan.toCreate.push(d); plan.changes.push(`+ ${itemLabel(d)}`); continue; }
     const cur = existing.get(d._id);
-    const diff = docDiff(withoutOwnership(cur.obj), d);
+    const diff = docDiff(comparableEmbedded(cur.obj), d);
     if (!Object.keys(diff).length) { plan.unchanged++; continue; }
     const paths = leafPaths(diff);
     plan.changes.push(`${cur.invalid ? "repair" : "~"} ${itemLabel(d)} (${paths.slice(0, 4).join(", ")}${paths.length > 4 ? ` +${paths.length - 4}` : ""})`);
@@ -1237,7 +1258,7 @@ export function resolveUsers(names, users) {
  * Pure: the ownership update that gives a roster actor exactly `want`
  * ({userId: level}) over `defaultLevel` — GM users are never touched (they
  * own everything anyway), a player grant not in `want` is removed
- * (`-=<id>`: a stale grant, a user the world no longer has), a grant already
+ * (set to none, 0 — Foundry 14 refuses a `-=<id>` deletion here), a grant already
  * right is not written. null when the world agrees.
  */
 export function ownershipUpdate(current, want, { gmIds = new Set(), defaultLevel = 0 } = {}) {
@@ -1247,7 +1268,7 @@ export function ownershipUpdate(current, want, { gmIds = new Set(), defaultLevel
   for (const [k, v] of Object.entries(cur)) {
     if (k === "default" || k.startsWith("-=") || gmIds.has(k)) continue;
     if (!USER_ID.test(k)) continue;  // not an id Foundry would take a deletion for — leave it to the GM
-    if (!(k in want)) { if ((v ?? 0) !== 0) out[`-=${k}`] = null; }
+    if (!(k in want)) { if ((v ?? 0) !== 0) out[k] = 0; }   // set to none: Foundry 14 refuses `-=<id>` in an ownership map
     else if (v !== want[k]) out[k] = want[k];
   }
   for (const [k, v] of Object.entries(want)) if (!(k in cur) && v !== 0 && !gmIds.has(k)) out[k] = v;
@@ -1434,7 +1455,7 @@ export async function importPayload(raw, options = {}) {
         const effects_ = await syncEmbedded(existing, "effects", "ActiveEffect", data.effects ?? [], o.replaceEmbedded, { dryRun: true });
         const { _id, items = [], effects = [], _stats, ownership, folder, type, ...rest } = data;
         const existingObj = existing.toObject ? existing.toObject() : existing;
-        const update = (existing.type === data.type) ? docDiff(existingObj, { ...rest, flags: mergeFlags(existing.flags, rest.flags) }) : { type: data.type };
+        const update = (existing.type === data.type) ? docDiff(existingObj, { ...rest, flags: mergeFlags(existingObj.flags, rest.flags) }) : { type: data.type };
         if ((known || path.length) && !sameFolder(existing, folderId)) update.folder = folderId;
         // the organisation still follows the packet: folder + the suite's flags, never the sheet
         const refile = (existing.type === data.type) ? organisationUpdate(existingObj, rest.flags, update.folder) : null;
@@ -1467,7 +1488,7 @@ export async function importPayload(raw, options = {}) {
         const keptFolder = (known || path.length) ? folderId : (existing.folder?.id ?? existing.folder ?? null);
         const keptOwnership = (o.overwriteOwnership && data.ownership) ? data.ownership : clone(existing.ownership ?? data.ownership ?? { default: 0 });
         const createData = { ...data, _id: existing.id ?? existing._id, folder: keptFolder, ownership: keptOwnership };
-        createData.flags = mergeFlags(existing.flags, data.flags);
+        createData.flags = mergeFlags((existing.toObject ? existing.toObject() : existing).flags, data.flags);
         const row = { actor: label, id: createData._id, from: existing.type, to: data.type, folder: folderLabel };
         if (!o.dryRun) {
           await existing.delete();
@@ -1481,11 +1502,15 @@ export async function importPayload(raw, options = {}) {
 
       if (existing) {
         const { _id, items = [], effects = [], _stats, ownership, folder, type, ...rest } = data;
-        const want = { ...rest, flags: mergeFlags(existing.flags, rest.flags) };
+        // flags from the stored source (toObject), never the live document:
+        // modules such as DAE add runtime-only flags (flags.dae) to it, which
+        // the source never holds — merged in, every sync "changed" them again
+        const existingObj = existing.toObject ? existing.toObject() : existing;
+        const want = { ...rest, flags: mergeFlags(existingObj.flags, rest.flags) };
         if (o.overwriteOwnership && ownership) want.ownership = ownership;
         // only what differs: an untouched actor is not written at all — and a
         // dry run computes the very same difference, so it can say "nothing"
-        const update = docDiff(existing.toObject ? existing.toObject() : existing, want);
+        const update = docDiff(existingObj, want);
         if ((known || path.length) && !sameFolder(existing, folderId)) update.folder = folderId;
         const textureBefore = existing.prototypeToken?.texture?.src ?? null;
         if (Object.keys(update).length && !o.dryRun) await existing.update(update);

@@ -1060,14 +1060,44 @@
       "elysian_plains",
       "funeral_of_junimus_gorolini_bongo_jr"
     ],
-    "reputationChanges": {},
-    "effects": {},
-    "reputationNotes": {},
+    "reputationChanges": {
+      "bowser": {
+        "wario_enterprise": -30,
+        "mushroom_regency": -15,
+        "koopa_troop": 2
+      },
+      "markop": {
+        "dk_crew": 8,
+        "mushroom_regency": 4,
+        "toad_gang": -3
+      }
+    },
+    "effects": {
+      "wario_enterprise": -5,
+      "koopa_troop": 2,
+      "dk_crew": 6,
+      "mushroom_regency": -4
+    },
+    "reputationNotes": {
+      "bowser": "Donkey Kong's violent death and banana heist cement Wario Enterprises as the true architect of Kongo Bongo's founding crisis.",
+      "markop": "Markop’s intervention in Eddie da Yeti’s judgment earns DK Crew loyalty while souring relations with Toad Gang survivors."
+    },
     "aftermath": "Cranky Kong, by Donkey Kong's own account, will 'die in prison for this', and the coconut gun is loose again. Funky Kong has confessed, in a call only a dying man heard, to letting 'that Chunky thing' happen and to the shooting playing into his hand. The banana reserve from the founding day was never recovered in this account. Pit's video of Donkey Kong at the edge of death is being uploaded to the everlasting permanence.",
     "waluigiAssessment": "1. The shooter is Cranky Kong on the filer's framing; the tape itself holds the threat and the slowed line, not the shot.\n\n2. Funky Kong's call is the only confession in the file: he let 'that Chunky thing' happen, and the shooting 'played into my hand'. Whether that call happened, or the mind on the floor made it up from its own suspicions, the record cannot tell.\n\n3. The flashback is not decoration. The barrel threat Cranky tells the operator is the same one he shouts at the opening, years later, at the wrong Kong.\n\n4. Two witnesses disagree about the ending. Eddie da Yeti says it is not Donkey Kong's time; Pit's video says he surrendered.\n\nRecommendation: question Funky Kong before anyone else, and secure Pit's video before it reaches the everlasting permanence.",
     "xpAwards": [],
     "gallery": [],
     "sections": [],
-    "arcId": ""
+    "arcId": "",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T05:00:58+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects",
+        "reputationNotes"
+      ]
+    }
   }
 ]

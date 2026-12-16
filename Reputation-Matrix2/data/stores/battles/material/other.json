@@ -944,7 +944,6 @@
       },
       "defenders": {
         "name": "Mountain Dwarves",
-        "factionId": "mountain_dwarves",
         "commander": "Vanguard Ironfoot"
       }
     },
@@ -1002,16 +1001,10 @@
       "at": "2026-09-02T02:34:33+00:00"
     },
     "reputationChanges": {
-      "hjumpik": {
-        "mountain_dwarves": 15
-      },
-      "remi_akamatsu_full_backstory": {
-        "mountain_dwarves": 5
-      }
+      "hjumpik": {},
+      "remi_akamatsu_full_backstory": {}
     },
-    "effects": {
-      "mountain_dwarves": 20
-    },
+    "effects": {},
     "reputationNotes": {
       "hjumpik": "Distinguished himself in command, earning the dwarves' gratitude.",
       "remi_akamatsu_full_backstory": "Her expertise was crucial to the defense's success."
@@ -1059,7 +1052,11 @@
       "battle_of_the_mirror_room"
     ],
     "reputationChanges": {},
-    "effects": {},
+    "effects": {
+      "block_farm_militia": 8,
+      "connectopia_pioneers_guild": 3,
+      "shadow_guild": -7
+    },
     "reputationNotes": {
       "_record": "Deliberate abstention. Chillwind 15, 722 BF — three centuries before any filed operator existed, fought between a militia and a guild that hold no record in the faction registry. There is nobody for this to move."
     },
@@ -1108,6 +1105,16 @@
       "at": "2026-09-02T02:35:18+00:00"
     },
     "image": "assets/images/battles/battle-of-the-mistral-farmstead/battle-of-the-mistral-farmstead-01.jpg",
-    "imageCaption": "The Shadow Guild came for the farmstead and met Grimmstone's militia in the yard. Pitchforks held the ground."
+    "imageCaption": "The Shadow Guild came for the farmstead and met Grimmstone's militia in the yard. Pitchforks held the ground.",
+    "_generatedReputation": {
+      "by": "tools/genkit",
+      "system": "reputation",
+      "model": "qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp",
+      "at": "2026-12-12T04:08:00+00:00",
+      "fields": [
+        "reputationChanges",
+        "effects"
+      ]
+    }
   }
 ]
