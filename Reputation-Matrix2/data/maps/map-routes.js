@@ -78,7 +78,7 @@ function capacityOf(mode, industrialization, filed) {
     if (explicit) return explicit;
     if (mode === 'trail') return 1;
     const tier = industrialization >= 16 ? 3 : industrialization >= 8 ? 2 : 1;
-    return mode === 'rail' ? Math.max(2, tier) : tier;
+    return tier;
 }
 
 const finite = value => Number.isFinite(Number(value));

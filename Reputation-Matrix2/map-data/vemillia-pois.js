@@ -80,8 +80,8 @@ export const vemilliaData = {
         // #6
         {
             id: 'poi_vm_caravanserai',
-            x: 72.0,
-            y: 28.0,
+            x: 76.5,
+            y: 28.5,
             type: 'village',
             name: "The Great Caravanserai",
             description: "A bustling district of inns and stables that provides services to the thousands of merchants passing through the city. The caravan masters here form a powerful, independent community.",
@@ -95,8 +95,8 @@ export const vemilliaData = {
         // #7
         {
             id: 'poi_vm_fort_horizon',
-            x: 77.0,
-            y: 20.0,
+            x: 81.0,
+            y: 19.5,
             type: 'fortress',
             name: "Fort Horizon",
             description: "A heavily armed fortress that guards the northern approach to Vemia City. Its cannons can shell any army that approaches without permission.",
@@ -170,10 +170,10 @@ export const vemilliaData = {
         // #12
         {
             id: 'poi_vm_silent_service_archive',
-            x: 71.5,
-            y: 22.0,
+            x: 79.5,
+            y: 33.5,
             type: 'landmark',
-            name: "Silent Service Archive",
+            name: "",
             description: "A seemingly innocuous warehouse that is actually a secure archive for the Empire's intelligence agency. It holds blackmail material on nearly every important figure in the province.",
             factionId: 'regal_empire',
             intelReq: { faction: 'regal_empire', level: 90 },

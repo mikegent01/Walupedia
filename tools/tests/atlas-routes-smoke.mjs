@@ -39,6 +39,11 @@ console.log('atlas transport overlay');
 ok(!!handle, 'Mushroom Kingdom atlas mounts');
 ok(handle.getPois().length === 174, `cleaned sheet holds 174 Mushroom Kingdom pins (${handle.getPois().length})`);
 ok(!handle.getPois().some(poi => /^poi_(nbc|iio|si)_/.test(poi.id)), 'outer-realm POIs do not leak into the full sheet');
+const toggle = host.querySelector('[data-action="routes"]');
+ok(!!toggle && !toggle.classList.contains('active'), 'Routes toggle starts off so lines do not cover the map');
+ok(host.querySelectorAll('.atlas-v2-route').length === 0, 'no route geometry until Routes is turned on');
+toggle?.click();
+ok(toggle?.classList.contains('active'), 'Routes toggle turns on');
 ok(host.querySelectorAll('.atlas-v2-route').length >= 10, `routes connect visible endpoints (${host.querySelectorAll('.atlas-v2-route').length})`);
 ok(host.querySelectorAll('.atlas-v2-route-rail').length > 0, 'rail styling renders');
 ok(host.querySelectorAll('.atlas-v2-route-boat').length > 0, 'boat styling renders');
@@ -46,8 +51,6 @@ ok(host.querySelectorAll('.atlas-v2-route-road, .atlas-v2-route-trail').length >
 ok((host.querySelector('.atlas-v2-legend')?.textContent || '').includes('Train'), 'route legend names the train mode');
 ok((host.querySelector('.atlas-v2-legend')?.textContent || '').includes('Boat'), 'route legend names the boat mode');
 
-const toggle = host.querySelector('[data-action="routes"]');
-ok(!!toggle && toggle.classList.contains('active'), 'Routes toggle starts active');
 toggle?.click();
 ok(host.querySelectorAll('.atlas-v2-route').length === 0, 'Routes toggle hides route geometry');
 toggle?.click();
