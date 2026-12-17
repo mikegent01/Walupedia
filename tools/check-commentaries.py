@@ -22,6 +22,11 @@ Voice checks (the point of the mode):
   * every section carries some first-person presence
   * no section is a silent stretch of pure retelling
 
+Voice and length checks are ADVISORY: they print as warnings even with
+--strict. They flag a cut worth a second look; they are not targets to pad
+toward. Only structural problems (unresolved source, missing fields,
+duplicate ids) fail the run.
+
 Usage:
     python3 tools/check-commentaries.py
     python3 tools/check-commentaries.py --strict
@@ -140,8 +145,12 @@ def main():
         caps = len(CAPS_RE.findall(blob)) / w * 1000
         wah = len(re.findall(r'WAH', blob))
 
-        tag = 'ERROR' if strict else 'warn'
-        bucket = errs if strict else warns
+        # Counts are AIM, not target. Voice density, WAH, section length and the
+        # source ratio stay advisory even under --strict: hard floors pushed
+        # filings into padding ("expand to 1,900+ words") instead of shape.
+        # The best article in the archive (wario_abstract_bank) earns its
+        # length from a spine, not from counters. See COMMENTARY_MODE_GUIDE.md.
+        bucket = warns
         if wal < VOICE_MIN_WALUIGI:
             bucket.append(f'{cid}: Waluigi/1k {wal:.1f} < {VOICE_MIN_WALUIGI} '
                           f'— reads like a neutral retelling')

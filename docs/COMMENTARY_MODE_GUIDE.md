@@ -69,11 +69,20 @@ A commentary is sized against the article it talks over. A long session gets a l
 | `promo_mario_newspaper` | 999 | 4,055 | **4.06x** | Thin summary sitting on rich unread exhibits; needed full expansion. |
 | `the_belly_of_the_beast` | 5,319 | 5,850 | **1.10x** | Already full narrative; needed the voice laid over it. |
 
-Rules enforced by `tools/check-commentaries.py`:
-- **240–950 words per section** (stable unit: one story beat plus its interruptions).
-- **Whole cut >= 0.8x the source's story words.**
-- **6–14 sections** matching the source beats.
-- **No synthetic padding**: Never pad sections with trailing strings of repetitive words or WAHs just to hit counters; let prose conclude naturally once the narrative beat and heckles land.
+**These numbers are aim, not target.** `tools/check-commentaries.py` prints them
+as warnings, even with `--strict`. A warning means "take a second look", not
+"add words until it goes away". If a section reads well short, it is well.
+
+| Aim | Typical | Second look when |
+|---|---|---|
+| Words per section | ~240–950 (one story beat plus its interruptions) | a section is a bare summary, or holds two beats |
+| Whole cut | roughly the source's length or more | the retelling skipped beats a reader needs |
+| Sections | ~6–14, matching the source beats | the count is set by a quota, not the beats |
+
+- **Never pad.** Don't add WAHs, CAPS, "as an archivist who audited…" asides or
+  extra sentences to clear a counter. Expanding a cut to hit a word count is
+  the failure this rule exists to stop. End the section once the beat and its
+  heckles have landed.
 - **Fidelity to canon dialogue**: All quoted character dialogue in quotation marks must match verbatim dialogue from the source transcript/event, verified by fuzzy-matching audit.
 
 > **Pacing Tip:** On a long narrative source, do not paste narrative prose verbatim and tack jokes onto the end. **Compress the retold prose** so the action takes fewer words, then weave the heckling into every second or third sentence.
@@ -103,6 +112,32 @@ Leave the audit register (`filed`, `ruled`, `entered`, `custody reading`) to the
 
 ### 6. The honest concession beat
 Once per commentary, in the back half, Waluigi drops the manic performance for three or four sentences, concedes an inconvenient physical truth about the evidence (*"Alright, the landing was technically survivable"* or *"The signature is genuine"*), and immediately snaps back into high gear. This beat prevents the cut from collapsing into pure noise.
+
+### 7. Give it a spine — a running thread that escalates and pays off
+Length and loudness don't make a cut read well. Shape does. The best article in
+the archive, the What-If `wario_abstract_bank`, is built as a loop: make a wish,
+the world collects, hit the reset, try a smarter wish that fails worse, and end
+with only the witness remembering. That is visual-novel route structure: bad
+ending, back to the choice, the player keeps the memory. It's why the piece
+pulls you through 13,000 words.
+
+A commentary can't reset, because the session happened once and in order. It
+can still borrow the escalation and the payoff:
+
+- **Pick one running thread before you write.** It comes from the source and
+  recurs in it: a count of the party's mistakes, a prop that keeps coming back,
+  a line someone keeps repeating, a bet Waluigi makes in section one.
+- **Escalate it every section.** Each return is bigger or worse than the last
+  ("Mistake Number One" means there has to be a Number Two, then Three…).
+- **Pay it off at the close** with a callback the reader saw coming three
+  sections ago.
+
+This is not a thesis (rule 5 still holds). A running gag that builds is
+comedy, and a closing argument is analysis. A cut with a spine can be short and
+still finish. A cut without one stays thin however long it gets.
+
+Before writing, check that you can name the thread in one line. If you can't,
+you are about to write a list of heckles, and adding words won't fix that.
 
 ### 4. Quote the real lines — Waluigi dissects the actual words
 
@@ -151,7 +186,10 @@ Routes: `#/commentary/<id>`, `#/waluigis-cut/<id>`, `#/cut/<id>`.
 
 ## Enforced Checker Floors
 
-`tools/check-commentaries.py` validates the following:
+`tools/check-commentaries.py` validates the following. Only the structural lines
+(source resolves, section fields, no duplicate ids) can fail a run. Every count
+below is **advisory**: it prints as a warning even under `--strict`, so you can
+see it without being made to pad toward it.
 
 ```text
 □ sourceArticle resolves against events or battles
