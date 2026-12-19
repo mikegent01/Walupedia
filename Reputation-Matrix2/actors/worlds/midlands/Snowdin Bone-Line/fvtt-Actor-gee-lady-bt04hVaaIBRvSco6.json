@@ -2,7 +2,7 @@
   "_id": "bt04hVaaIBRvSco6",
   "name": "Gee Lady",
   "type": "npc",
-  "img": "portraits/fullbody/gee_lady.png",
+  "img": "portraits/fullbody/Screenshot%202026-12-18%20220118.png",
   "system": {
     "abilities": {
       "str": {
@@ -580,7 +580,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "portraits/fullbody/gee_lady.png",
+      "src": "portraits/fullbody/Screenshot%202026-12-18%20220118.png",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -632,7 +632,7 @@
       "angle": 360,
       "visionMode": "basic",
       "color": null,
-      "attenuation": 0.1,
+      "attenuation": 0,
       "brightness": 0,
       "saturation": 0,
       "contrast": 0
@@ -647,7 +647,7 @@
         "ring": null,
         "background": null
       },
-      "effects": 1,
+      "effects": 0,
       "subject": {
         "scale": 1,
         "texture": null
@@ -660,7 +660,18 @@
       "disposition": false
     },
     "movementAction": null,
-    "flags": {},
+    "flags": {
+      "monks-tokenbar": {
+        "include": [
+          "default",
+          "default"
+        ]
+      },
+      "vantage": {
+        "figure": "",
+        "standee": ""
+      }
+    },
     "randomImg": false,
     "appendNumber": false,
     "prependAdjective": false

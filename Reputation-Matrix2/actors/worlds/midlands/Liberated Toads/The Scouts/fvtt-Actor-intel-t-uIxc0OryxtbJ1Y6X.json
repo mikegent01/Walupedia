@@ -1687,6 +1687,26 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "sniper",
+          "disciplined",
+          "skirmisher",
+          "assassin"
+        ],
+        "reasons": [
+          "Long-range weapon with no melee option → sniper",
+          "Keyword \"patrol\" in name/biography → disciplined",
+          "Keyword \"scout\" in name/biography → skirmisher",
+          "Keyword \"spy\" in name/biography → assassin"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1797649411664,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

@@ -1,4 +1,4 @@
-/* Page-at-a-time reader for mages-code.html.
+/* Page-at-a-time reader for the shared rulebook page (codex.html).
    The Codex JSON already stores each body entry as one authored book page; this
    module flattens those entries without duplicating or changing their prose. */
 (() => {
@@ -63,17 +63,20 @@
     bindReaderEvents();
   }
 
+  // Cover text comes from the book's books.json entry (codex.html sets
+  // window.CODEX_BOOK); titleHtml/issuerHtml are trusted registry markup.
   function renderCover() {
+    const c = (window.CODEX_BOOK && CODEX_BOOK.cover) || {};
     return `
       <article class="codex-reader-leaf codex-reader-leaf--cover" aria-label="Book cover">
-        <div class="codex-cover-sigil" aria-hidden="true">✦ ◇ ✦</div>
-        <div class="codex-cover-volume">C.C.D. · Volume I</div>
-        <h1>Codex of the<br>Mages' Guild</h1>
-        <p class="codex-cover-subtitle">Consolidated Canal Decrees — the authoritative field compilation of magical conduct</p>
+        <div class="codex-cover-sigil" aria-hidden="true">${esc(c.sigil || '✦ ◇ ✦')}</div>
+        <div class="codex-cover-volume">${esc(c.volume || 'Volume I')}</div>
+        <h1>${c.titleHtml || esc((window.CODEX_BOOK && CODEX_BOOK.title) || 'Codex')}</h1>
+        ${c.subtitle ? `<p class="codex-cover-subtitle">${esc(c.subtitle)}</p>` : ''}
         <div class="codex-cover-rule" aria-hidden="true"></div>
-        <div class="codex-cover-issuer">Mages' Guild<br>Autumnwood Accords Desk</div>
-        <p class="codex-cover-motto">“A person who skips definitions is still bound.”</p>
-        <div class="codex-cover-edition">Field Edition · Read in Order</div>
+        ${c.issuerHtml ? `<div class="codex-cover-issuer">${c.issuerHtml}</div>` : ''}
+        ${c.motto ? `<p class="codex-cover-motto">${esc(c.motto)}</p>` : ''}
+        ${c.edition ? `<div class="codex-cover-edition">${esc(c.edition)}</div>` : ''}
       </article>`;
   }
 
@@ -91,7 +94,7 @@
 
     return `
       <article class="codex-reader-leaf codex-reader-leaf--index codex-reader-leaf--odd" aria-label="Index of parts">
-        <div class="codex-reader-running-head">C.C.D. · Index</div>
+        <div class="codex-reader-running-head">${esc((window.CODEX_BOOK && CODEX_BOOK.short) || '')} · Index</div>
         <h1>Index of Parts</h1>
         <p class="codex-index-intro">${state.parts.length} parts · ${contentPages().toLocaleString()} numbered pages. Select a Part below, or open the complete section index.</p>
         <div class="codex-part-index">${entries}</div>
@@ -102,7 +105,7 @@
 
   function renderAttachedForm(page) {
     if (page.pageInSection !== 0) return '';
-    const form = typeof FORMS_BY_CITE === 'object' ? FORMS_BY_CITE[String(page.section.cite)] : null;
+    const form = window.CodexForms ? (CodexForms.byCite[String(page.section.cite)] || [])[0] : null;
     if (!form) return '';
     return `<div class="codex-reader-form-slip">
       <span>Attached instrument: <strong>${esc(form.id)}</strong> — ${esc(form.title)}</span>
@@ -293,7 +296,7 @@
       if (partLink) { openPart(partLink.dataset.readerPart); return; }
       if (event.target.closest('[data-reader-open-index]')) { openIndex(); return; }
       const formLink = event.target.closest('[data-reader-form]');
-      if (formLink) openFormModal(formLink.dataset.readerForm);
+      if (formLink) CodexForms.open(formLink.dataset.readerForm);
     });
 
     document.addEventListener('keydown', event => {

@@ -787,6 +787,72 @@ class Panel:
         self.exit.set()
 
 
+# ---- Codex rulebooks (codex.html?book=<id>) -------------------------------
+# The rulebook page asks this server to create books and fill them through
+# local LM Studio. Only localhost may call the write routes.
+import re as _re
+import tempfile as _tempfile
+
+CODEX_BOOKS = ROOT / "Reputation-Matrix2" / "data" / "laws" / "books.json"
+CODEX_ID_RE = _re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+CODEX_LOCAL = {"127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"}
+_CODEX_FILLS: dict = {}            # book id -> {"proc": Popen, "log": Path}
+_CODEX_LOCK = threading.Lock()
+_CODEX_NEW_LOCK = threading.Lock()   # held while a book is drafted (can take a minute)
+
+
+def codex_book_ids() -> list:
+    try:
+        reg = json.loads(CODEX_BOOKS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [str(b.get("id")) for b in reg.get("books") or [] if b.get("id")]
+
+
+def codex_fill_log(book: str) -> Path:
+    return Path(_tempfile.gettempdir()) / ("waluipedia-codex-fill-%s.log" % book)
+
+
+def codex_fill_state(book: str) -> dict:
+    with _CODEX_LOCK:
+        job = _CODEX_FILLS.get(book)
+        running = bool(job and job["proc"].poll() is None)
+    log = codex_fill_log(book)
+    tail = ""
+    try:
+        with open(log, "rb") as fh:
+            fh.seek(0, 2)
+            size = fh.tell()
+            fh.seek(max(0, size - 4000))
+            tail = fh.read().decode("utf-8", errors="replace")
+    except OSError:
+        pass
+    out = {"ok": True, "book": book, "running": running, "log_tail": tail}
+    if job and not running:
+        out["exit_code"] = job["proc"].returncode
+    return out
+
+
+CODEX_MODEL_RE = _re.compile(r"^[A-Za-z0-9._/@:-]{1,160}$")
+
+
+def codex_fill_start(book: str, count: int, model: str = "") -> dict:
+    with _CODEX_LOCK:
+        job = _CODEX_FILLS.get(book)
+        if job and job["proc"].poll() is None:
+            return {"ok": True, "started": False, "running": True, "note": "a fill for this book is already running"}
+        log = codex_fill_log(book)
+        fh = open(log, "w", encoding="utf-8")
+        cmd = [sys.executable, str(ROOT / "tools" / "gen-rulebook.py"), "--book", book, "--count", str(count)]
+        if model:
+            cmd += ["--model", model]
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
+        proc = subprocess.Popen(cmd, cwd=str(ROOT), stdout=fh, stderr=subprocess.STDOUT, env=env)
+        fh.close()
+        _CODEX_FILLS[book] = {"proc": proc, "log": log}
+    return {"ok": True, "started": True, "count": count}
+
+
 def make_handler(panel: "Panel"):
     """The static Handler plus the panel: /panel is the page, /panel/api/* the
     JSON it talks to; everything else is the archive as before."""
@@ -849,9 +915,73 @@ def make_handler(panel: "Panel"):
             self.send_header("Content-Length", "0")
             self.end_headers()
 
+        def _codex_get(self, path, query):
+            if path == "/api/codex/status":
+                return self._json(200, {"ok": True, "lm": port_open("127.0.0.1", LM_STUDIO_PORT),
+                                        "books": codex_book_ids()})
+            book = str(query.get("book") or "")
+            if not CODEX_ID_RE.match(book) or book not in codex_book_ids():
+                return self._json(404, {"ok": False, "error": "unknown book"})
+            return self._json(200, codex_fill_state(book))
+
+        def _codex_post(self, path, body):
+            if self.client_address[0] not in CODEX_LOCAL:
+                return self._json(403, {"ok": False, "error": "codex writes are localhost-only"})
+            # A page on another site, open in the same browser, can still reach
+            # 127.0.0.1: only accept JSON sent by this server's own pages.
+            origin = self.headers.get("Origin") or ""
+            host = self.headers.get("Host") or ""
+            if "application/json" not in (self.headers.get("Content-Type") or "") or (origin and origin.split("://", 1)[-1] != host):
+                return self._json(403, {"ok": False, "error": "codex writes must come from this server's own pages"})
+            if not isinstance(body, dict):
+                return self._json(400, {"ok": False, "error": "JSON object expected"})
+            if path == "/api/codex/new-book":
+                book = str(body.get("id") or "").strip()
+                if not CODEX_ID_RE.match(book):
+                    return self._json(400, {"ok": False, "error": "id must be kebab-case (a-z, 0-9, single hyphens)"})
+                sources = body.get("sources") or []
+                if not isinstance(sources, list) or not all(isinstance(x, str) for x in sources):
+                    return self._json(400, {"ok": False, "error": "sources must be a list of repo-relative paths"})
+                root = ROOT.resolve()
+                for src in sources:
+                    if not (root / src).resolve().is_relative_to(root):
+                        return self._json(400, {"ok": False, "error": "source outside the repo: %s" % src})
+                if str(ROOT / "tools") not in sys.path:
+                    sys.path.insert(0, str(ROOT / "tools"))
+                from rulebook_newbook import BookError, create_book
+                try:
+                    with _CODEX_NEW_LOCK:  # one registry write at a time
+                        res = create_book(id=book, title=str(body.get("title") or ""),
+                                          short=body.get("short") or None, brief=body.get("brief") or None,
+                                          sources=sources, blank=bool(body.get("blank")))
+                except BookError as exc:
+                    code = 409 if "exists" in str(exc) else 400
+                    return self._json(code, {"ok": False, "error": str(exc)})
+                panel.say("  codex  : created book %s (%d files)" % (book, len(res["files"])))
+                return self._json(200, {"ok": True, "book": res["book"], "files": res["files"],
+                                        "drafted": res.get("drafted"), "notes": res.get("notes") or []})
+            if path == "/api/codex/fill":
+                book = str(body.get("book") or "")
+                if not CODEX_ID_RE.match(book) or book not in codex_book_ids():
+                    return self._json(404, {"ok": False, "error": "unknown book"})
+                try:
+                    count = max(1, min(200, int(body.get("count") or 5)))
+                except (TypeError, ValueError):
+                    return self._json(400, {"ok": False, "error": "count must be an integer"})
+                model = str(body.get("model") or "")
+                if model and not CODEX_MODEL_RE.match(model):
+                    return self._json(400, {"ok": False, "error": "bad model name"})
+                res = codex_fill_start(book, count, model)
+                if res.get("started"):
+                    panel.say("  codex  : filling %s (%d pages) in the background" % (book, count))
+                return self._json(200, res)
+            return self._json(404, {"ok": False, "error": "no route " + path})
+
         def do_GET(self):
             path = self.path.split("?", 1)[0]
             query = dict(p.split("=", 1) if "=" in p else (p, "") for p in self.path.split("?", 1)[1].split("&")) if "?" in self.path else {}
+            if path in ("/api/codex/status", "/api/codex/fill"):
+                return self._codex_get(path, query)
             if path in (PANEL_ROUTE, PANEL_ROUTE + "/", PANEL_ROUTE + "/index.html"):
                 return self._page()
             if path in (DESK_ROUTE, DESK_ROUTE + "/"):
@@ -868,13 +998,19 @@ def make_handler(panel: "Panel"):
 
         def do_POST(self):
             path = self.path.split("?", 1)[0]
-            if not path.startswith(PANEL_ROUTE + "/api/"):
+            codex = path.startswith("/api/codex/")
+            if not path.startswith(PANEL_ROUTE + "/api/") and not codex:
                 return self._json(404, {"error": "no route " + path})
             n = int(self.headers.get("Content-Length") or 0)
             try:
                 body = json.loads(self.rfile.read(n).decode("utf-8") or "{}") if n else {}
             except ValueError:
                 return self._json(400, {"error": "bad JSON"})
+            if codex:
+                try:
+                    return self._codex_post(path, body)
+                except Exception as exc:  # never take the site down
+                    return self._json(500, {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)})
             try:
                 if path == PANEL_ROUTE + "/api/start":
                     return self._json(200, panel.start(str(body.get("service", ""))))

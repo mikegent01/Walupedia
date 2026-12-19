@@ -1189,6 +1189,23 @@
     },
     "midi-qol": {
       "onUseMacroParts": {}
+    },
+    "5e-npc-combat-automation": {
+      "aiProfile": {
+        "archetypes": [
+          "predator",
+          "undead-disciplined"
+        ],
+        "reasons": [
+          "Creature type \"monstrosity\" → predator",
+          "Keyword \"skeleton\" in name/biography → undead-mindless",
+          "INT 10 ≥ 8 → upgraded undead to undead-disciplined"
+        ],
+        "confidence": 1,
+        "version": 3,
+        "timestamp": 1797643359659,
+        "manuallyOverridden": false
+      }
     }
   },
   "_stats": {

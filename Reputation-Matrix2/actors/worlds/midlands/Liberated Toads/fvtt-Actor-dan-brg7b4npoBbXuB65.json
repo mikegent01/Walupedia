@@ -9743,9 +9743,1105 @@
         "duplicateSource": null,
         "exportSource": null
       }
+    },
+    {
+      "_id": "Bq8CyhmMCd2UqQit",
+      "name": "Potion of Giant Strength (Fire)",
+      "type": "consumable",
+      "folder": "AVm8ks2DssHSDe7u",
+      "img": "icons/consumables/potions/bottle-round-corked-yellow.webp",
+      "system": {
+        "activities": {
+          "ISezTtXY6UwOC6kD": {
+            "type": "utility",
+            "name": "Drink Potion",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false,
+              "condition": ""
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "value": "1",
+                  "target": "",
+                  "scaling": {}
+                }
+              ]
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "Men77BWldNXaCmrA",
+                "level": {
+                  "min": null,
+                  "max": null
+                }
+              }
+            ],
+            "range": {
+              "override": false,
+              "units": "self",
+              "special": ""
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": "",
+                "stationary": false
+              },
+              "affects": {
+                "choice": false,
+                "count": "",
+                "type": "creature",
+                "special": ""
+              },
+              "override": false,
+              "prompt": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false,
+              "formula": "",
+              "name": ""
+            },
+            "_id": "ISezTtXY6UwOC6kD",
+            "img": "",
+            "visibility": {
+              "requireMagic": true,
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "identifier": "",
+              "requireAttunement": false,
+              "requireIdentification": false
+            },
+            "flags": {},
+            "useConditionText": "",
+            "useConditionReason": "",
+            "effectConditionText": "",
+            "otherActivityId": null,
+            "macroData": {
+              "name": "",
+              "command": ""
+            },
+            "ignoreTraits": {
+              "idi": false,
+              "idr": false,
+              "idv": false,
+              "ida": false,
+              "idm": false
+            },
+            "midiProperties": {
+              "ignoreTraits": [],
+              "triggeredActivityId": "none",
+              "triggeredActivityConditionText": "",
+              "triggeredActivityTargets": "targets",
+              "triggeredActivityRollAs": "self",
+              "triggeredActivityConsume": true,
+              "triggeredActivityConfigure": true,
+              "autoConsume": false,
+              "forceConsumeDialog": "default",
+              "forceRollDialog": "default",
+              "forceDamageDialog": "default",
+              "confirmTargets": "default",
+              "autoTargetType": "any",
+              "autoTargetAction": "default",
+              "automationOnly": false,
+              "otherActivityCompatible": true,
+              "otherActivityAsParentType": true,
+              "identifier": "",
+              "displayActivityName": false,
+              "rollMode": "default",
+              "chooseEffects": false,
+              "toggleEffect": false,
+              "ignoreFullCover": false,
+              "removeChatButtons": "default",
+              "magicEffect": false,
+              "magicDamage": false,
+              "noConcentrationCheck": false,
+              "skipConcentrationCheck": false,
+              "autoCEEffects": "default"
+            },
+            "isOverTimeFlag": false,
+            "overTimeProperties": {
+              "saveRemoves": true,
+              "rollAs": "target",
+              "preRemoveConditionText": "",
+              "postRemoveConditionText": ""
+            },
+            "regionBehavior": {
+              "enabled": false,
+              "dispositionFilter": -1,
+              "excludeSource": true,
+              "oncePerTurn": true,
+              "wallRestriction": "none",
+              "regionVisibility": 2,
+              "attachToken": "default",
+              "rules": []
+            },
+            "regionLight": {
+              "enabled": false,
+              "dim": 0,
+              "bright": 0,
+              "color": null,
+              "alpha": 0.5,
+              "luminosity": 0.5,
+              "animationType": "",
+              "animationSpeed": 5,
+              "animationIntensity": 5
+            },
+            "otherActivityAsParentType": true
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "autoDestroy": true,
+          "max": "1"
+        },
+        "description": {
+          "value": "<p><em>Potion, Rare</em></p><p>When you drink this potion, your Strength score changes for 1 hour to 25. The type of giant determines the score. The potion has no effect on you if your Strength is equal to or greater than that score.</p><p>This potion's transparent liquid has floating in it a sliver of light resembling a giant's fingernail.</p>",
+          "chat": ""
+        },
+        "identifier": "fire-potion-of-giant-strength",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "license": "CC-BY-4.0",
+          "book": ""
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0.5,
+          "units": "lb"
+        },
+        "price": {
+          "value": 2000,
+          "denomination": "gp"
+        },
+        "rarity": "rare",
+        "attunement": "",
+        "type": {
+          "value": "potion",
+          "subtype": ""
+        },
+        "damage": {
+          "base": {
+            "number": null,
+            "denomination": null,
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "replace": false
+        },
+        "properties": [
+          "mgc"
+        ],
+        "attuned": false,
+        "equipped": false
+      },
+      "effects": [
+        {
+          "name": "Strength of Fire",
+          "img": "icons/consumables/potions/bottle-corked-empty.webp",
+          "origin": "Compendium.dnd5e.equipment24.Item.dmgFirePotionOfG",
+          "transfer": false,
+          "_id": "Men77BWldNXaCmrA",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.abilities.str.value",
+                "value": 25,
+                "priority": null,
+                "type": "upgrade",
+                "phase": "initial"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "compendiumSource": "Compendium.dnd5e.equipment24.Item.dmgStonePotionOf.ActiveEffect.ja1TakW2VVvY8HW3",
+            "duplicateSource": null,
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1797646701888,
+            "exportSource": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null
+        }
+      ],
+      "flags": {},
+      "_stats": {
+        "duplicateSource": null,
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797646701888,
+        "exportSource": null,
+        "compendiumSource": "Compendium.dnd5e.equipment24.Item.dmgFirePotionOfG"
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": 0,
+        "7BMT1Aux3QVtq027": 3
+      }
     }
   ],
-  "effects": [],
+  "effects": [
+    {
+      "name": "Concentrating: Resistance",
+      "img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
+      "_id": "xKKnKhHXbbTBPwIv",
+      "description": "<p>You are maintaining concentration on the effects of the 'Resistance' Spell.</p><hr><p>@Embed[Actor.brg7b4npoBbXuB65.Item.OHJKH7aaaVdSN94O inline]</p>",
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "flags": {
+        "dnd5e": {
+          "activity": {
+            "type": "utility",
+            "id": "dnd5eactivity000",
+            "uuid": "Actor.brg7b4npoBbXuB65.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000"
+          },
+          "item": {
+            "type": "spell",
+            "id": "OHJKH7aaaVdSN94O",
+            "uuid": "Actor.brg7b4npoBbXuB65.Item.OHJKH7aaaVdSN94O"
+          },
+          "scaling": false,
+          "spellLevel": 0
+        },
+        "dae": {
+          "specialDuration": []
+        }
+      },
+      "origin": "Actor.brg7b4npoBbXuB65.Item.OHJKH7aaaVdSN94O",
+      "statuses": [
+        "concentrating"
+      ],
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "woxCqqtcCOxoAkXF",
+        "initiative": 12,
+        "round": 1,
+        "turn": 0
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647240381,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "SLoFhQJSNWs2uXOg",
+      "name": "Acid Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": true,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "acid-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491918,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "nvL0wj98EoMxyEFj",
+      "name": "Fire Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "fire-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491918,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "fzMz3OGgse0G8bgX",
+      "name": "Bludgeoning Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "bludgeoning-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491919,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "XD2n9wDB4eRF1XPo",
+      "name": "Lightning Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "lightning-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491919,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "b4N4VuswPjPioZtK",
+      "name": "Piercing Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "piercing-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491919,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "Ra90hHaeMqKu7QMt",
+      "name": "Radiant Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "radiant-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491919,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "bvh4sud35N6fL3WR",
+      "name": "Poison Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "poison-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491920,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "ubQk2m3mK7TaNH4h",
+      "name": "Thunder Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "thunder-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491920,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "BI7CvmtAczr1QkKt",
+      "name": "Cold Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "cold-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491920,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "db5jNUE0knFUKcg8",
+      "name": "Necrotic Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "necrotic-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491920,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "45hZewWF8dy1FJEZ",
+      "name": "Slashing Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "slashing-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.brg7b4npoBbXuB65",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647491921,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "_id": "CTM83pNfSW8lf1uw",
+      "name": "Acid Protection",
+      "img": "icons/magic/life/heart-cross-purple-orange.webp",
+      "description": "When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by [[/r 1d4]]. A creature can benefit from this spell only once per turn.",
+      "system": {
+        "changes": []
+      },
+      "statuses": [],
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "plutonium": {
+          "dedupeId": "acid-protection"
+        },
+        "dae": {
+          "activity": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O.Activity.dnd5eactivity000",
+          "actor": "Actor.HNok5PCFiyRCkSfd",
+          "specialDuration": []
+        },
+        "midi-qol": {
+          "castData": {
+            "baseLevel": 0,
+            "castLevel": 0,
+            "scaling": 0,
+            "itemUuid": "Actor.HNok5PCFiyRCkSfd.Item.OHJKH7aaaVdSN94O"
+          }
+        },
+        "dnd5e": {
+          "dependentOn": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu"
+        }
+      },
+      "type": "base",
+      "start": {
+        "time": 36,
+        "combat": "KdplIz9rWtsQD3hg",
+        "combatant": "DxwI5XjH63xw8Egt",
+        "initiative": 6,
+        "round": 1,
+        "turn": 1
+      },
+      "origin": "Actor.HNok5PCFiyRCkSfd.ActiveEffect.TTF8zjdXQ9wm5fwu",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1797647531840,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "FD9q8v7GeArk4FhW",
   "ownership": {
     "default": 0,

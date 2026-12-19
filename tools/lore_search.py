@@ -12,6 +12,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Reputation-Matrix2" / "data"
+# The rulebook whose filed sections refer_ccd()/build() read. The generator
+# points this at the current book (gen-mages-guild-code.py --book <id>).
+CODE_PATH = DATA / "laws" / "mages-guild-code.json"
+# Words appended to cards_for_slot() queries to steer hits toward the book.
+SLOT_HINT = "mages guild autumnwood accords"
+
+
+def configure(code_path: Path | str | None = None, slot_hint: str | None = None) -> None:
+    """Point the search at another rulebook (and drop the cached index)."""
+    global CODE_PATH, SLOT_HINT
+    if code_path is not None:
+        CODE_PATH = Path(code_path)
+    if slot_hint is not None:
+        SLOT_HINT = slot_hint
+    invalidate()
 
 # Skip shop-effect dumps and other huge non-lore files.
 ALLOW = [
@@ -91,7 +106,7 @@ def build() -> tuple[list[dict], dict[str, dict]]:
             continue
         _walk(data, kind, out, by_id)
     # laws JSON catchlines
-    laws = DATA / "laws" / "mages-guild-code.json"
+    laws = CODE_PATH
     if laws.exists():
         try:
             code = json.loads(laws.read_text(encoding="utf-8"))
@@ -145,7 +160,7 @@ def format_cards(hits: list[dict]) -> str:
 
 
 def cards_for_slot(title: str, brief: str, extra: str = "") -> str:
-    q = f"{title} {brief} {extra} mages guild autumnwood accords"
+    q = f"{title} {brief} {extra} {SLOT_HINT}"
     return format_cards(search(q, k=6))
 
 
@@ -155,9 +170,9 @@ def invalidate() -> None:
     _BY_ID = None
 
 
-def refer_ccd(query: str, k: int = 5, exclude: str = "") -> str:
-    """Hover-sized excerpts of *filed* C.C.D. pages. Live read, not a 10MB dump."""
-    path = DATA / "laws" / "mages-guild-code.json"
+def refer_ccd(query: str, k: int = 5, exclude: str = "", code_path: Path | str | None = None) -> str:
+    """Hover-sized excerpts of *filed* rulebook pages. Live read, not a 10MB dump."""
+    path = Path(code_path) if code_path is not None else CODE_PATH
     if not path.exists():
         return "(no code yet)"
     try:

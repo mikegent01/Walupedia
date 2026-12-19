@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "note": "Registry of rulebooks shown by codex.html?book=<id>. One entry per book. data/forms/outline/progress are paths from the repo root; theme is a CSS file of :root variables. tools/gen-rulebook.py and tools/gen-mages-forms.py --book read the generator block.",
+    "default": "mages"
+  },
+  "books": [
+    {
+      "id": "mages",
+      "title": "Codex of the Mages' Guild",
+      "short": "C.C.D.",
+      "tabTitle": "Codex of the Mages' Guild — C.C.D.",
+      "data": "Reputation-Matrix2/data/laws/mages-guild-code.json",
+      "forms": "Reputation-Matrix2/data/laws/mages-forms.json",
+      "theme": "Reputation-Matrix2/app/styles/systems/codex-themes/mages.css",
+      "storageKey": "mages",
+      "formPrefix": "MG",
+      "back": { "label": "← Cultures & Laws", "href": "index.html#/cultures" },
+      "cover": {
+        "sigil": "✦ ◇ ✦",
+        "volume": "C.C.D. · Volume I",
+        "titleHtml": "Codex of the<br>Mages' Guild",
+        "subtitle": "Consolidated Canal Decrees — the authoritative field compilation of magical conduct",
+        "issuerHtml": "Mages' Guild<br>Autumnwood Accords Desk",
+        "motto": "“A person who skips definitions is still bound.”",
+        "edition": "Field Edition · Read in Order"
+      },
+      "searchExamples": ["pocket dimension", "Quiet List", "research permit", "§ 1.6"],
+      "generator": {
+        "outline": "Reputation-Matrix2/data/laws/mages-guild-code-outline.json",
+        "progress": "Reputation-Matrix2/data/laws/mages-guild-code-progress.json",
+        "loreHint": "Mages Guild",
+        "browse": [
+          "Reputation-Matrix2/data/laws/laws-data-mystical.js",
+          "Reputation-Matrix2/data/laws/legal_data.js",
+          "Reputation-Matrix2/factions/midlands.js"
+        ]
+      }
+    },
+    {
+      "id": "iron-legion",
+      "title": "Iron Legion Field Regulations",
+      "short": "I.L.F.R.",
+      "tabTitle": "Iron Legion Field Regulations — I.L.F.R.",
+      "data": "Reputation-Matrix2/data/laws/iron-legion-regulations.json",
+      "forms": "Reputation-Matrix2/data/laws/iron-legion-forms.json",
+      "theme": "Reputation-Matrix2/app/styles/systems/codex-themes/iron-legion.css",
+      "storageKey": "iron-legion",
+      "formPrefix": "IL",
+      "back": { "label": "← Iron Legion Dossier", "href": "Reputation-Matrix2/app/pages/battlefield/battlefield.html#/legion" },
+      "cover": {
+        "sigil": "⚒ ▣ ⚒",
+        "volume": "I.L.F.R. · Issue I",
+        "titleHtml": "Iron Legion<br>Field Regulations",
+        "subtitle": "Standing orders, ranks, discipline and the conduct of the Hammer and the Anvil",
+        "issuerHtml": "Council of Hammers<br>Office of Training & Doctrine",
+        "motto": "“An order not written down was never given.”",
+        "edition": "Restricted · Carry on Your Person"
+      },
+      "searchExamples": ["desertion", "requisition", "Iron Fists", "promotion"],
+      "generator": {
+        "outline": "Reputation-Matrix2/data/laws/iron-legion-regulations-outline.json",
+        "progress": "Reputation-Matrix2/data/laws/iron-legion-regulations-progress.json",
+        "loreHint": "Iron Legion",
+        "voice": "You are a staff clerk of the Iron Legion's Office of Training & Doctrine writing the bound Field Regulations, not a bullet list.\n\nEach answer is ONE topic written as 1 or 2 pages of continuous regulation prose (about 350–700 words). Paragraphs. Cross-references like § 1.6. Shall/may. Terse, military, procedural: who gives the order, who signs, what happens to anyone who does not. It should read as if someone opened a field manual, not a flash-card.\nIf a rule is already filed, write \"see § 1.6\" and move on. Do not reprint § 1.1 through § 1.10 inside a later catchline.\n\nCross-reference rule: every page MUST contain 2–4 explicit citations to other filed sections in the form \"see § X.Y\" or \"under § X.Y\". Prefer sibling Parts but also cite foundational §§ 1.2–1.6 where the topic touches ranks, oaths, or construction. A page with zero § cites will be rejected.\nWhen a procedure needs paperwork, name the form as \"Form IL-<number><letter>\" (for example Form IL-300A).\n\nOutput format:\nPAGE Title of this topic\nThen paragraphs. Blank line between paragraphs. No Heading | sentence lines. No JSON. No chat.\n\nUse ARCHIVE CARDS (campaign records about the Legion) when they fit: real units, commanders, operations and places beat invented ones. Never name players or the game master.\nIf you need one fact: NEED: short query — then wait; do not stop the page early.\n",
+        "browse": [
+          "Reputation-Matrix2/data/factions/iron-legion-data.js"
+        ]
+      }
+    }
+  ]
+}

@@ -24,6 +24,12 @@ Usage:
   python tools/gen-mages-forms.py --generate --cite 400.1 --id MG-400A
   python tools/gen-mages-forms.py --generate --all --dry-run
   python tools/gen-mages-forms.py --generate --all  # generates missing forms for every § that should have one
+  python tools/gen-mages-forms.py --discover                       # list §§ that should have a form
+  python tools/gen-mages-forms.py --generate --all --discover      # draft every discovered form that is missing
+
+Any registered rulebook (Reputation-Matrix2/data/laws/books.json):
+  python tools/gen-mages-forms.py --book iron-legion --discover
+  python tools/gen-mages-forms.py --book iron-legion --generate --all --discover
 """
 from __future__ import annotations
 import argparse, json, re, sys, time, urllib.request, urllib.error
@@ -35,6 +41,11 @@ from lore_search import cards_for_slot
 
 OUT = ROOT / "Reputation-Matrix2" / "data" / "laws" / "mages-forms.json"
 CODE = ROOT / "Reputation-Matrix2" / "data" / "laws" / "mages-guild-code.json"
+
+BOOKS = ROOT / "Reputation-Matrix2" / "data" / "laws" / "books.json"
+BOOK_ID = "mages"
+PREFIX = "MG"
+BOOK_ENTRY: dict = {}
 
 FORM_SCHEMA_REQUIRED = {"id","cite","title","status","fields"}
 FORM_STATUS = {"active","archived","proposed"}
@@ -91,6 +102,129 @@ def ensure_seed():
     save(seed)
     print(f"seeded {OUT} with MG-400A")
 
+def ensure_blank_registry():
+    """Non-Mages books start with an empty registry instead of the MG seed."""
+    if OUT.exists():
+        return
+    title = (BOOK_ENTRY.get("title") or BOOK_ID) + " — Forms Registry"
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    save({"meta": {"title": title, "note": f"Forms for codex.html?book={BOOK_ID}. Validated JSON from tools/gen-mages-forms.py --book {BOOK_ID}."}, "forms": []})
+    print(f"created empty registry {OUT}")
+
+
+def _repo_path(rel, fallback: Path) -> Path:
+    if not rel:
+        return fallback
+    p = Path(rel)
+    return p if p.is_absolute() else ROOT / p
+
+
+def apply_book(book_id, books_path: Path | None = None) -> dict:
+    """Point OUT/CODE/PREFIX/WANT_FORMS/VOICE_FORM at a registered book.
+
+    ``mages`` (default) keeps every original value untouched.
+    """
+    global OUT, CODE, PREFIX, BOOK_ID, BOOK_ENTRY, WANT_FORMS, VOICE_FORM
+    if not book_id or book_id == "mages":
+        return {}
+    reg = load_json(books_path or BOOKS, {}) or {}
+    entry = next((b for b in reg.get("books") or [] if b.get("id") == book_id), None)
+    if not entry:
+        raise SystemExit(f"unknown book '{book_id}' (not in books.json)")
+    BOOK_ID = book_id
+    BOOK_ENTRY = entry
+    OUT = _repo_path(entry.get("forms"), ROOT / "Reputation-Matrix2" / "data" / "laws" / f"{book_id}-forms.json")
+    CODE = _repo_path(entry.get("data"), ROOT / "Reputation-Matrix2" / "data" / "laws" / f"{book_id}.json")
+    PREFIX = str(entry.get("formPrefix") or "FM").upper()
+    WANT_FORMS = {}
+    VOICE_FORM = generic_voice(entry)
+    try:
+        import lore_search
+        lore_search.configure(code_path=CODE, slot_hint=str((entry.get("generator") or {}).get("loreHint") or entry.get("title") or "").lower())
+    except Exception:
+        pass
+    return entry
+
+
+def generic_voice(entry: dict) -> str:
+    cover = entry.get("cover") or {}
+    issuer = re.sub(r"<br\s*/?>", ", ", str(cover.get("issuerHtml") or "")).strip(", ") or entry.get("title") or "the issuing office"
+    title = entry.get("title") or "the rulebook"
+    return f"""You are the forms clerk of {issuer}, issuing paperwork under {title}. Output STRICT JSON for ONE form.
+
+Schema (all keys required unless noted):
+{{
+  "id": "{PREFIX}-300A",          // must match cited id, format {PREFIX}-<cite without dot><letter>
+  "cite": "300.1",
+  "title": "Human readable title",
+  "status": "active",        // active/archived/proposed
+  "fee": "the fee in this organisation's own terms, or 'No fee'",
+  "authority": "Who signs or stamps it",
+  "description": "1 sentence what the form is for, citing the section",
+  "instructions": "2-3 sentences how to file it, what happens if it is false or late",
+  "fields": [
+    {{"name":"snake_case","label":"Human Label","type":"text|textarea|select|checkbox|date|number","required":true|false, "options":["A","B"] if select, "help":"one short hint for the person filling it in; for a checkbox, the sentence the box confirms"}}
+  ],
+  "crossRefs": ["300.1","1.6"] // 2-4 § cites this form bridges
+}}
+Rules: cite only filed sections from the provided cite index. State fees in whatever this organisation actually uses (pay stoppage, ration chits, coin, labour) or 'No fee'; never Wario Coin. 4-8 fields, each with a help hint. No markdown, no commentary, JUST the JSON object.
+"""
+
+
+FORM_WORDS_RE = re.compile(r"permit|application|apply|petition|registration|register|licen|notice|declaration|requisition|report|appeal|request|filing", re.I)
+
+
+def discover(sections: list, forms: list, prefix: str | None = None, want: dict | None = None) -> list[tuple[str, str, str]]:
+    """Find §§ that should have a form and are missing one.
+
+    Returns [(cite, form_id, reason)] in book order. Sources:
+    explicit ``Form <PREFIX>-123A`` / ``Form 123-A`` mentions in body text,
+    then sections whose title/brief read like paperwork (FORM_WORDS_RE).
+    """
+    prefix = (prefix or PREFIX).upper()
+    want = WANT_FORMS if want is None else want
+    have_ids = {str(f.get("id")) for f in forms}
+    have_cites = {str(f.get("cite")) for f in forms}
+    by_digits = {}
+    for sec in sections:
+        c = str(sec.get("cite") or "")
+        by_digits.setdefault(c.replace(".", ""), c)
+    taken = set(have_ids) | set(want.values())
+    out: list[tuple[str, str, str]] = []
+    claimed_cites = set(have_cites) | set(want.keys())
+    explicit_re = re.compile(r"Form\s+(?:" + re.escape(prefix) + r"-(\d+)([A-Z])|(\d+)-([A-Z]))\b")
+    for sec in sections:
+        cite = str(sec.get("cite") or "")
+        blob = " ".join(str(b.get("text") or "") + " " + str(b.get("heading") or "") for b in sec.get("body") or [])
+        for m in explicit_re.finditer(blob):
+            digits = m.group(1) or m.group(3)
+            letter = m.group(2) or m.group(4)
+            fid = f"{prefix}-{digits}{letter}"
+            if fid in taken:
+                continue
+            target = by_digits.get(digits, cite)
+            taken.add(fid)
+            claimed_cites.add(target)
+            out.append((target, fid, f"named in § {cite}"))
+    for sec in sections:
+        cite = str(sec.get("cite") or "")
+        if not re.match(r"^\d+\.\d+$", cite) or cite in claimed_cites:
+            continue
+        if (sec.get("kind") or "") == "intro":  # front matter: definitions, not paperwork
+            continue
+        hay = f"{sec.get('title') or ''} {sec.get('brief') or ''}"
+        m = FORM_WORDS_RE.search(hay)
+        if not m:
+            continue
+        stem = f"{prefix}-{cite.replace('.', '')}"
+        letter = next(ch for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if stem + ch not in taken)
+        fid = stem + letter
+        taken.add(fid)
+        claimed_cites.add(cite)
+        out.append((cite, fid, f"title/brief mentions '{m.group(0).lower()}'"))
+    return out
+
+
 def validate_form(f: dict, seen_ids: set) -> list[str]:
     errs=[]
     if not isinstance(f, dict):
@@ -99,8 +233,8 @@ def validate_form(f: dict, seen_ids: set) -> list[str]:
         if k not in f:
             errs.append(f"missing required key: {k}")
     if "id" in f:
-        if not re.match(r"^MG-[0-9]+[A-Z]$", f["id"]):
-            errs.append(f"id {f['id']!r} must match MG-400A")
+        if not re.match(r"^" + re.escape(PREFIX) + r"-[0-9]+[A-Z]$", str(f["id"])):
+            errs.append(f"id {f['id']!r} must match {PREFIX}-400A")
         if f["id"] in seen_ids:
             errs.append(f"duplicate id {f['id']}")
     if "cite" in f and not re.match(r"^\d+\.\d+$", str(f["cite"])):
@@ -122,6 +256,8 @@ def validate_form(f: dict, seen_ids: set) -> list[str]:
                     errs.append(f"field {i} bad type {fld.get('type')!r}")
                 if fld.get("type")=="select" and not fld.get("options"):
                     errs.append(f"field {i} select needs options")
+                if "help" in fld and not isinstance(fld.get("help"), str):
+                    errs.append(f"field {i} help must be a string")
     return errs
 
 VOICE_FORM = """You are the Accords Desk forms clerk. Output STRICT JSON for ONE form.
@@ -137,11 +273,11 @@ Schema (all keys required unless noted):
   "description": "1 sentence what the form is for, citing the Codex section",
   "instructions": "2-3 sentences how to file it, what happens if false",
   "fields": [
-    {"name":"snake_case","label":"Human Label","type":"text|textarea|select|checkbox|date|number","required":true|false, "options":["A","B"] if select}
+    {"name":"snake_case","label":"Human Label","type":"text|textarea|select|checkbox|date|number","required":true|false, "options":["A","B"] if select, "help":"one short hint for the person filling it in; for a checkbox, the sentence the box confirms"}
   ],
   "crossRefs": ["400.1","900.1"] // 2-4 § cites this form bridges
 }
-Rules: cite only filed sections from the provided cite index. Keep fees in Guild Marks, never Wario Coin. 4-8 fields. No markdown, no commentary, JUST the JSON object.
+Rules: cite only filed sections from the provided cite index. Keep fees in Guild Marks, never Wario Coin. 4-8 fields, each with a help hint. No markdown, no commentary, JUST the JSON object.
 """
 
 def build_context(cite: str, fid: str) -> str:
@@ -209,8 +345,10 @@ def list_models(base: str):
             return [m.get("id") for m in json.loads(r.read().decode()).get("data") or [] if m.get("id")]
     except: return []
 
-def main():
+def main(argv=None):
     ap=argparse.ArgumentParser()
+    ap.add_argument("--book", default="mages", help="rulebook id from books.json (default: mages)")
+    ap.add_argument("--discover", action="store_true", help="find §§ that should have a form (explicit Form mentions + permit/application/... titles); with --generate --all, draft them")
     ap.add_argument("--list", action="store_true", help="list forms in registry")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--generate", action="store_true", help="generate one or all missing forms")
@@ -220,9 +358,13 @@ def main():
     ap.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
     ap.add_argument("--model", default="")
     ap.add_argument("--timeout", type=int, default=180)
-    args=ap.parse_args()
+    args=ap.parse_args(argv)
+    apply_book(args.book)
 
-    ensure_seed()
+    if BOOK_ID == "mages":
+        ensure_seed()
+    else:
+        ensure_blank_registry()
     data=load_json(OUT, {"forms":[]})
     forms=data.get("forms",[])
 
@@ -231,6 +373,17 @@ def main():
             print(f"{f.get('id'):10} §{f.get('cite'):6} {f.get('title')[:50]} [{f.get('status')}] {len(f.get('fields',[]))} fields")
         print(f"total {len(forms)} forms in {OUT}")
         return 0
+
+    found = []
+    if args.discover:
+        code = load_json(CODE, {}) or {}
+        found = discover(code.get("sections") or [], forms)
+        if not args.generate:
+            print(f"discover: {len(found)} form(s) to draft for {BOOK_ID} (prefix {PREFIX}); registry has {len(forms)}")
+            for cite, fid, why in found:
+                sec = next((x for x in code.get("sections") or [] if str(x.get("cite")) == cite), {})
+                print(f"  {fid:12} § {cite:8} {str(sec.get('title') or '')[:52]}  — {why}")
+            return 0
 
     if not args.generate:
         if args.dry_run:
@@ -244,6 +397,7 @@ def main():
     # Determine targets
     if args.all:
         targets=[(c,f) for c,f in WANT_FORMS.items() if f not in {x.get('id') for x in forms}]
+        targets += [(c, f) for c, f, _why in found if f not in {t[1] for t in targets}]
         if not targets:
             print("all forms already present")
             return 0

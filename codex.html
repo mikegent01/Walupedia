@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rulebook</title>
+<!-- Shared rulebook page. Which book: codex.html?book=<id>, from
+     Reputation-Matrix2/data/laws/books.json. Layout lives in codex-book.css;
+     each book's colours in its theme file (loaded into #codex-theme). -->
+<link rel="stylesheet" href="Reputation-Matrix2/app/styles/systems/mages-codex-reader.css">
+<link rel="stylesheet" href="Reputation-Matrix2/app/styles/systems/mages-codex-index.css">
+<link rel="stylesheet" href="Reputation-Matrix2/app/styles/systems/codex-book.css">
+<link rel="stylesheet" href="Reputation-Matrix2/app/styles/systems/codex-tools.css">
+<link rel="stylesheet" id="codex-theme" href="">
+</head>
+<body>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-title" id="sidebar-title">Contents</div>
+    <div id="sidebar-toc"><div class="status">Loading…</div></div>
+  </nav>
+
+  <div id="read-progress"></div>
+  <main class="main">
+    <div class="breadcrumb" id="codex-breadcrumb">
+      <a href="index.html#/home">← Home</a>
+    </div>
+    <div class="paper" id="paper">
+      <div class="status">Loading book…</div>
+    </div>
+  </main>
+</div>
+
+<section class="codex-reader" id="codex-reader" aria-hidden="true" aria-label="Book reader">
+  <header class="codex-reader-toolbar">
+    <div class="codex-reader-toolbar-group">
+      <button type="button" class="codex-reader-tool" id="codex-reader-index" aria-label="Open complete index">☰ <span class="tool-label">Index</span></button>
+      <button type="button" class="codex-reader-tool codex-reader-tool--copy" id="codex-reader-copy">Copy citation</button>
+    </div>
+    <div class="codex-reader-title">
+      <strong id="codex-reader-book-title">Rulebook</strong>
+      <span id="codex-reader-subtitle"></span>
+    </div>
+    <div class="codex-reader-toolbar-group">
+      <button type="button" class="codex-reader-tool codex-reader-tool--close" id="codex-reader-close" aria-label="Close book and return to scroll view">×</button>
+    </div>
+  </header>
+
+  <div class="codex-reader-stage" id="codex-reader-stage">
+    <button type="button" class="codex-reader-side-turn codex-reader-side-turn--prev" id="codex-reader-side-prev" aria-label="Previous page">‹</button>
+    <div id="codex-reader-page" aria-live="polite"></div>
+    <button type="button" class="codex-reader-side-turn codex-reader-side-turn--next" id="codex-reader-side-next" aria-label="Next page">›</button>
+  </div>
+
+  <footer class="codex-reader-footer">
+    <button type="button" class="codex-reader-nav-button" id="codex-reader-prev">← <span class="nav-label">Previous page</span></button>
+    <div class="codex-reader-status" id="codex-reader-status">Cover</div>
+    <button type="button" class="codex-reader-nav-button" id="codex-reader-next"><span class="nav-label">Next page</span> →</button>
+  </footer>
+
+  <div class="codex-index-shade" id="codex-index-shade"></div>
+  <aside class="codex-index-panel" id="codex-index-panel" aria-hidden="true" aria-label="Complete index">
+    <div class="codex-index-panel-header">
+      <div>
+        <h2>Complete Index</h2>
+        <div class="codex-index-panel-subtitle">Every filed section and its first printed page</div>
+      </div>
+      <button type="button" class="codex-index-close" id="codex-index-close" aria-label="Close index">×</button>
+    </div>
+    <input class="codex-index-search" id="codex-index-search" type="search" placeholder="Find a section or citation…" aria-label="Search the index">
+    <div id="codex-index-list"></div>
+    <div class="codex-index-empty" id="codex-index-empty">No index entries match that search.</div>
+  </aside>
+</section>
+
+<div id="form-modal"><div class="form-box" id="form-box"></div></div>
+<div id="cite-tip" role="tooltip" aria-hidden="true"></div>
+
+<script src="Reputation-Matrix2/app/pages/codex/codex-forms.js"></script>
+<script src="Reputation-Matrix2/app/pages/codex/codex-search.js"></script>
+<script src="Reputation-Matrix2/app/pages/codex/codex-ask.js"></script>
+<script src="Reputation-Matrix2/app/pages/codex/codex-books.js"></script>
+<script src="Reputation-Matrix2/app/pages/mages-codex-reader.js"></script>
+<script src="Reputation-Matrix2/app/pages/codex/codex-book.js"></script>
+</body>
+</html>

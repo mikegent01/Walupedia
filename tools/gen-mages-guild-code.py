@@ -12,6 +12,11 @@ New §§ only when min(all) >= --min-clauses.
   python3 tools/gen-mages-guild-code.py --overnight
   python3 tools/overnight-run.py --target 400
   python3 tools/gen-mages-guild-code.py --check-emoji
+
+Any registered rulebook (Reputation-Matrix2/data/laws/books.json):
+
+  python3 tools/gen-rulebook.py --book iron-legion --init
+  python3 tools/gen-mages-guild-code.py --book iron-legion --overnight
 """
 from __future__ import annotations
 
@@ -31,6 +36,7 @@ import concurrent.futures
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lore_search
 from lore_search import cards_for_slot, format_cards, invalidate as lore_invalidate, parse_need_lines, refer_ccd, search as lore_lookup
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +50,15 @@ BROWSE = [
     ROOT / "Reputation-Matrix2" / "data" / "laws" / "legal_data.js",
     ROOT / "Reputation-Matrix2" / "factions" / "midlands.js",
 ]
+BOOKS = ROOT / "Reputation-Matrix2" / "data" / "laws" / "books.json"
+# Per-book knobs. Defaults are the Mages' Guild Codex; apply_book() swaps them.
+BOOK_ID = "mages"
+BOOK_TITLE = "Mages' Guild Codex"
+LORE_HINT = "Mages Guild"
+SOURCE_MARKERS = ("mages_guild:", "arcane:", "Autumnwood")
+PACK_MARKERS = ("mages_guild:",)
+PARTS: list | None = None  # None = the hardcoded Mages parts in ensure_book()
+BOOK_ENTRY: dict = {}
 
 # Windows file-lock guard: multiple parallel jobs or VS Code watcher can hold the file
 _SAVE_LOCK = threading.Lock()
@@ -98,7 +113,7 @@ def live_lore_context(data: dict, current: dict) -> str:
     title = str(current.get("title") or "")
     brief = str(current.get("brief") or "")
     cite = str(current.get("cite") or "")
-    query = f"{title} {brief} {cite} Mages Guild"
+    query = f"{title} {brief} {cite} {LORE_HINT}"
     parts = ["LIVE ARCHIVE CONTEXT (retrieved for this slot; cite only facts that fit):"]
     parts.append(format_cards(lore_lookup(query, k=10)))
     parts.append("RELATED FILED CODE:\n" + refer_ccd(query, k=8, exclude=cite))
@@ -108,7 +123,7 @@ def live_lore_context(data: dict, current: dict) -> str:
         text = path.read_text(encoding="utf-8", errors="replace")
         # Keep the prompt bounded while still allowing current source edits to
         # change what the next overnight page sees.
-        for marker in ("mages_guild:", "arcane:", "Autumnwood"):
+        for marker in SOURCE_MARKERS:
             pos = text.find(marker)
             if pos >= 0:
                 parts.append(f"SOURCE {path.name}:\n{text[pos:pos + 1800]}")
@@ -134,6 +149,93 @@ If you need one fact: NEED: short query — then wait; do not stop the page earl
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _repo_path(rel: str | None, fallback: Path) -> Path:
+    if not rel:
+        return fallback
+    p = Path(rel)
+    return p if p.is_absolute() else ROOT / p
+
+
+def load_books(path: Path | None = None) -> dict:
+    return load_json(path or BOOKS)
+
+
+def book_entry(book_id: str, path: Path | None = None) -> dict:
+    for b in load_books(path).get("books") or []:
+        if b.get("id") == book_id:
+            return b
+    raise SystemExit(f"unknown book '{book_id}' (not in {path or BOOKS})")
+
+
+def apply_book(book_id: str | None, books_path: Path | None = None) -> dict:
+    """Point the generator's module globals at one registered book.
+
+    ``mages`` (or None) keeps every default byte-for-byte: same paths, same
+    VOICE, same prompts. Any other id reads its books.json entry.
+    """
+    global OUT, OUTLINE, PROGRESS, VOICE, BROWSE, BOOK_ID, BOOK_TITLE, LORE_HINT
+    global SOURCE_MARKERS, PACK_MARKERS, PARTS, BOOK_ENTRY
+    if not book_id or book_id == "mages":
+        if Path(lore_search.CODE_PATH) != OUT:  # another book was applied in this process
+            lore_search.configure(code_path=OUT, slot_hint="mages guild autumnwood accords")
+        try:
+            BOOK_ENTRY = book_entry("mages", books_path)
+        except (SystemExit, OSError, json.JSONDecodeError):
+            BOOK_ENTRY = {"id": "mages"}
+        return BOOK_ENTRY
+    entry = book_entry(book_id, books_path)
+    gen = entry.get("generator") or {}
+    BOOK_ENTRY = entry
+    BOOK_ID = book_id
+    BOOK_TITLE = entry.get("title") or book_id
+    OUT = _repo_path(entry.get("data"), ROOT / "Reputation-Matrix2" / "data" / "laws" / f"{book_id}.json")
+    OUTLINE = _repo_path(gen.get("outline"), OUT.with_name(f"{OUT.stem}-outline.json"))
+    PROGRESS = _repo_path(gen.get("progress"), OUT.with_name(f"{OUT.stem}-progress.json"))
+    if gen.get("voice"):
+        VOICE = gen["voice"]
+    BROWSE = [_repo_path(b, ROOT) for b in gen.get("browse") or []]
+    LORE_HINT = gen.get("loreHint") or BOOK_TITLE
+    markers = list(gen.get("sourceMarkers") or []) or [LORE_HINT]
+    SOURCE_MARKERS = tuple(markers)
+    PACK_MARKERS = tuple(markers)
+    PARTS = None
+    if OUTLINE.exists():
+        try:
+            PARTS = load_json(OUTLINE).get("parts") or None
+        except (OSError, json.JSONDecodeError):
+            PARTS = None
+    lore_search.configure(code_path=OUT, slot_hint=LORE_HINT.lower())
+    return entry
+
+
+def blank_book_data(entry: dict | None = None) -> dict:
+    """Empty rulebook skeleton with meta taken from the books.json entry."""
+    e = entry or BOOK_ENTRY or {}
+    cover = e.get("cover") or {}
+    issuer = re.sub(r"<br\s*/?>", ", ", str(cover.get("issuerHtml") or "")).strip(", ")
+    return {
+        "meta": {
+            "title": e.get("title") or BOOK_TITLE,
+            "short": e.get("short") or "",
+            "subtitle": cover.get("subtitle") or "",
+            "issuer": issuer,
+            "edition": "Working compilation. Slots in book order.",
+            "pageHtml": f"codex.html?book={e.get('id') or BOOK_ID}",
+            "sectionCount": 0,
+            "approxPages": 0,
+            "crossRefTargets": 0,
+        },
+        "parts": [],
+        "sections": [],
+    }
+
+
+def load_book() -> dict:
+    if not OUT.exists():
+        return blank_book_data()
+    return load_json(OUT)
 
 
 CITE_RE = re.compile(r"§\s*(\d+\.\d+(?:\.\d+)?)")
@@ -244,7 +346,15 @@ def slots() -> list[dict]:
 
 
 def ensure_book(data: dict) -> None:
-    data["parts"] = [
+    if PARTS:
+        data["parts"] = [dict(p) for p in PARTS]
+    else:
+        data["parts"] = mages_parts()
+    _ensure_sections(data)
+
+
+def mages_parts() -> list:
+    return [
         {"id": "front", "roman": "0", "title": "Front Matter — Title, Reading, and Persons Bound", "blurb": "Start here. This is page 1."},
         {"id": "part_i", "roman": "I", "title": "Organization, Seals, and Who May Speak for the Guild", "blurb": ""},
         {"id": "part_ii", "roman": "II", "title": "Licensure, Apprentices, and Temporary Mouths", "blurb": ""},
@@ -261,6 +371,9 @@ def ensure_book(data: dict) -> None:
         {"id": "part_xiii", "roman": "XIII", "title": "Penalties, Fees, and the Schedule of Unpleasantness", "blurb": ""},
         {"id": "part_xiv", "roman": "XIV", "title": "Historical Annotations, Savings Clauses, and Dead Citations", "blurb": ""},
     ]
+
+
+def _ensure_sections(data: dict) -> None:
     have = {s.get("cite"): s for s in data.get("sections") or []}
     ordered = []
     for sl in slots():
@@ -472,7 +585,11 @@ def pack_context(data: dict, current: dict) -> str:
         if not p.exists():
             continue
         t = p.read_text(encoding="utf-8", errors="replace")
-        i = t.find("mages_guild:")
+        i = -1
+        for marker in PACK_MARKERS:
+            i = t.find(marker)
+            if i >= 0:
+                break
         if i >= 0:
             bits.append(t[i : i + 2400])
         elif p.name == "legal_data.js":
@@ -839,7 +956,7 @@ def launch_gui(initial: argparse.Namespace) -> int:
     import threading as _threading
 
     root = tk.Tk()
-    root.title("Mages' Guild Codex — Generation Control")
+    root.title(f"{BOOK_TITLE} — Generation Control")
     root.geometry("1060x760")
     root.minsize(900, 620)
     frame = ttk.Frame(root, padding=12)
@@ -855,7 +972,7 @@ def launch_gui(initial: argparse.Namespace) -> int:
     checks = {name: tk.BooleanVar(value=value) for name, value in {
         "shuffle": initial.shuffle, "clean": False, "clear": False,
     }.items()}
-    ttk.Label(frame, text="MAGES' GUILD CODEX CONTROL", font=("Segoe UI", 18, "bold")).grid(row=0, column=0, columnspan=4, sticky="w")
+    ttk.Label(frame, text=f"{BOOK_TITLE.upper()} CONTROL", font=("Segoe UI", 18, "bold")).grid(row=0, column=0, columnspan=4, sticky="w")
     ttk.Label(frame, text="Every button calls the tested command-line path. Configure, preview, validate, or run without editing Python.").grid(row=1, column=0, columnspan=4, sticky="w", pady=(0, 10))
     form = ttk.LabelFrame(frame, text="Connection and generation", padding=8)
     form.grid(row=2, column=0, columnspan=4, sticky="ew")
@@ -889,6 +1006,7 @@ def launch_gui(initial: argparse.Namespace) -> int:
 
     def command(action):
         base = [sys.executable, str(Path(__file__).resolve()), "--base-url", vars["base"].get()]
+        if BOOK_ID != "mages": base += ["--book", BOOK_ID]
         if vars["model"].get().strip(): base += ["--model", vars["model"].get().strip()]
         if action == "run":
             if vars["mode"].get() == "overnight": base += ["--overnight", "--target", vars["target"].get()]
@@ -930,8 +1048,9 @@ def launch_gui(initial: argparse.Namespace) -> int:
     root.mainloop()
     return 0
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--book", default="mages", help="rulebook id from Reputation-Matrix2/data/laws/books.json (default: mages)")
     ap.add_argument("--gui", action="store_true", help="open the detailed Tk control panel")
     ap.add_argument("--init", action="store_true")
     ap.add_argument("--status", action="store_true")
@@ -955,7 +1074,8 @@ def main() -> int:
     ap.add_argument("--max-fails", type=int, default=30, help="abort after this many consecutive waits (default 30)")
     ap.add_argument("--clean-bad", action="store_true", help="scan existing Codex and retroactively remove degraded/buzzword-loop pages (normal part of run does this for new output too)")
     ap.add_argument("--check-emoji", action="store_true", help="scan filed Codex pages for emoji spam and exit nonzero if any fail")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    apply_book(args.book)
 
     if args.gui:
         return launch_gui(args)
@@ -965,7 +1085,7 @@ def main() -> int:
         args.parallel = args.jobs
     args.parallel = max(1, min(8, args.parallel))
     if args.preview:
-        data = load_json(OUT)
+        data = load_book()
         ensure_book(data)
         prog = load_progress()
         print("PREVIEW next", args.parallel, "prompts (no LLM):")
@@ -977,7 +1097,7 @@ def main() -> int:
             if mode == "related":
                 data["sections"].append(slot)
         return 0
-    data = load_json(OUT)
+    data = load_book()
     ensure_book(data)
     save(data)
     prog = load_progress()
@@ -1248,7 +1368,7 @@ def main() -> int:
                 if len(recent) >= 20:
                     break
             recent = list(reversed(recent))
-            prompt = "You are a QA checker for the Mages' Guild Codex. Review these 20 recent pages for spam, repeated words (like 'whatever' flood, 'Failure' sentence-start flood), buzzword loops, or degraded output. Return JSON: {\"bad\": [cite, ...], \"reasons\": {cite: reason}}. If none, return {\"bad\":[]}.\n\n" + "\n\n---\n\n".join(recent)
+            prompt = "You are a QA checker for the " + BOOK_TITLE + ". Review these 20 recent pages for spam, repeated words (like 'whatever' flood, 'Failure' sentence-start flood), buzzword loops, or degraded output. Return JSON: {\"bad\": [cite, ...], \"reasons\": {cite: reason}}. If none, return {\"bad\":[]}.\n\n" + "\n\n---\n\n".join(recent)
             try:
                 # Use the same model with a quick check
                 resp = chat(args.base_url, model, [{"role":"system","content":"You are a strict QA checker. Output ONLY JSON."}, {"role":"user","content": prompt}], timeout=60)
@@ -1284,6 +1404,8 @@ def main() -> int:
                 from pathlib import Path as _P
                 # Call gen-mages-forms.py for one form, but don't block codex generation
                 cmd = [_sys.executable, str(ROOT/"tools"/"gen-mages-forms.py"), "--base-url", args.base_url, "--model", model, "--generate", "--all"]
+                if BOOK_ID != "mages":
+                    cmd += ["--book", BOOK_ID, "--discover"]
                 # Use the same base-url/model, but run as separate process with timeout
                 _sp.run(cmd, timeout=120, check=False)
                 print("forms pool: attempted 1 form", file=__import__('sys').stderr)

@@ -1,0 +1,40 @@
+/* Iron Legion Field Regulations theme — gunmetal chrome, rust-red accents,
+   a field-manual sheet instead of parchment. Only variables and a few
+   heading tweaks: layout stays in codex-book.css. */
+:root {
+  --bg: #15181c;
+  --paper: #eceae4;
+  --paper-shade: #dcd9d0;
+  --ink: #1b1d20;
+  --border: #8b8f94;
+  --accent: #9f1d1d;
+  --accent-deep: #7f1515;
+  --accent-light: #f2a7a0;
+  --meta: #4a4f55;
+  --kicker: #9f1d1d;
+  --chrome-text: #e4e6e8;
+  --chrome-muted: #a3a9b0;
+  --chrome-line: #2c3138;
+  --chrome-hover: #23282e;
+  --form: #3f4a1f;
+  --form-light: #84914a;
+  --form-tint: #f1f3e6;
+  --body-font: 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+/* page-at-a-time reader (its variables live on .codex-reader) */
+.codex-reader {
+  --reader-gold: #b9a56a;
+  --reader-purple: #9f1d1d;
+  --reader-violet: #f2a7a0;
+  --reader-night: #0d0f12;
+  --reader-paper: #f2f0ea;
+  --reader-ink: #1b1d20;
+}
+
+body { font-size: 15px; }
+h1, .part-heading, .cite-heading, .kicker, .sidebar-title {
+  font-family: 'Orbitron', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: .04em;
+}
+.part-heading { text-transform: uppercase; }
