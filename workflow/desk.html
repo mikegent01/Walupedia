@@ -180,6 +180,7 @@ function cardHtml(m,i){const c=m.card,res=c.result||{},running=c.status==="runni
       <textarea class="prompt-edit" id="prompt-${i}-${n+1}">${esc(s.prompt||"")}</textarea></div>`).join("");
     h+=`<details><summary>Full prompt sheet (markdown)</summary><pre>${esc(res.sheet)}</pre></details>`}
   if(c.kind==="render"&&res.images?.length){h+=`<div class="plates">${res.images.map(m=>`<figure><img class="plate" src="/rm/${esc(m.image)}?v=${m.seed}" alt="${esc(m.alt||"")}"><figcaption>Slot ${m.slot} · ${esc(m.caption||"")}<br><small>${esc(m.image)} · ${esc(m.size||"")}</small><br><button class="act" data-act="reroll" data-slot="${m.slot}" data-i="${i}">Re-roll slot ${m.slot}</button> <button class="act" data-act="edit-image" data-image="${esc(m.image)}" data-i="${i}">Edit image</button></figcaption></figure>`).join("")}</div><div class="text" style="color:var(--muted);font-size:12px">${esc(res.note||"")}</div>`}
+  if(c.kind==="review"&&res.questions){const qs=res.questions;h+=qs.length?`<div class="text">Answer what you can — your answers clean the notes before anything is written, and names you place are remembered.</div>`+qs.map((q,k)=>`<div class="slot"><label for="ans-${i}-${k}"><b>${esc(q.about||q.kind)}</b> · ${esc(q.question)}</label>${q.kind==="name"?`<select class="prompt-edit" id="ans-${i}-${k}" ${c.answered?"disabled":""}>${(q.options||[]).map(o=>`<option value="${esc(o.id)}" ${o.id===q.guess?"selected":""}>${esc(o.label)}</option>`).join("")}<option value="new" ${!q.guess&&!(q.options||[]).length?"selected":""}>Someone new</option><option value="" ${!q.guess&&(q.options||[]).length?"selected":""}>Not sure — leave it as written</option></select><input class="prompt-edit" id="note-${i}-${k}" placeholder="Anything to add, e.g. a nickname, who they are (optional)" ${c.answered?"disabled":""}>`:`<input class="prompt-edit" id="ans-${i}-${k}" value="${esc(q.guess||"")}" ${c.answered?"disabled":""}>`}</div>`).join(""):`<div class="text">Nothing to ask — the notes read clearly.</div>`}
   if(c.kind==="image_edit"&&res.image){h+=`<div class="plates"><figure><img class="plate" src="/rm/${esc(res.image)}?v=${encodeURIComponent(res.image)}" alt="Edited image preview"><figcaption>Image edit preview<br><small>Based on ${esc(res.source||"")} · ${esc(res.size||"")}</small><br>${res.applied?'<span class="pill ok">applied to article</span>':`<button class="act primary" data-act="apply-image" data-i="${i}">Use this version in article</button>`}</figcaption></figure></div>`}
   if(c.kind==="image_apply"&&res.image){h+=`<div class="plates"><figure><img class="plate" src="/rm/${esc(res.image)}?v=${encodeURIComponent(res.image)}" alt="Updated article image"><figcaption>Applied to the article · ${esc(res.image)}</figcaption></figure></div>`}
   if(res.notes?.length)h+=`<ul class="list">${res.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`;
@@ -196,6 +197,7 @@ function cardHtml(m,i){const c=m.card,res=c.result||{},running=c.status==="runni
    if((c.kind==="commentary"||c.kind==="analysis")&&res.route)a.push(`<a class="act primary" href="${SITE}${res.route}" target="_blank" rel="noopener">Open on site</a>`,`<button class="act" data-act="${c.kind}" data-i="${i}">Write it again</button>`);
    if(c.kind==="sheet"&&res.slots)a.push(`<button class="act primary" data-act="render" data-i="${i}">Render chosen slots</button>`,`<button class="act" data-act="sheet" data-i="${i}">New sheet</button>`);
    if(res.error&&(c.kind==="file"||c.kind==="continue")&&c.job&&!c.continued&&!c.undone)a.push(`<button class="act primary" data-act="continue" data-i="${i}">Continue from where it stopped</button>`);
+   if(c.kind==="review"&&res.questions&&!c.answered&&c.payload)a.push(`<button class="act primary" data-act="file-answers" data-i="${i}">File with these answers</button>`);
    if(res.undo&&!c.undone)a.push(`<button class="act danger" data-act="undo" data-i="${i}">Undo this run</button>`);
    if(a.length)h+=`<div class="actions">${a.join("")}</div>`}
   return h+"</div>"}
@@ -243,13 +245,13 @@ async function send(){if(busy)return;let text=$("input").value.trim();const kind
     // Pasted: notes for the filer go above a line of three dashes, the transcript below it.
     const sep=!file&&body.match(/^([\s\S]{1,2500}?)\n-{3,}\s*\n([\s\S]+)$/);if(sep){hints=sep[1].trim();body=sep[2]}
     push({role:"user",text:file?(hints||"File this session."):(body.length>600?body.slice(0,600)+`\n… (${body.length.toLocaleString()} chars)`:body),title:file?file.name:body.slice(0,44),file:file?.name,tag:"file a session"});
-    return job("file",{text:body,hints},"Filing the session")}
+    return job("review",{text:body,hints},"Questions before filing","",{text:body,hints})}
   if(kind==="edit"){push({role:"user",text,tag:`edit ${target}`});room().event=target;return job("edit",{id:target,instruction:text},`Editing ${target}`,target)}
   if(kind==="image"){push({role:"user",text:text||"Plan the images.",tag:`image ${target}`});room().event=target;return job("sheet",{id:target,notes:text},`Prompt sheet for ${target}`,target)}
   if(kind==="image-edit"){const source=$("imagePick").value;if(!source){alert("Choose an image attached to this event first.");return}
     push({role:"user",text:`Edit ${source}: ${text}`,tag:`image edit ${target}`});room().event=target;return job("image_edit",{id:target,source,prompt:text},`Editing image for ${target}`,target)}
   if(kind==="commentary"||kind==="analysis"){push({role:"user",text:text||`Write the ${kind} track.`,tag:`${kind} ${target}`});room().event=target;return job(kind,{id:target,notes:text},`${kind==="commentary"?"Commentary track":"Analysis track"} for ${target}`,target)}}
-async function job(kind,body,title,event=""){busy=true;updateSend();const i=push({role:"assistant",card:{kind,title,status:"running",events:[],event},tag:kind});
+async function job(kind,body,title,event="",keep=null){busy=true;updateSend();const i=push({role:"assistant",card:{kind,title,status:"running",events:[],event,...(keep?{payload:keep}:{})},tag:kind});
   try{const{job:id}=await post(`/api/desk/${kind}`,{...body,endpoint:endpoint()});room().messages[i].card.job=id;save();
     while(true){await new Promise(r=>setTimeout(r,700));const s=await fetch(`/api/desk/status?job=${id}`).then(r=>r.json());const m=room().messages[i];if(!m)break;
       m.card.events=s.events||[];m.card.status=s.status;if(s.status!=="running"){m.card.result=s.result||{};if(m.card.result.id)room().event=m.card.result.id;save();render();break}render()}}
@@ -266,6 +268,10 @@ async function action(act,i,btn){if(busy)return;const m=room().messages[i],c=m.c
     if(!slots.length){alert("Tick at least one slot.");return}
     push({role:"user",text:`Render slot${slots.length>1?"s":""} ${slots.join(", ")}.`,tag:`render ${id}`});return job("render",{id,slots,prompts},`Rendering ${slots.length} image${slots.length>1?"s":""} for ${id}`,id)}
   if(act==="reroll"){const n=Number(btn?.dataset.slot);push({role:"user",text:`Re-roll slot ${n}.`,tag:`render ${id}`});return job("render",{id,slots:[n]},`Re-rolling slot ${n} for ${id}`,id)}
+  if(act==="file-answers"){const answers=(res.questions||[]).map((q,k)=>{const a=document.getElementById(`ans-${i}-${k}`),n=document.getElementById(`note-${i}-${k}`);
+      return q.kind==="name"?{kind:"name",about:q.about,question:q.question,id:a?.value||"",answer:(n?.value||"").trim()}:{kind:q.kind,about:q.about,question:q.question,answer:(a?.value||"").trim()}});
+    c.answered=true;save();push({role:"user",text:answers.length?answers.map(a=>`${a.about}: ${a.kind==="name"?(a.id||"leave it")+(a.answer?` (${a.answer})`:""):a.answer||"—"}`).join("\n"):"File it.",tag:"answers"});
+    return job("file",{text:c.payload.text,hints:c.payload.hints,answers},"Filing the session")}
   if(act==="continue"){c.continued=true;save();push({role:"user",text:"Continue that filing from where it stopped.",tag:"continue"});return job("continue",{job:c.job},"Continuing the filing")}
   if(act==="undo"){if(!confirm("Undo this run? Every file it changed goes back to how it was, then the bundles are rebuilt."))return;c.undone=true;save();push({role:"user",text:"Undo that run.",tag:"undo"});return job("undo",{job:res.undo},"Undoing the run")}}
 async function chat(text){push({role:"user",text});busy=true;updateSend();const r=room();

@@ -24,6 +24,7 @@ import desk_tracks  # noqa: E402
 import desk_vram  # noqa: E402
 from desk_store import Store, norm  # noqa: E402
 from filing_desk import FilingDesk  # noqa: E402
+import desk_review  # noqa: E402
 
 PAGE = Path(__file__).resolve().parent / "desk.html"
 JOBS: dict[str, dict[str, Any]] = {}
@@ -35,7 +36,7 @@ DESK_MODEL = os.environ.get("DESK_MODEL", "google/gemma-4-12b-qat")
 DESK_TIMEOUT = float(os.environ.get("DESK_TIMEOUT_SECONDS", "420"))
 
 
-ROLES = ("reader", "writer", "json")
+ROLES = ("reader", "writer", "json", "editor")
 MODELS_FILE = Path(__file__).resolve().parent / "desk-models.json"
 
 
@@ -45,9 +46,11 @@ def models_config() -> dict[str, Any]:
         cfg = json.loads(MODELS_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cfg = {}
-    out: dict[str, Any] = {"swap": bool(cfg.get("swap", True))}
+    # The editor (a proofreading pass on each written part) runs only when the file names one.
+    out: dict[str, Any] = {"swap": bool(cfg.get("swap", True)), "edit_pass": isinstance(cfg.get("editor"), dict)}
     for role in ROLES:
-        spec = cfg.get(role) if isinstance(cfg.get(role), dict) else {}
+        spec = cfg.get(role) if isinstance(cfg.get(role), dict) else (cfg.get("writer") if role == "editor" else {})
+        spec = spec if isinstance(spec, dict) else {}
         out[role] = {"model": str(spec.get("model") or DESK_MODEL), "context": spec.get("context")}
     return out
 
@@ -96,12 +99,12 @@ def _emit(job: dict[str, Any]) -> Callable[[str, str], None]:
 
 def start(kind: str, payload: dict[str, Any], lm_completion: Callable[..., str],
           resolve_endpoint: Callable[[Any], str]) -> dict[str, str]:
-    """kind: file | continue | edit | sheet | render | image_edit | image_apply | commentary | analysis | undo"""
+    """kind: review | file | continue | edit | sheet | render | image_edit | image_apply | commentary | analysis | undo"""
     if kind == "continue":
         old = str(payload.get("job", "")).strip()
         if not old or Store().load_state(old) is None:
             raise ValueError("that run left no checkpoint to continue from (only session filings are checkpointed)")
-    if kind == "file" and len(str(payload.get("text", "")).strip()) < 200:
+    if kind in ("review", "file") and len(str(payload.get("text", "")).strip()) < 200:
         raise ValueError("paste the session transcript or account (at least a few paragraphs)")
     if kind in ("edit", "sheet", "render", "image_edit", "image_apply", "commentary", "analysis") and not str(payload.get("id", "")).strip():
         raise ValueError("an event id is required")
@@ -123,6 +126,16 @@ def start(kind: str, payload: dict[str, Any], lm_completion: Callable[..., str],
     url = resolve_endpoint(endpoint)
     base = desk_vram.lm_base(url)
     state = {"current": ""}
+    # Map each configured name onto an installed model, so a missing one never unloads
+    # the working model and then fails.
+    resolved: dict[str, str] = {}
+    for r in ROLES:
+        name = roles[r]["model"]
+        if name not in resolved:
+            resolved[name], note = desk_vram.resolve(base, name)
+            if note:
+                emit("step", note)
+        roles[r] = {**roles[r], "model": resolved[name]}
 
     def llm(system: str, prompt: str, max_tokens: int, role: str = "json") -> str:
         spec = roles.get(role) or roles["json"]
@@ -144,12 +157,19 @@ def start(kind: str, payload: dict[str, Any], lm_completion: Callable[..., str],
                           for r in ("reader", "writer"))
                 # ~3.6 chars per token; keep room for the instructions and the longest reply.
                 desk = FilingDesk(store, llm, emit, digest_chars=int(max(ctx - 4200, 2500) * 3.6),
-                                  checkpoint=lambda st: store.save_state(job["id"], st))
-                if kind in ("file", "continue", "edit", "sheet", "commentary", "analysis"):
+                                  checkpoint=lambda st: store.save_state(job["id"], st),
+                                  edit_pass=bool(roles.get("edit_pass")) and not payload.get("model"))
+                if kind in ("review", "file", "continue", "edit", "sheet", "commentary", "analysis"):
                     emit("step", "models · " + " · ".join(f"{r}: {roles[r]['model']}" for r in ROLES)
                          + f" · prompts sized for {ctx} ctx")
-                if kind == "file":
-                    result = desk.file_session(str(payload["text"]), str(payload.get("hints", "")))
+                if kind == "review":
+                    emit("step", "reading the notes for anything to ask you")
+                    result = desk_review.review(desk, str(payload["text"]), str(payload.get("hints", "")))
+                    emit("step", f"{len(result['questions'])} question(s) for you")
+                elif kind == "file":
+                    answers = payload.get("answers")
+                    result = desk.file_session(str(payload["text"]), str(payload.get("hints", "")),
+                                               answers=answers if isinstance(answers, list) else None)
                 elif kind == "continue":
                     old = str(payload["job"]).strip()
                     state = store.load_state(old) or {}

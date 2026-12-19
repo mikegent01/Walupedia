@@ -18,57 +18,87 @@ PARTS_MIN, PARTS_MAX = 3, 14
 WORDS_PER_PART_OF_ACCOUNT = 220   # roughly how much transcript one part covers
 
 ASIDE_RULE = ("Near the end of the part, one Waluigi aside: its own paragraph, wrapped in single asterisks, "
-              "opening '*WAH!' and 40-70 words long — a joke that punctures the moment, a catch the party "
-              "missed, a correction of a claim, or a tell pointing at a detail that pays off. He reacts; he "
-              "never previews.")
+              "opening '*WAH!' and 40-70 words long — a jab at what a character just did or gave away (greed, "
+              "bluster, cowardice, a slip), a catch the party missed, or a tell pointing at a detail that "
+              "pays off. He reacts to the people in the scene, never to the record itself (spelling, notes, "
+              "players, the archive); he never previews.")
 NO_ASIDE_RULE = "This part runs clean: no Waluigi aside at all."
 
 PART_RULES = (
     "Rules for this part (STORY_FORMAT_GUIDE):\n"
     "- {lo}-{hi} words. Paragraphs of 30-40 words (3-6 sentences).\n"
-    "- Shape: one short scene-setter (the place plus one physical detail); 4-8 paragraphs of action and "
-    "quoted speech with bodies, objects and sounds; the turn (the beat that costs someone something); "
-    "{aside_slot}; 1-2 landing paragraphs on the consequence and the next hook.\n"
-    "- Close third person. Make it physical: show the beat, do not report it. Use sensory words (cold, "
-    "dust, echo, creak, smell, weight).\n"
-    "- Texture (light, weather, sounds) may be added. Load-bearing facts may not: no new events, names, "
-    "outcomes, owners or reasons that the account does not give.\n"
-    "- The lines that carry a beat are quoted exactly as spoken.\n"
+    "- Shape: {opening}; action and quoted speech with bodies, objects and sounds, in the order the notes "
+    "give them; the turn (the beat that costs someone something); {aside_slot}; one landing paragraph on "
+    "the consequence, ending on a closing image that keeps the danger alive and, if LATER PARTS are "
+    "listed, hints at what waits next without revealing it.\n"
+    "- Close third person. Make it physical: show the beat, do not report it.\n"
+    "- Every beat in YOUR NOTES appears, in order, and nothing from outside them. If the notes are thin, "
+    "write a shorter part: never pad with description, never restate a beat, never repeat a sentence or "
+    "image from earlier parts.\n"
+    "- Texture (light, weather, sounds) may be added sparingly. Load-bearing facts may not: no new events, "
+    "names, outcomes, owners or reasons that the notes do not give. Who does what stays exactly as in the "
+    "notes.\n"
+    "- The lines that carry a beat are quoted as spoken. Keep each speaker's voice: fix spelling so the "
+    "reader follows, but keep their word choice, run-ons, stiffness and awkwardness — a pompous or "
+    "fumbling speaker stays pompous or fumbling. Never polish one character into another's voice.\n"
+    "- Events happen in exactly the order the notes give them (who acts, then what follows).\n"
+    "- Turn the notes into a scene: describe what bodies, hands and eyes do between the lines. Never "
+    "paste a sentence from the notes outside quotation marks.\n"
+    "- Every spoken line is in quotation marks, and each new speaker starts a new paragraph.\n"
+    "- Use the character names exactly as listed in the cast.\n"
     "- Never use these words outside a quote: " + ", ".join(BANNED_WORDS) + ".\n"
     "- Markdown only: no HTML, no tables, no heading (the heading is added for you)."
 )
+FIRST_OPENING = ("open on the situation in a short plain sentence or two, add ONE sensory detail of the place, "
+                 "then give the first line that matters its own short paragraph (see the STYLE SAMPLE)")
+STYLE_SAMPLE = ("STYLE SAMPLE (rhythm and layout only — never copy its words):\n"
+                "One side of the manor had been secured. Only the other remained. Dust drifted through the "
+                "stagnant air as Dan approached the next door.\n\nHe paused.\n\n"
+                "\"I sense a summoned spirit in this room.\"\n")
+LATER_OPENING = ("open on the situation or a line of speech, not on the air, dust, light or smell — the "
+                 "setting is already established; one sensory detail later in the part is enough")
 
 
-def part_prompt(i: int, n: int, part: dict, prev_tail: str, account: str, aside: bool,
-                later: str = "", hints: str = "") -> str:
+def part_length(slice_words: int) -> tuple[int, int]:
+    """Words a part should run for the notes behind it: about 1.4x the notes, never padded past
+    the guide's band. A thin slice makes a short part instead of filler."""
+    hi = max(160, min(PART_TARGET[1], round(slice_words * 1.6)))
+    lo = max(120, min(PART_TARGET[0], round(slice_words * 1.1)))
+    return min(lo, hi - 40), hi
+
+
+def part_prompt(i: int, n: int, part: dict, prev_tail: str, notes: str, aside: bool,
+                later: str = "", hints: str = "", cast: str = "", length: tuple[int, int] | None = None) -> str:
     lines = "\n".join(f"- {l}" for l in part.get("lines") or []) or "- (none listed)"
-    # Small models undershoot: ask for the top of the band so the result lands inside it.
-    rules = PART_RULES.format(lo=380, hi=PART_TARGET[1],
+    lo, hi = length or (380, PART_TARGET[1])
+    rules = PART_RULES.format(lo=lo, hi=hi, opening=FIRST_OPENING if i == 1 else LATER_OPENING,
                               aside_slot=ASIDE_RULE if aside else NO_ASIDE_RULE)
     return (f"Write Part {i} of {n} of the archive article, titled \"{part.get('heading')}\".\n"
-            f"What happens in this part (and nothing else): {part.get('beats')}\n"
-            f"Lines to keep verbatim:\n{lines}\n"
+            f"In short: {part.get('beats')}\n"
+            f"Lines to keep:\n{lines}\n"
+            + (f"Cast (use these names): {cast}\n" if cast else "")
             + (f"The previous part ended: \"{prev_tail}\"\n" if prev_tail else "This is the opening part.\n")
             + (f"The filer's framing of the whole session (follow it): {hints}\n" if hints else "")
-            + (f"LATER PARTS cover these beats — do NOT write them, stop before them: {later}\n" if later
+            + (f"LATER PARTS cover these beats — do NOT write them: {later}\n" if later
                else "This is the final part: land the session's ending.\n")
-            + f"\n{rules}\n- Under 350 words is too short: slow the scene down rather than skipping ahead.\n"
-            f"\nTHE ACCOUNT (write only this part's beats from it):\n{account}")
+            + f"\n{rules}\n" + (f"\n{STYLE_SAMPLE}" if i == 1 else "")
+            + f"\nYOUR NOTES (this part covers exactly these, start to finish):\n{notes}")
 
 
-def expand_prompt(text: str, words: int) -> str:
-    return (f"This part of an archive article is only {words} words; the guide wants {PART_TARGET[0]}-"
-            f"{PART_TARGET[1]}. Rewrite it at that length by slowing the scene down: bodies, objects, "
+def expand_prompt(text: str, words: int, target: tuple[int, int] = PART_TARGET) -> str:
+    return (f"This part of an archive article is only {words} words; the guide wants {target[0]}-"
+            f"{target[1]}. Rewrite it at that length by slowing the scene down: bodies, objects, "
             "sounds and the quoted dialogue. Add no new facts, people or outcomes. Keep any '*WAH!' aside. "
             f"Return only the rewritten part.\n\n{text}")
 
 
 def outline_prompt(parts: int, account: str, cast: str, hints: str) -> str:
-    return ("Plan an archive article from this session account as exactly "
-            f"{parts} chronological parts. JSON: {{\"parts\": [{{\"heading\": a short evocative heading, "
-            "\"beats\": 2-4 sentences on what happens in this part, \"lines\": [the 1-3 spoken lines that "
-            "define the part, copied verbatim with the speaker's character name]}]}. Split by scene or "
-            "decision, never mid-scene. Every beat in the account belongs to exactly one part.\n"
+    """`account` is already split into numbered parts; the model only names and sums them up."""
+    return ("Plan an archive article from this session account. It is already split into exactly "
+            f"{parts} numbered parts, in order. JSON: {{\"parts\": [{{\"heading\": a short evocative heading, "
+            "\"beats\": 2-4 sentences on what happens in this part, covering its LAST lines too, \"lines\": "
+            "[the 1-3 spoken lines that define the part, copied from that part with the speaker's character "
+            "name]}]}, one entry per numbered part, same order. Do not move beats between parts.\n"
             f"Cast: {cast}\n" + (f"Filer's hints: {hints}\n" if hints else "") + f"\nACCOUNT:\n{account}")
 
 

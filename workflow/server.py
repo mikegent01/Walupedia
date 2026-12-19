@@ -923,7 +923,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if self.path.startswith("/api/desk/"):
                 kind = self.path[len("/api/desk/"):]
-                if kind not in ("file", "continue", "edit", "sheet", "render", "image_edit", "image_apply",
+                if kind not in ("review", "file", "continue", "edit", "sheet", "render", "image_edit", "image_apply",
                                 "commentary", "analysis", "undo"):
                     raise ValueError("unknown desk action")
                 json_response(self, desk_api.start(kind, payload, lm_completion, resolve_endpoint))

@@ -72,6 +72,42 @@ def restore_lm(base: str, rows: list[dict[str, Any]]) -> list[str]:
     return notes
 
 
+def installed_llms(base: str) -> list[str]:
+    return [m.get("key") for m in _call(f"{base}/api/v1/models", timeout=10).get("models", [])
+            if m.get("type") == "llm" and m.get("key")]
+
+
+def resolve(base: str, wanted: str) -> tuple[str, str]:
+    """Map a configured model name onto one LM Studio actually has.
+
+    Exact key, then a key containing the name without its publisher ('qwen3.5-9b'
+    matches 'qwen3.5-9b-the-defiant-…'), then the same family ('qwen'), then the
+    loaded LLM, then any installed LLM. Returns (model, note); note is '' on an exact hit
+    or when LM Studio cannot be read (the name is passed through unchanged)."""
+    try:
+        keys = installed_llms(base)
+    except Exception:  # noqa: BLE001
+        return wanted, ""
+    if not keys or wanted in keys:
+        return wanted, ""
+    short = lambda k: k.rsplit("/", 1)[-1].lower()  # noqa: E731
+    name = short(wanted)
+    family = "".join(ch for ch in name.split("-")[0] if ch.isalpha())
+    tiers = [
+        [k for k in keys if name in short(k) or short(k) in name],
+        [k for k in keys if family and short(k).startswith(family)],
+    ]
+    try:
+        tiers.append([r["model"] for r in loaded_llms(base)])
+    except Exception:  # noqa: BLE001
+        pass
+    tiers.append(keys)
+    for tier in tiers:
+        if tier:
+            return tier[0], f"'{wanted}' is not installed in LM Studio; using '{tier[0]}'"
+    return wanted, ""
+
+
 def context_length(base: str, model: str = "") -> int:
     """The loaded model's context window (what the desk sizes its prompts to)."""
     try:

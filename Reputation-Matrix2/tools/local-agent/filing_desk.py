@@ -16,12 +16,14 @@ swaps models at most twice. `emit(kind, text)` reports progress.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import time
 from typing import Any, Callable
 
 import desk_prompts as P
+import desk_review as R
 from desk_store import SPEAKER_RE
 from desk_store import (MONTHS, Store, banned_word_hits, handle_hits, norm, scrub_handles,
                         slug, speaker_handles, time_code)
@@ -48,6 +50,60 @@ def ds_speaker_lines(text: str) -> list[str]:
 
 def words(text: str) -> int:
     return len(re.findall(r"\b[\w'’-]+\b", str(text or "")))
+
+
+SCENE_BREAK = re.compile(r"^\s*(next (door|room|day|morning|stop|area|floor|scene)\b|they (head|go|leave|return)|back at|later\b|meanwhile|"
+                         r"the next|after that|that night|the following)", re.I)
+HONORIFICS = {"professor", "prof", "doctor", "dr", "sir", "lady", "lord", "mister", "mr", "mrs", "ms",
+              "captain", "capt", "master", "parson", "the", "father", "sister", "brother", "king", "queen"}
+
+
+def split_account(account: str, n: int) -> list[str]:
+    """Cut the account into n consecutive slices of about equal words, in code, so every line
+    lands in exactly one part. A cut prefers a scene change ("next door", "they head back")
+    near its ideal place; a model left to plan its own parts dropped whole scenes."""
+    lines = [l for l in str(account).splitlines() if l.strip()]
+    if n <= 1 or len(lines) <= n:
+        return ["\n".join(lines)] if n <= 1 or len(lines) <= 1 else [l for l in lines][:n]
+    counts = [max(1, words(l)) for l in lines]
+    total, cum = sum(counts), []
+    run = 0
+    for c in counts:
+        run += c
+        cum.append(run)
+    share = total / n
+    cuts, last = [], 0
+    for k in range(1, n):
+        ideal = share * k
+        best, best_cost = None, None
+        for j in range(last + 1, len(lines) - (n - k) + 1):   # a cut before line j
+            dist = abs(cum[j - 1] - ideal) / share
+            if dist > 0.6 or cum[j - 1] - (cum[last - 1] if last else 0) < share * 0.45:
+                continue
+            cost = dist - (0.55 if SCENE_BREAK.match(lines[j]) else 0)
+            if best_cost is None or cost < best_cost:
+                best, best_cost = j, cost
+        if best is None:
+            best = min(range(last + 1, len(lines) - (n - k) + 1), key=lambda j: abs(cum[j - 1] - ideal))
+        cuts.append(best)
+        last = best
+    bounds = [0] + cuts + [len(lines)]
+    return ["\n".join(lines[a:b]) for a, b in zip(bounds, bounds[1:])]
+
+
+def strip_heading_echo(text: str, heading: str) -> str:
+    """Models repeat the part heading as a plain first line ("The Silent Guest: Part 1 of 6")."""
+    first, _, rest = text.partition("\n")
+    if heading and norm(first).startswith(norm(heading)) and len(first) < len(heading) + 30:
+        return rest.lstrip()
+    return text
+
+
+def part_floor(part: dict[str, Any]) -> int:
+    """Shortest acceptable part: the guide's floor, or ~70% of a slice-sized target."""
+    if part.get("notes"):
+        return min(P.PART_MIN, int(P.part_length(words(part["notes"]))[0] * 0.7))
+    return P.PART_MIN
 
 
 def _repair_truncated(text: str) -> Any:
@@ -130,8 +186,10 @@ def parse_json(text: str) -> Any:
 class FilingDesk:
     def __init__(self, store: Store, llm: LLM, emit: Emit | None = None,
                  run_checks: bool = True, digest_chars: int = DIGEST_CHARS,
-                 checkpoint: Callable[[dict[str, Any]], None] | None = None):
+                 checkpoint: Callable[[dict[str, Any]], None] | None = None, edit_pass: bool = False):
         self.store = store
+        self.edit_pass = edit_pass          # a second model proofreads each written part ("editor" role)
+        self.aliases: dict[str, dict[str, Any]] = {}   # names the filer placed this run
         self.digest_chars = max(4000, digest_chars)
         self._llm = llm
         self.emit = emit or (lambda kind, text: None)
@@ -198,9 +256,11 @@ class FilingDesk:
             rid = str(rec.get("id") or "")
             if not rid:
                 continue
-            for key in (rec.get("name"), rec.get("title"), rid.replace("_", " ")):
+            for key in (rec.get("name"), rec.get("title"), rid.replace("_", " "), *(rec.get("aliases") or [])):
                 if key and norm(key) and norm(key) not in out:
                     out[norm(key)] = rec
+        if kind == "characters":
+            out.update(self.aliases)        # the filer's answer beats any spelling match
         return out
 
     @staticmethod
@@ -211,9 +271,41 @@ class FilingDesk:
         hits = {id(r): r for k, r in index.items() if key and (k.startswith(key + " ") or k.endswith(" " + key))}
         if len(hits) == 1:
             return next(iter(hits.values()))
+        hit = FilingDesk._resolve_loose(key, index)
+        if hit is not None:
+            return hit
         # "Kongo Bongo, the dock" / "the Mines (east shaft)": try the place before the qualifier
         head = re.split(r"[,(;]| - | — ", str(name))[0].strip()
         return FilingDesk._resolve(head, index) if head and head != str(name).strip() else None
+
+    @staticmethod
+    def _resolve_loose(key: str, index: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+        """Notes misspell and decorate names: "Professor Pellinhost" is Parson Pellinost, "Dan
+        Flameward" is Dan. Titles are dropped, then a unique near-spelling of the whole name or
+        of its surname wins, then a one-word record name that opens the given name."""
+        toks = [t for t in key.split() if t not in HONORIFICS]
+        if not toks:
+            return None
+        bare = " ".join(toks)
+        if bare != key and bare in index:
+            return index[bare]
+        def unique(recs: list[dict[str, Any]]) -> dict[str, Any] | None:
+            got = {id(r): r for r in recs}
+            return next(iter(got.values())) if len(got) == 1 else None
+        stripped = {" ".join(t for t in k.split() if t not in HONORIFICS): r for k, r in index.items()}
+        close = difflib.get_close_matches(bare, list(stripped), n=3, cutoff=0.88)
+        if close and (hit := unique([stripped[c] for c in close])):
+            return hit
+        if len(toks) >= 2 and len(toks[-1]) >= 5:      # surname alone, near-spelled
+            recs = [r for k, r in stripped.items() if k and
+                    difflib.SequenceMatcher(None, k.split()[-1], toks[-1]).ratio() >= 0.85]
+            if hit := unique(recs):
+                return hit
+        if len(toks) >= 2 and len(toks[0]) >= 3:        # "dan flameward" -> the record named "Dan"
+            recs = [r for k, r in index.items() if k == toks[0] and norm(r.get("name")) == toks[0]]
+            if hit := unique(recs):
+                return hit
+        return None
 
     def _world_of(self, kind: str, rid: str) -> str | None:
         rel = self.store.shard_of(kind, rid) or ""
@@ -256,7 +348,8 @@ class FilingDesk:
             + f"\nPART {n} of {total}:\n{text}", max(400, int(share / 3.2)), role="reader")
 
     # ---- the session filing ----
-    def file_session(self, transcript: str, hints: str = "", state: dict[str, Any] | None = None) -> dict[str, Any]:
+    def file_session(self, transcript: str, hints: str = "", state: dict[str, Any] | None = None,
+                     answers: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         """File a session. With `state` from an earlier, failed run, every step it finished is
         reused: the digest, facts, character profiles, outline, the stubs already written to
         the stores and every story part already written."""
@@ -270,8 +363,20 @@ class FilingDesk:
         st.setdefault("hints", hints)
         self._save()
         store = self.store
+        handles = speaker_handles(transcript, set(self._index("characters")), store.root)
+        # ---------- the filer's answers, then clean notes ----------
+        answers = answers if answers is not None else st.get("answers")
+        if answers is not None:
+            st["answers"] = answers
+            answered = R.apply_answers(self, answers)       # re-applied on continue: aliases are idempotent
+            if answered:
+                hints = (hints + "\n" if hints else "") + "The filer's answers:\n" + answered
+            if "cleaned" not in st:
+                self.emit("step", "0/8 cleaning the notes with the filer's answers")
+                self._save(cleaned=R.clean(self, transcript, answered))
+            transcript = st["cleaned"]
+            handles |= speaker_handles(transcript, set(self._index("characters")), store.root)
         chars, locs = self._index("characters"), self._index("locations")
-        handles = speaker_handles(transcript, set(chars), store.root)
         now = store.current_date()
         labelled = len(ds_speaker_lines(transcript))
         if labelled < 3 and not hints.strip() and "account" not in st:
@@ -342,13 +447,19 @@ class FilingDesk:
         else:
             self.emit("step", f"3/8 outlining {n_parts} parts")
             cast_names = ", ".join([p["name"] for p in participants] + [nm for nm, _ in unknown])
-            plan = self.ask_json(P.outline_prompt(n_parts, account, cast_names, hints), 2200, role="reader")
-            parts = [p for p in (plan.get("parts") if isinstance(plan, dict) else plan) or []
-                     if isinstance(p, dict) and p.get("heading")]
-            if not parts:
-                raise ValueError("the model returned no outline parts")
-            if len(parts) != n_parts:
-                self.notes.append(f"outline came back with {len(parts)} parts (asked for {n_parts})")
+            slices = split_account(account, n_parts)
+            numbered = "\n\n".join(f"PART {i}:\n{t}" for i, t in enumerate(slices, 1))
+            plan = self.ask_json(P.outline_prompt(len(slices), numbered, cast_names, hints), 2200, role="reader")
+            got = [p for p in (plan.get("parts") if isinstance(plan, dict) else plan) or [] if isinstance(p, dict)]
+            if len(got) != len(slices):
+                self.notes.append(f"outline came back with {len(got)} parts for {len(slices)} slices — "
+                                  "headings filled in where missing")
+            parts = []
+            for i, text in enumerate(slices):
+                p = got[i] if i < len(got) else {}
+                parts.append({"heading": str(p.get("heading") or f"Part {i + 1}").strip(),
+                              "beats": p.get("beats") or text[:300], "lines": p.get("lines") or [],
+                              "notes": text})
             self._save(parts=parts)
 
         # ---------- deterministic: locations + characters on file ----------
@@ -360,6 +471,7 @@ class FilingDesk:
                                                  handles, event_id, world)
 
         # ---------- writer model: the story, part by part ----------
+        unknown_names: list[str] = []      # stubs were filed above and are in participants now
         body: list[str] = list(st.get("body") or [])
         prev_tail, short = "", []
         if body:
@@ -371,23 +483,43 @@ class FilingDesk:
                 continue                 # written by the earlier run
             aside = (i % 6) != 4          # ~1 part in 6 runs clean (guide §5)
             self.emit("step", f"5/8 writing part {i}/{len(parts)} — {part['heading']}")
-            ahead = " | ".join(str(p.get("beats") or p["heading"]) for p in parts[i:])
-            text = self.ask(P.part_prompt(i, len(parts), part, prev_tail, account, aside, ahead, hints[:800]),
-                            1100, role="writer")
-            text = self._clean_part(text)
-            if words(text) < P.PART_MIN:
-                self.emit("step", f"part {i} is {words(text)} words — asking for the full length")
-                longer = self._clean_part(self.ask(P.expand_prompt(text, words(text)), 1100, role="writer"))
-                if words(longer) > words(text):
-                    text = longer
-            if words(text) < P.PART_MIN:
+            text = self.write_part(i, parts, prev_tail, account, participants, unknown_names, aside, hints)
+            if words(text) < part_floor(part):
                 short.append(f"{i} ({words(text)}w)")
             body.append(f"## {part['heading'].strip()}\n\n{text}")
             self._save(body=body)
             paras = [p for p in text.split("\n\n") if p.strip() and not p.lstrip().startswith("*")]
             prev_tail = (paras[-1] if paras else text)[-400:]
+        if self.edit_pass and not st.get("edited"):
+            cast = ", ".join(p["name"] for p in participants)
+            for i, part in enumerate(parts):
+                self.emit("step", f"5b/8 proofreading part {i + 1}/{len(parts)}")
+                head, _, text = body[i].partition("\n\n")
+                body[i] = f"{head}\n\n{R.proofread(self, text, part.get('notes') or account, cast)}"
+            self._save(body=body, edited=True)
         return self._finish(st, facts, parts, body, short, participants, loc, loc_name, world, tc, window,
                             later, y, m, d, event_id, hints, handles)
+
+    def write_part(self, i: int, parts: list[dict[str, Any]], prev_tail: str, account: str,
+                   participants: list[dict[str, Any]], unknown_names: list[str], aside: bool, hints: str) -> str:
+        """Write part i (1-based) from its own slice of the notes, sized to that slice."""
+        part = parts[i - 1]
+        notes = part.get("notes") or account          # an outline saved by an older run has no slice
+        length = P.part_length(words(notes)) if part.get("notes") else None
+        cast = ", ".join([p["name"] for p in participants] + unknown_names)
+        ahead = " | ".join(str(p.get("beats") or p["heading"]) for p in parts[i:])
+        text = self._clean_part(self.ask(
+            P.part_prompt(i, len(parts), part, prev_tail, notes, aside, ahead, hints[:800], cast, length),
+            1100, role="writer"))
+        text = strip_heading_echo(text, str(part.get("heading") or ""))
+        floor = part_floor(part)
+        if words(text) < floor:
+            self.emit("step", f"part {i} is {words(text)} words — asking for the full length")
+            target = length or P.PART_TARGET
+            longer = self._clean_part(self.ask(P.expand_prompt(text, words(text), target), 1100, role="writer"))
+            if words(longer) > words(text):
+                text = longer
+        return text
 
     def _file_stubs(self, st, facts, loc, loc_name, locs, unknown, stubs, participants, handles, event_id, world):
         store = self.store

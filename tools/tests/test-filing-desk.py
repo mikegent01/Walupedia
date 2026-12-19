@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Reputation-Matrix2" / "tools" / "local-agent"))
 
 import desk_store as ds  # noqa: E402
-from filing_desk import FilingDesk, parse_json, words  # noqa: E402
+import desk_prompts as P  # noqa: E402
+from filing_desk import FilingDesk, parse_json, split_account, words  # noqa: E402
 
 FAILS: list[str] = []
 
@@ -117,6 +118,17 @@ def main() -> int:
     tc, window, later, _ = ds.time_code({"stated": False, "hour": 22}, "material", (1040, 9, 5))
     check("time code: no date → world clock day, hour estimated", tc == "TC:1040-09-05T22:00/MAT" and "estimate" in window, tc)
 
+    acct = "\n".join(["they open the door and look " * 3] * 6 + ["next room is red"] + ["a knock and a boom " * 3] * 6)
+    sl = split_account(acct, 2)
+    check("split: every line kept, in order", "\n".join(sl) == acct)
+    check("split: cuts at the scene change", sl[1].startswith("next room"), sl[1][:30])
+    idx = {"dan": {"id": "dan", "name": "Dan"}, "parson pellinost": {"id": "pp", "name": "Parson Pellinost"},
+           "hena": {"id": "hena", "name": "Hena"}}
+    check("resolve: misspelled surname behind a title", (FilingDesk._resolve("Professor Pellinhost", idx) or {}).get("id") == "pp")
+    check("resolve: first name plus unknown surname", (FilingDesk._resolve("Dan Flameward", idx) or {}).get("id") == "dan")
+    check("resolve: a stranger stays unknown", FilingDesk._resolve("Hawk Eyes", idx) is None)
+    check("part length follows the notes", P.part_length(80)[1] < P.part_length(300)[1] <= P.PART_TARGET[1])
+
     root = tree()
     try:
         store = ds.Store(root, backup_dir=root / "backups")
@@ -133,6 +145,35 @@ def main() -> int:
         check("stated later date flagged laterDated", ev.get("laterDated") is True and ev["timeCode"].startswith("TC:1041-01-02"))
         check("player handles scrubbed", "mike" not in blob.lower() and "xx_gorb99" not in blob)
         check("new character stub from wrapped list", store.get("characters", "funky_kong") is not None)
+
+        # ask first: a name question offers the record, the answer becomes an alias that resolves next time
+        import desk_review as R
+        def review_llm(system, prompt, max_tokens, role):
+            if prompt.startswith("Read these session notes"):
+                return json.dumps({"names": [{"name": "DK Flamefist", "guessId": "donkey_kong", "sure": False}],
+                                   "questions": [{"kind": "typo", "about": "lantren", "question": "lantern?", "guess": "lantern"}]})
+            if prompt.startswith("Clean these session notes"):
+                return "Donkey Kong: This thing is humming!\nLantern Voice: Return me to Brasswick.\n"
+            if prompt.startswith("You are proofreading"):
+                return json.dumps({"fixes": [{"find": "Morag said dryly", "replace": "Dan said", "why": "speaker"},
+                                             {"find": "not in the text", "replace": "x"}]})
+            return "{}"
+        rd = FilingDesk(store, review_llm, run_checks=False)
+        got = R.review(rd, "DK Flamefist picks up the lantren. " * 3)
+        nq = [q for q in got["questions"] if q["kind"] == "name"]
+        check("review: unknown nickname asked with the record as an option",
+              nq and any(o["id"] == "donkey_kong" for o in nq[0]["options"]), str(got)[:300])
+        text = R.apply_answers(rd, [{"kind": "name", "about": "DK Flamefist", "id": "donkey_kong", "answer": "his nickname"},
+                                    {"kind": "typo", "about": "lantren", "question": "lantern?", "answer": "lantern"}])
+        check("answers: alias saved on the record", "DK Flamefist" in (store.get("characters", "donkey_kong") or {}).get("aliases", []))
+        check("answers: alias resolves for the rest of the run (other runs after the bundle rebuild)",
+              (FilingDesk._resolve("DK Flamefist", rd._index("characters")) or {}).get("id") == "donkey_kong", text)
+        check("clean: a reply that drops lines is refused", R.clean(rd, "a b c\n" * 10) == "a b c\n" * 10)
+        part = "The room was cold and the candle guttered low.\n\n“I hear you,” Morag said dryly, arms crossed."
+        fixed = R.proofread(rd, part, "Dan: i hear you", "Dan, Morag")
+        check("proofread: a named fix is applied, the prose around it kept",
+              fixed.startswith("The room was cold") and "“I hear you,” Dan said" in fixed, fixed)
+        check("quotes: a missing opening mark is restored", R.fix_quotes("Fine,” he said.") == "“Fine,” he said.")
         check("model's own heading stripped, desk headings used",
               "Heading the model" not in ev["description"] and ev["description"].count("\n## ") == 3)
         check("dict verdict flattened to text", isinstance(ev["waluigiAssessment"], str) and "Recommendation: b" in ev["waluigiAssessment"])
