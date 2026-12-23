@@ -552,6 +552,55 @@ def _save_path(name: str = "chatroom") -> Path:
     return SAVE_DIR / f"{clean}.json"
 
 
+MERGED_BY_ID = ("lore", "chars", "scenarios", "newChars", "episodes")
+
+
+def merge_chatroom_bundles(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
+    """Fold a page's save into the one already on disk.
+
+    The chatroom can be open on several ports (8765, 8787, ...). Each port has
+    its own browser storage, and the browser keeps only the 30 newest chats,
+    so each page sends a different list. Writing the newest save over the file
+    used to wipe the chats only the other pages had. Now chats are merged by
+    id (the copy edited last wins) and the ids a page deleted stay deleted.
+    """
+    out = dict(new)
+    gone: dict[str, float] = {}
+    for src in (old.get("goneRooms"), new.get("goneRooms")):
+        if isinstance(src, dict):
+            for key, at in src.items():
+                try:
+                    gone[str(key)] = max(gone.get(str(key), 0), float(at or 0))
+                except (TypeError, ValueError):
+                    continue
+    rooms: dict[str, Any] = {}
+    order: list[str] = []
+    for src in (old.get("rooms"), new.get("rooms")):
+        for room in src if isinstance(src, list) else []:
+            if not isinstance(room, dict) or not room.get("id"):
+                continue
+            rid = str(room["id"])
+            have = rooms.get(rid)
+            if have is None:
+                order.append(rid)
+                rooms[rid] = room
+            elif float(room.get("updated") or 0) >= float(have.get("updated") or 0):
+                rooms[rid] = room
+    out["rooms"] = [
+        rooms[rid] for rid in order
+        if not (rid in gone and float(rooms[rid].get("updated") or 0) <= gone[rid])
+    ]
+    out["goneRooms"] = gone
+    # Lore, memories and invented people: union by id, this page's copy wins.
+    for key in MERGED_BY_ID:
+        old_items, new_items = old.get(key), new.get(key)
+        if not isinstance(old_items, list) or not isinstance(new_items, list):
+            continue
+        seen = {str(x.get("id")) for x in new_items if isinstance(x, dict) and x.get("id")}
+        out[key] = [x for x in old_items if isinstance(x, dict) and x.get("id") and str(x["id"]) not in seen] + new_items
+    return out
+
+
 def chatroom_save(payload: dict[str, Any]) -> dict[str, Any]:
     """Write the reader's chatroom state to disk, beside the server.
 
@@ -575,6 +624,16 @@ def chatroom_save(payload: dict[str, Any]) -> dict[str, Any]:
             had = 0
         if had:
             raise ValueError(f"refusing to replace a save with {had} chats by one with none")
+    if path.exists() and not payload.get("force"):
+        try:
+            on_disk = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - unreadable file: the new save stands alone
+            on_disk = None
+        if isinstance(on_disk, dict):
+            bundle = merge_chatroom_bundles(on_disk, bundle)
+            body = json.dumps(bundle, ensure_ascii=False, indent=1)
+            if len(body.encode("utf-8")) > SAVE_MAX_BYTES:
+                raise ValueError("that save is too large")
     if path.exists():
         stamp = time.strftime("%Y%m%d-%H%M%S")
         backup = path.with_name(f"{path.stem}.{stamp}.bak.json")

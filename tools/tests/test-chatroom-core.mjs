@@ -110,6 +110,39 @@ check('import: importing twice does not duplicate anything', fresh.rooms.length 
 check('import: a re-import says the chats are already on file, not that nothing imported',
   again.roomsSame === 3 && again.roomsUpdated === 0);
 
+check('import: a chat deleted on one port stays deleted when another port\u2019s copy still has it', (() => {
+  const here = RP.loadState({ getItem: () => null, setItem() {} });
+  RP.importBundle(here, everything, 'merge');
+  const goneId = here.rooms[0].id;
+  RP.forgetRooms(here, [goneId]);
+  const other = RP.loadState({ getItem: () => null, setItem() {} });
+  RP.importBundle(other, everything, 'merge');               // the other port never saw the delete
+  RP.importBundle(other, RP.exportBundle(here), 'merge');    // ...until it reads the shared save
+  RP.importBundle(here, everything, 'merge');                // and the old copy cannot bring it back here
+  let kept = '';
+  RP.saveState({ setItem(k, v) { kept = v; } }, here);
+  const reloaded = RP.loadState({ getItem: () => kept });
+  const restored = RP.loadState({ getItem: () => null, setItem() {} });
+  restored.goneRooms = { [goneId]: Date.now() };
+  RP.importBundle(restored, everything, 'replace');          // a deliberate restore brings it back
+  return !other.rooms.some(r => r.id === goneId) && !here.rooms.some(r => r.id === goneId) &&
+    here.rooms.length === 2 && reloaded.goneRooms && reloaded.goneRooms[goneId] > 0 &&
+    restored.rooms.some(r => r.id === goneId);
+})());
+
+check('song: a turn marked 🎵 reaches the model as sung, with the order to sing back, and only while it is the last turn', (() => {
+  const sansSong = RP.normChar({ id: 'sans', name: 'Sans' });
+  const room = RP.newRoom([sansSong], {});
+  const st = RP.blankState();
+  st.rooms.push(room);
+  room.messages.push({ id: 'u1', role: 'user', text: 'Wake me from this nightmare', song: true, at: 1 });
+  const sung = RP.systemFor(st, room, sansSong).includes('THE PLAYER IS SINGING') &&
+    RP.historyFor(room, 4).some(m => m.content.startsWith('(sung) Wake me'));
+  room.messages.push({ id: 'c1', role: 'char', charId: 'sans', text: 'heh.', at: 2 });
+  room.messages.push({ id: 'u2', role: 'user', text: 'I swing again', at: 3 });
+  return sung && !RP.systemFor(st, room, sansSong).includes('THE PLAYER IS SINGING');
+})());
+
 const older = JSON.parse(JSON.stringify(everything));
 older.rooms[0].title = 'Stale copy';
 older.rooms[0].updated = 1;
