@@ -6007,7 +6007,7 @@
     var all = [card.first_mes].concat(card.alternate_greetings || []).filter(Boolean);
     if (!all.length) return '';
     var at = Math.max(0, Math.min(all.length - 1, which || 0));
-    return clip(all[at], 1400);
+    return clipLines(all[at], RP.IMPORT_GREETING);
   };
 
   /** Fold imported turns into a chat that is already running. The turns are
@@ -6307,6 +6307,26 @@
   RP.b64encode = b64encode;
   RP.b64decode = b64decode;
 
+  /** How much of an imported message, description or greeting is kept. Safe
+   *  against the prompt budget: history clips every turn on its way to the
+   *  model (TURN_CLIP / OLD_CLIP), and normChar holds a description to the
+   *  same 1400 an archive character gets. */
+  RP.IMPORT_MESSAGE = 8000;
+  RP.IMPORT_GREETING = 4000;
+  RP.IMPORT_DESCRIPTION = 1400;
+  /** clip(), but the line breaks survive: they are part of the writing. */
+  function clipLines(value, limit) {
+    var text = String(value === null || value === undefined ? '' : value).replace(/\r\n?/g, '\n')
+      .replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (text.length <= limit) return text;
+    var head = text.slice(0, limit);
+    var space = Math.max(head.lastIndexOf(' '), head.lastIndexOf('\n'));
+    return (space > limit * 0.4 ? head.slice(0, space) : head).trim() + '\u2026';
+  }
+
+  /** A name with no Latin letters slugs to nothing, and would share its id. */
+  function cardId(name) { return 'card_' + (slug(name) || hash(name).toString(36)); }
+
   /** A character card (v1 or v2) → a playable character of ours. */
   RP.parseCharacterCard = function (card) {
     if (!card) return null;
@@ -6316,11 +6336,11 @@
     var desc = String(data.description || data.char_persona || '');
     var persona = String(data.personality || '');
     var char = RP.normChar({
-      id: 'card_' + slug(name),
+      id: cardId(name),
       name: name,
       title: clip(data.character_version ? name + ' — card ' + data.character_version : (persona.split(/[.\n]/)[0] || 'Imported character card'), 120),
       summary: clip(desc.replace(/\s+/g, ' '), 320),
-      description: clip([desc, persona].filter(Boolean).join('\n\n'), 900),
+      description: clip([desc, persona].filter(Boolean).join('\n\n'), RP.IMPORT_DESCRIPTION),
       image: String(data.avatar && data.avatar !== 'none' ? data.avatar : ''),
       handle: slug(data.creator || 'imported') || 'imported',
       tags: Array.isArray(data.tags) ? data.tags.slice(0, 8).map(String) : [],
@@ -6328,11 +6348,11 @@
     char.invented = true;              // not an archive record — treated as a guest
     char.card = {
       scenario: clip(data.scenario, 700),
-      first_mes: clip(data.first_mes || data.char_greeting, 1200),
+      first_mes: clipLines(data.first_mes || data.char_greeting, RP.IMPORT_GREETING),
       mes_example: clip(data.mes_example || data.example_dialogue, 1200),
       system_prompt: clip(data.system_prompt, 900),
       post_history_instructions: clip(data.post_history_instructions, 600),
-      alternate_greetings: (data.alternate_greetings || []).slice(0, 4).map(function (g) { return clip(g, 900); }),
+      alternate_greetings: (data.alternate_greetings || []).slice(0, 4).map(function (g) { return clipLines(g, RP.IMPORT_GREETING); }),
       creator: clip(data.creator, 60),
       creator_notes: clip(data.creator_notes, 400),
       version: clip(data.character_version, 20),
@@ -6377,7 +6397,7 @@
       scenario: clip(card.scenario || opts.scenario ||
         ('The Waluipedia archive, ' + clip(opts.date || 'the present day', 90) + '. ' +
           clip(char.status || '', 420)), 1200),
-      first_mes: clip(card.first_mes || opts.greeting || '', 1500),
+      first_mes: clipLines(card.first_mes || opts.greeting || '', RP.IMPORT_GREETING),
       mes_example: clip(card.mes_example || opts.examples || '', 1500),
       creator_notes: clip(card.creator_notes ||
         ('Exported from the Waluipedia chatroom. Filed affiliation: ' + (char.affiliation || 'none') + '.'), 400),
@@ -6602,9 +6622,26 @@
       var who = row.name || row.speaker || row.author || row.character ||
         (row.is_user || row.isUser || row.role === 'user' ? '' : row.role || '');
       if (row.is_user === true || row.isUser === true || row.role === 'user') who = '';
-      turns.push({ who: clip(who, 40), text: clip(text, 4000) });
+      turns.push({ who: clip(who, 40), text: clipLines(text, RP.IMPORT_MESSAGE) });
     });
     return turns;
+  };
+
+  /** Who is in an imported log: one character per named speaker. The card
+   *  that was just imported wins over an archive character of the same name,
+   *  and a speaker nobody knows comes back as a bare guest, so their lines
+   *  stay theirs instead of turning into the player's. */
+  RP.speakersOf = function (turns, cast) {
+    var seen = {}, out = [];
+    (turns || []).forEach(function (t) {
+      var key = String(t.who || '').toLowerCase();
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      var same = (cast || []).filter(function (c) { return c.name.toLowerCase() === key; });
+      out.push(same.filter(function (c) { return c.id === cardId(t.who); })[0] || same[0] ||
+        RP.parseCharacterCard({ name: t.who }));
+    });
+    return out;
   };
 
   /** Work out what a file actually is before trying to read it, so the page
