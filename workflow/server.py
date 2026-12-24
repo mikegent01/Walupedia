@@ -715,11 +715,12 @@ runtime = load_runtime()
 import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desk_api  # noqa: E402  (the Filing Desk at /desk)
+import chat_inbox  # noqa: E402  (cards and chats sent by the browser extension)
 JOBS: dict[str, dict[str, Any]] = {}
 LOCK = threading.Lock()
 
 
-def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200) -> None:
+def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200, origin: str = "*") -> None:
     data = json.dumps(value, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
@@ -727,7 +728,11 @@ def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200
     # The static chatroom page (chatroom.html, served by start.py on :8765)
     # calls this server from another origin. Nothing here is authenticated and
     # nothing is written, so the read/roleplay API is open to the local pages.
-    handler.send_header("Access-Control-Allow-Origin", "*")
+    # The inbox is the exception: it passes the one origin it has checked.
+    if origin:
+        handler.send_header("Access-Control-Allow-Origin", origin)
+    if origin != "*":
+        handler.send_header("Vary", "Origin")
     handler.send_header("Content-Length", str(len(data)))
     handler.end_headers()
     handler.wfile.write(data)
@@ -742,7 +747,8 @@ def read_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     except ValueError as error:
         raise ValueError("invalid request length") from error
     # A chatroom save is the whole state — far past 2 MB once the browser is full.
-    limit = SAVE_MAX_BYTES if handler.path == "/api/chatroom-save" else MAX_BODY
+    limit = SAVE_MAX_BYTES if handler.path == "/api/chatroom-save" else \
+        chat_inbox.MAX_BYTES if handler.path == "/api/inbox" else MAX_BODY
     if size <= 0 or size > limit:
         raise ValueError(f"request body must be between 1 byte and {limit // (1024 * 1024)} MB")
     value = json.loads(handler.rfile.read(size))
@@ -803,7 +809,42 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         print(f"[chat] {format % args}", flush=True)
 
+    def inbox(self, method: str) -> bool:
+        """Answer an inbox route; False when the path is not one."""
+        parsed = urlparse(self.path)
+        if parsed.path not in chat_inbox.ROUTES:
+            return False
+        origin = self.headers.get("Origin")
+        why = chat_inbox.refusal(self.client_address[0], self.headers.get("Host"), origin, method)
+        if why:
+            json_response(self, {"error": why}, 403, origin="")
+            return True
+        if method == "OPTIONS":
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Origin", origin or "")
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        try:
+            if method == "POST":
+                payload = read_body(self)
+                value = chat_inbox.store(payload) if parsed.path == "/api/inbox" else chat_inbox.acknowledge(payload)
+            elif parsed.path != "/api/inbox":
+                raise ValueError("that route takes a POST")
+            else:
+                wanted = parse_qs(parsed.query).get("id", [""])[0]
+                value = chat_inbox.load(wanted) if wanted else chat_inbox.listing()
+            json_response(self, value, origin=origin or "")
+        except Exception as error:  # noqa: BLE001
+            json_response(self, {"error": str(error)}, 400, origin=origin or "")
+        return True
+
     def do_GET(self) -> None:  # noqa: N802
+        if self.inbox("GET"):
+            return
         parsed = urlparse(self.path)
         if parsed.path == "/":
             data = INDEX.read_bytes()
@@ -898,6 +939,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self) -> None:  # noqa: N802
         """CORS preflight for the cross-origin static chatroom page."""
+        if self.inbox("OPTIONS"):
+            return
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
@@ -907,6 +950,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.inbox("POST"):
+            return
         try:
             payload = read_body(self)
             if self.path == "/api/chat":

@@ -2069,7 +2069,10 @@
     return 'Imported the bundle \u2014 no chats inside it.';
   }
 
-  function importAny(bytes, fileName, intoRoom) {
+  /** `inbox` is set for an import nobody picked a file for (see pullInbox):
+   *  it never joins whatever chat is open, it asks nothing, and it is called
+   *  back once the import is in. */
+  function importAny(bytes, fileName, intoRoom, inbox) {
     var found = RP.sniffImport(bytes);
     if (found.kind === 'bundle') {
       var stats = RP.importBundle(state, found.bundle, 'merge');
@@ -2078,6 +2081,7 @@
       return;
     }
     if (found.kind === 'chatlog' || found.kind === 'transcript') {
+      if (inbox) { buildFromTurns(found.turns, fileName, inbox); return; }
       readTurnsInto(found.turns, fileName, intoRoom, found.why);
       return;
     }
@@ -2091,10 +2095,7 @@
       if (dataUrl) raw.__image = dataUrl;
       var char = RP.parseCharacterCard(raw);
       if (!char) { toast('That card has no name in it, so there is nobody to import.'); return; }
-      state.newChars = (state.newChars || []).filter(function (c) { return c.id !== char.id; });
-      state.newChars.unshift(char);
-      castById[char.id] = char;
-      cast = cast.filter(function (c) { return c.id !== char.id; }).concat([char]);
+      addGuest(char);
       RP.logEvent(state, {
         kind: 'roster', chars: [char.id],
         text: 'Imported the character card “' + char.name + '” from ' + (fileName || 'a file') + '.',
@@ -2102,7 +2103,7 @@
       if (char.card && char.card.scenario) {
         RP.bookAdd(state, { kind: 'fact', name: char.name + ' — card scenario', text: char.card.scenario, source: 'you' });
       }
-      var open = intoRoom || room();
+      var open = inbox ? null : intoRoom || room();
       if (open) {
         RP.addToRoom(open, char);
         var greeting = RP.cardGreeting(char);
@@ -2116,6 +2117,57 @@
       }
       save(); render();
       toast('📇 ' + char.name + ' imported — they are in the cast now.');
+      if (inbox) inbox();
+    });
+  }
+
+  function addGuest(char) {
+    state.newChars = (state.newChars || []).filter(function (c) { return c.id !== char.id; });
+    state.newChars.unshift(char);
+    castById[char.id] = char;
+    cast = cast.filter(function (c) { return c.id !== char.id; }).concat([char]);
+  }
+
+  /** Cards and chats the character.ai extension left on the workflow server.
+   *  Cards go first, so a chat finds its character by name. Each item is
+   *  acknowledged only once it is saved here; one that fails stays put, and
+   *  is not tried again until the page is reloaded. */
+  var inboxTried = {};
+  var inboxBusy = false;
+  function pullInbox() {
+    if (!CFG.inboxUrl || inboxBusy || document.hidden) return;
+    // Not over a dialog, a reply being written, or a half-typed turn.
+    if (!$('modalBack').hidden || anythingRunning() || ($('input') && $('input').value.trim())) return;
+    inboxBusy = true;
+    getJSON(CFG.inboxUrl).then(function (out) {
+      var items = ((out && out.items) || []).filter(function (it) { return !inboxTried[it.id]; });
+      items = items.filter(function (it) { return it.kind === 'card'; })
+        .concat(items.filter(function (it) { return it.kind !== 'card'; }));
+      return items.reduce(function (before, it) {
+        return before.then(function () { return takeFromInbox(it.id); });
+      }, Promise.resolve());
+    }).catch(function () { /* no workflow server, or one without an inbox */ })
+      .then(function () { inboxBusy = false; });
+  }
+
+  function takeFromInbox(id) {
+    inboxTried[id] = true;
+    return getJSON(CFG.inboxUrl + '?id=' + encodeURIComponent(id)).then(function (item) {
+      return new Promise(function (done, failed) {
+        var text = JSON.stringify(item.data);
+        if (['card', 'chatlog'].indexOf(RP.sniffImport(text).kind) < 0) { failed(new Error('nothing readable in it')); return; }
+        importAny(text, item.name || 'character.ai', null, done);
+      });
+    }).then(function () {
+      // With the browser's store full, the disk is where it has to land.
+      return localFull ? saveToDisk('chatroom', true) : true;
+    }).then(function (kept) {
+      if (!kept) throw new Error('it could not be saved');
+      return window.fetch(CFG.inboxUrl + '-ack', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }),
+      });
+    }).catch(function (error) {
+      toast('⚠ Something sent from character.ai did not import: ' + error.message + '.');
     });
   }
 
@@ -2230,8 +2282,15 @@
     importAny(String(text || ''), label, target);
   }
 
-  function buildFromTurns(turns, title) {
+  function buildFromTurns(turns, title, inbox) {
     if (!turns.length) { toast('Nothing readable in that.'); return; }
+    if (inbox) {
+      var speakers = RP.speakersOf(turns, cast.concat(state.newChars || []));
+      speakers.forEach(function (c) { if (!castById[c.id]) addGuest(c); });
+      open(speakers);
+      inbox();
+      return;
+    }
     var names = {};
     turns.forEach(function (t) { if (t.who) names[t.who.toLowerCase()] = true; });
     var picked = cast.filter(function (c) {
@@ -2241,7 +2300,9 @@
       title: 'Who is in this story?',
       note: turns.length + ' turns read. The cast below was matched by name — add anyone the text calls by another name.',
       preselect: picked.map(function (c) { return c.id; }),
-    }, function (chosen) {
+    }, open);
+
+    function open(chosen) {
       var built = RP.roomFromTranscript(turns, chosen, {
         title: title || RP.clip(turns[0].text, 40),
         sceneName: title || 'Imported story',
@@ -2251,7 +2312,7 @@
       RP.logEvent(state, { kind: 'chat', roomId: built.id, roomTitle: built.title, when: roomDate(built), chars: chosen.map(function (c) { return c.id; }), text: 'Imported a story of ' + turns.length + ' turns.' });
       save(); render();
       toast('Read in ' + turns.length + ' turns. Carry on from the bottom.');
-    });
+    }
   }
 
   /** After an import there is a backlog. Reading every stretch of a
@@ -7904,5 +7965,9 @@
             '⚙ Settings → “How long should a reply be?” pins a length again.');
         }, migratedRooms ? 4000 : 600);
       }
+      // Only now is the cast loaded, so an imported chat can find its people.
+      pullInbox();
+      window.addEventListener('focus', pullInbox);
+      document.addEventListener('visibilitychange', pullInbox);
     });
 })();

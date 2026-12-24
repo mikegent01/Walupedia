@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Export to Waluipedia",
+  "version": "1.0",
+  "description": "Sends the current character.ai character or chat to the Waluipedia chatroom on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvfOpeK5+sS6By3HLdsIA86u2eNOTGaVWR0rYATooS93FnJXW98NuyPGolpK8IfWyninheNIUG9OgL6T7AqhcZpAxJSULVsnlnIRBxFhoYAEEy2S94kmiZX1GoIKqEzcFTH+XHUxDyRB7qTw7RMs9fxinrsYXMKb21HnyqCW1JKeKG5q3FfTHM6Mdd85oYxInhTgQthrSd1VM81WOkCpRG/IaAVr/WSvrRVt48KMWf/y3/ny0Rvy+ucuX2Rr7HVECGPzA0DYZHg9iQeAmhEMSmtrdO/c8jL9486v474F8UPXbTzhkylj4M3hzxx4NRRwXJNuxzW2mY6kBjf03JFvxPQIDAQAB",
+  "host_permissions": ["http://127.0.0.1:8787/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://character.ai/*"], "js": ["convert.js", "content.js"], "run_at": "document_idle" }
+  ]
+}

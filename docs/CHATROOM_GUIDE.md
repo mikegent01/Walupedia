@@ -874,6 +874,48 @@ into this chat** takes:
 A pasted `waluipedia-chatroom-bundle` is recognised too and imported as
 chats, so a whole exported conversation can be dropped straight back in.
 
+## Exporting from character.ai
+
+`tools/cai-export-extension/` is a small Chrome extension that puts an
+**Export to Waluipedia** button on character.ai's character and chat pages:
+the character card, the chat, or both.
+
+**Install, once:**
+
+1. Open `chrome://extensions` and switch on **Developer mode**.
+2. **Load unpacked** → choose the `tools/cai-export-extension` folder.
+3. Reload any character.ai tab that was already open.
+
+**Use:** start the site with `python start.py --workflow`, click the button,
+then open the chatroom or switch back to it. The card joins the cast as a
+guest and the chat opens as its own room, read in up to the present with only
+the swipe you chose for each turn. On a character's profile the chat offered
+is your latest one with them. If the server is not running the files are
+downloaded instead: import them by hand, card first.
+
+- A character's definition is included only when character.ai shows it to you
+  (yours, usually). Otherwise the card holds the public description and greeting.
+- Group chats and image attachments are not exported.
+- Exporting the same chat twice makes two rooms; delete the one you don't want.
+- An item that will not import stays in `workflow/inbox/` (gitignored) and is
+  tried again on the next page load. Delete its file there to drop it.
+
+The extension uses the sign-in the page already has, sends it only to
+character.ai's own API, and never stores or exports it. Items wait at
+`/api/inbox` on the workflow server (`workflow/chat_inbox.py`), which answers
+only this computer, and only the extension or a local page. The extension's id
+is fixed by the `key` in its manifest, and the server names that id: change
+one and the other must follow. The port is fixed at 8787.
+
+Imported messages keep up to 8,000 characters and their paragraph breaks,
+greetings 4,000, and descriptions 1,400 (what the prompt reads of any
+character). None of this enlarges a prompt: history clips each turn anyway.
+
+`node tools/tests/test-cai-export.mjs` covers the conversion, the inbox and
+the import. character.ai's API is undocumented; when an export starts failing
+with *"a shape this extension does not know"* or an error number, look at
+`collect()` in `content.js` first.
+
 ## How long a turn is
 
 A local model left alone writes six paragraphs of weather. The dial is on
