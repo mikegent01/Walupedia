@@ -3,8 +3,8 @@
   "generatedBy": "tools/foundry-bridge.py combine",
   "exportedFrom": "waluipedia-cast",
   "system": "dnd5e",
-  "actorCount": 4,
-  "folderCount": 5,
+  "actorCount": 5,
+  "folderCount": 6,
   "unresolvedFolderActors": 0,
   "folderStyles": {
     "Koopa Troop": {
@@ -26,6 +26,10 @@
     "Mushroom Regency & Kingdom / 955 BF — Peach's Castle": {
       "color": "#B8860B",
       "description": "Highsun 1, 955 BF, Peach's Castle — the past selves (actors/peachs-castle-955) and the generated 955 BF versions of the cast, filed under their factions: the court under Mushroom Regency & Kingdom, the incursion under Koopa Troop."
+    },
+    "Shadow Estate & House Corvinarus": {
+      "color": "#8B0000",
+      "description": null
     }
   },
   "folders": [
@@ -94,6 +98,19 @@
       "path": [
         "Mushroom Regency & Kingdom",
         "955 BF — Peach's Castle"
+      ]
+    },
+    {
+      "_id": "wdsMafwohvOSkNOB",
+      "name": "Shadow Estate & House Corvinarus",
+      "type": "Actor",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#8B0000",
+      "description": null,
+      "path": [
+        "Shadow Estate & House Corvinarus"
       ]
     }
   ],
@@ -5469,6 +5486,891 @@
             "label": "Mario at his height",
             "when": "The year Peach died. Before Highsun 1 the hero was always near her, and the routine still held: Bowser kidnaps Peach, Mario stomps through eight worlds, Peach bakes a cake."
           }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "compendiumSource": null,
+        "duplicateSource": null
+      }
+    },
+    {
+      "_id": "KrFay3GyY6nTbyzi",
+      "name": "Kaelor Judi",
+      "type": "npc",
+      "img": "assets/images/events/archive-sheets/kaelor-judi-witness-line-and-the-road-to-raventree.jpg",
+      "system": {
+        "abilities": {
+          "str": {
+            "value": 9,
+            "proficient": 0,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          },
+          "dex": {
+            "value": 13,
+            "proficient": 0,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          },
+          "con": {
+            "value": 12,
+            "proficient": 0,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          },
+          "int": {
+            "value": 16,
+            "proficient": 1,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          },
+          "wis": {
+            "value": 13,
+            "proficient": 1,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          },
+          "cha": {
+            "value": 12,
+            "proficient": 0,
+            "bonuses": {
+              "check": "",
+              "save": ""
+            },
+            "max": null,
+            "check": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            },
+            "save": {
+              "roll": {
+                "min": null,
+                "max": null,
+                "mode": 0
+              }
+            }
+          }
+        },
+        "attributes": {
+          "ac": {
+            "flat": 12,
+            "calc": "natural",
+            "formula": ""
+          },
+          "hp": {
+            "value": 38,
+            "max": 38,
+            "formula": "7d8 + 7",
+            "temp": null,
+            "tempmax": null
+          },
+          "movement": {
+            "walk": "30",
+            "units": "ft",
+            "hover": false,
+            "burrow": "0",
+            "climb": "0",
+            "fly": "0",
+            "swim": "0",
+            "ignoredDifficultTerrain": []
+          },
+          "senses": {
+            "units": "ft",
+            "ranges": {
+              "darkvision": 0
+            },
+            "special": ""
+          },
+          "init": {
+            "ability": "",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonus": ""
+          },
+          "attunement": {
+            "max": 3
+          },
+          "spellcasting": "",
+          "exhaustion": 0,
+          "concentration": {
+            "ability": "",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "save": ""
+            },
+            "limit": 1
+          },
+          "loyalty": {},
+          "hd": {
+            "spent": 0
+          },
+          "death": {
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "success": 0,
+            "failure": 0,
+            "bonuses": {
+              "save": ""
+            }
+          }
+        },
+        "details": {
+          "alignment": "Neutral",
+          "type": {
+            "value": "humanoid",
+            "subtype": ""
+          },
+          "cr": 2,
+          "biography": {
+            "value": "<p><em>Waluipedia cast sheet — Kaelor Judi.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 2 as a spellcaster. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Markop's Father / The Witness-Line Investigator</strong> — Judi Family; Raventree Witness-Line Expedition (improvised coalition)</p><p>Status: Active — departed for Raventree Manor with the improvised witness-line expedition alongside Luigi, Slick, Ryan, and Sprig the Mole.</p><p>Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested Slick the Koopa's combat credibility with his own stomach, chased Sprig the Mole through a window to recover intercepted Pond Patrol documents, and revealed his true name before marching on Raventree Manor.</p><h3>Evidence</h3><ul><li><strong>Staff</strong> — “Markop's Father / The Witness-Line Investigator”</li><li><strong>Hidden in Plain Sight</strong> — “Once Luigi clarified that the witness line was already an improvised infiltration team headed for Raventree Manor, Kaelor formally gave his name—restoring human structure to a search that began with a bounty poster—and”</li><li><strong>Guild Spellcasting</strong> — “Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested”</li></ul><p>Article: <code>#/article/kaelor_judi</code> (characters). Site sheet: <code>#/sheets/kaelor_judi</code>.</p>",
+            "public": ""
+          }
+        },
+        "traits": {
+          "size": "med",
+          "languages": {
+            "value": [
+              "common"
+            ],
+            "custom": "",
+            "communication": {}
+          },
+          "ci": {
+            "value": [],
+            "custom": "",
+            "bypasses": []
+          },
+          "di": {
+            "value": [],
+            "custom": "",
+            "bypasses": []
+          },
+          "dr": {
+            "value": [],
+            "custom": "",
+            "bypasses": []
+          },
+          "dv": {
+            "value": [],
+            "custom": "",
+            "bypasses": []
+          },
+          "dm": {
+            "amount": {},
+            "bypasses": []
+          },
+          "important": false
+        },
+        "skills": {
+          "acr": {
+            "value": 0,
+            "ability": "dex",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "ani": {
+            "value": 0,
+            "ability": "wis",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "arc": {
+            "value": 1,
+            "ability": "int",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "ath": {
+            "value": 0,
+            "ability": "str",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "dec": {
+            "value": 0,
+            "ability": "cha",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "his": {
+            "value": 1,
+            "ability": "int",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "ins": {
+            "value": 1,
+            "ability": "wis",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "itm": {
+            "value": 0,
+            "ability": "cha",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "inv": {
+            "value": 0,
+            "ability": "int",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "med": {
+            "value": 0,
+            "ability": "wis",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "nat": {
+            "value": 0,
+            "ability": "int",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "prc": {
+            "value": 0,
+            "ability": "wis",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "prf": {
+            "value": 0,
+            "ability": "cha",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "per": {
+            "value": 0,
+            "ability": "cha",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "rel": {
+            "value": 0,
+            "ability": "int",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "slt": {
+            "value": 0,
+            "ability": "dex",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "ste": {
+            "value": 0,
+            "ability": "dex",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          },
+          "sur": {
+            "value": 0,
+            "ability": "wis",
+            "roll": {
+              "min": null,
+              "max": null,
+              "mode": 0
+            },
+            "bonuses": {
+              "check": "",
+              "passive": ""
+            }
+          }
+        },
+        "source": {
+          "custom": "Waluipedia campaign",
+          "revision": 1,
+          "rules": "2024"
+        },
+        "currency": {
+          "pp": 0,
+          "gp": 0,
+          "ep": 0,
+          "sp": 0,
+          "cp": 0
+        },
+        "bonuses": {},
+        "tools": {},
+        "spells": {},
+        "resources": {}
+      },
+      "prototypeToken": {
+        "name": "Kaelor Judi",
+        "displayName": 0,
+        "actorLink": false,
+        "width": 1,
+        "height": 1,
+        "texture": {
+          "src": "assets/images/events/archive-sheets/kaelor-judi-witness-line-and-the-road-to-raventree.jpg",
+          "anchorX": 0.5,
+          "anchorY": 0.5,
+          "fit": "contain",
+          "scaleX": 1,
+          "scaleY": 1,
+          "tint": "#ffffff",
+          "alphaThreshold": 0.75
+        },
+        "lockRotation": false,
+        "rotation": 0,
+        "alpha": 1,
+        "disposition": 0,
+        "displayBars": 0,
+        "bar1": {
+          "attribute": "attributes.hp"
+        },
+        "bar2": {
+          "attribute": null
+        }
+      },
+      "items": [
+        {
+          "_id": "nm3y7fPfR0hV8Jly",
+          "name": "Staff",
+          "type": "weapon",
+          "img": "icons/weapons/staves/staff-ornate-purple.webp",
+          "system": {
+            "description": {
+              "value": "<p>Staff; melee weapon attack.</p>",
+              "chat": ""
+            },
+            "source": {
+              "custom": "Waluipedia campaign",
+              "book": "",
+              "page": "",
+              "license": "",
+              "revision": 1,
+              "rules": "2024"
+            },
+            "quantity": 1,
+            "weight": {
+              "value": 0,
+              "units": "lb"
+            },
+            "price": {
+              "value": 0,
+              "denomination": "gp"
+            },
+            "attunement": "",
+            "rarity": "",
+            "identified": true,
+            "cover": null,
+            "range": {
+              "value": null,
+              "long": null,
+              "units": "ft",
+              "reach": null
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "versatile": {
+                "number": 1,
+                "denomination": 8,
+                "bonus": "",
+                "types": [
+                  "bludgeoning"
+                ],
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "scaling": {
+                  "mode": "",
+                  "number": null,
+                  "formula": ""
+                }
+              },
+              "base": {
+                "number": 1,
+                "denomination": 6,
+                "bonus": "",
+                "types": [
+                  "bludgeoning"
+                ],
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "scaling": {
+                  "mode": "",
+                  "number": null,
+                  "formula": ""
+                }
+              }
+            },
+            "armor": {
+              "value": 10
+            },
+            "hp": {
+              "value": 0,
+              "max": 0,
+              "dt": null,
+              "conditions": ""
+            },
+            "properties": [
+              "ver"
+            ],
+            "type": {
+              "value": "simpleM",
+              "baseItem": ""
+            },
+            "container": null,
+            "equipped": true,
+            "proficient": null,
+            "identifier": "",
+            "attuned": false,
+            "ammunition": {},
+            "crew": {
+              "value": []
+            },
+            "activities": {
+              "dnd5eactivity000": {
+                "_id": "dnd5eactivity000",
+                "type": "attack",
+                "activation": {
+                  "type": "action",
+                  "value": 1,
+                  "condition": "",
+                  "override": false
+                },
+                "consumption": {
+                  "targets": [],
+                  "scaling": {
+                    "allowed": false,
+                    "max": ""
+                  },
+                  "spellSlot": true
+                },
+                "description": {
+                  "chatFlavor": ""
+                },
+                "duration": {
+                  "concentration": false,
+                  "value": "",
+                  "units": "inst",
+                  "special": "",
+                  "override": false
+                },
+                "effects": [],
+                "range": {
+                  "units": "ft",
+                  "special": "",
+                  "override": false
+                },
+                "target": {
+                  "template": {
+                    "count": "",
+                    "contiguous": false,
+                    "type": "",
+                    "size": "",
+                    "width": "",
+                    "height": "",
+                    "units": "ft",
+                    "stationary": false
+                  },
+                  "affects": {
+                    "count": "",
+                    "type": "",
+                    "choice": false,
+                    "special": ""
+                  },
+                  "prompt": true,
+                  "override": false
+                },
+                "uses": {
+                  "spent": 0,
+                  "max": "",
+                  "recovery": []
+                },
+                "attack": {
+                  "ability": "str",
+                  "bonus": "",
+                  "critical": {
+                    "threshold": null
+                  },
+                  "flat": false,
+                  "type": {
+                    "value": "melee",
+                    "classification": "weapon"
+                  }
+                },
+                "damage": {
+                  "critical": {
+                    "bonus": ""
+                  },
+                  "includeBase": true,
+                  "parts": []
+                },
+                "sort": 0,
+                "flags": {},
+                "visibility": {
+                  "level": {},
+                  "requireAttunement": false,
+                  "requireIdentification": false,
+                  "requireMagic": false
+                },
+                "img": null
+              }
+            }
+          },
+          "effects": [],
+          "flags": {},
+          "sort": 100000,
+          "ownership": {
+            "default": 0
+          }
+        },
+        {
+          "_id": "1HDv6Ic6b6qlMjzK",
+          "name": "Hidden in Plain Sight",
+          "type": "feat",
+          "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+          "system": {
+            "description": {
+              "value": "<p>Advantage on Dexterity (Stealth) checks, and a Deception check made to pass as someone else is made with advantage while the disguise holds.</p>",
+              "chat": ""
+            },
+            "type": {
+              "value": "monster",
+              "subtype": ""
+            },
+            "activation": {},
+            "duration": {},
+            "target": {},
+            "range": {},
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "activities": {},
+            "source": {
+              "custom": "Waluipedia campaign",
+              "book": "",
+              "page": "",
+              "license": "",
+              "revision": 1,
+              "rules": "2024"
+            }
+          },
+          "effects": [],
+          "flags": {},
+          "sort": 200000,
+          "ownership": {
+            "default": 0
+          }
+        },
+        {
+          "_id": "Bh7KxmpHHy8F9JVM",
+          "name": "Guild Spellcasting",
+          "type": "feat",
+          "img": "icons/magic/water/orb-ice-web.webp",
+          "system": {
+            "description": {
+              "value": "<p>Spellcasting ability Intelligence (spell save DC 13, +5 to hit with spell attacks). At will: <em>light, mage hand, prestidigitation, fire bolt</em>. 1st level (4 slots): <em>magic missile, shield, sleep</em>. 2nd level (2 slots): <em>misty step, hold person</em>.</p>",
+              "chat": ""
+            },
+            "type": {
+              "value": "monster",
+              "subtype": ""
+            },
+            "activation": {},
+            "duration": {},
+            "target": {},
+            "range": {},
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "activities": {},
+            "source": {
+              "custom": "Waluipedia campaign",
+              "book": "",
+              "page": "",
+              "license": "",
+              "revision": 1,
+              "rules": "2024"
+            }
+          },
+          "effects": [],
+          "flags": {},
+          "sort": 300000,
+          "ownership": {
+            "default": 0
+          }
+        }
+      ],
+      "effects": [],
+      "folder": "wdsMafwohvOSkNOB",
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "waluipedia-mass-import": {
+          "folderPath": [
+            "Shadow Estate & House Corvinarus"
+          ],
+          "source": "tools/build-character-sheets.py"
+        },
+        "waluipedia-sheets": {
+          "characterId": "kaelor_judi",
+          "generated": true,
+          "bespoke": false,
+          "role": "caster",
+          "ledger": {
+            "level": null,
+            "powerLevel": null
+          },
+          "evidence": [
+            {
+              "feature": "Staff",
+              "quote": "Markop's Father / The Witness-Line Investigator",
+              "source": "title"
+            },
+            {
+              "feature": "Hidden in Plain Sight",
+              "quote": "Once Luigi clarified that the witness line was already an improvised infiltration team headed for Raventree Manor, Kaelor formally gave his name—restoring human structure to a search that began with a bounty poster—and",
+              "source": "article"
+            },
+            {
+              "feature": "Guild Spellcasting",
+              "quote": "Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested",
+              "source": "article"
+            }
+          ],
+          "tags": [
+            "Shadow Estate & House Corvinarus",
+            "npc",
+            "caster",
+            "humanoid",
+            "generated"
+          ],
+          "color": "#8B0000"
         }
       },
       "_stats": {
