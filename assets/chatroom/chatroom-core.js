@@ -986,18 +986,28 @@
   var RULES = [
     'You may colour a few words inside the prose when they carry weight — {red|the door is open}, {ice|her breath}, ' +
       'or simply {the stain} to use the speaker\u2019s own mood colour — two or three words, once in a turn at most, never a ' +
-      'whole sentence. Colours: red, blood, crimson, ember, amber, gold, copper, rust, moss, green, jade, teal, sea, ice, blue, ' +
-      'storm, violet, lilac, plum, pink, grey, silver, bone, sand, black, white, or any #hex. The colour of the box is their mood; the colour of the words is yours.',
-    'Use the material. When the archive passages, the session filing or the lore book say something that touches ' +
-      'this moment, USE IT — a date, a name, a number, what somebody actually said. Quote it, argue with it, get it ' +
-      'slightly wrong in character if that is truer. A scene that could have happened in any story is a wasted turn.',
+      'whole sentence. Colours: red, blood, ember, gold, green, teal, ice, blue, violet, pink, grey, bone, black, white, ' +
+      'or any #hex. The colour of the box is their mood; the colour of the words is yours.',
+    // Small models treat every looked-up page as an order to name-drop it:
+    // a skeleton duel turned into talk of Mettaton and the Regal Chessboard.
+    // The material serves the scene, not the other way round.
+    // (Kept the same length as the rule it replaced: the prompt has a fixed
+    // budget and every extra character here pushes lore out of it.)
+    'Use the material only when it touches THIS moment; never drag in archive people or places nobody here brought up.',
     'If you need a fact you do not have, ask for it with [[LOOKUP: …]] rather than inventing one.',
     'Stay in character at all times: never mention being an AI, a model, or a chat assistant, and never break the fiction to apologise.',
     'Put actions, gestures and scene detail between asterisks like *this*. Put speech in "quotes".',
     'Write only your own character. Never speak, act or decide for the user.',
+    // The user frames the scene (a loop restarting at the cliff is theirs to
+    // call), but what they do to someone else is an attempt the dice settle:
+    // that is the guard against "I become a god and end the world".
+    'The user frames the scene (a reset, flashback, time jump) \u2014 play from there. What they do to others, the roll decides.',
     'Never end the turn with a summary or a question about what the user wants to do next unless your character would really ask it.',
-    'Every turn moves the scene: by its end something is different \u2014 a decision, a deed, a fact out. Never say again ' +
-      'what an earlier turn said; answer what JUST happened.',
+    // Players weave song lines into a fight. Small models read them as prose
+    // and answer the "meaning"; a duet is the turn they were asking for.
+    'If the user sings, hums or quotes a song, sing back: NEW lines in its rhythm, in character. Never copy the song.',
+    'Play the moment, do not lecture: first how your character physically takes it, then what they say \u2014 direct and ' +
+      'felt, no riddles, morals or prophecy. End on something the user can answer. Never repeat an earlier turn.',
   ].join('\n');
 
   /** The system prompt for a one-on-one chat. */
@@ -1210,7 +1220,7 @@
         var wrote = m.playedAs !== undefined && m.playedAs !== ((room && room.youPlay) || '');
         var penned = wrote ? RP.turnPlayer(room, m) : null;
         var label = wrote ? (penned ? penned.name : 'The player') : (opts && opts.player) || 'The player';
-        return { role: 'user', content: (viewer || wrote ? label + ': ' : '') + RP.textOf(m) };
+        return { role: 'user', content: (viewer || wrote ? label + ': ' : '') + (m.song ? '(sung) ' : '') + RP.textOf(m) };
       }
       if (m.role === 'world') return { role: viewer ? 'user' : 'assistant', content: 'Narration: ' + RP.textOf(m) };
       var name = '';
@@ -5997,7 +6007,7 @@
     var all = [card.first_mes].concat(card.alternate_greetings || []).filter(Boolean);
     if (!all.length) return '';
     var at = Math.max(0, Math.min(all.length - 1, which || 0));
-    return clip(all[at], 1400);
+    return clipLines(all[at], RP.IMPORT_GREETING);
   };
 
   /** Fold imported turns into a chat that is already running. The turns are
@@ -6297,6 +6307,26 @@
   RP.b64encode = b64encode;
   RP.b64decode = b64decode;
 
+  /** How much of an imported message, description or greeting is kept. Safe
+   *  against the prompt budget: history clips every turn on its way to the
+   *  model (TURN_CLIP / OLD_CLIP), and normChar holds a description to the
+   *  same 1400 an archive character gets. */
+  RP.IMPORT_MESSAGE = 8000;
+  RP.IMPORT_GREETING = 4000;
+  RP.IMPORT_DESCRIPTION = 1400;
+  /** clip(), but the line breaks survive: they are part of the writing. */
+  function clipLines(value, limit) {
+    var text = String(value === null || value === undefined ? '' : value).replace(/\r\n?/g, '\n')
+      .replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (text.length <= limit) return text;
+    var head = text.slice(0, limit);
+    var space = Math.max(head.lastIndexOf(' '), head.lastIndexOf('\n'));
+    return (space > limit * 0.4 ? head.slice(0, space) : head).trim() + '\u2026';
+  }
+
+  /** A name with no Latin letters slugs to nothing, and would share its id. */
+  function cardId(name) { return 'card_' + (slug(name) || hash(name).toString(36)); }
+
   /** A character card (v1 or v2) → a playable character of ours. */
   RP.parseCharacterCard = function (card) {
     if (!card) return null;
@@ -6306,11 +6336,11 @@
     var desc = String(data.description || data.char_persona || '');
     var persona = String(data.personality || '');
     var char = RP.normChar({
-      id: 'card_' + slug(name),
+      id: cardId(name),
       name: name,
       title: clip(data.character_version ? name + ' — card ' + data.character_version : (persona.split(/[.\n]/)[0] || 'Imported character card'), 120),
       summary: clip(desc.replace(/\s+/g, ' '), 320),
-      description: clip([desc, persona].filter(Boolean).join('\n\n'), 900),
+      description: clip([desc, persona].filter(Boolean).join('\n\n'), RP.IMPORT_DESCRIPTION),
       image: String(data.avatar && data.avatar !== 'none' ? data.avatar : ''),
       handle: slug(data.creator || 'imported') || 'imported',
       tags: Array.isArray(data.tags) ? data.tags.slice(0, 8).map(String) : [],
@@ -6318,11 +6348,11 @@
     char.invented = true;              // not an archive record — treated as a guest
     char.card = {
       scenario: clip(data.scenario, 700),
-      first_mes: clip(data.first_mes || data.char_greeting, 1200),
+      first_mes: clipLines(data.first_mes || data.char_greeting, RP.IMPORT_GREETING),
       mes_example: clip(data.mes_example || data.example_dialogue, 1200),
       system_prompt: clip(data.system_prompt, 900),
       post_history_instructions: clip(data.post_history_instructions, 600),
-      alternate_greetings: (data.alternate_greetings || []).slice(0, 4).map(function (g) { return clip(g, 900); }),
+      alternate_greetings: (data.alternate_greetings || []).slice(0, 4).map(function (g) { return clipLines(g, RP.IMPORT_GREETING); }),
       creator: clip(data.creator, 60),
       creator_notes: clip(data.creator_notes, 400),
       version: clip(data.character_version, 20),
@@ -6367,7 +6397,7 @@
       scenario: clip(card.scenario || opts.scenario ||
         ('The Waluipedia archive, ' + clip(opts.date || 'the present day', 90) + '. ' +
           clip(char.status || '', 420)), 1200),
-      first_mes: clip(card.first_mes || opts.greeting || '', 1500),
+      first_mes: clipLines(card.first_mes || opts.greeting || '', RP.IMPORT_GREETING),
       mes_example: clip(card.mes_example || opts.examples || '', 1500),
       creator_notes: clip(card.creator_notes ||
         ('Exported from the Waluipedia chatroom. Filed affiliation: ' + (char.affiliation || 'none') + '.'), 400),
@@ -6592,9 +6622,26 @@
       var who = row.name || row.speaker || row.author || row.character ||
         (row.is_user || row.isUser || row.role === 'user' ? '' : row.role || '');
       if (row.is_user === true || row.isUser === true || row.role === 'user') who = '';
-      turns.push({ who: clip(who, 40), text: clip(text, 4000) });
+      turns.push({ who: clip(who, 40), text: clipLines(text, RP.IMPORT_MESSAGE) });
     });
     return turns;
+  };
+
+  /** Who is in an imported log: one character per named speaker. The card
+   *  that was just imported wins over an archive character of the same name,
+   *  and a speaker nobody knows comes back as a bare guest, so their lines
+   *  stay theirs instead of turning into the player's. */
+  RP.speakersOf = function (turns, cast) {
+    var seen = {}, out = [];
+    (turns || []).forEach(function (t) {
+      var key = String(t.who || '').toLowerCase();
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      var same = (cast || []).filter(function (c) { return c.name.toLowerCase() === key; });
+      out.push(same.filter(function (c) { return c.id === cardId(t.who); })[0] || same[0] ||
+        RP.parseCharacterCard({ name: t.who }));
+    });
+    return out;
   };
 
   /** Work out what a file actually is before trying to read it, so the page
@@ -6892,8 +6939,8 @@
    * runs on will happily shout a quip back for twenty turns while nothing
    * in the room changes; this rides in the protected tail of every prompt
    * so the length instruction never reads as "be brief and say nothing". */
-  RP.MOVE_RULE = 'WHATEVER THE LENGTH, MOVE THE SCENE: answer the specific thing just said or done, and leave one concrete ' +
-    'thing changed — a decision, a door, a price, a name given up. A quip, a shout or a reaction on its own is not a turn.';
+  RP.MOVE_RULE = 'WHATEVER THE LENGTH, MOVE THE SCENE: react to exactly what was just said or done, then act \u2014 a move, ' +
+    'a demand, a choice. A quip, a shout or a reaction on its own is not a turn.';
 
   /** Did the model run out of room rather than finish? A reply that ends
    *  without terminal punctuation, inside an open quote, or on a comma or a
@@ -9244,6 +9291,10 @@
       lean,
       'Do not narrate the dice, the odds, or the fact that anything was decided. Do not ask the player to roll.',
       'The player writes only their attempt; whether it works is not theirs to declare, and you do not owe them a yes.',
+      // A fail used to come back as a speech about why. Show it instead, and
+      // leave the player something to do next.
+      'Whatever the result, SHOW it in the moment \u2014 the body, the near miss, what it costs \u2014 never a speech about ' +
+        'why. A fail still changes something and hands the player a next move.',
     ].filter(Boolean).join('\n');
   };
 
@@ -9627,6 +9678,28 @@
     return String(room.id) < String(other.id) ? room : other;
   };
 
+  /** 🎵 The player marked their last turn as a song. Said outright, because
+   *  a small model reads lyrics typed as one paragraph as garbled prose. */
+  RP.songBlock = function (room) {
+    var last = ((room && room.messages) || []).filter(function (m) { return visible(m) && !m.muted; }).pop();
+    if (!last || last.role !== 'user' || !last.song) return '';
+    // Concrete and last: an 8B model ignored a polite version of this that
+    // sat mid-prompt, before the dice and the 2-sentence length rule.
+    // A shape to fill, not a description: run against the local models on
+    // the real chat, "sing back" in words was obeyed 1 time in 3; a layout
+    // every time. The verses are woven between beats of action, which reads
+    // as a scene rather than a lyric sheet. Placeholders are in [brackets]
+    // and named as such: one run copied a bare "sung line" word for word.
+    return 'THE PLAYER IS SINGING \u2014 SO YOU SING BACK THIS TURN, the song woven into the scene. This overrides ' +
+      'LENGTH and every other format rule. Write it in exactly this shape:\n' +
+      '*[what your body does as you start to sing]*\n\u266a [a line you sing] \u266a\n\u266a [a line that rhymes with it] \u266a\n' +
+      '*[a beat of action between verses \u2014 the dust, the fight, your face]*\n' +
+      '\u266a [a line you sing] \u266a\n\u266a [a line that rhymes with it] \u266a\n*[how the song leaves you, one line]*\n' +
+      'Every [bracket] is a note to you: replace it with real words, never write the bracket. 4 to 8 \u266a lines in all, ' +
+      'short, rhyming in pairs, in the rhythm and mood of their song \u2014 your OWN new words answering this moment, ' +
+      'never their lines. No speech in quotes.';
+  };
+
   /** Assemble the whole system prompt for one turn. This is the only place
    *  the blocks are ordered, so the page and the tests agree on the shape. */
   RP.systemFor = function (state, room, speaker, opts) {
@@ -9747,7 +9820,9 @@
     // directions used to be the final thing the model read before writing
     // Wario; now it is Wario.
     var down = opts.ambientSelf ? '' : RP.downNote(room);
-    var closing = (down ? down + '\n' : '') + RP.closingLine(RP.normChar(speaker || room.cast[0] || {}), style.style);
+    var song = RP.songBlock(room);
+    var closing = (down ? down + '\n' : '') + RP.closingLine(RP.normChar(speaker || room.cast[0] || {}), style.style) +
+      (song ? '\n' + song : '');
     parts.push(closing);
     if (!opts.split) return RP.fitPrompt(parts, opts.budget, protectedFrom);
     return RP.splitForCache(parts, protectedFrom, {
@@ -9966,7 +10041,8 @@
       else if (/^YOU ARE /.test(line)) { inCast = false; }
       if (/^    \S/.test(line)) continue;                                // a cast member's summary
       if (/^You may colour a few words/.test(line)) continue;              // decoration first
-      if (level >= 3 && /^Every turn moves the scene/.test(line)) continue; // the voice lines outrank it on a tight window
+      if (level >= 3 && /^Play the moment, do not lecture/.test(line)) continue; // the voice lines outrank it on a tight window
+      if (level >= 2 && /^If the user sings, hums/.test(line)) continue;
       if (inVoice && /^Never:/.test(line) && level >= 2) continue;
       if (inVoice && /^Sounds like:/.test(line) && level >= 3) continue;
       if (inVoice && /^  \u201c/.test(line)) {
@@ -10189,6 +10265,7 @@
         if (typeof value.active === 'string') state.active = value.active;
         if (value.usedPosts && typeof value.usedPosts === 'object') state.usedPosts = value.usedPosts;
         if (value.hooks && typeof value.hooks === 'object') state.hooks = value.hooks;
+        if (value.goneRooms && typeof value.goneRooms === 'object') state.goneRooms = value.goneRooms;
         if (value.taste && typeof value.taste === 'object') state.taste = value.taste;
         if (value.persona && typeof value.persona === 'object') state.persona = value.persona;
         if (Array.isArray(value.keywords)) state.keywords = value.keywords;
@@ -10251,6 +10328,7 @@
       user: state.user, settings: state.settings, active: state.active,
       rooms: rooms, chars: state.chars || [], lore: state.lore || [], log: (state.log || []).slice(-400),
       usedPosts: state.usedPosts || {},
+      goneRooms: state.goneRooms || {},
       hooks: state.hooks || {},
       newChars: (state.newChars || []).slice(0, 80),
       episodes: (state.episodes || []).slice(0, 20),
@@ -10289,7 +10367,10 @@
       exported: new Date().toISOString(),
       user: want('user') ? state.user : undefined,
     };
-    if (want('chats')) bundle.rooms = (opts.rooms || state.rooms || []);
+    if (want('chats')) {
+      bundle.rooms = (opts.rooms || state.rooms || []);
+      bundle.goneRooms = state.goneRooms || {};
+    }
     if (want('lore')) {
       bundle.lore = state.lore || [];
       bundle.scenarios = state.scenarios || [];   // written scenarios are lore too
@@ -10307,6 +10388,29 @@
       bundle.hooks = state.hooks || {};
     }
     return bundle;
+  };
+
+  /** Delete chats and remember that they were deleted. Every port the page is
+   *  opened on keeps its own browser storage, and all of them share one disk
+   *  save; without the record, a merge would bring a deleted chat back. */
+  RP.forgetRooms = function (state, ids) {
+    var gone = (ids || []).filter(Boolean);
+    if (!gone.length) return state.rooms || [];
+    state.goneRooms = state.goneRooms || {};
+    var now = Date.now();
+    gone.forEach(function (id) { state.goneRooms[id] = now; });
+    state.rooms = (state.rooms || []).filter(function (r) { return gone.indexOf(r.id) < 0; });
+    return state.rooms;
+  };
+
+  /** Rooms minus the deleted ones. A chat touched after it was deleted (a
+   *  restored backup played on) is kept. */
+  RP.dropGoneRooms = function (rooms, goneRooms) {
+    if (!goneRooms) return rooms || [];
+    return (rooms || []).filter(function (r) {
+      var at = r && goneRooms[r.id];
+      return !at || (r.updated || 0) > at;
+    });
   };
 
   /** Load a backup. `merge` keeps what is here and adds what is missing (newer
@@ -10347,6 +10451,20 @@
       state.rooms = mergeById(state.rooms || [], data.rooms, function (a, b) {
         return (b.updated || 0) >= (a.updated || 0) ? b : a;
       });
+      // A chat deleted on one page (one port) stays deleted when another
+      // page's copy, or the disk save, still holds it.
+      if (data.goneRooms && typeof data.goneRooms === 'object') {
+        state.goneRooms = state.goneRooms || {};
+        Object.keys(data.goneRooms).forEach(function (id) {
+          state.goneRooms[id] = Math.max(Number(state.goneRooms[id]) || 0, Number(data.goneRooms[id]) || 0);
+        });
+      }
+      if (replace && state.goneRooms) {
+        // A deliberate restore brings its chats back, deleted or not.
+        (data.rooms || []).forEach(function (r) { if (r && r.id) delete state.goneRooms[r.id]; });
+      } else {
+        state.rooms = RP.dropGoneRooms(state.rooms, state.goneRooms);
+      }
       stats.rooms = state.rooms.length - (replace ? 0 : before);
     }
     if (Array.isArray(data.lore)) {

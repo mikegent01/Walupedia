@@ -474,6 +474,79 @@
   // model's reply, the chores queued behind it, the studio rendering a line.
   var inflight = [];
   var stopEpoch = 0;       // bumped by ■ — anything staged before it does not go on
+  /** POST an OpenAI-style chat request with stream: true and hand every
+   *  growing copy of the text to onText. Resolves with the whole reply, the
+   *  same as the plain call. ■ stops it: the abort controller stays listed
+   *  until the last word arrives, not just until the headers do. A server
+   *  that answers with plain JSON instead of a stream is read as before. */
+  function streamChat(url, payload, ms, onText) {
+    var ctl = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    if (ctl) inflight.push(ctl);
+    var timer = ctl ? window.setTimeout(function () { ctl.abort(); }, ms) : 0;
+    var finish = function () {
+      if (timer) window.clearTimeout(timer);
+      if (ctl) inflight = inflight.filter(function (c) { return c !== ctl; });
+    };
+    var failed = function (e) {
+      finish();
+      if (e && (e.name === 'AbortError' || /abort/i.test(String(e && e.message)))) {
+        if (ctl && ctl.stopped) { var halt = new Error('stopped'); halt.stopped = true; throw halt; }
+        throw new Error('timed out after ' + Math.round(ms / 1000) + 's');
+      }
+      throw e;
+    };
+    var text = '', thought = '';
+    return fetch(url, Object.assign({
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({}, payload, { stream: true })),
+    }, ctl ? { signal: ctl.signal } : {})).then(function (r) {
+      var kind = (r.headers && r.headers.get('content-type')) || '';
+      if (!r.ok || !r.body || !r.body.getReader || !/event-stream/i.test(kind)) {
+        return r.json().then(function (value) {
+          if (!r.ok || value.error) throw new Error((value.error && (value.error.message || value.error)) || ('the model answered ' + r.status));
+          var choice = (value.choices || [])[0] || {};
+          return RP.stripThink(String((choice.message && choice.message.content) || choice.text || ''));
+        });
+      }
+      var reader = r.body.getReader();
+      var decoder = new window.TextDecoder();
+      var buffer = '';
+      function line(raw) {
+        var t = raw.trim();
+        if (t.indexOf('data:') !== 0) return;
+        var data = t.slice(5).trim();
+        if (!data || data === '[DONE]') return;
+        var value;
+        try { value = JSON.parse(data); } catch (e) { return; }
+        if (value.error) throw new Error(value.error.message || String(value.error));
+        var delta = ((value.choices || [])[0] || {}).delta || {};
+        if (delta.reasoning_content) thought += delta.reasoning_content;
+        if (delta.content) {
+          text += delta.content;
+          try { onText(RP.stripThink(text)); } catch (e) { /* the page, not the reply */ }
+        }
+      }
+      function pump() {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) { if (buffer) line(buffer); return; }
+          buffer += decoder.decode(chunk.value, { stream: true });
+          var lines = buffer.split('\n');
+          buffer = lines.pop();
+          lines.forEach(line);
+          return pump();
+        });
+      }
+      return pump().then(function () {
+        var said = RP.stripThink(text);
+        if (!said.trim() && thought.trim()) {
+          throw new Error('the model spent its whole reply thinking and wrote no prose — ' +
+            'use a non-thinking (instruct) build, or a model where thinking can be turned off');
+        }
+        return said;
+      });
+    }).then(function (said) { finish(); return said; }, failed);
+  }
+
   function timedFetch(url, opts, ms) {
     var ctl = typeof window.AbortController === 'function' ? new window.AbortController() : null;
     if (ctl) inflight.push(ctl);
@@ -520,6 +593,27 @@
     return step;
   }
 
+  /* ✍ The reply as it is being written: shown in the typing card, then
+   * replaced by the finished turn (cleaned, sheets read) when it lands. */
+  var liveTurn = null;
+  function liveHtml() {
+    if (!liveTurn || !liveTurn.text) return '<em>…writing…</em>';
+    var shown = String(liveTurn.text)
+      .replace(new RegExp('^\\s*' + String(liveTurn.who || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:\\s*', 'i'), '')
+      .replace(/\[\[[^\]]*(\]\]?)?/g, '');          // directives, finished or half-written
+    return '<div class="who"><b>' + esc(liveTurn.who || '') + '</b> <em class="live">writing…</em></div>' +
+      '<div class="bubble">' + RP.md(shown) + '</div>';
+  }
+  function showLive(roomId, who, text) {
+    liveTurn = { room: roomId, who: who, text: text };
+    var cards = document.querySelectorAll('.turn.typing');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].innerHTML = liveHtml();
+      var box = cards[i].closest('.stream');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+  }
+
   function callModel(system, messages, opts) {
     return vramFor('lm').then(function () {
       vram.lmBusy++;
@@ -547,9 +641,7 @@
     if (isOpenAI(url)) {
       // LM Studio, llama.cpp, Ollama's OpenAI shim, anything else that
       // speaks the same API. The system prompt is just the first message.
-      return timedFetch(chatRoute(url), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({
+      var payload = Object.assign({
           model: route.model,
           messages: [{ role: 'system', content: system }].concat(messages),
           temperature: temperature,
@@ -559,8 +651,17 @@
           // is off per-request; servers that do not know the parameter
           // ignore it, and the /no_think soft switch rides as the backstop.
           chat_template_kwargs: { enable_thinking: false },
+          // Gemma 4 builds in LM Studio ignore the switch above and spent
+          // 960 of 1000 tokens reasoning, leaving the reply empty; this
+          // OpenAI-style field is the one they honour.
+          reasoning_effort: 'none',
         }, samplers(), opts && opts.schema ? { response_format: opts.schema } : {},
-          opts && opts.stop && opts.stop.length ? { stop: opts.stop } : {})),
+          opts && opts.stop && opts.stop.length ? { stop: opts.stop } : {});
+      // ✍ Live: the reply is shown word by word as the model writes it.
+      if (opts && opts.onText) return streamChat(chatRoute(url), payload, patience, opts.onText);
+      return timedFetch(chatRoute(url), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       }, patience).then(function (r) {
         return r.json().then(function (value) {
           if (!r.ok || value.error) {
@@ -709,7 +810,7 @@
           ? 'Delete both scenes — "' + target.title + '" and "' + other.title + '"? The chat goes; its memory and lore stay.'
           : 'Delete "' + target.title + '"? The chat goes; its memory and lore stay.')) return;
         var gone = other ? [id, other.id] : [id];
-        state.rooms = state.rooms.filter(function (r) { return gone.indexOf(r.id) < 0; });
+        RP.forgetRooms(state, gone);
         if (gone.indexOf(state.active) >= 0) state.active = '';
         save(); render();
       };
@@ -1060,6 +1161,15 @@
   }
 
   /** Write the whole state to a file beside the server, with backups. */
+  /* 🎵 The song toggle: the next turn you send is marked as sung, so the
+   * model sings back in its rhythm instead of guessing that it is a song. */
+  var songMode = false;
+  function setSongMode(on) {
+    songMode = Boolean(on);
+    var b = document.getElementById('songBtn');
+    if (b) { b.classList.toggle('on', songMode); b.setAttribute('aria-pressed', songMode ? 'true' : 'false'); }
+  }
+
   function saveToDisk(name, quiet) {
     if (!CFG.saveUrl) { toast('No server to save to — use ⬇ Download a backup.'); return Promise.resolve(null); }
     return window.fetch(CFG.saveUrl, {
@@ -1155,10 +1265,13 @@
       var newer = disk.rooms.filter(function (r) {
         return r && r.id && (!(r.id in mine) || (r.updated || 0) > mine[r.id]);
       }).length;
-      if (!newer) return;
+      // Chats deleted on another port's page go here too.
+      var gone = disk.goneRooms || {};
+      var deleted = Object.keys(gone).filter(function (id) { return id in mine && mine[id] <= gone[id]; }).length;
+      if (!newer && !deleted) return;
       RP.importBundle(state, disk, 'merge');
       save(); render();
-      toast('💾 Brought back ' + newer + (newer === 1 ? ' chat' : ' chats') + ' from the disk save.');
+      if (newer) toast('💾 Brought back ' + newer + (newer === 1 ? ' chat' : ' chats') + ' from the disk save.');
     }).catch(function () { /* no save yet, or no server — the browser copy stands */ });
   }
 
@@ -2069,7 +2182,10 @@
     return 'Imported the bundle \u2014 no chats inside it.';
   }
 
-  function importAny(bytes, fileName, intoRoom) {
+  /** `inbox` is set for an import nobody picked a file for (see pullInbox):
+   *  it never joins whatever chat is open, it asks nothing, and it is called
+   *  back once the import is in. */
+  function importAny(bytes, fileName, intoRoom, inbox) {
     var found = RP.sniffImport(bytes);
     if (found.kind === 'bundle') {
       var stats = RP.importBundle(state, found.bundle, 'merge');
@@ -2078,6 +2194,7 @@
       return;
     }
     if (found.kind === 'chatlog' || found.kind === 'transcript') {
+      if (inbox) { buildFromTurns(found.turns, fileName, inbox); return; }
       readTurnsInto(found.turns, fileName, intoRoom, found.why);
       return;
     }
@@ -2091,10 +2208,7 @@
       if (dataUrl) raw.__image = dataUrl;
       var char = RP.parseCharacterCard(raw);
       if (!char) { toast('That card has no name in it, so there is nobody to import.'); return; }
-      state.newChars = (state.newChars || []).filter(function (c) { return c.id !== char.id; });
-      state.newChars.unshift(char);
-      castById[char.id] = char;
-      cast = cast.filter(function (c) { return c.id !== char.id; }).concat([char]);
+      addGuest(char);
       RP.logEvent(state, {
         kind: 'roster', chars: [char.id],
         text: 'Imported the character card “' + char.name + '” from ' + (fileName || 'a file') + '.',
@@ -2102,7 +2216,7 @@
       if (char.card && char.card.scenario) {
         RP.bookAdd(state, { kind: 'fact', name: char.name + ' — card scenario', text: char.card.scenario, source: 'you' });
       }
-      var open = intoRoom || room();
+      var open = inbox ? null : intoRoom || room();
       if (open) {
         RP.addToRoom(open, char);
         var greeting = RP.cardGreeting(char);
@@ -2116,6 +2230,57 @@
       }
       save(); render();
       toast('📇 ' + char.name + ' imported — they are in the cast now.');
+      if (inbox) inbox();
+    });
+  }
+
+  function addGuest(char) {
+    state.newChars = (state.newChars || []).filter(function (c) { return c.id !== char.id; });
+    state.newChars.unshift(char);
+    castById[char.id] = char;
+    cast = cast.filter(function (c) { return c.id !== char.id; }).concat([char]);
+  }
+
+  /** Cards and chats the character.ai extension left on the workflow server.
+   *  Cards go first, so a chat finds its character by name. Each item is
+   *  acknowledged only once it is saved here; one that fails stays put, and
+   *  is not tried again until the page is reloaded. */
+  var inboxTried = {};
+  var inboxBusy = false;
+  function pullInbox() {
+    if (!CFG.inboxUrl || inboxBusy || document.hidden) return;
+    // Not over a dialog, a reply being written, or a half-typed turn.
+    if (!$('modalBack').hidden || anythingRunning() || ($('input') && $('input').value.trim())) return;
+    inboxBusy = true;
+    getJSON(CFG.inboxUrl).then(function (out) {
+      var items = ((out && out.items) || []).filter(function (it) { return !inboxTried[it.id]; });
+      items = items.filter(function (it) { return it.kind === 'card'; })
+        .concat(items.filter(function (it) { return it.kind !== 'card'; }));
+      return items.reduce(function (before, it) {
+        return before.then(function () { return takeFromInbox(it.id); });
+      }, Promise.resolve());
+    }).catch(function () { /* no workflow server, or one without an inbox */ })
+      .then(function () { inboxBusy = false; });
+  }
+
+  function takeFromInbox(id) {
+    inboxTried[id] = true;
+    return getJSON(CFG.inboxUrl + '?id=' + encodeURIComponent(id)).then(function (item) {
+      return new Promise(function (done, failed) {
+        var text = JSON.stringify(item.data);
+        if (['card', 'chatlog'].indexOf(RP.sniffImport(text).kind) < 0) { failed(new Error('nothing readable in it')); return; }
+        importAny(text, item.name || 'character.ai', null, done);
+      });
+    }).then(function () {
+      // With the browser's store full, the disk is where it has to land.
+      return localFull ? saveToDisk('chatroom', true) : true;
+    }).then(function (kept) {
+      if (!kept) throw new Error('it could not be saved');
+      return window.fetch(CFG.inboxUrl + '-ack', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }),
+      });
+    }).catch(function (error) {
+      toast('⚠ Something sent from character.ai did not import: ' + error.message + '.');
     });
   }
 
@@ -2230,8 +2395,15 @@
     importAny(String(text || ''), label, target);
   }
 
-  function buildFromTurns(turns, title) {
+  function buildFromTurns(turns, title, inbox) {
     if (!turns.length) { toast('Nothing readable in that.'); return; }
+    if (inbox) {
+      var speakers = RP.speakersOf(turns, cast.concat(state.newChars || []));
+      speakers.forEach(function (c) { if (!castById[c.id]) addGuest(c); });
+      open(speakers);
+      inbox();
+      return;
+    }
     var names = {};
     turns.forEach(function (t) { if (t.who) names[t.who.toLowerCase()] = true; });
     var picked = cast.filter(function (c) {
@@ -2241,7 +2413,9 @@
       title: 'Who is in this story?',
       note: turns.length + ' turns read. The cast below was matched by name — add anyone the text calls by another name.',
       preselect: picked.map(function (c) { return c.id; }),
-    }, function (chosen) {
+    }, open);
+
+    function open(chosen) {
       var built = RP.roomFromTranscript(turns, chosen, {
         title: title || RP.clip(turns[0].text, 40),
         sceneName: title || 'Imported story',
@@ -2251,7 +2425,7 @@
       RP.logEvent(state, { kind: 'chat', roomId: built.id, roomTitle: built.title, when: roomDate(built), chars: chosen.map(function (c) { return c.id; }), text: 'Imported a story of ' + turns.length + ' turns.' });
       save(); render();
       toast('Read in ' + turns.length + ' turns. Carry on from the bottom.');
-    });
+    }
   }
 
   /** After an import there is a backlog. Reading every stretch of a
@@ -3041,6 +3215,7 @@
           '</div></article>';
       }
       var mine = m.role === 'user';
+      var sungTag = m.song ? '<span class="sung" title="Marked as a song with 🎵 — the character sings back">🎵 sung</span>' : '';
       // If you have ★ starred somebody, your turns are theirs: the label and
       // the face should say so rather than showing your account name.
       // Each turn keeps the face it was written under (m.playedAs), so
@@ -3051,11 +3226,12 @@
         ? '<span class="swipe"><button data-swipe="-1" data-i="' + i + '">‹</button>' + ((m.alt || 0) + 1) + ' / ' + m.alts.length + '<button data-swipe="1" data-i="' + i + '">›</button></span>' : '';
       return '<article class="turn ' + (mine ? 'user' : 'char') + (m.error ? ' err' : '') +
         (m.muted ? ' muted' : '') + (m.imported ? ' imported' : '') + (m.ambient ? ' ambient' : '') +
-        (m.chorus ? ' chorus' : '') + (m.same ? ' same' : '') + moodAttrs(m) + '">' +
+        (m.chorus ? ' chorus' : '') + (m.same ? ' same' : '') + (m.song ? ' song' : '') + moodAttrs(m) + '">' +
         '<div class="who">' + (mine ? (playing ? avatar(playing, 24) : userAvatar(24)) : avatar(charOf(r, m.charId), 24)) +
         '<b>' + esc(who) + '</b>' + stamp(m) + (mine ? '' : m.scripted
           ? '<span class="badge" title="You wrote this line for them — the model did not">✍ scripted</span>'
           : '<span class="badge">archive</span>') +
+        sungTag +
         (m.ambient ? '<span class="meanwhile" title="' + (playing && m.charId === playing.id ? 'Your character acted alone while you were in the other scene'
           : 'This happened while you were in the other scene') + '">🌗 meanwhile</span>' : '') +
         (m.chorus ? '<span class="chorus" title="The room answering — written in the same call as the turn above, filed under the person who said it">👥 the room</span>' : '') +
@@ -3097,8 +3273,9 @@
     var writingHere = busy && (!busyRoom || busyRoom === r.id);
     var handback = (!writingHere && r.handback)
       ? '<div class="handback"><b>Your turn.</b> ' + esc(r.handback) + '</div>' : '';
+    if (!busy) liveTurn = null;
     put('stream', '<div class="stream-inner">' + html + handback +
-      (writingHere ? '<div class="turn typing"><em>…writing…</em></div>' : '') + '</div>');
+      (writingHere ? '<div class="turn typing">' + liveHtml() + '</div>' : '') + '</div>');
     $c('stream').scrollTop = $c('stream').scrollHeight;
     var playingNow = RP.playerCharacter(r);
     var pennedNow = writeAsTarget(r);
@@ -3655,7 +3832,7 @@
       // The record keeps its place in Recents; it is not the live scene.
       if (!/\(merged into /.test(folded.title || '')) folded.title = (folded.title || 'untitled') + ' (merged into “' + RP.clip(stage.title, 30) + '”)';
     } else {
-      state.rooms = state.rooms.filter(function (x) { return x.id !== folded.id; });
+      RP.forgetRooms(state, [folded.id]);
     }
     dockSide = '';
     state.active = stage.id;
@@ -5140,7 +5317,7 @@
         (pair ? ' To keep one of the two, ⨯ Unlink first (⇄ in the header).' : ''),
         function () {
           var gone = pair ? [r.id, pair.id] : [r.id];
-          state.rooms = (state.rooms || []).filter(function (x) { return gone.indexOf(x.id) < 0; });
+          RP.forgetRooms(state, gone);
           state.active = '';
           dockSide = '';
           save(); buildBoard(); render();
@@ -5373,7 +5550,9 @@
       ooc: spoken.notes.length ? spoken.notes : undefined,
       mentions: pinged.mentions.length ? pinged.mentions : undefined,
       playedAs: r.youPlay || '',          // who wrote it, so a later ★ switch does not rename it
+      song: songMode || undefined,        // 🎵 marked as sung: the model sings back instead of guessing
     };
+    setSongMode(false);                 // one turn at a time
     pingElsewhere(r, pinged.mentions, msg.text);
     r.lastNotes = spoken.notes;
     autoLeft = 0;                       // your turn beats the autopilot
@@ -5725,6 +5904,9 @@
     // Turn count first, then the character budget: a long chat should cost
     // turns, not paragraphs, and one monologue must not evict ten turns.
     var historySource = retry ? { kind: r.kind, cast: r.cast, recapAt: r.recapAt, messages: r.messages.slice(0, opts.retryIndex) } : r;
+    // 🎵 Answering a song: sung lines end without full stops, which is not
+    // a cut-off reply — no "carry on" calls, no trimming back to a period.
+    var singing = !worldTurn && Boolean(RP.songBlock(historySource));
     // A group turn sees the scene as its speaker does: only their own
     // turns are the model's, everyone else's arrive labelled.
     var playerLabel = (RP.playerCharacter(r) || {}).name || RP.personaSheet(state).name || 'The player';
@@ -5752,9 +5934,10 @@
      *  and whatever is left is trimmed back to a full stop rather than
      *  shown as a dangling fragment. */
     function complete(sys, msgs, tries) {
-      return callModel(sys, msgs, { tokens: tokensFor(worldTurn), stop: turnStops }).then(function (text) {
+      var live = (tries || 0) ? null : function (t) { showLive(r.id, worldTurn ? RP.NARRATORS[RP.narrator(state)].name : speaker.name, t); };
+      return callModel(sys, msgs, { tokens: tokensFor(worldTurn), stop: turnStops, onText: live }).then(function (text) {
         var cleaned = RP.stripSpeaker(text, speaker.name).trim();
-        if (!RP.looksTruncated(cleaned) || (tries || 0) >= 3) return cleaned;
+        if (singing || !RP.looksTruncated(cleaned) || (tries || 0) >= 3) return cleaned;
         return callModel(sys, msgs.concat([
           { role: 'assistant', content: cleaned },
           { role: 'user', content: RP.continueNudge(cleaned) },
@@ -5820,7 +6003,7 @@
       }
       // Last resort: if it still trails off, cut back to a full stop rather
       // than showing the reader half a sentence.
-      var clean = RP.trimDangling(staged.clean.trim());
+      var clean = singing ? staged.clean.trim() : RP.trimDangling(staged.clean.trim());
       // The room's own beats — "Mona: *a glance* …" at the end of the
       // reply — are cut out here and filed under Mona below, as her own
       // card. A beat written for the character the reader plays is cut
@@ -7811,6 +7994,7 @@
     $('account').onclick = accountForm;
     $('settingsBtn').onclick = settingsForm;
     $('homeBtn').onclick = function () { state.active = ''; tab = 'discover'; save(); render(); };
+    $('songBtn').onclick = function () { setSongMode(!songMode); $('input').focus(); };
     var input = $('input');
     $('composer').onsubmit = function (e) { e.preventDefault(); send(); };
     input.oninput = function () {
@@ -7904,5 +8088,9 @@
             '⚙ Settings → “How long should a reply be?” pins a length again.');
         }, migratedRooms ? 4000 : 600);
       }
+      // Only now is the cast loaded, so an imported chat can find its people.
+      pullInbox();
+      window.addEventListener('focus', pullInbox);
+      document.addEventListener('visibilitychange', pullInbox);
     });
 })();

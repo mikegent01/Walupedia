@@ -61,6 +61,7 @@ window.CHATROOM_CONFIG = {
   // the workflow server on the PC instead of on itself.
   saveUrl: WF + '/api/chatroom-save',
   savesUrl: WF + '/api/chatroom-saves',
+  inboxUrl: WF + '/api/inbox',
   replyUrl: WF + '/api/roleplay',
   suggestUrl: WF + '/api/suggest-cast',
   healthUrl: WF + '/api/health',
@@ -82,6 +83,7 @@ window.CHATROOM_CONFIG = {
   archiveUrl: '/api/archive',
   saveUrl: '/api/chatroom-save',
   savesUrl: '/api/chatroom-saves',
+  inboxUrl: '/api/inbox',
   replyUrl: '/api/roleplay',
   suggestUrl: '/api/suggest-cast',
   healthUrl: '/api/health',

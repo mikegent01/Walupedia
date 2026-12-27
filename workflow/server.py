@@ -552,6 +552,55 @@ def _save_path(name: str = "chatroom") -> Path:
     return SAVE_DIR / f"{clean}.json"
 
 
+MERGED_BY_ID = ("lore", "chars", "scenarios", "newChars", "episodes")
+
+
+def merge_chatroom_bundles(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
+    """Fold a page's save into the one already on disk.
+
+    The chatroom can be open on several ports (8765, 8787, ...). Each port has
+    its own browser storage, and the browser keeps only the 30 newest chats,
+    so each page sends a different list. Writing the newest save over the file
+    used to wipe the chats only the other pages had. Now chats are merged by
+    id (the copy edited last wins) and the ids a page deleted stay deleted.
+    """
+    out = dict(new)
+    gone: dict[str, float] = {}
+    for src in (old.get("goneRooms"), new.get("goneRooms")):
+        if isinstance(src, dict):
+            for key, at in src.items():
+                try:
+                    gone[str(key)] = max(gone.get(str(key), 0), float(at or 0))
+                except (TypeError, ValueError):
+                    continue
+    rooms: dict[str, Any] = {}
+    order: list[str] = []
+    for src in (old.get("rooms"), new.get("rooms")):
+        for room in src if isinstance(src, list) else []:
+            if not isinstance(room, dict) or not room.get("id"):
+                continue
+            rid = str(room["id"])
+            have = rooms.get(rid)
+            if have is None:
+                order.append(rid)
+                rooms[rid] = room
+            elif float(room.get("updated") or 0) >= float(have.get("updated") or 0):
+                rooms[rid] = room
+    out["rooms"] = [
+        rooms[rid] for rid in order
+        if not (rid in gone and float(rooms[rid].get("updated") or 0) <= gone[rid])
+    ]
+    out["goneRooms"] = gone
+    # Lore, memories and invented people: union by id, this page's copy wins.
+    for key in MERGED_BY_ID:
+        old_items, new_items = old.get(key), new.get(key)
+        if not isinstance(old_items, list) or not isinstance(new_items, list):
+            continue
+        seen = {str(x.get("id")) for x in new_items if isinstance(x, dict) and x.get("id")}
+        out[key] = [x for x in old_items if isinstance(x, dict) and x.get("id") and str(x["id"]) not in seen] + new_items
+    return out
+
+
 def chatroom_save(payload: dict[str, Any]) -> dict[str, Any]:
     """Write the reader's chatroom state to disk, beside the server.
 
@@ -575,6 +624,16 @@ def chatroom_save(payload: dict[str, Any]) -> dict[str, Any]:
             had = 0
         if had:
             raise ValueError(f"refusing to replace a save with {had} chats by one with none")
+    if path.exists() and not payload.get("force"):
+        try:
+            on_disk = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - unreadable file: the new save stands alone
+            on_disk = None
+        if isinstance(on_disk, dict):
+            bundle = merge_chatroom_bundles(on_disk, bundle)
+            body = json.dumps(bundle, ensure_ascii=False, indent=1)
+            if len(body.encode("utf-8")) > SAVE_MAX_BYTES:
+                raise ValueError("that save is too large")
     if path.exists():
         stamp = time.strftime("%Y%m%d-%H%M%S")
         backup = path.with_name(f"{path.stem}.{stamp}.bak.json")
@@ -715,11 +774,12 @@ runtime = load_runtime()
 import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desk_api  # noqa: E402  (the Filing Desk at /desk)
+import chat_inbox  # noqa: E402  (cards and chats sent by the browser extension)
 JOBS: dict[str, dict[str, Any]] = {}
 LOCK = threading.Lock()
 
 
-def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200) -> None:
+def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200, origin: str = "*") -> None:
     data = json.dumps(value, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
@@ -727,7 +787,11 @@ def json_response(handler: BaseHTTPRequestHandler, value: Any, status: int = 200
     # The static chatroom page (chatroom.html, served by start.py on :8765)
     # calls this server from another origin. Nothing here is authenticated and
     # nothing is written, so the read/roleplay API is open to the local pages.
-    handler.send_header("Access-Control-Allow-Origin", "*")
+    # The inbox is the exception: it passes the one origin it has checked.
+    if origin:
+        handler.send_header("Access-Control-Allow-Origin", origin)
+    if origin != "*":
+        handler.send_header("Vary", "Origin")
     handler.send_header("Content-Length", str(len(data)))
     handler.end_headers()
     handler.wfile.write(data)
@@ -742,7 +806,8 @@ def read_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     except ValueError as error:
         raise ValueError("invalid request length") from error
     # A chatroom save is the whole state — far past 2 MB once the browser is full.
-    limit = SAVE_MAX_BYTES if handler.path == "/api/chatroom-save" else MAX_BODY
+    limit = SAVE_MAX_BYTES if handler.path == "/api/chatroom-save" else \
+        chat_inbox.MAX_BYTES if handler.path == "/api/inbox" else MAX_BODY
     if size <= 0 or size > limit:
         raise ValueError(f"request body must be between 1 byte and {limit // (1024 * 1024)} MB")
     value = json.loads(handler.rfile.read(size))
@@ -803,7 +868,42 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         print(f"[chat] {format % args}", flush=True)
 
+    def inbox(self, method: str) -> bool:
+        """Answer an inbox route; False when the path is not one."""
+        parsed = urlparse(self.path)
+        if parsed.path not in chat_inbox.ROUTES:
+            return False
+        origin = self.headers.get("Origin")
+        why = chat_inbox.refusal(self.client_address[0], self.headers.get("Host"), origin, method)
+        if why:
+            json_response(self, {"error": why}, 403, origin="")
+            return True
+        if method == "OPTIONS":
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Origin", origin or "")
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        try:
+            if method == "POST":
+                payload = read_body(self)
+                value = chat_inbox.store(payload) if parsed.path == "/api/inbox" else chat_inbox.acknowledge(payload)
+            elif parsed.path != "/api/inbox":
+                raise ValueError("that route takes a POST")
+            else:
+                wanted = parse_qs(parsed.query).get("id", [""])[0]
+                value = chat_inbox.load(wanted) if wanted else chat_inbox.listing()
+            json_response(self, value, origin=origin or "")
+        except Exception as error:  # noqa: BLE001
+            json_response(self, {"error": str(error)}, 400, origin=origin or "")
+        return True
+
     def do_GET(self) -> None:  # noqa: N802
+        if self.inbox("GET"):
+            return
         parsed = urlparse(self.path)
         if parsed.path == "/":
             data = INDEX.read_bytes()
@@ -898,6 +998,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self) -> None:  # noqa: N802
         """CORS preflight for the cross-origin static chatroom page."""
+        if self.inbox("OPTIONS"):
+            return
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
@@ -907,6 +1009,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.inbox("POST"):
+            return
         try:
             payload = read_body(self)
             if self.path == "/api/chat":
