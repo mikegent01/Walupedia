@@ -40,7 +40,8 @@
     const left = categoryOf({ cat: a });
     const right = categoryOf({ cat: b });
     if (left === right) return true;
-    const aliases = { arcane: 'magic', magic: 'arcane' };
+    // `control` is not a dossier category; those awards are filed as technique.
+    const aliases = { arcane: 'magic', magic: 'arcane', control: 'technique' };
     return aliases[left] === right || aliases[right] === left;
   }
 
@@ -343,7 +344,8 @@
     if (Number(entry.xp != null ? entry.xp : entry.amount) !== amountOf(award)) return false;
     if (!categoryMatches(entry.cat || entry.type, award.cat || award.type)) return false;
     const entryRecord = entry.eventId || entry.recordId || entry.sourceId;
-    if (entryRecord && award.eventId && String(entryRecord) !== String(award.eventId)) return false;
+    if (entryRecord && award.eventId && String(entryRecord) !== String(award.eventId) &&
+      !(entry.mirrorIds || []).includes(award.eventId)) return false;
     return titlesMatch(entry.title, award.title);
   }
 

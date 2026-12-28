@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const repoRoot = new URL('../../', import.meta.url);
-const standalone = readFileSync(new URL('Reputation-Matrix2/app/pages/standalone/xp.html', repoRoot), 'utf8');
+const standalone = readFileSync(new URL('Reputation-Matrix2/app/pages/standalone/xp.html', repoRoot), 'utf8').replace(/\r\n/g, '\n');
 const index = readFileSync(new URL('index.html', repoRoot), 'utf8');
 const context = { console };
 context.globalThis = context;
@@ -103,7 +103,7 @@ check('latest XP includes the newest filed event awards without mutating dossier
   const before = JSON.stringify(players);
   const rows = context.latestXpEntries(12);
   assert.equal(JSON.stringify(rows.slice(0, 4).map(row => row.entry.xp)), JSON.stringify([360, 280, 240, 180]));
-  assert.ok(rows.slice(0, 4).every(row => row.entry.recordId === targetId && row.sourceStatus === 'pending'));
+  assert.ok(rows.slice(0, 4).every(row => row.entry.recordId === targetId && row.sourceStatus === 'confirmed'));
   assert.ok(rows.slice(0, 4).every(row => row.entry.date === '5 Aethel, 1040 BF'));
   assert.equal(JSON.stringify(players), before, 'source previews do not change authoritative dossiers');
 });
@@ -143,7 +143,7 @@ check('unavailable sources retain the embedded latest-XP fallback', () => {
   const rows = context.latestXpEntries(1);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].sourceStatus, 'ledger');
-  assert.notEqual(rows[0].entry.recordId, targetId);
+  assert.equal(rows[0].entry.recordId, targetId, "posted awards are in the embedded ledger");
 });
 
 check('dossier XP sort shows the greatest XP gained first and synchronizes the menu', () => {
@@ -169,6 +169,25 @@ check('dossier timeline and newest sorts retain their date ordering', () => {
   ];
   assert.equal(JSON.stringify(context.sortXpEntries(fixture, 'newest').map(entry => entry.title)), JSON.stringify(['new high', 'new low', 'old high']));
   assert.equal(JSON.stringify(context.sortXpEntries(fixture, 'date').map(entry => entry.title)), JSON.stringify(['old high', 'new high', 'new low']));
+});
+
+check('dossier newest sort leads with the latest filing and sinks the undated Prior Ledger', () => {
+  const newest = context.sortXpEntries(players.archie.entries, 'newest');
+  assert.equal(newest[0].recordId, targetId);
+  assert.ok(Number(newest[newest.length - 1].dateSort) >= 90000000);
+});
+
+check('an award filed on an event and its battle is posted once', () => {
+  const imp = players.markop.entries.filter(entry => entry.recordId === 'the_imp_ambush_aftermath_and_kyrn_cell_escape');
+  assert.equal(imp.length, 1);
+  assert.equal(JSON.stringify(imp[0].mirrorIds), JSON.stringify(['battle_second_imp_offensive_kyrn_facility_breakout']));
+});
+
+check('the archive summary and the dossier page agree on every total', () => {
+  for (const row of Object.values(summary)) {
+    const player = players[row.xpKey];
+    if (player) assert.equal(row.currentXP, player.currentXP, row.xpKey);
+  }
 });
 
 console.log(`ALL STANDALONE XP TESTS PASS (${passed} checks)`);
