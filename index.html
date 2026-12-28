@@ -59,6 +59,7 @@
 <script src="assets/sheets/sheets.js?v=sheets1"></script>
   <script src="Reputation-Matrix2/app/core/wario-audio-bridge.js"></script>
   <script src="Reputation-Matrix2/app/core/margin-gutter.js"></script>
+  <script src="Reputation-Matrix2/app/core/xp-records.js"></script>
   <script defer src="Reputation-Matrix2/app/core/wario-site-sounds.js"></script>
   <script defer src="Reputation-Matrix2/app/styles/waluipedia-ambient.js"></script>
 <style>.waluigi-dynasty-note{margin:16px 0;padding:12px 14px;border:1px solid #b55cff;border-left:4px solid #e35cff;border-radius:8px;background:linear-gradient(135deg,#5a167044,#1a052e99);color:#f3d5ff;line-height:1.55}.waluigi-dynasty-note b{color:#f5a9ff}
@@ -6515,28 +6516,110 @@ const XP_THRESH=[0,0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,10000
 const XP_CAT_COLORS={combat:'#e5484d',exploration:'#2fae8a',social:'#8a4bff',survival:'#c9a227',discovery:'#5aa9e6',chaos:'#e0724a',stealth:'#6b5e86',faith:'#e0b400',magic:'#c8a6ff',technique:'#4ade80',loyalty:'#ffe27a',sabotage:'#ef4444'};
 function xpLevelOf(total){let lv=1;for(let i=1;i<XP_THRESH.length;i++){if(total>=XP_THRESH[i]) lv=i;}return lv;}
 function xpFloorNext(total){const lv=xpLevelOf(total);return {level:lv,floor:XP_THRESH[lv]||0,next:XP_THRESH[lv+1]||XP_THRESH[lv]||0};}
-function xpPersonKey(a){return String(a.articleId||a.xpKey||a.name||'?');}
+function xpSourceApi(){ return (typeof window!=='undefined' && window.WalupediaXP) || null; }
+function xpRecordGroups(){
+  return {
+    events:(DATA&&DATA.events)||[],
+    battles:(DATA&&DATA.battles)||[],
+    majorBattles:(DATA&&DATA.majorBattles)||[]
+  };
+}
+function xpFallbackSignature(a){
+  return [a.xpKey||a.character||a.articleId||a.name,a.articleId||'',a.cat||a.type||'',a.xp!=null?a.xp:a.amount||0].join('|');
+}
+function xpSourceRows(){
+  const api=xpSourceApi();
+  const groups=xpRecordGroups();
+  const registry=typeof XP_EVENT_AWARDS!=='undefined'?XP_EVENT_AWARDS:{};
+  if(api) return api.collectAwardRows({registry,...groups});
+  // The archive still renders if the optional shared script could not load.
+  const rows=[];
+  const add=(awards,eventId,kind,source)=>{
+    (awards||[]).forEach(a=>{
+      if(!a||typeof a!=='object') return;
+      const row={...a,eventId:String(eventId),recordId:String(eventId),recordKind:kind,source,sources:[source],pending:source==='record'};
+      const previous=rows.find(r=>r.eventId===row.eventId&&r.source!==source&&!(r.sources||[]).includes(source)&&xpFallbackSignature(r)===xpFallbackSignature(row));
+      if(previous){
+        previous.sources=[...new Set([...previous.sources,source])];
+        previous.pending=!previous.sources.includes('registry');
+      }else rows.push(row);
+    });
+  };
+  Object.entries(registry).forEach(([id,awards])=>add(awards,id,'events','registry'));
+  Object.entries(groups).forEach(([kind,records])=>records.forEach(record=>add(record&&record.xpAwards,record&&record.id,kind,'record')));
+  return rows;
+}
+function xpPersonKey(a){
+  const raw=String((a&&(a.xpKey||a.articleId||a.character||a.name))||'?');
+  const rec=xpLookup(a);
+  // Use the archive's canonical xpKey only after lookup has proved the
+  // identity. A raw dan row must remain distinct from originaldan/feywarddan.
+  return rec&&rec.xpKey?String(rec.xpKey):raw;
+}
+function xpNameKey(value){
+  const api=xpSourceApi();
+  return api?api.normalizeId(value):String(value||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+}
+function xpSigned(value){
+  const api=xpSourceApi();
+  if(api) return api.formatSigned(value);
+  const number=Number(value), amount=Number.isFinite(number)?number:0;
+  return `${amount<0?'-':'+'}${Math.abs(amount).toLocaleString()}`;
+}
+function xpCategoryKey(value){
+  const api=xpSourceApi();
+  return api?api.categoryOf({cat:value}):xpNameKey(value).replace(/_xp$/,'');
+}
+function xpCategoryLabel(value){
+  const key=xpCategoryKey(value), raw=String(value||'uncategorized');
+  if(key==='arcane') return 'Arcane';
+  return CATEGORIES_LABELS[key]||raw;
+}
+function xpNamesMatch(a,rec){
+  if(!a||!rec||!a.name||!rec.name) return false;
+  const left=xpNameKey(a.name), right=xpNameKey(rec.name);
+  if(!left||!right) return false;
+  // Permit a fuller archive name such as Remi Akamatsu -> Remi, but do not
+  // treat Dan as Original Dan or Feyward Dan merely because Dan is a suffix.
+  return left===right||left.startsWith(right+'_')||right.startsWith(left+'_');
+}
 function xpLookup(a){
   if(!a||typeof XP_SUMMARY==='undefined') return null;
-  if(a.articleId && XP_SUMMARY[a.articleId]) return XP_SUMMARY[a.articleId];
-  if(a.xpKey && XP_SUMMARY[a.xpKey]) return XP_SUMMARY[a.xpKey];
+  const entries=Object.entries(XP_SUMMARY);
+  const article=a.articleId&&XP_SUMMARY[a.articleId];
+  if(a.xpKey){
+    // A canonical xpKey on the summary record is stronger than its archive
+    // key. The article key check is an explicit alias, not a name guess.
+    const canonical=entries.find(([key,rec])=>rec&&rec.xpKey===a.xpKey);
+    if(canonical&&(xpNamesMatch(a,canonical[1])||(article&&canonical[0]===a.articleId))) return canonical[1];
+    const exact=entries.find(([key])=>key===a.xpKey);
+    if(exact&&xpNamesMatch(a,exact[1])) return exact[1];
+    return null;
+  }
+  if(article&&xpNamesMatch(a,article)) return article;
   const vals=Object.values(XP_SUMMARY);
-  return vals.find(x=>x && (x.xpKey===a.xpKey || x.name===a.name)) || null;
+  const matches=vals.filter(rec=>rec&&(
+    (a.character&&rec.xpKey===a.character)||
+    (a.name&&xpNamesMatch(a,rec))
+  ));
+  return matches.length===1?matches[0]:null;
 }
 function xpEventChronoIndex(eventId){
-  const ev=DATA?.events||[];
-  const i=ev.findIndex(e=>e&&e.id===eventId);
-  return i<0?ev.length:i;
+  const groups=xpRecordGroups();
+  const records=[...groups.events,...groups.battles,...groups.majorBattles];
+  const i=records.findIndex(e=>e&&e.id===eventId);
+  return i<0?records.length:i;
 }
 function xpLaterGain(person, eventId){
   const idx=xpEventChronoIndex(eventId);
-  const keys=new Set([person.articleId,person.xpKey,person.name].filter(Boolean).map(String));
+  const personKey=xpPersonKey(person);
+  const rec=xpLookup(person);
   let sum=0;
-  const ids=new Set([...(typeof XP_EVENT_AWARDS!=='undefined'?Object.keys(XP_EVENT_AWARDS):[]), ...((DATA?.events||[]).filter(e=>Array.isArray(e?.xpAwards)).map(e=>e.id))]);
+  const ids=new Set(xpSourceRows().map(row=>row.eventId));
   ids.forEach(id=>{
     if(xpEventChronoIndex(id)<=idx) return;
     xpAwardsForEvent(id).forEach(a=>{
-      if(keys.has(String(a.articleId||''))||keys.has(String(a.xpKey||''))||keys.has(String(a.name||''))) sum+=Number(a.xp||0);
+      if(xpPersonKey(a)===personKey||(rec&&xpLookup(a)===rec)) sum+=Number(a.xp!=null?a.xp:a.amount||0);
     });
   });
   return sum;
@@ -6549,15 +6632,18 @@ function xpSnapshot(group, eventId){
   const before=Math.max(0, after-gained);
   const b=xpFloorNext(before);
   const a=xpFloorNext(after);
-  return {before,after,gained,career,rec,beforeLv:b.level,afterLv:a.level,floor:a.floor,next:a.next,crossed:a.level>b.level};
+  return {before,after,gained,career,rec,beforeLv:b.level,afterLv:a.level,floor:a.floor,next:a.next,crossed:a.level>b.level,levelChanged:a.level!==b.level};
 }
 function xpAwardsGrouped(eventId){
   const groups=new Map();
   xpAwardsForEvent(eventId).forEach(a=>{
-    const key=a.articleId||a.xpKey||a.name||'?';
-    const g=groups.get(key)||{eventId,articleId:a.articleId,xpKey:a.xpKey,name:a.name||prettyId(key),total:0,lines:[]};
-    g.total+=Number(a.xp||0);
+    const key=xpPersonKey(a);
+    const rec=xpLookup(a);
+    const g=groups.get(key)||{eventId,articleId:a.articleId||a.character||key,xpKey:a.xpKey,name:(rec&&rec.name)||a.name||prettyId(key),total:0,lines:[],pending:true,sources:[]};
+    g.total+=Number(a.xp!=null?a.xp:a.amount||0);
     g.lines.push(a);
+    g.pending=g.lines.every(line=>line.pending===true);
+    g.sources=[...new Set([...g.sources,...(a.sources||[a.source]).filter(Boolean)])];
     groups.set(key,g);
   });
   return [...groups.values()].sort((x,y)=>y.total-x.total);
@@ -6566,51 +6652,56 @@ function xpAwardRowHtml(group, ctx){
   const lines=group.lines||[group];
   const snap=xpSnapshot(group, group.eventId||ctx?.eventId);
   const gained=snap.gained;
-  const party=Math.max(1, Number(ctx?.partyTotal||gained));
-  const share=Math.round((gained/party)*100);
+  const party=Math.max(1, Math.abs(Number(ctx?.partyTotal||gained)||0));
+  const share=gained<0?0:Math.max(0,Math.round((gained/party)*100));
   const rank=ctx?.rank||0;
   const span=Math.max(1, snap.next-snap.floor);
   const floorPct=Math.max(0, Math.min(100, ((Math.min(snap.before,snap.next)-snap.floor)/span)*100));
   const afterPct=Math.max(0, Math.min(100, ((Math.min(snap.after,snap.next)-snap.floor)/span)*100));
-  const mixTotal=lines.reduce((s,a)=>s+Number(a.xp||0),0)||1;
+  const mixTotal=lines.reduce((s,a)=>s+Math.abs(Number(a.xp!=null?a.xp:a.amount||0)),0)||1;
   const mix=lines.map(a=>{
-    const w=Math.max(4, Math.round((Number(a.xp||0)/mixTotal)*100));
-    const c=XP_CAT_COLORS[a.cat]||'var(--accent)';
-    return `<span title="${esc(CATEGORIES_LABELS[a.cat]||a.cat||'')} +${Number(a.xp||0)}" style="width:${w}%;background:${c}"></span>`;
+    const value=Number(a.xp!=null?a.xp:a.amount||0);
+    const w=Math.max(4, Math.round((Math.abs(value)/mixTotal)*100));
+    const category=xpCategoryKey(a.cat||a.type);
+    const c=XP_CAT_COLORS[category]||'var(--accent)';
+    return `<span title="${esc(xpCategoryLabel(a.cat||a.type))} ${xpSigned(value)}" style="width:${w}%;background:${c}"></span>`;
   }).join('');
   const cats=lines.map(a=>{
-    const label=CATEGORIES_LABELS[a.cat]||a.cat||'';
-    return `<span class="award-catpill">${esc(label)} +${Number(a.xp||0).toLocaleString()}</span>`;
+    const label=xpCategoryLabel(a.cat||a.type);
+    return `<span class="award-catpill">${esc(label)} ${xpSigned(Number(a.xp!=null?a.xp:a.amount||0))}</span>`;
   }).join('');
-  const reasons=lines.map(a=>a.desc||a.title||'').filter(Boolean);
+  const reasons=lines.map(a=>a.desc||a.reason||a.title||'').filter(Boolean);
   const why=reasons.length?`<div class="award-why">${reasons.map(r=>esc(String(r).slice(0,110))).join(' · ')}</div>`:'';
   const initials=String(group.name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';
   const remain=Math.max(0, snap.next-snap.after);
-  const stamp=snap.crossed?`<span class="xp-stamp">Level ${snap.beforeLv} → ${snap.afterLv}</span>`:`<span class="xp-need"><b>${remain.toLocaleString()}</b> XP to L${snap.afterLv+1}</span>`;
+  const stamp=snap.levelChanged?`<span class="xp-stamp">Level ${snap.beforeLv} → ${snap.afterLv}</span>`:`<span class="xp-need"><b>${remain.toLocaleString()}</b> XP to L${snap.afterLv+1}</span>`;
   const rankLbl=rank===1?'Night haul':rank===2?'Second':rank===3?'Third':'';
   const rankHtml=rankLbl?`<span class="xp-rank r${rank}">${rankLbl}</span>`:'';
-  const open=group.articleId&&typeof INDEX!=='undefined'&&INDEX[group.articleId]
+  const preview=lines.length>0&&lines.every(a=>a.pending===true);
+  const previewHtml=preview?`<div class="award-preview-note" style="margin:8px 0;color:var(--warning,#f0c674);font-size:12px">Preview · record-only award; not reconciled into dossier XP</div>`:'';
+  const rec=xpLookup(group);
+  const open=rec&&group.articleId&&typeof INDEX!=='undefined'&&INDEX[group.articleId]
     ?`onclick="openId('${esc(group.articleId)}')"`
     :`onclick="Router.go('#/xp')"`;
-  const lvLine=`L${snap.beforeLv}${snap.crossed?` → L${snap.afterLv}`:''} · ${snap.before.toLocaleString()} → ${snap.after.toLocaleString()} XP`;
+  const lvLine=`L${snap.beforeLv}${snap.levelChanged?` → L${snap.afterLv}`:''} · ${snap.before.toLocaleString()} → ${snap.after.toLocaleString()} XP`;
   return `<div class="xp-card ${rank===1?'is-mvp':''} ${snap.crossed?'is-levelup':''}" ${open}>
     ${rankHtml}
     <div class="xp-card-top">
       <div class="xp-card-ava">${esc(initials)}</div>
       <div class="xp-card-id"><div class="xp-card-name">${esc(group.name)}</div><div class="xp-card-lv">${esc(lvLine)}</div></div>
-      <div class="xp-card-gain">+${gained.toLocaleString()}</div>
+      <div class="xp-card-gain">${xpSigned(gained)}</div>
     </div>
     <div class="xp-rail" title="Session snapshot on this filing">
       <div class="xp-rail-floor" style="width:${floorPct}%"></div>
       <div class="xp-rail-gain" style="left:${floorPct}%;width:${Math.max(0,afterPct-floorPct)}%"></div>
     </div>
-    <div class="xp-rail-meta"><span>L${snap.afterLv} floor <b>${snap.floor.toLocaleString()}</b></span><span>this night <b>+${gained.toLocaleString()}</b></span><span>next <b>${snap.next.toLocaleString()}</b></span></div>
+    <div class="xp-rail-meta"><span>L${snap.afterLv} floor <b>${snap.floor.toLocaleString()}</b></span><span>this night <b>${xpSigned(gained)}</b></span><span>next <b>${snap.next.toLocaleString()}</b></span></div>
     <div class="xp-mix">${mix}</div>
     <div class="xp-card-foot">
-      <div class="xp-share" style="--share:${share}%"><div class="xp-share-ring"></div><div class="xp-share-lbl"><b>${share}%</b> of the night</div></div>
+      <div class="xp-share" style="--share:${share}%"><div class="xp-share-ring"></div><div class="xp-share-lbl"><b>${gained<0?'XP':share+'%'}</b> ${gained<0?'adjustment':'of the night'}</div></div>
       ${stamp}
     </div>
-    <div class="award-cats">${cats}</div>${why}
+    ${previewHtml}<div class="award-cats">${cats}</div>${why}
   </div>`;
 }
 
@@ -6703,7 +6794,8 @@ function eventPeopleAndXpPanel(item){
   const grouped=xpAwardsGrouped(item.id);
   /* Per-person session totals: the Participants grid should show what each
      named person actually banked, not just the aggregate block beside it. */
-  const xpByArticle=new Map(grouped.map(g=>[g.articleId||g.xpKey,g]));
+  const xpByArticle=new Map();
+  grouped.forEach(g=>{const id=g.articleId||g.xpKey;xpByArticle.set(id,xpByArticle.has(id)?null:g);});
   const participantCards=[...participantMap.values()].map(p=>{
     const linked=p.id&&INDEX[p.id];
     const route=linked?`onclick="openId('${esc(p.id)}')"`:'';
@@ -6719,7 +6811,8 @@ function eventPeopleAndXpPanel(item){
   const partyTotal=grouped.reduce((s,g)=>s+Number(g.total||0),0);
   const awards=grouped.map((g,i)=>xpAwardRowHtml(g,{eventId:item.id,partyTotal,rank:i+1})).join('');
   const itemReportHtml=renderItemReport(item);
-  const awardsBlock=(awards||itemReportHtml)?`<div class="xp-session" id="xp-session">${awards?`<div class="xp-session-head"><h3>Session XP</h3><span class="xp-session-kicker">snapshot · party +${partyTotal.toLocaleString()} · ${grouped.length} ${grouped.length===1?'person':'people'}</span></div><div class="award-list">${awards}</div>`:""}${itemReportHtml}</div>`:'';
+  const previewGroups=grouped.filter(g=>g.pending).length;
+  const awardsBlock=(awards||itemReportHtml)?`<div class="xp-session" id="xp-session">${awards?`<div class="xp-session-head"><h3>Session XP</h3><span class="xp-session-kicker">snapshot · party ${xpSigned(partyTotal)} · ${grouped.length} ${grouped.length===1?'person':'people'}${previewGroups?` · ${previewGroups} preview ${previewGroups===1?'group':'groups'}`:''}</span></div><div class="award-list">${awards}</div>`:""}${itemReportHtml}</div>`:'';
   /* The Reputation Impact panel used to be returned from here, which put it
      inside the Session tab of the apparatus band — and the band opens on
      "Case file" whenever the record has an analysis or a commentary, which
@@ -6735,15 +6828,27 @@ function eventPeopleAndXpPanel(item){
   return `<div class="event-context-panel"><div class="event-context-grid"><div><h3>👥 Participants</h3>${people}</div>${awardsBlock}</div></div>${tail}`;
 }
 const CATEGORIES_LABELS={combat:'Combat',exploration:'Exploration',social:'Social',survival:'Survival',discovery:'Discovery',chaos:'Chaos',stealth:'Stealth',faith:'Faith',magic:'Arcane',technique:'Technique',loyalty:'Loyalty',sabotage:'Sabotage'};
-function xpAwardsForEvent(eventId){const base=[...(XP_EVENT_AWARDS[eventId]||[])];const all=[...((DATA&&DATA.events)||[]),...((DATA&&DATA.battles)||[])];const rec=all.find(r=>r&&r.id===eventId);if(Array.isArray(rec&&rec.xpAwards))base.push(...rec.xpAwards);
-/* A session's XP is filed on whichever record owns the ledger — often the
-   battle. The event and the battle fought inside it are the same session, so
-   when this record carries no XP of its own, a linked record's awards render
-   here too. Guarded so a record with its own awards (or a legacy registry
-   entry) never double-counts a co-filed set; the dedupe below absorbs exact
-   mirrors. */
-if(!base.length){for(const r of all){if(!r||r.id===eventId||!Array.isArray(r.xpAwards))continue;const links=[].concat(r.relatedArticles||[],r.keyBattles||[]);if(links.includes(eventId))base.push(...r.xpAwards);}}
-const seen=new Set();return base.filter(a=>{const key=[a.xpKey,a.articleId,a.cat,a.xp,a.title].join('|');if(seen.has(key))return false;seen.add(key);return true;});}
+function xpAwardsForEvent(eventId){
+  const api=xpSourceApi();
+  const groups=xpRecordGroups();
+  const input={registry:typeof XP_EVENT_AWARDS!=='undefined'?XP_EVENT_AWARDS:{},...groups};
+  if(api) return api.awardsForEvent(input,eventId);
+  const rows=xpSourceRows();
+  const direct=rows.filter(row=>row.eventId===String(eventId));
+  if(direct.length) return direct;
+  const records=[...groups.events,...groups.battles,...groups.majorBattles];
+  const linkedIds=new Set(records.filter(record=>{
+    if(!record||record.id===eventId||!Array.isArray(record.xpAwards)) return false;
+    const links=[].concat(record.relatedArticles||[],record.keyBattles||[]);
+    return links.includes(eventId);
+  }).map(record=>String(record.id)));
+  const seen=new Set();
+  return rows.filter(row=>row.source==='record'&&linkedIds.has(row.recordId)).filter(row=>{
+    const key=xpFallbackSignature(row);
+    if(seen.has(key)) return false;
+    seen.add(key); return true;
+  }).map(row=>({...row,eventId:String(eventId),sourceEventId:row.eventId}));
+}
 
 // Surface congress votes where a faction/nation was proposer, subject, notable_yea/nay/abstain, or clearly named in the description.
 function renderRelatedCongressVotes(item){
@@ -23692,26 +23797,31 @@ function view_annotations(mode){
    leaderboard, per-category breakdown, XP per year, and top events. */
 function _xpAggregate(){
   if(window.__xpAgg) return window.__xpAgg;
-  const rows=[];
-  const eventIds = new Set([...Object.keys(typeof XP_EVENT_AWARDS!=='undefined'?XP_EVENT_AWARDS:{}), ...(DATA?.events||[]).filter(e=>Array.isArray(e?.xpAwards)).map(e=>e.id)]);
-  eventIds.forEach(evId => xpAwardsForEvent(evId).forEach(a => rows.push({...a, eventId:evId})));
+  const rows=xpSourceRows();
   const byOp={}; const byCat={}; const byEvent={}; const byYear={};
-  rows.forEach(r => {
-    const opKey = r.articleId || r.xpKey;
-    if(!byOp[opKey]) byOp[opKey] = { articleId:opKey, xpKey:r.xpKey, name:r.name, total:0, count:0, byCat:{}, events:new Set() };
-    byOp[opKey].total += Number(r.xp||0);
-    byOp[opKey].count++;
-    byOp[opKey].byCat[r.cat] = (byOp[opKey].byCat[r.cat]||0) + Number(r.xp||0);
-    byOp[opKey].events.add(r.eventId);
-    byCat[r.cat] = (byCat[r.cat]||0) + Number(r.xp||0);
-    if(!byEvent[r.eventId]) byEvent[r.eventId] = { id:r.eventId, title:r.title, date:r.date, total:0, count:0 };
-    byEvent[r.eventId].total += Number(r.xp||0);
-    byEvent[r.eventId].count++;
-    const y = parseYear(r.date);
-    if(y!=null) byYear[y] = (byYear[y]||0) + Number(r.xp||0);
+  const amount=r=>Number(r.xp!=null?r.xp:r.amount||0);
+  rows.forEach(r=>{
+    const opKey=xpPersonKey(r);
+    const rec=xpLookup(r);
+    const cat=xpCategoryKey(r.cat||r.type||'uncategorized');
+    const value=amount(r);
+    if(!byOp[opKey]) byOp[opKey]={articleId:r.articleId||r.character||opKey,xpKey:r.xpKey||r.character,name:(rec&&rec.name)||r.name||prettyId(opKey),total:0,count:0,pendingCount:0,byCat:{},events:new Set(),recordKinds:new Set()};
+    const op=byOp[opKey];
+    op.total+=value; op.count++; if(r.pending) op.pendingCount++;
+    op.byCat[cat]=(op.byCat[cat]||0)+value;
+    op.events.add(r.eventId); op.recordKinds.add(r.recordKind||'events');
+    byCat[cat]=(byCat[cat]||0)+value;
+    const eventId=r.eventId||r.recordId;
+    const eventKey=(r.recordKind||'events')+':'+eventId;
+    if(!byEvent[eventKey]) byEvent[eventKey]={id:eventId,recordKey:eventKey,title:r.title,date:r.date,total:0,count:0,pendingCount:0,recordKind:r.recordKind||'events'};
+    byEvent[eventKey].total+=value; byEvent[eventKey].count++; if(r.pending) byEvent[eventKey].pendingCount++;
+    const y=parseYear(r.date||(typeof r.recordDate==='string'?r.recordDate:''));
+    if(y!=null) byYear[y]=(byYear[y]||0)+value;
   });
-  Object.values(byOp).forEach(o=>{ o.events=[...o.events]; });
-  window.__xpAgg = { rows, byOp, byCat, byEvent, byYear, totalRows: rows.length, totalXP: rows.reduce((s,r)=>s+Number(r.xp||0),0) };
+  Object.values(byOp).forEach(o=>{o.events=[...o.events];o.recordKinds=[...o.recordKinds];});
+  const totalXP=rows.reduce((sum,row)=>sum+amount(row),0);
+  const pendingRows=rows.filter(row=>row.pending===true);
+  window.__xpAgg={rows,byOp,byCat,byEvent,byYear,totalRows:rows.length,totalXP,pendingRows:pendingRows.length,pendingXP:pendingRows.reduce((sum,row)=>sum+amount(row),0),confirmedXP:totalXP-pendingRows.reduce((sum,row)=>sum+amount(row),0)};
   return window.__xpAgg;
 }
 function invalidateXpAggregate(){ window.__xpAgg=null; }
@@ -23733,7 +23843,7 @@ function view_xpLeaderboard(){
         <div style="font-size:20px;font-weight:900;color:${i===0?'#ffd166':i===1?'#c0c0c0':i===2?'#cd7f32':'var(--muted)'};min-width:32px">#${i+1}</div>
         <div style="flex:1;min-width:0">
           <div style="font-weight:800;font-size:14px">${esc(o.name)}</div>
-          <div style="font-size:11.5px;color:var(--muted)">Level ${level} · ${o.events.length} event${o.events.length===1?'':'s'} · ${o.count} award row${o.count===1?'':'s'}</div>
+          <div style="font-size:11.5px;color:var(--muted)">Level ${level} · ${o.events.length} event${o.events.length===1?'':'s'} · ${o.count} award row${o.count===1?'':'s'}${o.pendingCount?` · ${o.pendingCount} preview`:''}</div>
         </div>
         <div style="text-align:right">
           <div style="font-weight:900;color:var(--accent2);font-size:16px">${o.total.toLocaleString()}</div>
@@ -23770,7 +23880,7 @@ function view_xpLeaderboard(){
       <div class="breadcrumb"><a onclick="Router.go('#/home')">Home</a> › Standing</div>
       <h1 style="margin:6px 0 4px">✦ Standing — XP & Awards Ledger</h1>
       <div class="chips" style="margin:6px 0 0"><a class="chip active">✦ XP &amp; awards</a><a class="chip" onclick="Router.go('#/reputation')">📈 Faction standing</a></div>
-      <p class="text-muted" style="font-size:13.5px">${agg.totalRows} award rows across ${Object.keys(agg.byEvent).length} events · ${totalXpNum} total XP distributed across ${characters.length} characters. Click a row to open the character or event; This page is the live ledger. Award boxes on events are the session snapshot only.</p>
+      <p class="text-muted" style="font-size:13.5px">${agg.totalRows} source award rows across ${Object.keys(agg.byEvent).length} records · ${totalXpNum} source XP across ${characters.length} identities. ${agg.pendingRows} record-only preview rows (${agg.pendingXP.toLocaleString()} XP) are labeled for dossier reconciliation; source XP is not a replacement for the authoritative ledger. Click a row to open its source; award boxes on events are session snapshots only.</p>
       <div class="chips mt-10">
         <a class="chip" href="Reputation-Matrix2/app/pages/standalone/xp.html">🎮 Per-player XP tool →</a>
         <a class="chip" href="#/reputation">📈 Reputation Matrix</a>
@@ -23780,7 +23890,7 @@ function view_xpLeaderboard(){
     <div class="rep-cards-grid" style="grid-template-columns:1fr 340px;margin-top:14px">
       <div>
         <div class="card">
-          <h2 style="margin-top:0">🏆 Character Leaderboard <span class="text-muted" style="font-size:12px;font-weight:400">— top 20 by total XP awarded from catalogued events</span></h2>
+          <h2 style="margin-top:0">🏆 Character Leaderboard <span class="text-muted" style="font-size:12px;font-weight:400">— top 20 by source awards, including labeled previews</span></h2>
           <div class="holiday-directory-grid">${leaderCards}</div>
         </div>
       </div>
