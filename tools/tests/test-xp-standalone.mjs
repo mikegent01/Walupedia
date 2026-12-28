@@ -65,6 +65,10 @@ const hrefStart = standalone.indexOf('function xpEntryHref(');
 const hrefEnd = standalone.indexOf('\nfunction xpEntryTitleLink', hrefStart);
 assert.ok(latestStart >= 0 && latestEnd > latestStart && hrefStart >= 0 && hrefEnd > hrefStart, 'latest XP and source-link helpers found');
 vm.runInContext(standalone.slice(latestStart, latestEnd) + '\n' + standalone.slice(hrefStart, hrefEnd), context);
+const sortStart = standalone.indexOf('function syncEntrySort(');
+const sortEnd = standalone.indexOf('\nfunction renderEntries(', sortStart);
+assert.ok(sortStart >= 0 && sortEnd > sortStart, 'dossier entry sort helpers found');
+vm.runInContext(standalone.slice(sortStart, sortEnd), context);
 context.window = context;
 context.WalupediaXP = XP;
 context.XP_SOURCE_LINKS = {};
@@ -140,6 +144,31 @@ check('unavailable sources retain the embedded latest-XP fallback', () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].sourceStatus, 'ledger');
   assert.notEqual(rows[0].entry.recordId, targetId);
+});
+
+check('dossier XP sort shows the greatest XP gained first and synchronizes the menu', () => {
+  const top = context.sortXpEntries(players.archie.entries, 'xp').slice(0, 4).map(entry => entry.xp);
+  assert.equal(JSON.stringify(top), JSON.stringify([1200, 900, 850, 800]));
+  const dated = [
+    { title: 'older smaller gain', xp: 100, dateSort: 999 },
+    { title: 'newer larger gain', xp: 1200, dateSort: 1 }
+  ];
+  assert.equal(context.sortXpEntries(dated, 'xp')[0].title, 'newer larger gain');
+  const select = { value: 'newest' };
+  context.document = { getElementById: id => id === 'archie-entry-sort' ? select : null };
+  context.syncEntrySort('archie', 'xp');
+  assert.equal(select.value, 'xp');
+  delete context.document;
+});
+
+check('dossier timeline and newest sorts retain their date ordering', () => {
+  const fixture = [
+    { title: 'old high', xp: 1200, dateSort: 100, cat: 'combat' },
+    { title: 'new low', xp: 100, dateSort: 200, cat: 'stealth' },
+    { title: 'new high', xp: 900, dateSort: 200, cat: 'combat' }
+  ];
+  assert.equal(JSON.stringify(context.sortXpEntries(fixture, 'newest').map(entry => entry.title)), JSON.stringify(['new high', 'new low', 'old high']));
+  assert.equal(JSON.stringify(context.sortXpEntries(fixture, 'date').map(entry => entry.title)), JSON.stringify(['old high', 'new high', 'new low']));
 });
 
 console.log(`ALL STANDALONE XP TESTS PASS (${passed} checks)`);

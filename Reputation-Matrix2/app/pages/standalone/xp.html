@@ -19469,6 +19469,7 @@ function renderPlayer(key) {
   ENTRY_STATE[key] = ENTRY_STATE[key] || { filter: 'all', search: '', sort: 'xp' };
   const entrySearch = document.getElementById(`${key}-entry-search`);
   const entrySort = document.getElementById(`${key}-entry-sort`);
+  syncEntrySort(key, ENTRY_STATE[key].sort || 'xp');
   if (entrySearch && !entrySearch.dataset.bound) {
     entrySearch.dataset.bound = '1';
     entrySearch.addEventListener('input', () => { ENTRY_STATE[key].search = entrySearch.value.trim().toLowerCase(); renderEntries(key, ENTRY_STATE[key].filter || 'all'); });
@@ -19484,6 +19485,20 @@ function renderPlayer(key) {
 
   // ── Entries ──
   renderEntries(key, 'all');
+}
+
+function syncEntrySort(key, sortMode) {
+  const select = document.getElementById(`${key}-entry-sort`);
+  if (select) select.value = sortMode;
+}
+
+function sortXpEntries(entries, sortMode) {
+  const sorted = [...entries];
+  if (sortMode === 'date') sorted.sort((a, b) => (a.dateSort || 99999999) - (b.dateSort || 99999999) || b.xp - a.xp);
+  else if (sortMode === 'newest') sorted.sort((a, b) => (b.dateSort || 0) - (a.dateSort || 0) || b.xp - a.xp);
+  else if (sortMode === 'cat') sorted.sort((a, b) => String(a.cat).localeCompare(String(b.cat)) || b.xp - a.xp);
+  else sorted.sort((a, b) => b.xp - a.xp);
+  return sorted;
 }
 
 function renderEntries(key, filterCat) {
@@ -19517,10 +19532,9 @@ function renderEntries(key, filterCat) {
   }
 
   const sortMode = ENTRY_STATE[key].sort || 'xp';
-  if (sortMode === 'date') entries.sort((a, b) => (a.dateSort || 99999999) - (b.dateSort || 99999999) || b.xp - a.xp);
-  else if (sortMode === 'newest') entries.sort((a, b) => (b.dateSort || 0) - (a.dateSort || 0) || b.xp - a.xp);
-  else if (sortMode === 'cat') entries.sort((a, b) => String(a.cat).localeCompare(String(b.cat)) || b.xp - a.xp);
-  else entries.sort((a, b) => b.xp - a.xp);
+  ENTRY_STATE[key].sort = sortMode;
+  syncEntrySort(key, sortMode);
+  entries = sortXpEntries(entries, sortMode);
 
   countEl.textContent = `${entries.length} shown · ${entries.reduce((s, e) => s + e.xp, 0).toLocaleString()} XP`;
   if (entries.length === 0) {
