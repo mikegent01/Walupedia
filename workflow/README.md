@@ -16,6 +16,21 @@ python workflow/server.py
 Open `http://127.0.0.1:8787/`. The server binds to `0.0.0.0` for the sandbox
 preview. Set `WORKFLOW_HOST`, `WORKFLOW_PORT`, and `LM_STUDIO_URL` if needed.
 
+## Foundry world tile
+
+While it runs, the server keeps the Midlands tile on Foundry's setup screen
+showing the lead image of the newest filing (`world_cover.py`, checked every 30
+seconds). Newest means the latest in-world date up to `currentDate.json`; on a
+shared day the later filing wins. Undated events, and events whose image file
+is missing, are skipped.
+
+It overwrites only `Data/bg/waluipedia-latest-filing.jpg` and sets the world's
+`background` to it, waiting to edit `world.json` until no world is open. Restart
+Foundry once after that first change; later filings need only a page refresh.
+Set `WALUIPEDIA_COVER_WORLD` to another world's folder name, or to `off` before
+choosing a background by hand. `python workflow/world_cover.py --dry-run` shows
+what a pass would do.
+
 ## Model endpoint and timeouts
 
 The assistant talks to LM Studio's local server. If it is not at the default
