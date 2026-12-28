@@ -2891,6 +2891,38 @@ check('history: newest turns win the budget', (() => {
   })());
 }
 
+// ---------- the player's line is played: narration happened, it is not an attempt ----------
+{
+  const king = RP.normChar({ id: 'elagabalus', name: 'Elagabalus', title: 'King of the Empire' });
+  const envoy = RP.normChar({ id: 'elias', name: 'Elias Silverstream' });
+  const st = RP.blankState();
+  const rm = RP.newRoom([king, envoy], {});
+  rm.youPlay = 'elias';
+  RP.ensurePlayerSheet(st, rm);
+  const pen = 'I watch as the king gets a red pen and draws a line through some text he continues to read';
+  const reads = 'He reads what he crossed out';
+  check('narrated: what the king draws is not checked against the player\u2019s pack',
+    RP.conjureCheck(rm, pen) === null && RP.conjureCheck(rm, 'I watch the king pull out a sword') === null);
+  check('narrated: the player\u2019s own reach still is, whoever else is in the line',
+    ['I walk to the king and draw a bazooka', 'The king laughs and I draw a bazooka', 'Elias draws a bazooka',
+      'I watch the king and pull out a bazooka'].every((t) => (RP.conjureCheck(rm, t) || {}).claim === 'bazooka'));
+  check('narrated: nothing is rolled for a line about somebody else',
+    [pen, reads, 'The king knocks his inkwell over'].every((t) => RP.rollFate(st, rm, { text: t, roll: 0.5 }) === null));
+  check('narrated: attempts, and outcomes declared on others or on the player, keep the dice',
+    ['I read the contract', '"Read it," I say', 'The king hands me his crown', 'The king dies', 'I shove him and he falls',
+      'The king snaps his fingers and raises the dead'].every((t) => RP.rollFate(st, rm, { text: t, roll: 0.5 })));
+  const told = RP.systemFor(st, rm, king, { split: true, answering: reads });
+  const sent = RP.withNotes([{ role: 'user', content: reads }], told).pop().content;
+  check('answer: a narrated line is the last order in the prompt, and the words get read out',
+    sent.indexOf('HAPPENING NOW') > sent.indexOf('NOW ANSWER AS') && sent.includes('this turn IS that action') && sent.includes('word for word'));
+  check('answer: a line about somebody else is reacted to, not acted out',
+    RP.answerBlock(rm, king, 'The door opens and a guard walks in').includes('Elagabalus reacting to exactly that'));
+  check('answer: speech and attempts are answered first; no line, no block',
+    RP.systemFor(st, rm, king, { answering: '"Which clause?"' }).includes('ANSWER THIS, FIRST') &&
+    RP.worldSystem(st, rm, { answering: 'I open the door' }).includes('ANSWER THIS, FIRST') &&
+    !/ANSWER THIS, FIRST|HAPPENING NOW/.test(RP.systemFor(st, rm, king, {})));
+}
+
 // ---------- the thin-air check: no bazookas out of nowhere ----------
 {
   const st = RP.blankState();
@@ -4098,6 +4130,33 @@ check('write-as: a turn keeps the name it was written under after the star moves
     h[2].content === 'Waluigi: Line as Waluigi.' && h[3].content === 'Waluigi: Legacy line.' &&
     h[4].content === 'Narration: The bridge had fallen years ago.';
 })());
+
+// ---------- renaming a character ----------
+{
+  const filed = { wario: { id: 'wario', name: 'Wario', title: 'New title' } };
+  const mk = () => RP.newRoom([RP.normChar({ id: 'wario', name: 'Wario' }), RP.normChar({ id: 'new_elias', name: 'Elias Silverstream', invented: true })]);
+  const a = mk(), b = mk();
+  RP.ensureSheets(a); RP.ensureSheets(b);
+  const st = { rooms: [a, b], newChars: [RP.normChar({ id: 'new_elias', name: 'Elias Silverstream' })], chars: [] };
+  const nameIn = (r, id) => r.cast.find((c) => c.id === id).name;
+  RP.renameCharacter(st, a, 'new_elias', '  Corin Vale ', filed);
+  check('rename: an invented character is renamed on the sheet, in every chat and in the invited list',
+    [nameIn(a, 'new_elias'), nameIn(b, 'new_elias'), a.states.new_elias.name, st.newChars[0].name].every((x) => x === 'Corin Vale'));
+  RP.renameCharacter(st, a, 'wario', 'Gary', filed);
+  RP.fixRoom(st, a, filed);
+  check('rename: an archive character changes in this chat only, and the archive re-read keeps it',
+    nameIn(a, 'wario') === 'Gary' && a.cast[0].title === 'New title' && nameIn(b, 'wario') === 'Wario' && filed.wario.name === 'Wario');
+  const parsed = RP.parseDirectives('[[HP: Elias Silverstream -5]] [[ENTER: Elias Silverstream — walks in]]', RP.namesFor(a.cast));
+  const hp = a.states.new_elias.hp.value;
+  RP.applyDirectives(st, a, parsed.directives);
+  check('rename: the old name still finds them and does not walk in a stranger',
+    a.cast.length === 2 && a.states.new_elias.hp.value === hp - 5);
+  check('rename: the card tells the model both names', /Name: Corin Vale\nAlso known as: Elias Silverstream/.test(RP.card(a.cast[1])));
+  check('rename: a name already in the scene is refused',
+    Boolean(RP.renameCharacter(st, a, 'new_elias', 'gary', filed).error) && nameIn(a, 'new_elias') === 'Corin Vale');
+  RP.renameCharacter(st, a, 'wario', 'Wario', filed);
+  check('rename: going back to the filed name leaves no trace', nameIn(a, 'wario') === 'Wario' && !a.cast[0].formerly);
+}
 
 check('build: chatroom.html and workflow/roleplay.html match their sources', built);
 

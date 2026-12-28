@@ -274,6 +274,8 @@
     if (record.voiceTried) out.voiceTried = true;
     if (record.card && typeof record.card === 'object') out.card = record.card;
     if (record.look) out.look = clip(record.look, 300);
+    // Renamed by the reader: the names they had before, the filed one first.
+    if (Array.isArray(record.formerly) && record.formerly.length) out.formerly = record.formerly.slice(0, 6).map(String);
     if (record.invented) out.invented = true;
     // A filed death date ("Highsun 1, 955 BF"): a scene set before it plays them alive.
     if (record.died) out.died = clip(record.died, 60);
@@ -445,14 +447,15 @@
     (room.cast || []).forEach(function (c, i) {
       var fresh = catalog[c.id];
       if (!fresh) return;
-      var now = RP.normChar(Object.assign({}, fresh, { id: c.id }));
+      var given = (c.formerly || []).length ? { name: c.name, formerly: c.formerly } : {};   // the reader's rename outranks the archive
+      var now = RP.normChar(Object.assign({}, fresh, { id: c.id }, given));
       if (JSON.stringify(now) !== JSON.stringify(c)) { room.cast[i] = now; refreshed.push(now.name); }
     });
     if (refreshed.length) lines.push('cast re-read from the archive: ' + refreshed.join(', '));
     // A false arrival — a list header or stray phrase the scanner once
     // admitted — leaves the cast, the sheets and the speaker rail here.
     var bogus = (room.cast || []).filter(function (c) {
-      return !catalog[c.id] && (NOT_NAME.test(c.name || '') || NOT_NAME_TAIL.test(c.name || ''));
+      return !catalog[c.id] && !(c.formerly || []).length && (NOT_NAME.test(c.name || '') || NOT_NAME_TAIL.test(c.name || ''));
     }).map(function (c) { return c.id; });
     if (bogus.length) {
       var gone = [];
@@ -743,6 +746,9 @@
   function card(char, opts) {
     opts = opts || {};
     var lines = ['Name: ' + char.name];
+    if ((char.formerly || []).length) {
+      lines.push('Also known as: ' + char.formerly.join(', ') + ' (older turns and records use this; it is the same person \u2014 use ' + char.name + ' now)');
+    }
     if (char.title) lines.push('Title: ' + char.title);
     if (char.race) lines.push('Race: ' + char.race);
     if (char.affiliation) lines.push('Affiliation: ' + char.affiliation);
@@ -827,7 +833,8 @@
 
   /** The guest sheet for a character, matched by name. */
   RP.guestVoice = function (char) {
-    return (char && char.name && RP.GUEST_VOICES[slug(char.name)]) || null;
+    if (!char || !char.name) return null;
+    return [char.name].concat(char.formerly || []).map(function (n) { return RP.GUEST_VOICES[slug(n)]; }).filter(Boolean)[0] || null;
   };
 
   /** Example dialogue in a Tavern/c.ai card is one block of text with
@@ -933,7 +940,8 @@
     (rooms || []).forEach(function (r) {
       (r.cast || []).forEach(function (c) {
         var guest = RP.guestVoice(c);
-        var profile = c.ttsVoice || (guest && guest.tts) || '';
+        // Renamed people keep the studio voice their first name matched.
+        var profile = c.ttsVoice || (guest && guest.tts) || ((c.formerly || []).length ? RP.ttsVoiceFor(c.formerly[0]) : '');
         if (profile && c.name) map[String(c.name).toLowerCase()] = profile;
       });
     });
@@ -3613,6 +3621,100 @@
   // Things nobody carries: reaching for these is scenery, not a claim.
   var NOT_KIT = /\b(door|doors|window|curtain|lever|handle|rail|railing|stairs|chair|table|desk|wall|gate|bell|rope bridge|breath|voice|eyes?|hands?|arms?|fists?|feet|foot|shoulder|weight|nerve|courage|thoughts?|memory|words?|chance|moment|attention)\b/i;
 
+  /* ---- who is acting in the player's line ----
+   * “The king draws a line through the text” is the player framing the
+   * scene, not the player drawing anything. Read as their own attempt it
+   * was checked against their pack, rolled for, and then not played. ---- */
+
+  // The verb after "I" when the player is only watching: no attempt in it.
+  var WATCHING = /^(?:(?:just|only|still|quietly|silently|then)\s+)*(?:watch|see|notice|observe|hear|listen|look on|wait|stand by)\b/i;
+  // Outcomes nobody gets by declaring them, and anything done to the
+  // player: those stay with the dice.
+  var DECLARED_RE = /\b(?:me|my|mine|us|our|myself|dies?|dead|killed|surrenders?|abdicates?|agrees?|obeys?|confess(?:es)?|forgives?|gives? (?:up|in))\b/i;
+  var NOT_A_VERB = /^(?:and|or|but|then|with|of|in|on|at|to|from|for|by|into|as|while|when|who|that|which)$/i;
+
+  /** The subjects in a line, in order: [{ who: 'self'|'other', at, rest }]. */
+  function subjectsIn(room, text) {
+    var t = String(text || ''), out = [], m;
+    var player = RP.playerCharacter(room);
+    var sheet = ((room && room.states) || {})[RP.playerSheetId(room)];
+    var own = [player && player.name, sheet && sheet.name].filter(Boolean);
+    var names = {};
+    function add(full, who) {
+      [full].concat(String(full).split(/\s+/)).forEach(function (w) {
+        var key = w.toLowerCase();
+        if (w.length >= 3 && key !== 'the' && !names[key]) names[key] = who;
+      });
+    }
+    own.forEach(function (name) { add(name, 'self'); });
+    ((room && room.cast) || []).forEach(function (c) { if (c && c.name && own.indexOf(c.name) < 0) add(c.name, 'other'); });
+    var self = /\b(?:I|we)(?:['\u2019](?:m|ve|ll|d|re))?\s+/gi;
+    while ((m = self.exec(t))) out.push({ who: 'self', at: m.index, rest: t.slice(m.index + m[0].length) });
+    // A third person counts only where a subject can stand — the start of a
+    // clause, or after "I watch" — so "walk to the king and draw" is still
+    // the player drawing.
+    var alts = Object.keys(names).sort(function (a, b) { return b.length - a.length; })
+      .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var other = new RegExp('(^|[.!?;,:*\\n]\\s*|\\b(?:as|while|when|until|then|and|but|watch|see|notice|observe|hear)\\s+)' +
+      '(' + (alts.length ? '(?:' + alts.join('|') + ')|' : '') + 'he|she|they|it|you|someone|somebody|(?:the|a|an|his|her|their)\\s+[a-z\\u2019\'-]+)\\s+([a-z]+)', 'gi');
+    while ((m = other.exec(t))) {
+      var at = m.index + m[1].length;
+      other.lastIndex = at + m[2].length;      // the next subject may follow at once
+      if (NOT_A_VERB.test(m[3])) continue;
+      out.push({ who: names[m[2].toLowerCase()] || 'other', at: at, name: m[2], rest: t.slice(at + m[2].length).trim() });
+    }
+    return out.sort(function (a, b) { return a.at - b.at; });
+  }
+
+  /** Is the player's line narration — something somebody ELSE does, or the
+   *  scene does, with the player at most looking on? Then it has happened:
+   *  no thin-air check, no roll, no breath spent. */
+  RP.isNarrated = function (room, text) {
+    var t = String(text || '');
+    if (!t.trim() || /["\u201c\u201d]/.test(t)) return false;
+    if (DECLARED_RE.test(t)) return false;
+    if (RP.attemptScale(t, null, null)) return false;
+    var found = subjectsIn(room, t);
+    if (found.some(function (s) { return s.who === 'self' && !WATCHING.test(s.rest); })) return false;
+    return found.some(function (s) { return s.who === 'other'; });
+  };
+
+  /** Is the narrated line about this character — by name, by a word of
+   *  their title (“the king”), or as a plain he/she with nobody else in it? */
+  function narratesOf(room, char, text) {
+    var record = (' ' + [char.name, char.title].join(' ') + ' ').toLowerCase().split(/[^a-z0-9]+/);
+    var subjects = subjectsIn(room, text).filter(function (s) { return s.who === 'other'; })
+      .map(function (s) { return s.name.toLowerCase().replace(/^(?:the|a|an|his|her|their)\s+/, ''); });
+    if (subjects.some(function (n) { return n.split(/\s+/).some(function (w) { return record.indexOf(w) >= 0; }); })) return true;
+    return subjects.length > 0 && subjects.every(function (n) { return n === 'he' || n === 'she' || n === 'they'; });
+  }
+  var READS_RE = /\b(?:reads?|recites?|quotes?|says?|announces?|explains?|tells?)\b/i;
+
+  /** The last word of the prompt: the line being answered. It used to sit
+   *  between four thousand characters of notes and the closing line, with
+   *  nothing saying it had to be answered, and a small model wrote the
+   *  next speech it felt like writing. */
+  RP.answerBlock = function (room, char, text) {
+    var said = clip(String(text || '').replace(/\s+/g, ' ').trim(), 400);
+    if (!said) return '';
+    var name = (char && char.name) || '';
+    if (RP.isNarrated(room, text)) {
+      var mine = Boolean(name) && narratesOf(room, char, text);
+      return 'HAPPENING NOW, as the player wrote it: \u201c' + said + '\u201d\n' +
+        (mine
+          ? 'That is ' + name + ', and this turn IS that action. The first sentence is ' + name + ' doing it, on the page, in full. '
+          : name ? 'It is true. The first sentence is ' + name + ' reacting to exactly that. '
+            : 'It is true. The first sentence shows it, and what comes of it. ') +
+        (mine && READS_RE.test(text)
+          ? 'The words themselves must appear, in quotation marks: make up the exact text and have ' + name + ' give it word for word. '
+          : 'Anything it opens, marks or uncovers is shown: say what it is. ') +
+        'Do not skip it, undo it, or change the subject.';
+    }
+    return 'ANSWER THIS, FIRST: \u201c' + said + '\u201d\n' +
+      'The first sentence responds to exactly that. If it asks something, give a real answer or an open refusal; ' +
+      'if it does something, the result shows. Only then go anywhere new.';
+  };
+
   /** What the player just claimed to hold. Returns null (no claim),
    *  { kind: 'have', sheet, item } (it is on their sheet — take it in
    *  hand), or { kind: 'conjured', claim } (it came out of thin air). */
@@ -3622,6 +3724,11 @@
     if (!you) return null;
     var hit = DRAW_RE.exec(String(text || '')) || USE_RE.exec(String(text || ''));
     if (!hit) return null;
+    // Whoever is the subject of that verb is the one reaching. Only the
+    // player's own hands are checked against the player's own pack.
+    var actor = subjectsIn(room, String(text).slice(0, hit.index + hit[0].length))
+      .filter(function (s) { return s.at <= hit.index && !/[.!?;\n]/.test(String(text).slice(s.at, hit.index)); }).pop();
+    if (actor && actor.who === 'other') return null;
     var claim = hit[2].trim().replace(/^(own|trusty|old|good|new|little|big)\s+/i, '');
     // The claim is a noun phrase, not half a sentence: “stuff since I am
     // alone” and “wallet how much gold is in there” both got flagged
@@ -5567,9 +5674,17 @@
       }
       return (room.cast || []).filter(function (c) {
         return c.name.toLowerCase() === want || c.name.toLowerCase().indexOf(want) >= 0 || want.indexOf(c.name.toLowerCase()) >= 0;
-      })[0];
+      })[0] || (room.cast || []).filter(function (c) { return want && wasCalled(c, want); })[0];
     }
-    var names = (room.cast || []).map(function (c) { return c.name; })
+    // A renamed character still answers to the name the older turns use,
+    // or the model would walk them in a second time as a stranger.
+    function wasCalled(c, want) {
+      return (c.formerly || []).some(function (n) {
+        var old = n.toLowerCase();
+        return old === want || old.indexOf(want) >= 0 || want.indexOf(old) >= 0;
+      });
+    }
+    var names = RP.namesFor(room.cast)
       .concat(you ? [you.name, 'the player'] : []);
     var turnNow = ((room || {}).messages || []).length;
     room.toolAt = room.toolAt || {};
@@ -5641,7 +5756,7 @@
         var lowName = String(d.name).toLowerCase();
         var backIdx = (room.away || []).findIndex(function (c) {
           var k = String(c.name || '').toLowerCase();
-          return k && (k.indexOf(lowName) >= 0 || lowName.indexOf(k) >= 0);
+          return k && (k.indexOf(lowName) >= 0 || lowName.indexOf(k) >= 0 || wasCalled(c, lowName));
         });
         var back = backIdx >= 0 ? room.away.splice(backIdx, 1)[0] : null;
         var found = back || (resolve && resolve(d.name));
@@ -7267,6 +7382,8 @@
     parts.push(RP.lengthBlock(RP.worldLength(state), false).text);
     var worldDown = opts.ambientSelf ? '' : RP.downNote(room);
     if (worldDown) parts.push(worldDown);
+    var worldAnswer = RP.answerBlock(room, null, opts.answering);
+    if (worldAnswer) parts.push(worldAnswer);
     return RP.fitPrompt(parts, opts.budget, protectedFrom);
   };
 
@@ -7708,6 +7825,57 @@
     if (room.youPlay === id) room.youPlay = '';
     if (room.next === id) room.next = '';
     return name;
+  };
+
+  /** Every name these people answer to: the current one and, for anybody
+   *  renamed, the ones they had before. */
+  RP.namesFor = function (list) {
+    return (list || []).reduce(function (all, c) { return all.concat(c.name, c.formerly || []); }, []);
+  };
+
+  /** Give somebody another name. The id never moves, so turns, sheet and
+   *  memory stay theirs. An archive character is renamed in this chat (and
+   *  the scene linked to it); somebody the archive does not hold is renamed
+   *  wherever they are kept. The persona's name is the persona's, so it
+   *  changes in every chat. Returns { name, was } or { error }. */
+  RP.renameCharacter = function (state, room, id, name, catalog) {
+    name = clip(String(name || '').replace(/[\[\]|]/g, ' ').replace(/\s+/g, ' ').trim(), 60);
+    var sheet = RP.sheetFor(room, id);
+    var who = (room.cast || []).concat(room.away || []).filter(function (c) { return c.id === id; })[0];
+    var was = (who || sheet || {}).name || '';
+    if (!name || name === was) return { name: was, was: was };
+    var low = name.toLowerCase();
+    var taken = (room.cast || []).concat(room.away || []).some(function (c) { return c.id !== id && c.name.toLowerCase() === low; }) ||
+      Object.keys(room.states || {}).some(function (k) {
+        var s = room.states[k];
+        return k !== id && s && s.present !== false && String(s.name || '').toLowerCase() === low;
+      });
+    if (taken) return { error: 'Somebody here is already called ' + name + '.' };
+    if (id === RP.PLAYER_ID) {
+      RP.personaSheet(state).name = name;
+      if (sheet) sheet.name = name;
+      return { name: name, was: was };
+    }
+    var filed = Boolean((catalog || {})[id]);
+    var apply = function (c) {
+      if (!c || c.id !== id || c.name === name) return;
+      var past = (c.formerly || []).filter(function (n) { return n !== name; });
+      if ((c.formerly || [])[0] === name) delete c.formerly;      // back to the name they started with
+      else c.formerly = past.concat(past.indexOf(c.name) < 0 ? [c.name] : []).slice(0, 6);
+      c.name = name;
+    };
+    (state.rooms || []).concat((state.rooms || []).indexOf(room) < 0 ? [room] : []).forEach(function (rm) {
+      if (filed && rm !== room && rm.id !== room.linkedTo && rm.linkedTo !== room.id) return;
+      (rm.cast || []).forEach(apply);
+      (rm.away || []).forEach(apply);
+      if (rm.states && rm.states[id]) rm.states[id].name = name;
+    });
+    if (!filed) (state.newChars || []).forEach(apply);
+    (state.chars || []).forEach(function (mem) {
+      if (mem.id === id) mem.name = name;
+      if (mem.relations && mem.relations[id]) mem.relations[id].name = name;
+    });
+    return { name: name, was: was };
   };
 
   RP.setPresent = function (room, charId, present) {
@@ -9206,6 +9374,8 @@
     var level = opts.level || (state.settings && state.settings.fate) || 'normal';
     var odds = RP.FATE_ODDS[level];
     if (!odds || room.mechanics === 'off') return null;
+    // The scene as the player frames it is not an attempt: nothing to roll.
+    if (opts.text && !opts.conjured && !opts.force && RP.isNarrated(room, opts.text)) return null;
     var weights = {};
     Object.keys(odds).forEach(function (k) { weights[k] = odds[k]; });
     var lean = RP.fateTilt(room, opts);
@@ -9823,6 +9993,8 @@
     var song = RP.songBlock(room);
     var closing = (down ? down + '\n' : '') + RP.closingLine(RP.normChar(speaker || room.cast[0] || {}), style.style) +
       (song ? '\n' + song : '');
+    var answer = song ? '' : RP.answerBlock(room, RP.normChar(speaker || {}), opts.answering);
+    if (answer) closing += '\n\n' + answer;
     parts.push(closing);
     if (!opts.split) return RP.fitPrompt(parts, opts.budget, protectedFrom);
     return RP.splitForCache(parts, protectedFrom, {
