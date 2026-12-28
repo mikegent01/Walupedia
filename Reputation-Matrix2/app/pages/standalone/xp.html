@@ -18687,22 +18687,103 @@ function ensurePlayerPanel(key) {
   return panel;
 }
 
-function latestXpEntries(limit=12){
+function latestXpEmbeddedEntries(){
   const rows=[];
   for(const [key,p] of Object.entries(PLAYERS)){
     (p.entries||[]).forEach((e,idx)=>{
       const ds=Number(e.dateSort||0);
       if(!Number.isFinite(ds) || ds>=90000000) return; // hide Prior Ledger / Dossier / synthetic collection rows
-      rows.push({key,player:p,entry:e,idx,dateSort:ds});
+      rows.push({key,player:p,entry:e,idx,dateSort:ds,sourceStatus:'ledger'});
     });
   }
-  rows.sort((a,b)=> b.dateSort-a.dateSort || String(b.entry.date||'').localeCompare(String(a.entry.date||'')) || Number(b.entry.xp||0)-Number(a.entry.xp||0));
-  return rows.slice(0,limit);
+  return rows;
+}
+
+function latestXpSourceEntries(){
+  if(XP_LEDGER_SOURCE.status!=='ready') return [];
+  const rows=[];
+  Object.values(XP_LEDGER_SOURCE.views||{}).forEach(view=>{
+    const key=view.playerKey,player=PLAYERS[key];
+    if(!player) return;
+    ['confirmed','pending','review'].forEach(status=>{
+      (view[status]||[]).forEach(row=>{
+        const record=row.record||{};
+        const entry={
+          ...row,
+          cat:row.cat||row.type||'discovery',
+          xp:Number(row.xp!=null?row.xp:row.amount||0),
+          title:row.title||record.title||row.eventId||'Source record',
+          desc:row.desc||'',
+          date:row.date||record.date||'',
+          dateSort:Number(row.dateSort||record.dateSort||0),
+          eventId:row.eventId||row.recordId||'',
+          recordId:row.recordId||row.eventId||'',
+          recordKind:row.recordKind||'events',
+          recordOrder:Number.isFinite(Number(row.recordOrder))?Number(row.recordOrder):-1,
+          sourceStatus:status
+        };
+        rows.push({key,player,entry,idx:-1,dateSort:entry.dateSort,sourceStatus:status});
+      });
+    });
+  });
+  return rows;
+}
+
+function latestXpCompare(a,b){
+  const orderA=Number(a.entry.recordOrder),orderB=Number(b.entry.recordOrder);
+  const filedA=Number.isFinite(orderA)?orderA:-1,filedB=Number.isFinite(orderB)?orderB:-1;
+  if(filedA!==filedB) return filedB-filedA;
+  const dateA=Number(a.entry.dateSort||0),dateB=Number(b.entry.dateSort||0);
+  if(dateA!==dateB) return dateB-dateA;
+  return String(b.entry.date||'').localeCompare(String(a.entry.date||'')) || Number(b.entry.xp||0)-Number(a.entry.xp||0);
+}
+
+function latestXpEntries(limit=12){
+  const embedded=latestXpEmbeddedEntries();
+  if(XP_LEDGER_SOURCE.status!=='ready') return embedded.sort(latestXpCompare).slice(0,limit);
+  const source=latestXpSourceEntries();
+  const usedConfirmed=new Map();
+  const api=window.WalupediaXP;
+  // A confirmed source row replaces its embedded mirror. Other source lines,
+  // including legitimate same-title duplicates, remain independent rows.
+  const remainingEmbedded=embedded.filter(row=>{
+    const confirmed=XP_LEDGER_SOURCE.views[row.key]?.confirmed||[];
+    const used=usedConfirmed.get(row.key)||new Set();
+    const match=api?confirmed.findIndex((item,index)=>!used.has(index)&&api.entriesMatchAward(row.entry,item)):-1;
+    if(match<0) return true;
+    used.add(match);usedConfirmed.set(row.key,used);
+    return false;
+  });
+  // The bundle order is filing order, not a claim that every clock agrees.
+  // Source rows therefore lead the online feed; embedded-only entries remain
+  // as a fallback and offline mode never needs the source bundles.
+  return [...source,...remainingEmbedded].sort(latestXpCompare).slice(0,limit);
+}
+
+function latestXpCardsHtml(rows){
+  return rows.map(r=>{
+    const e=r.entry,c=CATEGORIES[e.cat]||CATEGORIES.discovery;
+    const status=r.sourceStatus==='pending'?'Pending source preview':r.sourceStatus==='review'?'Review source award':'';
+    const statusHtml=status?`<span class="lx-source-status" style="display:block;margin-top:5px;color:var(--hsh-green);font-size:10px">${status} · dossier totals unchanged</span>`:'';
+    return `<button class="latest-xp-card cat-${escapeHtml(e.cat)}" type="button" data-open="${escapeHtml(r.key)}" data-source-status="${escapeHtml(r.sourceStatus||'ledger')}"><div class="lx-top"><b>${escapeHtml(r.player.name)}</b><span class="lx-xp">${xpLedgerSigned(e.xp)} XP</span></div><span class="entry-category">${c.icon} ${escapeHtml(c.name)}</span>${xpEntryTitleLink(e,'lx-title')}<span class="lx-desc">${escapeHtml(e.desc||'')}</span>${statusHtml}<span class="lx-date">${escapeHtml(e.date||'Undated')}</span></button>`;
+  }).join('');
 }
 function latestXpPanel(){
   const rows=latestXpEntries(12);
   if(!rows.length) return '';
-  return `<div class="latest-xp-panel"><div class="latest-xp-head"><div><span>Most recent filed event XP</span><h3>Latest XP Added</h3></div><span>${rows.length} entries</span></div><div class="latest-xp-grid">${rows.map(r=>{const e=r.entry,c=CATEGORIES[e.cat]||CATEGORIES.discovery;return `<button class="latest-xp-card cat-${escapeHtml(e.cat)}" type="button" data-open="${escapeHtml(r.key)}"><div class="lx-top"><b>${escapeHtml(r.player.name)}</b><span class="lx-xp">+${Number(e.xp||0).toLocaleString()} XP</span></div><span class="entry-category">${c.icon} ${escapeHtml(c.name)}</span>${xpEntryTitleLink(e,'lx-title')}<span class="lx-desc">${escapeHtml(e.desc||'')}</span><span class="lx-date">${escapeHtml(e.date||'Undated')}</span></button>`;}).join('')}</div></div>`;
+  const note=XP_LEDGER_SOURCE.status==='ready'?' · source previews labeled':'';
+  return `<div class="latest-xp-panel" data-latest-xp-panel><div class="latest-xp-head"><div><span>Most recent filed event XP</span><h3>Latest XP Added</h3></div><span data-latest-count>${rows.length} entries${note}</span></div><div class="latest-xp-grid">${latestXpCardsHtml(rows)}</div></div>`;
+}
+function renderLatestXpPanel(){
+  const panel=document.querySelector('[data-latest-xp-panel]');
+  if(!panel) return;
+  const rows=latestXpEntries(12),grid=panel.querySelector('.latest-xp-grid');
+  if(grid){
+    grid.innerHTML=latestXpCardsHtml(rows);
+    grid.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>activatePanel(btn.dataset.open)));
+  }
+  const count=panel.querySelector('[data-latest-count]');
+  if(count) count.textContent=`${rows.length} entries${XP_LEDGER_SOURCE.status==='ready'?' · source previews labeled':''}`;
 }
 
 function buildMainDashboard() {
@@ -19033,11 +19114,13 @@ function buildFameBreakdownPanel(key, p) {
 }
 
 function xpEntryHref(entry){
+  const api=window.WalupediaXP;
+  const recordId=entry&&(entry.recordId||entry.eventId);
+  if(recordId&&api) return api.archiveHref(recordId,entry.recordKind||'events','../../../../index.html');
   const raw=String((entry&&entry.title)||'');
   const cleaned=raw.replace(/^(Event|Battle Record|Battle|Trial)\s+[—:-]\s+/,'');
   const href=XP_SOURCE_LINKS[raw] || XP_SOURCE_LINKS[cleaned] || '';
   if(!href) return '';
-  const api=window.WalupediaXP;
   if(api) return api.directArchiveHref(href,'../../../../index.html');
   const match=href.match(/#(\/(?:article|mbattle)\/[^#]+)$/);
   return match ? '../../../../index.html#'+match[1] : href;
@@ -19132,6 +19215,7 @@ function xpLedgerQueueHtml() {
 
 function renderXpLedgerSources() {
   if (typeof document === 'undefined') return;
+  renderLatestXpPanel();
   document.querySelectorAll('[data-xp-source-player]').forEach(node => {
     node.innerHTML = xpLedgerPlayerSourceHtml(node.dataset.xpSourcePlayer);
   });

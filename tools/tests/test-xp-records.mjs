@@ -36,6 +36,17 @@ check('collects registry, event, battle, and major-battle rows', () => {
   assert.equal(rows[0].pending, false);
 });
 
+check('filing order is preserved and registry-only rows stay explicitly unordered', () => {
+  const rows = XP.collectAwardRows({
+    registry: { registry_only: [award('waluigi', 'survival', 320)] },
+    events: [{ id: 'event', xpAwards: [award('archie', 'magic', 380)] }],
+    battles: [{ id: 'battle', xpAwards: [award('markop', 'combat', 300)] }]
+  });
+  assert.equal(rows.find(row => row.eventId === 'registry_only').recordOrder, -1);
+  assert.equal(rows.find(row => row.eventId === 'event').recordOrder, 0);
+  assert.equal(rows.find(row => row.eventId === 'battle').recordOrder, 0);
+});
+
 check('deduplicates registry/record mirrors but not same-source duplicate lines', () => {
   const original = award('bones', 'survival', 400, 'Event — Alpine');
   const mirror = { ...original, title: 'Flight from the Alpine Inn' };

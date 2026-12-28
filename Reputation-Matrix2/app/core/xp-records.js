@@ -102,8 +102,8 @@
     ];
     const records = [];
     const recordById = new Map();
-    groups.forEach(([kind, rows]) => rows.forEach(record => {
-      const row = Object.assign({}, record, { __xpKind: kind });
+    groups.forEach(([kind, rows]) => rows.forEach((record, recordIndex) => {
+      const row = Object.assign({}, record, { __xpKind: kind, __xpRecordIndex: recordIndex });
       records.push(row);
       if (record && record.id && !recordById.has(String(record.id))) recordById.set(String(record.id), row);
     }));
@@ -115,15 +115,17 @@
       const actualKind = kind === 'registry'
         ? (recordById.get(id) ? recordKind(recordById.get(id)) : 'events')
         : kind;
+      const sourceRecord = record || recordById.get(id) || null;
       const row = Object.assign({}, award, {
         award,
         eventId: id,
         recordId: id,
         recordKind: actualKind,
+        recordOrder: sourceRecord && Number.isFinite(Number(sourceRecord.__xpRecordIndex)) ? Number(sourceRecord.__xpRecordIndex) : -1,
         source,
         sources: [source],
         pending: source === 'record',
-        record: record || recordById.get(id) || null,
+        record: sourceRecord,
         title: award.title || (record && (record.title || record.name)) || id,
         date: award.date != null ? award.date : (record && typeof record.date === 'string' ? record.date : ''),
         recordDate: record && record.date
