@@ -215,6 +215,13 @@
         "bonuses": {
           "save": ""
         }
+      },
+      "price": {
+        "value": null,
+        "denomination": "gp"
+      },
+      "spell": {
+        "level": 0
       }
     },
     "details": {
@@ -227,6 +234,17 @@
       "biography": {
         "value": "<p><em>Waluipedia cast sheet — Kaelor Judi.</em> Built by <code>tools/build-character-sheets.py</code>, generated from the article's own words. no XP ledger entry; archetype default → CR 2 as a spellcaster. Numbers are a GM-ready reading of the record, not a filed stat line; the article stays the authority. Archive date 1040 BF.</p><p><strong>Markop's Father / The Witness-Line Investigator</strong> — Judi Family; Raventree Witness-Line Expedition (improvised coalition)</p><p>Status: Active — departed for Raventree Manor with the improvised witness-line expedition alongside Luigi, Slick, Ryan, and Sprig the Mole.</p><p>Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested Slick the Koopa's combat credibility with his own stomach, chased Sprig the Mole through a window to recover intercepted Pond Patrol documents, and revealed his true name before marching on Raventree Manor.</p><h3>Evidence</h3><ul><li><strong>Staff</strong> — “Markop's Father / The Witness-Line Investigator”</li><li><strong>Hidden in Plain Sight</strong> — “Once Luigi clarified that the witness line was already an improvised infiltration team headed for Raventree Manor, Kaelor formally gave his name—restoring human structure to a search that began with a bounty poster—and”</li><li><strong>Guild Spellcasting</strong> — “Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested”</li></ul><p>Article: <code>#/article/kaelor_judi</code> (characters). Site sheet: <code>#/sheets/kaelor_judi</code>.</p>",
         "public": ""
+      },
+      "ideal": "",
+      "bond": "",
+      "flaw": "",
+      "race": null,
+      "habitat": {
+        "value": [],
+        "custom": ""
+      },
+      "treasure": {
+        "value": []
       }
     },
     "traits": {
@@ -240,8 +258,7 @@
       },
       "ci": {
         "value": [],
-        "custom": "",
-        "bypasses": []
+        "custom": ""
       },
       "di": {
         "value": [],
@@ -512,10 +529,49 @@
       "sp": 0,
       "cp": 0
     },
-    "bonuses": {},
+    "bonuses": {
+      "mwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rwak": {
+        "attack": "",
+        "damage": ""
+      },
+      "msak": {
+        "attack": "",
+        "damage": ""
+      },
+      "rsak": {
+        "attack": "",
+        "damage": ""
+      },
+      "abilities": {
+        "check": "",
+        "save": "",
+        "skill": ""
+      },
+      "spell": {
+        "dc": ""
+      }
+    },
     "tools": {},
     "spells": {},
-    "resources": {}
+    "resources": {
+      "legact": {
+        "max": 0,
+        "spent": 0
+      },
+      "legres": {
+        "max": 0,
+        "spent": 0
+      },
+      "lair": {
+        "value": false,
+        "initiative": null,
+        "inside": false
+      }
+    }
   },
   "prototypeToken": {
     "name": "Kaelor Judi",
@@ -543,7 +599,71 @@
     },
     "bar2": {
       "attribute": null
-    }
+    },
+    "depth": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
   },
   "items": [
     {
@@ -737,13 +857,26 @@
             },
             "img": null
           }
+        },
+        "unidentified": {
+          "description": ""
         }
       },
       "effects": [],
       "flags": {},
       "sort": 100000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798429499232,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     {
@@ -760,10 +893,6 @@
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -777,13 +906,33 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        }
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
       },
       "effects": [],
       "flags": {},
       "sort": 200000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798429499232,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     {
@@ -800,10 +949,6 @@
           "value": "monster",
           "subtype": ""
         },
-        "activation": {},
-        "duration": {},
-        "target": {},
-        "range": {},
         "uses": {
           "spent": 0,
           "max": "",
@@ -817,20 +962,41 @@
           "license": "",
           "revision": 1,
           "rules": "2024"
-        }
+        },
+        "advancement": {},
+        "identifier": "",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        },
+        "properties": [],
+        "requirements": ""
       },
       "effects": [],
       "flags": {},
       "sort": 300000,
+      "folder": null,
       "ownership": {
         "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798429499232,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     }
   ],
   "effects": [],
-  "folder": null,
+  "folder": "ymhz3FmhWN0S6kTx",
   "ownership": {
-    "default": 0
+    "default": 0,
+    "7BMT1Aux3QVtq027": 3
   },
   "flags": {
     "waluipedia-mass-import": {
@@ -868,18 +1034,26 @@
       "tags": [
         "Shadow Estate & House Corvinarus",
         "npc",
-        "caster",
-        "humanoid",
-        "generated"
+        "humanoid"
       ],
-      "color": "#8B0000"
+      "color": "#8B0000",
+      "organized": {
+        "path": [
+          "Shadow Estate & House Corvinarus"
+        ],
+        "basis": "website",
+        "from": null
+      }
     }
   },
   "_stats": {
-    "coreVersion": "14.365",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,
-    "duplicateSource": null
-  }
+    "duplicateSource": null,
+    "createdTime": 1798429499232,
+    "exportSource": null
+  },
+  "sort": 0
 }

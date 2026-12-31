@@ -197,7 +197,8 @@ for promo in promote.PROMOTIONS:
           str(doc["flags"]["waluipedia-mass-import"]["folderPath"]))
     rec = (doc["flags"].get("waluipedia-sheets") or {}).get("promoted") or {}
     check(f"{name}: promotion record names the mode, tool and ledger key", rec.get("mode") == promo["mode"] and rec.get("tool") == "tools/promote-player-sheets.py" and rec.get("ledger") == promo["ledger"])
-    check(f"{name}: XP is the ledger's", doc["system"]["details"]["xp"]["value"] == int(xp[promo["ledger"]]["currentXP"]))
+    if on_roster:  # a retired character's sheet is no longer pinned to the ledger
+        check(f"{name}: XP is the ledger's", doc["system"]["details"]["xp"]["value"] == int(xp[promo["ledger"]]["currentXP"]))
     classes = {it["name"]: it["system"].get("levels") for it in doc["items"] if it["type"] == "class"}
     want = promo.get("classes") or {promo["build"][0]: promo["level"]}
     check(f"{name}: class levels as promoted ({want})", classes == want, str(classes))
@@ -303,6 +304,24 @@ check("the pass generates the spoils file after promote and before the changes s
       and 0 < one_pass_src.find('TOOLS["promote"]]') < one_pass_src.find("step_spoils(") < one_pass_src.find("step_changes("))
 check("--check runs the spoils tool read-only (the generated file must already be current)", '"--check"' in suite_src[suite_src.find("def step_spoils("):suite_src.find("def step_changes(")])
 check("a filed spoil (data/inventory.json) is a watch input — the registry line alone re-runs the pass", suite.INVENTORY_JSON in suite.watch_inputs("midlands", downloads=os.devnull))
+with tempfile.TemporaryDirectory() as tmp:
+    _idx, _led = suite.INDEX_HTML, dict(suite._ledger_seen)
+    suite.INDEX_HTML = os.path.join(tmp, "index.html")
+    def _page(text, tick):
+        with open(suite.INDEX_HTML, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.utime(suite.INDEX_HTML, (tick, tick))
+        return suite.watch_inputs("midlands", downloads="").get(suite.INDEX_HTML)
+    try:
+        _a = _page('<p>one</p>\nconst XP_SUMMARY={"a":{"currentXP":1}};\n', 1)
+        _b = _page('<p>two</p>\nconst XP_SUMMARY={"a":{"currentXP":1}};\n', 2)
+        _c = _page('<p>two</p>\nconst XP_SUMMARY={"a":{"curr', 3)
+        _d = _page('<p>two</p>\nconst XP_SUMMARY={"a":{"currentXP":2}};\n', 4)
+    finally:
+        suite.INDEX_HTML = _idx
+        suite._ledger_seen.update(_led)
+    check("new XP totals re-run the pass; other page edits and a half-written page do not", bool(_a) and _a == _b == _c and _d != _a, str((_a, _b, _c, _d)))
+check("the real XP ledger is a watch input", bool(suite.watch_inputs("midlands", downloads=os.devnull).get(suite.INDEX_HTML)))
 check("the generated spoils file is scoped to the current export and carries the registry flag on every item",
       (lambda d: d.get("appliesTo", {}).get("world") == "midlands" and d["appliesTo"]["exportedAtOrBefore"] == json.load(open(ROOT / "Reputation-Matrix2/actors/worlds/midlands/manifest.json", encoding="utf-8"))["exportedAt"]
        and all(it.get("flags", {}).get("waluipedia", {}).get("inventoryItem") for c in d["changes"] for it in c.get("addItems", [])))

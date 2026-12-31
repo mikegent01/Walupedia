@@ -186,7 +186,10 @@ and never removed. **Do not add new instances of either.**
 
 **Do not silently mutate the authoritative ledger.** Awards filed on an event
 are a preview until the table confirms them. Say so in the run report (step 7)
-rather than editing player totals by hand.
+rather than editing player totals by hand. Once the table confirms, count
+them with `node tools/post-pending-xp.mjs` (lists what is pending) and then
+`--write`: it updates the XP page and the archive ledger together and skips
+awards filed twice.
 
 ---
 

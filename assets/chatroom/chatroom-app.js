@@ -2920,6 +2920,8 @@
       { k: 'v_tts', label: '\ud83d\udd0a Studio voice \u2014 the Qwen profile that reads their lines (blank: matched by first name)', value: shownTts },
     ] : [];
     form('State — ' + sheet.name, [
+      { k: 'name', value: sheet.name, label: id === RP.PLAYER_ID ? 'Name — yours, in every chat'
+        : castById[id] ? 'Name — in this chat; the archive keeps the filed one' : 'Name' },
       { k: 'hp', label: 'HP (value / max, blank for none)', value: sheet.hp ? sheet.hp.value + '/' + sheet.hp.max : '' },
       { k: 'mp', label: '\u26a1 Energy (value / max, blank for none) \u2014 breath, strength and magic in one pool; it refills slowly', value: sheet.mp ? sheet.mp.value + '/' + sheet.mp.max : '' },
       { k: 'flags', label: 'Conditions — "bleeding 3 -2hp | a deep cut", one per line (turns, cost a turn, note)', type: 'area',
@@ -2944,6 +2946,12 @@
         var hit = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(text);
         if (!hit) return /^\s*$/.test(text) ? null : old;
         return { value: Number(hit[1]), max: Number(hit[2]) };
+      }
+      if (v.name.trim() && v.name.trim() !== sheet.name) {
+        RP.pushUndo(r, 'renaming ' + sheet.name);
+        var renamed = RP.renameCharacter(state, r, id, v.name, castById);
+        if (renamed.error) { r.undo.pop(); toast(renamed.error + ' The name was left alone.'); }
+        else toast('✏ ' + renamed.was + ' is ' + renamed.name + ' now.');
       }
       sheet.hp = pool(v.hp, sheet.hp);
       sheet.mp = pool(v.mp, sheet.mp);
@@ -5580,7 +5588,7 @@
         if (line) msg.changes = (msg.changes || []).concat([line]);
       });
       var mine = RP.sheetFor(r, RP.playerSheetId(r));
-      var effort = mine ? RP.exertScan(msg.text, mine) : null;
+      var effort = mine && !RP.isNarrated(r, msg.text) ? RP.exertScan(msg.text, mine) : null;
       if (effort && mine.mp.value > 0) {
         var spentLine = RP.applyChange(mine, { kind: 'mp', op: '-', value: effort.amount });
         if (spentLine) msg.changes = (msg.changes || []).concat(['\u26a1 ' + spentLine + ' \u2014 ' + effort.cause]);
@@ -5859,7 +5867,11 @@
     var found = RP.citableFor(archiveIndex, r, state, { query: recent + ' ' + (r.scene || ''), limit: 4 });
     found.citable = found.citable.filter(function (x) { return !dug.some(function (d) { return d.id === x.r.id; }); });
     if (opts.searched) recent = recent + ' ' + opts.searched;
+    // The line this turn answers, when it answers one of the reader's: the
+    // newest turn, or — for ↻ — the turn just before the one asked again.
+    var before = retry ? lastVisible({ messages: r.messages.slice(0, opts.retryIndex) }) : lastVisible(r);
     var opts2 = {
+      answering: !ambient && before && before.role === 'user' && !before.muted ? RP.textOf(before) : '',
       fate: fate, archive: archive, recent: recent, notes: r.lastNotes || [],
       mentionText: lastSaid,
       mentions: (lastUser && lastUser.mentions) || [],
@@ -5964,7 +5976,7 @@
       // Stage directions first: the model may have wounded somebody, spent
       // power, walked a character in, or written one out. They are stripped
       // from the prose and applied to the record before anything renders.
-      var dnames = r.cast.map(function (c) { return c.name; });
+      var dnames = RP.namesFor(r.cast);
       var youSheet = RP.sheetFor(r, RP.playerSheetId(r));
       if (youSheet) dnames.push(youSheet.name, 'the player');
       var staged = RP.parseDirectives(text, dnames);
@@ -6140,8 +6152,7 @@
       // gets filed as an ENTER (a full sheet, kit and all) even when the
       // model forgot the directive; an unambiguous walk-out is an EXIT.
       if (r.mechanics !== 'off') {
-        var doorNames = r.cast.map(function (c) { return c.name; })
-          .concat((r.away || []).map(function (c) { return c.name; }))
+        var doorNames = RP.namesFor(r.cast.concat(r.away || []))
           .concat([(RP.playerCharacter(r) || {}).name || '', state.user.name || '', RP.personaSheet(state).name || '']);
         var came = r.cast.length < 12 ? RP.arrivalScan(clean, doorNames) : '';
         if (came) {

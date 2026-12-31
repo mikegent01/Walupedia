@@ -11,9 +11,9 @@
     "counts": {
       "characters": 278,
       "sheets": 272,
-      "generated": 2,
+      "generated": 1,
       "eras": 3,
-      "existing": 270,
+      "existing": 271,
       "party": 18,
       "skipped": 6
     },
@@ -223,26 +223,26 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/archie.jpg",
       "ledger": {
-        "level": 6,
+        "level": 7,
         "powerLevel": 13
       },
       "kind": "pc",
       "abilities": {
         "str": 13,
-        "dex": 14,
+        "dex": 16,
         "con": 14,
         "int": 22,
         "wis": 18,
         "cha": 14
       },
-      "hp": 42,
+      "hp": 48,
       "speed": "30",
       "size": "med",
-      "items": 101,
+      "items": 103,
       "ac": 11,
-      "level": 6,
+      "level": 7,
       "classes": [
-        "Wizard 6"
+        "Wizard 7"
       ],
       "species": "Human",
       "versions": []
@@ -1530,7 +1530,7 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/dan_grove_splinted.png",
       "ledger": {
-        "level": 3,
+        "level": 4,
         "powerLevel": 5
       },
       "kind": "pc",
@@ -1919,26 +1919,26 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/eager.png",
       "ledger": {
-        "level": 4,
+        "level": 5,
         "powerLevel": 10
       },
       "kind": "pc",
       "abilities": {
         "str": 14,
-        "dex": 17,
+        "dex": 19,
         "con": 15,
         "int": 10,
         "wis": 13,
         "cha": 8
       },
-      "hp": 31,
+      "hp": 38,
       "speed": "30",
       "size": "sm",
-      "items": 65,
+      "items": 70,
       "ac": 15,
-      "level": 4,
+      "level": 5,
       "classes": [
-        "Rogue 4"
+        "Rogue 5"
       ],
       "species": "Toad — Eager Variant",
       "versions": []
@@ -2092,7 +2092,7 @@
       "group": "Peach Loyalists",
       "portrait": "portraits/embercap.png",
       "ledger": {
-        "level": 2,
+        "level": 3,
         "powerLevel": 5
       },
       "kind": "npc",
@@ -3426,8 +3426,8 @@
       "name": "Kaelor Judi",
       "title": "Markop's Father / The Witness-Line Investigator",
       "sheetName": "Kaelor Judi",
-      "source": "generated",
-      "file": "actors/cast/fvtt-Actor-kaelor_judi.json",
+      "source": "live",
+      "file": "actors/worlds/midlands/Shadow Estate & House Corvinarus/fvtt-Actor-kaelor-judi-KrFay3GyY6nTbyzi.json",
       "alternates": [],
       "party": false,
       "partyWhy": "",
@@ -3437,25 +3437,6 @@
         "level": null,
         "powerLevel": null
       },
-      "role": "caster",
-      "bespoke": false,
-      "evidence": [
-        {
-          "feature": "Staff",
-          "quote": "Markop's Father / The Witness-Line Investigator",
-          "source": "title"
-        },
-        {
-          "feature": "Hidden in Plain Sight",
-          "quote": "Once Luigi clarified that the witness line was already an improvised infiltration team headed for Raventree Manor, Kaelor formally gave his name—restoring human structure to a search that began with a bounty poster—and",
-          "source": "article"
-        },
-        {
-          "feature": "Guild Spellcasting",
-          "quote": "Markop Judi's father, who walked into an administrative intake office to investigate his son's 2,000-gold wanted poster for crimes against magic, exposed a fraudulent Goomba witness and threw him out a window, tested",
-          "source": "article"
-        }
-      ],
       "kind": "npc",
       "abilities": {
         "str": 9,
@@ -6210,13 +6191,13 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/remi_akamatsu_full_backstory.jpg",
       "ledger": {
-        "level": 7,
+        "level": 8,
         "powerLevel": 12
       },
       "kind": "pc",
       "abilities": {
         "str": 16,
-        "dex": 12,
+        "dex": 13,
         "con": 15,
         "int": 13,
         "wis": 10,
@@ -6225,12 +6206,12 @@
       "hp": null,
       "speed": null,
       "size": "sm",
-      "items": 132,
+      "items": 138,
       "ac": 14,
       "acApprox": true,
-      "level": 7,
+      "level": 8,
       "classes": [
-        "Artificer 7"
+        "Artificer 8"
       ],
       "species": "Human",
       "versions": []
@@ -6487,7 +6468,7 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/salam_grove_fallen.png",
       "ledger": {
-        "level": 3,
+        "level": 4,
         "powerLevel": 5
       },
       "kind": "pc",
@@ -8298,7 +8279,7 @@
       "group": "Disaster Inc.",
       "portrait": "portraits/toad_lee.png",
       "ledger": {
-        "level": 4,
+        "level": 5,
         "powerLevel": 9
       },
       "kind": "pc",
@@ -9864,20 +9845,13 @@
       "sheetName": "Waluigi",
       "source": "live",
       "file": "actors/worlds/midlands/Disaster Inc/fvtt-Actor-waluigi-BmWNDwbxPQHU3Bbn.json",
-      "alternates": [
-        {
-          "file": "actors/worlds/midlands/Disaster Inc/fvtt-Actor-waluigi-copy-tTrRfTirZ7L48wm7.json",
-          "name": "Waluigi (Copy)",
-          "source": "live",
-          "kind": "pc"
-        }
-      ],
+      "alternates": [],
       "party": true,
       "partyWhy": "former player character (actors/folders.json players.retired)",
       "group": "Disaster Inc.",
       "portrait": "portraits/waluigi.jpg",
       "ledger": {
-        "level": 5,
+        "level": 6,
         "powerLevel": 11
       },
       "kind": "pc",

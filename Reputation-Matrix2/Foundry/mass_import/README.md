@@ -13,6 +13,15 @@ the game" into a loop of *export → edit in the repo → import*.
 Module id: `waluipedia-mass-import`, version 1.9.4. Core v12–v14, any game
 system (built and tested against dnd5e 5.x on core v14).
 
+## 1.10 — market orders from custom shops
+
+A custom shop link (`docs/CUSTOM_SHOPS.md`) gives the buyer an order code.
+Paste it into Foundry chat and it becomes a card listing the goods. The GM
+picks the character and clicks **Charge and deliver**, **Deliver free** or
+**Decline**; coins are taken from the sheet with change given, items land in
+the inventory, and one code can only be delivered once. Code:
+`scripts/market-orders.js`.
+
 ## 1.9.4 — who may open which sheet
 
 The packet now carries the party: `payload.players` — the roster (the seven

@@ -775,6 +775,7 @@ import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desk_api  # noqa: E402  (the Filing Desk at /desk)
 import chat_inbox  # noqa: E402  (cards and chats sent by the browser extension)
+import world_cover  # noqa: E402  (newest filing's image on the Foundry world tile)
 JOBS: dict[str, dict[str, Any]] = {}
 LOCK = threading.Lock()
 
@@ -1051,6 +1052,8 @@ def main() -> int:
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"Waluipedia chat: http://127.0.0.1:{port}/", flush=True)
     print(f"Bound on {host}:{port} for the live preview proxy.", flush=True)
+    threading.Thread(target=world_cover.watch, args=(lambda line: print(line, flush=True),),
+                     name="world-cover", daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
