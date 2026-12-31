@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom shop maker</title>
+  <link rel="stylesheet" href="market.css">
+</head>
+<body class="maker">
+<main>
+  <div class="top"><h1>Custom shop maker</h1><a href="shop.html">Back to the warehouse</a></div>
+  <form id="setup">
+    <label>Shop name<input name="name" required maxlength="80" placeholder="Midlands Fruit Market"></label>
+    <label>Location<input name="place" maxlength="80" placeholder="Midlands"></label>
+    <label>What it sells (optional)<input name="notes" maxlength="200" placeholder="Worked out from the name if left blank"></label>
+    <fieldset><legend>Or pick the kinds of goods</legend><div class="chips" id="themes"></div></fieldset>
+    <div class="two">
+      <label>How many items<input name="count" type="number" min="1" max="60" value="30"></label>
+      <label>Price multiplier<input name="markup" type="number" min="0.1" max="100" step="0.1" value="1"></label>
+    </div>
+    <label>Most expensive item allowed (gp)<input name="maxgp" type="number" min="1" value="500"></label>
+    <label class="check"><input type="checkbox" name="warehouse" checked>Include odd items from Wario's warehouse</label>
+    <p class="row"><button type="submit" name="how" value="ai">Stock with LM Studio</button><button type="submit" name="how" value="auto" class="primary">Stock the shop</button></p>
+    <p class="status" id="status" role="status"></p>
+  </form>
+  <div>
+    <section id="share" hidden><h2>Share link</h2>
+      <div class="linkbox"><input id="link" readonly aria-label="Share link"><button type="button" id="copy" class="primary">Copy link</button><button type="button" id="open">Preview</button></div>
+      <p class="status" id="linknote"></p>
+      <label>Site the link points to<input id="site"></label>
+    </section>
+    <section id="look" hidden><h2>Sign</h2>
+      <div class="two"><label>Shopkeeper<input id="keeper" maxlength="60"></label><label>Tagline<input id="tagline" maxlength="160"></label></div>
+      <fieldset><legend>Awning colour</legend><div class="chips" id="colors"></div></fieldset>
+    </section>
+    <section id="goods" hidden><h2 id="goodsTitle">Stock</h2>
+      <label>Add an item<input id="search" type="search" placeholder="Search everyday goods and the warehouse"></label>
+      <ul class="hits" id="hits"></ul>
+      <div class="scroll"><table class="stock"><thead><tr><th>Item</th><th>Price (gp)</th><th>Limit per order</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <details><summary>Add something of your own</summary>
+        <form id="custom"><div class="two">
+          <label>Name<input name="name" required maxlength="80"></label><label>Emoji<input name="emoji" maxlength="8" placeholder="📦"></label>
+          <label>Price (gp)<input name="gp" type="number" min="0" step="0.01" value="1"></label><label>Type<select name="kind"></select></label></div>
+          <label>Description<input name="desc" maxlength="300"></label><p class="row"><button>Add item</button></p></form></details>
+    </section>
+    <section><h2>Saved shops</h2><ul class="hits" id="saved"></ul></section>
+  </div>
+</main>
+<script type="module" src="shop-maker.js"></script>
+</body>
+</html>

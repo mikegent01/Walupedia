@@ -955,7 +955,7 @@
     char = char || {};
     var name = char.name || 'this character';
     var sheet = RP.voiceSheet(char);
-    var out = ['VOICE \u2014 how ' + name + ' actually talks. This is the whole job: if the lines could be anybody\u2019s, they are wrong.'];
+    var out = ['VOICE \u2014 how ' + name + ' actually talks. The voice is HOW they say it; what they say must still make plain sense.'];
     if (sheet) {
       if (sheet.register) out.push(clip(sheet.register, 600));
       var sounds = (sheet.sounds || []).slice(0, 6);
@@ -982,13 +982,34 @@
   /** The last thing the model reads before it writes. Small models weigh
    *  the end of the prompt most, so the end is the character, not the
    *  mechanics. */
+  /** Read last, next to the character: a small model told only to be
+   *  distinctive turns an odd character into riddles ("the threads are
+   *  screaming"), then copies its own riddles out of the history. */
+  RP.plainSense = function (name) {
+    return 'MAKE SENSE FIRST: ' + name + ' answers what was just said or done, plainly, with an ordinary reason a stranger could follow. ' +
+      'Odd manner, never odd facts: no omens, living objects or hinted secrets. Finish sentences, do not trail off. ' +
+      'If earlier turns were cryptic, do not copy them.';
+  };
+
+  /** The roll again, in one line, where it cannot be missed: "it works, at
+   *  a price" was being played as a refusal. */
+  RP.fateReminder = function (fate) {
+    var key = fate && fate.key;
+    if (key === 'triumph' || key === 'success' || key === 'cost') {
+      return 'THE PLAYER\u2019S ATTEMPT WORKS, NOW: what they asked for is handed over, answered or done in this turn. ' +
+        'The character may hate it, but does not block or stall it.' +
+        (key === 'cost' ? ' Then show the one concrete price.' : '');
+    }
+    return '';
+  };
+
   RP.closingLine = function (char, style) {
     var name = (char && char.name) || 'the character';
     if ((style || RP.DEFAULT_STYLE) === 'voice') {
       return 'NOW ANSWER AS ' + name.toUpperCase() + ' \u2014 first person, in their own voice from VOICE above. Not a narrator, ' +
-        'not a summary, not a description of the room. If ' + name + ' would shout, shout; if they would refuse, refuse.';
+        'not a summary, not a description of the room.\n' + RP.plainSense(name);
     }
-    return 'Every line ' + name + ' speaks must sound like ' + name + ' \u2014 see VOICE above. The prose may be yours; the words are theirs.';
+    return 'Every line ' + name + ' speaks must sound like ' + name + ' \u2014 see VOICE above. The prose may be yours; the words are theirs.\n' + RP.plainSense(name);
   };
 
   var RULES = [
@@ -1014,8 +1035,8 @@
     // Players weave song lines into a fight. Small models read them as prose
     // and answer the "meaning"; a duet is the turn they were asking for.
     'If the user sings, hums or quotes a song, sing back: NEW lines in its rhythm, in character. Never copy the song.',
-    'Play the moment, do not lecture: first how your character physically takes it, then what they say \u2014 direct and ' +
-      'felt, no riddles, morals or prophecy. End on something the user can answer. Never repeat an earlier turn.',
+    'Play the moment, do not lecture: first how your character physically takes it, then what they say \u2014 direct, ' +
+      'no riddles, morals or prophecy. End on something the user can answer. Never repeat an earlier turn.',
   ].join('\n');
 
   /** The system prompt for a one-on-one chat. */
@@ -4951,8 +4972,7 @@
       '\u2022 NEVER parrot or echo the player\u2019s line or actions back to them. Answer them; do not narrate what they just did.',
       '\u2022 NEVER repeat sentences, clauses, or phrase loops within this turn. Each sentence must deliver a new action, detail, or dialogue.',
       '\u2022 NEVER replay action beats, catchphrases, or gestures already used in recent turns.',
-      '\u2022 Avoid formulaic character ruts: vary sentence length, pacing, emotional register, and tactics. Do not lean on a single gag.',
-      '\u2022 Forward momentum only: every line must change something \u2014 a position, a possession, a fact revealed, or a decision made.',
+      '\u2022 Avoid formulaic character ruts: vary sentence length, pacing and tactics. Do not lean on a single gag.',
     ];
     if (rep.repeated && rep.reasons.length) {
       lines.push('\u2022 DO NOT repeat recent patterns: ' + rep.reasons.join('; ') + '.');
@@ -5112,7 +5132,7 @@
       '  air thick with tension, waves of relief, “a testament to”, “a mix of X and Y”, “it’s not X, it’s Y”.',
       '• No assistant habits: never offer help, never ask what the user would like to do next, never sum up the moment or explain the subtext.',
       '• Small, specific physical beats (*thumbs the dent in the coin*), not emotional weather (*a wave of relief washes over him*).',
-      '• If a line could come out of anybody in any story, it is wrong. Say what ' + name + ' would say: their words from VOICE, their grudges, their things.',
+      '• Say what ' + name + ' would say, about what is really happening here: their words from VOICE, their grudges, their things. Clear beats clever.',
     ];
     if (gen.isGeneric && gen.cliches.length) {
       lines.push('• Already used, do not reach for again: ' + gen.cliches.slice(0, 3).map(function (c) { return '“' + c + '”'; }).join(', ') + '.');
@@ -7131,9 +7151,8 @@
       key: key, tokens: band.tokens,
       text: 'LENGTH\n' + band.dir +
         '\n' + RP.MOVE_RULE +
-        '\nTHE LAST SENTENCE MUST BE A WHOLE SENTENCE. Count as you go, and when you reach the last one, finish it ' +
-        'and stop. Never end on a comma, a conjunction, or an open quotation mark. A turn that trails off ' +
-        'mid-clause is a broken turn — it is better to write one sentence fewer and land it.',
+        '\nTHE LAST SENTENCE MUST BE A WHOLE SENTENCE. It is ' +
+        'better to write one sentence fewer and land it.',
     };
   };
 
@@ -9993,6 +10012,8 @@
     var song = RP.songBlock(room);
     var closing = (down ? down + '\n' : '') + RP.closingLine(RP.normChar(speaker || room.cast[0] || {}), style.style) +
       (song ? '\n' + song : '');
+    var ruling = RP.fateReminder(opts.fate);
+    if (ruling) closing += '\n' + ruling;
     var answer = song ? '' : RP.answerBlock(room, RP.normChar(speaker || {}), opts.answering);
     if (answer) closing += '\n\n' + answer;
     parts.push(closing);

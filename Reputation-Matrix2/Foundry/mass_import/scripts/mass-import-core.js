@@ -88,7 +88,7 @@
 
 export const MODULE_ID = "waluipedia-mass-import";
 /** Must match module.json — Sync compares the two to catch a world still running old code. */
-export const MODULE_VERSION = "1.9.6";
+export const MODULE_VERSION = "1.10.0";
 export const FORMAT = "waluipedia-actors/1";
 export const RAW_BASE = "https://raw.githubusercontent.com/mikegent01/bik/gh-pages/";
 /** The repo's ready-made import-all files (the Import dialog lists them). */
@@ -2773,6 +2773,8 @@ export function onInit() {
     g.game.settings.register(MODULE_ID, AUTO_RETIRED_SETTING, { scope: "world", config: false, type: Boolean, default: false });
     g.game.settings.register(MODULE_ID, "showTags", { name: "Tag chips in the Actors sidebar", hint: "Show the Waluipedia tags (website group, pc/npc, role, creature type) next to each actor's name.", scope: "client", config: true, type: Boolean, default: true });
   } catch (err) { console.warn(`[${MODULE_ID}] settings`, err); }
+  // 1.10: order codes from the custom shops, pasted into chat (own file, same fresh query string as this one)
+  if (g.Hooks?.on) import(`./market-orders.js?v=${Date.now()}`).then((m) => m.register()).catch((err) => console.error(`[${MODULE_ID}] market orders`, err));
 }
 
 /**

@@ -873,8 +873,15 @@ check('prompt: the character has the last word, and it matches the style', (() =
   const st = RP.blankState();
   const inVoice = RP.systemFor(st, RP.newRoom([warioRecord], {}), warioRecord, {});
   const asNovel = RP.systemFor(st, RP.newRoom([warioRecord], { style: 'novel' }), warioRecord, {});
-  return inVoice.trim().endsWith('if they would refuse, refuse.') && inVoice.includes('NOW ANSWER AS WARIO') &&
-    asNovel.trim().endsWith('the words are theirs.') && inVoice.indexOf('NOW ANSWER AS WARIO') > inVoice.indexOf('LENGTH');
+  return inVoice.trim().endsWith(RP.plainSense('Wario')) && inVoice.includes('NOW ANSWER AS WARIO') &&
+    asNovel.trim().endsWith(RP.plainSense('Wario')) && asNovel.includes('the words are theirs.') && inVoice.indexOf('NOW ANSWER AS WARIO') > inVoice.indexOf('LENGTH');
+})());
+check('prompt: a roll that works is repeated beside the closing line; a fail is not', (() => {
+  const st = RP.blankState(), room = RP.newRoom([warioRecord], {});
+  const say = key => RP.systemFor(st, room, warioRecord, { fate: Object.assign({ key }, RP.FATE[key]) });
+  const at = say('cost').indexOf('ATTEMPT WORKS, NOW');
+  return at > say('cost').indexOf('NOW ANSWER AS WARIO') && say('success').includes('ATTEMPT WORKS, NOW') &&
+    ['wrench', 'setback', 'refusal'].every(k => !say(k).includes('ATTEMPT WORKS, NOW'));
 })());
 check('play as: taking a seat adds you to the cast and stars you in one move', (() => {
   const room = RP.newRoom([warioRecord], {});

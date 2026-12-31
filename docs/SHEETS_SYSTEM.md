@@ -507,6 +507,9 @@ plays → export back → suite → GitHub.*
   *Export back*, *Export delay*). The suite reads that folder like
   Downloads — newest stamp wins — so the mirror, the player sheets at ledger
   XP, `data/sheets.json` and the next packet follow the table by themselves.
+* **XP by itself.** `--watch` also watches the XP ledger (`XP_SUMMARY` in
+  `index.html`, not the rest of the page): new totals, or a branch switch that
+  changes them, rebuild and publish the packet.
 * **GitHub.** `tools/sheets-suite.py --git-sync` (start.py: *Two-way with
   GitHub*) pulls fast-forward before a pass when the checkout is clean and
   behind (a hand edit outside the suite's files blocks the pull and says so),

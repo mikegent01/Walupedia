@@ -95,6 +95,7 @@ WORLDS = os.path.join(ACTORS, "worlds")
 CHANGES_DIR = os.path.join(ACTORS, "changes")
 INVENTORY_JSON = os.path.join(RM, "data", "inventory.json")
 PLAYERS_JSON = os.path.join(ROOT, "Players.json")
+INDEX_HTML = os.path.join(ROOT, "index.html")  # carries the XP ledger (const XP_SUMMARY)
 DEFAULT_WORLD = "midlands"
 DEFAULT_PORT = 8765
 PY = sys.executable
@@ -878,6 +879,25 @@ def one_pass(world, write, port, downloads=None, foundry=None, git_sync=False):
 
 # ---------------------------------------------------------------------- watch
 
+_ledger_seen = {"mtime": None, "stamp": None}
+
+
+def ledger_stamp():
+    """A hash of the XP ledger line in index.html: the page is edited all the
+    time, only new XP totals should re-run a pass. Reread when the file's
+    mtime moves; a page caught mid-write keeps the last good stamp."""
+    try:
+        mtime = os.path.getmtime(INDEX_HTML)
+        if mtime != _ledger_seen["mtime"]:
+            with open(INDEX_HTML, "rb") as fh:
+                line = next((ln for ln in fh if ln.startswith(b"const XP_SUMMARY=")), b"").rstrip()
+            if line.endswith(b"};"):
+                _ledger_seen.update(mtime=mtime, stamp=hashlib.sha1(line).hexdigest())
+    except OSError:
+        pass
+    return _ledger_seen["stamp"]
+
+
 def watch_inputs(world, downloads=None, extra_dirs=()):
     paths = [p for p, _ in find_exports(world, downloads, extra_dirs)] + glob.glob(os.path.join(CHANGES_DIR, "*.json"))
     paths.append(INVENTORY_JSON)  # a filed spoil is a line in the registry — that re-runs the pass too
@@ -889,6 +909,9 @@ def watch_inputs(world, downloads=None, extra_dirs=()):
             out[p] = os.path.getmtime(p)
         except OSError:
             pass
+    ledger = ledger_stamp()
+    if ledger:
+        out[INDEX_HTML] = ledger
     return out
 
 
@@ -958,7 +981,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--world", default=DEFAULT_WORLD, help=f"world id (default {DEFAULT_WORLD})")
     ap.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"the local site's port, for the URLs it prints (default {DEFAULT_PORT})")
-    ap.add_argument("--watch", action="store_true", help="keep running; re-run the pass when an export, Players.json, data/inventory.json or a changes file changes")
+    ap.add_argument("--watch", action="store_true", help="keep running; re-run the pass when an export, Players.json, data/inventory.json, a changes file or the XP ledger in index.html changes")
     ap.add_argument("--interval", type=float, default=2.0, help="seconds between polls in --watch (default 2)")
     ap.add_argument("--check", action="store_true", help="verify only; write nothing")
     ap.add_argument("--downloads", default=None, help="folder to scan for fresh exports (default ~/Downloads; '' = none)")
