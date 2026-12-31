@@ -4,16 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom shop maker</title>
+  <link rel="stylesheet" href="../../styles/waluipedia.css">
   <link rel="stylesheet" href="market.css">
+  <script src="market-theme.js"></script>
 </head>
 <body class="maker">
+<header class="topbar">
+  <a class="brand" href="../../../../index.html"><span class="logo">W</span><span><b>Waluipedia</b><small>The Objective Encyclopedia</small></span></a>
+  <span class="where"><a href="shop.html">Back to the warehouse</a></span>
+  <button type="button" id="theme" aria-label="Switch theme">🌙</button>
+</header>
 <main>
-  <div class="top"><h1>Custom shop maker</h1><a href="shop.html">Back to the warehouse</a></div>
-  <form id="setup">
+  <div class="hero"><h1>Custom shop maker</h1><p>Name a shop, stock it, and send the link. Players bring their order codes to the table.</p></div>
+  <form id="setup" class="card">
     <label>Shop name<input name="name" required maxlength="80" placeholder="Midlands Fruit Market"></label>
     <label>Location<input name="place" maxlength="80" placeholder="Midlands"></label>
     <label>What it sells (optional)<input name="notes" maxlength="200" placeholder="Worked out from the name if left blank"></label>
-    <fieldset><legend>Or pick the kinds of goods</legend><div class="chips" id="themes"></div></fieldset>
+    <fieldset><legend>Or pick the kinds of goods</legend><div class="picks" id="themes"></div></fieldset>
     <div class="two">
       <label>How many items<input name="count" type="number" min="1" max="60" value="30"></label>
       <label>Price multiplier<input name="markup" type="number" min="0.1" max="100" step="0.1" value="1"></label>
@@ -24,17 +31,17 @@
     <p class="status" id="status" role="status"></p>
   </form>
   <div>
-    <section id="share" hidden><h2>Share link</h2>
+    <section class="card" id="share" hidden><h2>Share link</h2>
       <div class="linkbox"><input id="link" readonly aria-label="Share link"><button type="button" id="copy" class="primary">Copy link</button><button type="button" id="open">Preview</button></div>
       <p class="status" id="linknote"></p>
       <label>Site the link points to<input id="site"></label>
     </section>
-    <section id="look" hidden><h2>Sign</h2>
+    <section class="card" id="look" hidden><h2>Sign</h2>
       <div class="two"><label>Shopkeeper<input id="keeper" maxlength="60"></label><label>Tagline<input id="tagline" maxlength="160"></label></div>
-      <fieldset><legend>Awning colour</legend><div class="chips" id="colors"></div></fieldset>
+      <fieldset><legend>Awning colour</legend><div class="picks" id="colors"></div></fieldset>
     </section>
-    <section id="goods" hidden><h2 id="goodsTitle">Stock</h2>
-      <label>Add an item<input id="search" type="search" placeholder="Search everyday goods and the warehouse"></label>
+    <section class="card" id="goods" hidden><h2 id="goodsTitle">Stock</h2>
+      <label>Add an item<input id="itemSearch" type="search" placeholder="Search everyday goods and the warehouse"></label>
       <ul class="hits" id="hits"></ul>
       <div class="scroll"><table class="stock"><thead><tr><th>Item</th><th>Price (gp)</th><th>Limit per order</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
       <details><summary>Add something of your own</summary>
@@ -43,7 +50,7 @@
           <label>Price (gp)<input name="gp" type="number" min="0" step="0.01" value="1"></label><label>Type<select name="kind"></select></label></div>
           <label>Description<input name="desc" maxlength="300"></label><p class="row"><button>Add item</button></p></form></details>
     </section>
-    <section><h2>Saved shops</h2><ul class="hits" id="saved"></ul></section>
+    <section class="card"><h2>Saved shops</h2><ul class="hits" id="saved"></ul></section>
   </div>
 </main>
 <script type="module" src="shop-maker.js"></script>

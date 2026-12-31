@@ -71,8 +71,8 @@ function draw() {
   $('colors').querySelector(`[value="${shop.color}"]`).checked = true;
   $('goodsTitle').textContent = `Stock (${shop.lines.length})`;
   $('rows').innerHTML = shop.lines.map((l, i) => `<tr><td>${esc(l.emoji)} ${esc(l.name)}</td>
-    <td><input type="number" min="0" step="0.01" value="${l.cp / 100}" data-price="${i}" aria-label="Price of ${esc(l.name)} in gp"></td>
-    <td><input type="number" min="0" max="99" value="${l.max || ''}" placeholder="none" data-max="${i}" aria-label="Limit for ${esc(l.name)}"></td>
+    <td data-label="Price (gp)"><input type="number" min="0" step="0.01" value="${l.cp / 100}" data-price="${i}" aria-label="Price of ${esc(l.name)} in gp"></td>
+    <td data-label="Limit per order"><input type="number" min="0" max="99" value="${l.max || ''}" placeholder="none" data-max="${i}" aria-label="Limit for ${esc(l.name)}"></td>
     <td><button type="button" data-drop="${i}" aria-label="Remove ${esc(l.name)}">Remove</button></td></tr>`).join('');
   relink();
 }
@@ -108,10 +108,10 @@ function addLine(line) {
   shop.lines.unshift(line);
   draw();
 }
-$('search').addEventListener('input', async (e) => {
+$('itemSearch').addEventListener('input', async (e) => {
   const q = e.target.value.trim().toLowerCase();
   const { list } = await loadCatalog();
-  if (q !== $('search').value.trim().toLowerCase()) return;
+  if (q !== $('itemSearch').value.trim().toLowerCase()) return;
   const hits = q.length < 2 ? [] : list.filter((x) => x.name.toLowerCase().includes(q)).slice(0, 12);
   $('hits').innerHTML = hits.map((x) => `<li><span>${esc(x.emoji)} ${esc(x.name)} · ${money(x.cp)}</span><button type="button" data-add="${esc(x.ref)}">Add</button></li>`).join('');
 });

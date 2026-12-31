@@ -29,6 +29,7 @@ Make a shop, send its link, and let players buy items into Foundry.
 | --- | --- |
 | `market.html`, `app/pages/shop/market.js` | the page a link opens |
 | `app/pages/shop/shop-maker.html`, `shop-maker.js` | the GM's maker |
+| `app/pages/shop/market.css`, `market-theme.js` | layout, plus the reader's site theme and skin; colours come from `app/styles/waluipedia.css` |
 | `app/pages/shop/market-core.js` | choosing stock, links, order codes |
 | `data/custom-shops/staples.json` | everyday goods, priced in copper |
 | `Foundry/mass_import/scripts/market-orders.js` | chat card, coins, items |

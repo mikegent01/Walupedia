@@ -24,13 +24,13 @@ function render() {
   document.title = shop.name;
   document.documentElement.style.setProperty('--awning', COLORS[shop.color]);
   root.innerHTML = `
-    <header class="awning"><div class="sign">
+    <header class="front card"><div class="awning"></div><div class="sign">
       <h1>${esc(shop.name)}</h1>
       ${shop.place ? `<p class="place">${esc(shop.place)}</p>` : ''}
       ${shop.tagline ? `<p class="tagline">${esc(shop.tagline)}</p>` : ''}
       ${shop.keeper ? `<p class="keeper">Kept by ${esc(shop.keeper)}</p>` : ''}
     </div></header>
-    ${shop.missing ? `<p class="note">${shop.missing} item${shop.missing > 1 ? 's are' : ' is'} no longer in stock.</p>` : ''}
+    ${shop.missing ? `<p class="wnote">${shop.missing} item${shop.missing > 1 ? 's are' : ' is'} no longer in stock.</p>` : ''}
     <ul class="goods">${shop.lines.map((l, i) => `
       <li class="good"><span class="pic" aria-hidden="true">${esc(l.emoji)}</span>
         <div class="about"><h2>${esc(l.name)}</h2>

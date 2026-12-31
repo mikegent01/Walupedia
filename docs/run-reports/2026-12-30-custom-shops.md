@@ -33,3 +33,9 @@ Events filed: none. XP awarded: none.
 - Browser: made a shop, opened its link, checked out, approved the order card with a stand-in
   character. The LM Studio route was tested through the real bridge with a stand-in model.
 - Not tested: a live Foundry world, a real LM Studio model, the public link (not published yet).
+
+## Restyle, same day
+
+The maker and storefront now load `app/styles/waluipedia.css` and follow the reader's site theme and skin.
+Edited: `market.html`, `shop-maker.html`, `shop-maker.js`, `market.js`, `market.css`, `docs/CUSTOM_SHOPS.md`.
+Created: `app/pages/shop/market-theme.js`. Existing shop links still work; the link format did not change.

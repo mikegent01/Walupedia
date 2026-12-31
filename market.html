@@ -7,9 +7,16 @@
   <meta name="description" content="Browse the stall, fill a basket, and take your order code to the table.">
   <meta property="og:title" content="You've been invited to a market stall">
   <meta property="og:description" content="Browse the stall, fill a basket, and take your order code to the table.">
+  <link rel="stylesheet" href="Reputation-Matrix2/app/styles/waluipedia.css">
   <link rel="stylesheet" href="Reputation-Matrix2/app/pages/shop/market.css">
+  <script src="Reputation-Matrix2/app/pages/shop/market-theme.js"></script>
 </head>
 <body class="stall">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">W</span><span><b>Waluipedia</b><small>The Objective Encyclopedia</small></span></a>
+  <span class="where">Market stall</span>
+  <button type="button" id="theme" aria-label="Switch theme">🌙</button>
+</header>
   <main id="stall" aria-live="polite"><p class="empty">Opening the stall…</p></main>
   <dialog id="basket" aria-labelledby="basketTitle"></dialog>
   <script type="module" src="Reputation-Matrix2/app/pages/shop/market.js"></script>

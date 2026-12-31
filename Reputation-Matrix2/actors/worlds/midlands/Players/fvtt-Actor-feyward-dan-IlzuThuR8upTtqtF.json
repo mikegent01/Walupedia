@@ -128,7 +128,7 @@
         }
       },
       "cha": {
-        "value": 16,
+        "value": 18,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -571,8 +571,8 @@
         "formula": ""
       },
       "hp": {
-        "value": 25,
-        "max": 25,
+        "value": 32,
+        "max": 32,
         "temp": 0,
         "tempmax": 0,
         "bonuses": {
@@ -3795,7 +3795,7 @@
           "rules": "2024",
           "revision": 1
         },
-        "levels": 3,
+        "levels": 4,
         "hd": {
           "denomination": "d10",
           "spent": 0,
@@ -3823,7 +3823,8 @@
             "value": {
               "1": "max",
               "2": "avg",
-              "3": "avg"
+              "3": "avg",
+              "4": "avg"
             },
             "configuration": {},
             "flags": {},
@@ -4269,11 +4270,12 @@
               "_isActive": true,
               "_totals": {
                 "ignore": 3,
-                "yes": 108,
+                "yes": 17,
                 "no": 0
               },
               "_combineBlue": "or",
-              "_combineRed": "or"
+              "_combineRed": "or",
+              "AU": 1
             },
             "Primary Ability": {
               "str": 0,
@@ -4319,17 +4321,24 @@
               "isDisplayClassIfSubclassActive": false,
               "isClassFeatureVariant": true,
               "_isActive": false
+            },
+            "_filtersActive": {
+              "Source": true,
+              "Primary Ability": false,
+              "Miscellaneous": true,
+              "Other/Text Options": false
             }
           },
           "isPrimaryClass": true,
-          "isDirectImport": true
+          "isDirectImport": true,
+          "spellSlotLevelSelection": null
         }
       },
       "effects": [],
       "img": "modules/plutonium/media/icon/class/phb-paladin.webp",
       "_stats": {
         "systemVersion": "5.3.3",
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "createdTime": 1788730632136,
         "compendiumSource": null,
@@ -10347,6 +10356,3290 @@
         "default": 0,
         "p6LsOjpmBsnR9V8p": 3
       }
+    },
+    {
+      "_id": "VAKbSthR7LahunAZ",
+      "name": "Bless",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "247",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>You bless up to three creatures within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target adds [[/r 1d4]] to the attack roll or save.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> You can target one additional creature for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "enc",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "a Holy Symbol worth 5+ GP",
+          "consumed": false,
+          "cost": 5,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "2 + @item.level",
+            "type": "creature",
+            "choice": false
+          }
+        },
+        "range": {
+          "value": "30",
+          "units": "ft"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "blessxxxxxxxxxxx",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "bless"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/holy/prayer-hands-glowing-yellow-green.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "bless_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Cleric",
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "blessxxxxxxxxxxx",
+          "name": "Blessed",
+          "img": "icons/magic/holy/prayer-hands-glowing-yellow-green.webp",
+          "description": "Whenever a target makes an attack roll or a saving throw before the spell ends, the target adds 1d4 to the attack roll or save.",
+          "system": {
+            "changes": [
+              {
+                "key": "system.bonuses.abilities.save",
+                "type": "add",
+                "value": "1d4",
+                "priority": 7,
+                "phase": "initial"
+              },
+              {
+                "key": "system.bonuses.mwak.attack",
+                "type": "add",
+                "value": "1d4",
+                "priority": 7,
+                "phase": "initial"
+              },
+              {
+                "key": "system.bonuses.msak.attack",
+                "type": "add",
+                "value": "1d4",
+                "priority": 7,
+                "phase": "initial"
+              },
+              {
+                "key": "system.bonuses.rsak.attack",
+                "type": "add",
+                "value": "1d4",
+                "priority": 7,
+                "phase": "initial"
+              },
+              {
+                "key": "system.bonuses.rwak.attack",
+                "type": "add",
+                "value": "1d4",
+                "priority": 7,
+                "phase": "initial"
+              }
+            ]
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "blessed"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682850788,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682850788,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "orYuWUbVFLgShFh5",
+      "name": "Ceremony",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "XGE",
+          "page": "151",
+          "license": "",
+          "rules": "2014",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>You perform a special religious ceremony that is infused with magic. When you cast the spell, choose one of the following rites, the target of which must be within 10 feet of you throughout the casting.</p><div data-roll-name-ancestor=\"Atonement\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Atonement.</span></span> You touch one willing creature whose alignment has changed, and you make a [[/save ability=wis dc=20]] (&amp;Reference[skill=Insight]) check. On a successful check, you restore the target to its original alignment.</p></div><div data-roll-name-ancestor=\"Bless Water\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"2\"> <span class=\"entry-title-inner \">Bless Water.</span></span> You touch one @item[vial|phb] of water and cause it to become @item[Holy Water (flask)|phb|holy water].</p></div><div data-roll-name-ancestor=\"Coming of Age\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"3\"> <span class=\"entry-title-inner \">Coming of Age.</span></span> You touch one humanoid who is a young adult. For the next 24 hours, whenever the target makes an ability check, it can roll a [[/r d4]] and add the number rolled to the ability check. A creature can benefit from this rite only once.</p></div><div data-roll-name-ancestor=\"Dedication\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"4\"> <span class=\"entry-title-inner \">Dedication.</span></span> You touch one humanoid who wishes to be dedicated to your god's service. For the next 24 hours, whenever the target makes a saving throw, it can roll a [[/r d4]] and add the number rolled to the save. A creature can benefit from this rite only once.</p></div><div data-roll-name-ancestor=\"Funeral Rite\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"5\"> <span class=\"entry-title-inner \">Funeral Rite.</span></span> You touch one corpse, and for the next 7 days, the target can't become undead by any means short of a @spell[wish] spell.</p></div><div data-roll-name-ancestor=\"Wedding\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"6\"> <span class=\"entry-title-inner \">Wedding.</span></span> You touch adult humanoids willing to be bonded together in marriage. For the next 7 days, each target gains a +2 bonus to AC while they are within 30 feet of each other. A creature can benefit from this rite again only if widowed.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "abj",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material",
+          "ritual"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "25 gp worth of powdered silver, which the spell consumes",
+          "consumed": true,
+          "cost": 25,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "touch"
+        },
+        "activation": {
+          "type": "hour",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "0",
+          "units": "inst"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity006": {
+            "_id": "dnd5eactivity006",
+            "type": "utility",
+            "name": "Cast",
+            "img": null,
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "stationary": false
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0,
+            "flags": {},
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "ceremony"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/skills/trades/academics-study-reading-book.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XGE",
+          "hash": "ceremony_xge",
+          "propDroppable": "spell",
+          "spellClassNames": [],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682851595,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "9jvV5o7VHUtHcyti",
+      "name": "Command",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "251",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>You speak a one-word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. Choose the command from these options:</p><ul class=\"ve-rd__list ve-rd__list-hang-notitle\"><li class=\"ve-rd__li \"><p class=\"ve-rd__p-list-item\" data-roll-name-ancestor=\"Approach\"><span class=\"ve-bold ve-rd__list-item-name\">Approach.</span> The target moves toward you by the shortest and most direct route, ending its turn if it moves within 5 feet of you.</p></li><li class=\"ve-rd__li \"><p class=\"ve-rd__p-list-item\" data-roll-name-ancestor=\"Drop\"><span class=\"ve-bold ve-rd__list-item-name\">Drop.</span> The target drops whatever it is holding and then ends its turn.</p></li><li class=\"ve-rd__li \"><p class=\"ve-rd__p-list-item\" data-roll-name-ancestor=\"Flee\"><span class=\"ve-bold ve-rd__list-item-name\">Flee.</span> The target spends its turn moving away from you by the fastest available means.</p></li><li class=\"ve-rd__li \"><p class=\"ve-rd__p-list-item\" data-roll-name-ancestor=\"Grovel\"><span class=\"ve-bold ve-rd__list-item-name\">Grovel.</span> The target has the &amp;Reference[condition=Prone] condition and then ends its turn.</p></li><li class=\"ve-rd__li \"><p class=\"ve-rd__p-list-item\" data-roll-name-ancestor=\"Halt\"><span class=\"ve-bold ve-rd__list-item-name\">Halt.</span> On its turn, the target doesn't move and takes no action or @variantrule[Bonus Action|XPHB].</p></li></ul></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> You can affect one additional creature for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "enc",
+        "properties": [
+          "vocal"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "@item.level",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "60",
+          "units": "ft"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "0",
+          "units": "inst"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "command"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/skills/social/wave-halt-stop.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "command_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Bard",
+            "Cleric",
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682852393,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "SVDmViRzoBsElWw6",
+      "name": "Compelled Duel",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "252",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>You try to compel a creature into a duel. One creature that you can see within range makes a Wisdom saving throw. On a failed save, the target has @variantrule[Disadvantage|XPHB] on attack rolls against creatures other than you, and it can't willingly move to a space that is more than 30 feet away from you.</p><p>The spell ends if you make an attack roll against a creature other than the target, if you cast a spell on an enemy other than the target, if an ally of yours damages the target, or if you end your turn more than 30 feet away from the target.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "enc",
+        "properties": [
+          "vocal",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "30",
+          "units": "ft"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "effects": [
+              {
+                "_id": "compelledDuelxxx",
+                "level": {},
+                "onSave": false
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "compelled-duel"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "compelled%20duel_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "compelledDuelxxx",
+          "name": "Compelled",
+          "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+          "description": "The target has Disadvantage on attack rolls against creatures other than you, and it can't willingly move to a space that is more than 30 feet away from you.",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "compelled"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682853169,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682853169,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "cZft2KAzx71SG13I",
+      "name": "Cure Wounds",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "259",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>A creature you touch regains a number of @variantrule[Hit Points|XPHB] equal to [[/r 2d8]] plus your spellcasting ability modifier.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> The healing increases by [[/r 2d8]] for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "abj",
+        "properties": [
+          "vocal",
+          "somatic"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "touch"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "0",
+          "units": "inst"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "heal",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "override": false,
+              "concentration": false
+            },
+            "effects": [],
+            "range": {
+              "override": false,
+              "units": "self"
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "stationary": false
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "healing": {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "@mod",
+              "types": [
+                "healing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 2,
+                "formula": ""
+              }
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "sort": 0,
+            "img": null,
+            "flags": {},
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "cure-wounds"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/life/heart-cross-strong-green.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "cure%20wounds_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Bard",
+            "Cleric",
+            "Druid",
+            "Ranger",
+            "Paladin",
+            "Artificer",
+            "Tamer"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682854481,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "fJHmzrFFiafgx01p",
+      "name": "Detect Evil and Good",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "261",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>For the duration, you sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of yourself. You also sense whether the @spell[Hallow|XPHB] spell is active there and, if so, where.</p><p>The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "div",
+        "properties": [
+          "vocal",
+          "somatic",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "radius",
+            "size": "30",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "detectEvilAndGoo",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "detect-evil-and-good"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/light/explosion-star-blue.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "detect%20evil%20and%20good_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Cleric",
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "detectEvilAndGoo",
+          "name": "Detect Evil and Good",
+          "img": "icons/magic/light/explosion-star-blue.webp",
+          "description": "",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "detect-evil-and-good"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682855426,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682855426,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "3AorwOBfERx1uzkA",
+      "name": "Detect Magic",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "262",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the @action[Magic|XPHB] action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell's <a href=\"https://5e.tools/book.html#xphb,7,schools%20of%20magic\">school of magic</a>.</p><p>The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "div",
+        "properties": [
+          "vocal",
+          "somatic",
+          "ritual",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "radius",
+            "size": "30",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "detectMagicxxxxx",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "detect-magic"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/symbols/rune-sigil-black-pink.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "detect%20magic_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Bard",
+            "Cleric",
+            "Druid",
+            "Ranger",
+            "Sorcerer",
+            "Warlock",
+            "Wizard",
+            "Paladin",
+            "Artificer",
+            "Tamer"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "detectMagicxxxxx",
+          "name": "Detect Magic",
+          "img": "icons/magic/symbols/rune-sigil-black-pink.webp",
+          "description": "",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "detect-magic"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682856741,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682856741,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "NFJbPCuSHhGbOwx4",
+      "name": "Detect Poison and Disease",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "262",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>For the duration, you sense the location of poisons, poisonous or venomous creatures, and magical contagions within 30 feet of yourself. You sense the kind of poison, creature, or contagion in each case.</p><p>The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "div",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material",
+          "ritual",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "a yew leaf",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "radius",
+            "size": "30",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "detectPoisonAndD",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "detect-poison-and-disease"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "detect%20poison%20and%20disease_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Cleric",
+            "Druid",
+            "Ranger",
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "detectPoisonAndD",
+          "name": "Detect Poison and Disease",
+          "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
+          "description": "",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "detect-poison-and-disease"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682857711,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682857711,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "GmtWxkGGAgNY86dS",
+      "name": "Divine Favor",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "265",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>Until the spell ends, your attacks with weapons deal an extra [[/damage 1d4 type=radiant]] damage on a hit.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "trs",
+        "properties": [
+          "vocal",
+          "somatic"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "divineFavorxxxxx",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "divine-favor"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/life/heart-cross-strong-purple-orange.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "divine%20favor_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "divineFavorxxxxx",
+          "name": "Divine Favor",
+          "img": "icons/magic/life/heart-cross-strong-purple-orange.webp",
+          "description": "",
+          "system": {
+            "changes": [
+              {
+                "key": "system.bonuses.mwak.damage",
+                "type": "add",
+                "value": "1d4[radiant]",
+                "priority": 7,
+                "phase": "initial"
+              },
+              {
+                "key": "system.bonuses.rwak.damage",
+                "type": "add",
+                "value": "1d4[radiant]",
+                "priority": 7,
+                "phase": "initial"
+              }
+            ]
+          },
+          "statuses": [],
+          "disabled": true,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": true,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "divine-favor"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682858538,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682858538,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "OJX2HuAwkQZ9RKze",
+      "name": "Protection from Evil and Good",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "309",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>Until the spell ends, one willing creature you touch is protected against creatures that are Aberrations, Celestials, Elementals, Fey, Fiends, or Undead. The protection grants several benefits. Creatures of those types have @variantrule[Disadvantage|XPHB] on attack rolls against the target. The target also can't be possessed by or gain the &amp;Reference[condition=Charmed] or &amp;Reference[condition=Frightened] conditions from them. If the target is already possessed, &amp;Reference[condition=Charmed], or &amp;Reference[condition=Frightened] by such a creature, the target has @variantrule[Advantage|XPHB] on any new saving throw against the relevant effect.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "abj",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "a flask of Holy Water worth 25+ GP, which the spell consumes",
+          "consumed": true,
+          "cost": 25,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "willing",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "touch"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "protectionFromEv",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "protection-from-evil-and-good"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "protection%20from%20evil%20and%20good_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Cleric",
+            "Druid",
+            "Warlock",
+            "Wizard",
+            "Paladin",
+            "Tamer"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "protectionFromEv",
+          "name": "Protected",
+          "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp",
+          "description": "Creatures of those types have Disadvantage on attack rolls against the target. The target also can't be possessed by or gain the &amp;Reference[Charmed apply=false] or &amp;Reference[Frightened apply=false] conditions from them.",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "protected"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682860024,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682860024,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "6pI9nockxwZpRSWa",
+      "name": "Searing Smite",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "314",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>As you hit the target, it takes an extra [[/damage 1d6 type=fire]] damage from the attack. At the start of each of its turns until the spell ends, the target takes [[/damage 1d6 type=fire]] damage and then makes a Constitution saving throw. On a failed save, the spell continues. On a successful save, the spell ends.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> All the damage increases by [[/damage 1d6]] for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "evo",
+        "properties": [
+          "vocal"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "name": "Start of Turn Save",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "range": {
+              "units": "any",
+              "override": false
+            },
+            "damage": {
+              "onSave": "full",
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 6,
+                  "types": [
+                    "fire"
+                  ],
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1
+                  },
+                  "custom": {
+                    "enabled": false
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "con"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          },
+          "dnd5eactivity001": {
+            "name": "Damage",
+            "type": "damage",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "damage": {
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 6,
+                  "types": [
+                    "fire"
+                  ],
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1
+                  },
+                  "custom": {
+                    "enabled": false
+                  }
+                }
+              ],
+              "critical": {
+                "allow": false
+              }
+            },
+            "effects": [
+              {
+                "_id": "searingSmitexxxx",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity001",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "searing-smite"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "searing%20smite_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "searingSmitexxxx",
+          "name": "Seared",
+          "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+          "description": "At the start of each of its turns until the spell ends, the target takes [[/damage 1d6 type=fire]] damage and then makes a [[/save ability=con]] saving throw. On a failed save, the spell continues. On a successful save, the spell ends.",
+          "system": {
+            "changes": []
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "seared"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682860941,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682860941,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "gYLF5zIeOPwiP18Y",
+      "name": "Shield of Faith",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "316",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>A shimmering field surrounds a creature of your choice within range, granting it a +2 bonus to AC for the duration.</p></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "abj",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material",
+          "concentration"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "a prayer scroll",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "type": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "60",
+          "units": "ft"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "10",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "shieldOfFaithxxx",
+                "level": {}
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "roll": {
+              "prompt": false,
+              "visible": false
+            }
+          }
+        },
+        "identifier": "shield-of-faith"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "shield%20of%20faith_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Cleric",
+            "Paladin",
+            "Tamer"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "shieldOfFaithxxx",
+          "name": "Shimmering Field",
+          "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue-yellow.webp",
+          "description": "The target gains a +2 bonus to AC for the duration.",
+          "system": {
+            "changes": [
+              {
+                "key": "system.attributes.ac.bonus",
+                "type": "add",
+                "value": 2,
+                "priority": 7,
+                "phase": "initial"
+              }
+            ]
+          },
+          "statuses": [],
+          "disabled": false,
+          "duration": {
+            "value": 600,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "shimmering-field"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682861753,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682861753,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "PS7mVN9hjbZmfcM0",
+      "name": "Thunderous Smite",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "334",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>Your strike rings with thunder that is audible within 300 feet of you, and the target takes an extra [[/damage 2d6 type=thunder]] damage from the attack. Additionally, if the target is a creature, it must succeed on a Strength saving throw or be pushed 10 feet away from you and have the &amp;Reference[condition=Prone] condition.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> The damage increases by [[/damage 1d6]] for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "evo",
+        "properties": [
+          "vocal"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike"
+        },
+        "duration": {
+          "value": "0",
+          "units": "inst"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "damage",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "damage": {
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 6,
+                  "types": [
+                    "thunder"
+                  ],
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1
+                  },
+                  "custom": {
+                    "enabled": false
+                  }
+                }
+              ],
+              "critical": {
+                "allow": false
+              }
+            },
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          },
+          "dnd5eactivity001": {
+            "name": "Save vs. Push",
+            "type": "save",
+            "activation": {
+              "type": "",
+              "override": false
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "str"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "effects": [
+              {
+                "_id": "thunderousSmitex",
+                "level": {},
+                "onSave": false
+              }
+            ],
+            "_id": "dnd5eactivity001",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "thunderous-smite"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-purple.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "thunderous%20smite_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "thunderousSmitex",
+          "name": "Prone",
+          "img": "icons/magic/fire/dagger-rune-enchant-flame-purple.webp",
+          "description": "Due to being pushed 10 feet away, the target is &amp;Reference[prone apply=false].",
+          "system": {
+            "changes": []
+          },
+          "statuses": [
+            "prone"
+          ],
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "prone"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682862738,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682862738,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "omEC6HD9ml5OgxUp",
+      "name": "Wardaway",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "FRHoF",
+          "page": "147",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>You hurl a disorienting magical force toward one creature within range. The target makes a Constitution saving throw; Constructs and Undead automatically succeed on this save.</p><p>On a failed save, the target takes [[/damage 2d4 type=force]] damage, its @variantrule[Speed|XPHB] is halved until the start of your next turn, and on its next turn, it can take only an action or a @variantrule[Bonus Action|XPHB] (but not both). On a successful save, the target takes half as much damage only.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> The damage increases by [[/damage 2d4]] for every spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "abj",
+        "properties": [
+          "vocal",
+          "somatic",
+          "material"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "a miniature clay hand",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "60",
+          "units": "ft"
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": ""
+        },
+        "duration": {
+          "value": "0",
+          "units": "inst"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity001": {
+            "_id": "dnd5eactivity001",
+            "type": "save",
+            "name": "",
+            "img": null,
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "stationary": false
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "save": {
+              "ability": [
+                "con"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "types": [
+                    "force"
+                  ],
+                  "number": 2,
+                  "denomination": 4,
+                  "bonus": "",
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 2
+                  },
+                  "custom": {
+                    "enabled": false
+                  }
+                }
+              ]
+            },
+            "sort": 0,
+            "flags": {},
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "wardaway"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/defensive/shield-barrier-blue.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "FRHoF",
+          "hash": "wardaway_frhof",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Bard",
+            "Cleric",
+            "Paladin",
+            "Wizard"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682863813,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "djgJlJCQhazu4mvg",
+      "name": "Wrathful Smite",
+      "type": "spell",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "PHB 2024",
+          "page": "343",
+          "license": "",
+          "rules": "2024",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--3\"><p>The target takes an extra [[/damage 1d6 type=necrotic]] damage from the attack, and it must succeed on a Wisdom saving throw or have the &amp;Reference[condition=Frightened] condition until the spell ends. At the end of each of its turns, the &amp;Reference[condition=Frightened] target repeats the save, ending the spell on itself on a success.</p></div><div class=\"ve-rd__b  ve-rd__b--3\"><p></p><div data-roll-name-ancestor=\"Using a Higher-Level Spell Slot\" class=\"ve-rd__b  ve-rd__b--named ve-rd__b--3\"><p><span class=\"ve-rd__h ve-rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner \">Using a Higher-Level Spell Slot.</span></span> The damage increases by [[/damage 1d6]] for each spell slot level above 1.</p></div></div>",
+          "chat": ""
+        },
+        "level": 1,
+        "school": "nec",
+        "properties": [
+          "vocal"
+        ],
+        "ability": "cha",
+        "materials": {
+          "value": "",
+          "consumed": false,
+          "cost": 0,
+          "supply": 0
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "range": {
+          "value": "0",
+          "units": "self"
+        },
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike"
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute"
+        },
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "method": "spell",
+        "prepared": 0,
+        "sourceItem": "class:paladin",
+        "activities": {
+          "dnd5eactivity000": {
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "damage": {
+              "onSave": "full",
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 6,
+                  "types": [
+                    "necrotic"
+                  ],
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1
+                  },
+                  "custom": {
+                    "enabled": false
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting"
+              }
+            },
+            "effects": [
+              {
+                "_id": "wrathfulSmitexxx",
+                "level": {},
+                "onSave": false
+              }
+            ],
+            "_id": "dnd5eactivity000",
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "stationary": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "img": null,
+            "sort": 0,
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            }
+          }
+        },
+        "identifier": "wrathful-smite"
+      },
+      "ownership": {
+        "default": 0,
+        "p6LsOjpmBsnR9V8p": 3
+      },
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+      "flags": {
+        "plutonium": {
+          "page": "spells.html",
+          "source": "XPHB",
+          "hash": "wrathful%20smite_xphb",
+          "propDroppable": "spell",
+          "spellClassNames": [
+            "Paladin"
+          ],
+          "parentClassName": "Paladin",
+          "parentClassSource": "XPHB",
+          "parentSubclassName": "Unknown Subclass",
+          "parentSubclassSource": "XPHB"
+        },
+        "tidy5e-sheet": {
+          "parentClass": "paladin"
+        }
+      },
+      "effects": [
+        {
+          "_id": "wrathfulSmitexxx",
+          "name": "Frightened",
+          "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+          "description": "The target has the &amp;Reference[frightened apply=false] condition until the spell ends. At the end of each of its turns, the Frightened target repeats the [[/save ability=wis]] save, ending the spell on itself on a success.",
+          "system": {
+            "changes": []
+          },
+          "statuses": [
+            "frightened"
+          ],
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": "turnStart",
+            "expired": false
+          },
+          "transfer": false,
+          "flags": {
+            "plutonium": {
+              "dedupeId": "frightened"
+            }
+          },
+          "type": "base",
+          "start": null,
+          "origin": null,
+          "tint": "#ffffff",
+          "showIcon": 1,
+          "folder": null,
+          "sort": 0,
+          "_stats": {
+            "coreVersion": "14.371",
+            "systemId": "dnd5e",
+            "systemVersion": "5.3.3",
+            "createdTime": 1798682864931,
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798682864931,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
     }
   ],
   "effects": [
