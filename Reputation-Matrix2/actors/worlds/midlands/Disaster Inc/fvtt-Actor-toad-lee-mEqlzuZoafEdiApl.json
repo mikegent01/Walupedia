@@ -6,14 +6,14 @@
   "system": {
     "currency": {
       "pp": 1,
-      "gp": 22,
-      "ep": 0,
-      "sp": 7,
+      "gp": 15,
+      "ep": 1,
+      "sp": 6,
       "cp": 4
     },
     "abilities": {
       "str": {
-        "value": 18,
+        "value": 20,
         "proficient": 1,
         "bonuses": {
           "check": "",
@@ -571,8 +571,8 @@
         "formula": ""
       },
       "hp": {
-        "value": 0,
-        "max": 40,
+        "value": 9,
+        "max": 49,
         "temp": null,
         "tempmax": 0,
         "bonuses": {}
@@ -759,6 +759,21 @@
         "type": "item",
         "id": ".Item.banREwYp8HIClV1j",
         "sort": 300000
+      },
+      {
+        "type": "item",
+        "id": ".Item.EsvfzExUGX7gB27f",
+        "sort": 400000
+      },
+      {
+        "type": "item",
+        "id": ".Item.363QjZMKcC2vjKGQ",
+        "sort": 500000
+      },
+      {
+        "type": "item",
+        "id": ".Item.4ecd17faf5fe402c",
+        "sort": 600000
       }
     ]
   },
@@ -4219,7 +4234,7 @@
           "rules": "2014",
           "revision": 1
         },
-        "levels": 4,
+        "levels": 5,
         "hd": {
           "denomination": "d10",
           "spent": 0,
@@ -4244,7 +4259,8 @@
               "1": "max",
               "2": "avg",
               "3": "avg",
-              "4": "avg"
+              "4": "avg",
+              "5": "avg"
             },
             "configuration": {},
             "flags": {},
@@ -4469,6 +4485,35 @@
             },
             "flags": {},
             "hint": ""
+          },
+          "zpJMGxSdiHDiOeqj": {
+            "_id": "zpJMGxSdiHDiOeqj",
+            "type": "ItemGrant",
+            "level": 5,
+            "configuration": {
+              "items": [],
+              "optional": false,
+              "spell": {
+                "ability": [
+                  ""
+                ],
+                "uses": {
+                  "max": "",
+                  "per": "",
+                  "requireSlot": false
+                },
+                "prepared": 0
+              }
+            },
+            "value": {
+              "added": {
+                "JaKQ9JiZslqzdgug": "Actor.mEqlzuZoafEdiApl.Item.JaKQ9JiZslqzdgug"
+              }
+            },
+            "title": "Features",
+            "icon": "assets/srd5e/img/TheGiddyLimit/homebrew-img/main/img/TLotRR/book/031-02-19.warden.webp",
+            "flags": {},
+            "hint": ""
           }
         },
         "startingEquipment": [],
@@ -4595,11 +4640,22 @@
               "_isActive": true,
               "_totals": {
                 "ignore": 3,
-                "yes": 107,
+                "yes": 117,
                 "no": 0
               },
               "_combineBlue": "or",
-              "_combineRed": "or"
+              "_combineRed": "or",
+              "Magus2024": 1,
+              "AU": 1,
+              "XUA2026UnderdarkOptions3": 1,
+              "SGEHPP": 1,
+              "NorthlandsWorldbook": 1,
+              "XUA2026UnderdarkOptions": 1,
+              "XUA2026UnderdarkOptions2": 1,
+              "PartneredDDDoD": 1,
+              "FGoFD24": 1,
+              "DnDBeyondDrops": 1,
+              "BoundByBlood": 1
             },
             "Primary Ability": {
               "str": 0,
@@ -4645,17 +4701,24 @@
               "isDisplayClassIfSubclassActive": false,
               "isClassFeatureVariant": true,
               "_isActive": false
+            },
+            "_filtersActive": {
+              "Source": true,
+              "Primary Ability": false,
+              "Miscellaneous": true,
+              "Other/Text Options": false
             }
           },
           "isPrimaryClass": true,
-          "isDirectImport": true
+          "isDirectImport": true,
+          "spellSlotLevelSelection": null
         }
       },
       "effects": [],
       "img": "assets/srd5e/img/TheGiddyLimit/homebrew-img/main/img/TLotRR/book/031-02-19.warden.webp",
       "_stats": {
         "systemVersion": "5.3.3",
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "createdTime": 1788573672602,
         "compendiumSource": null,
@@ -9233,6 +9296,135 @@
       },
       "folder": null,
       "sort": 0
+    },
+    {
+      "_id": "JaKQ9JiZslqzdgug",
+      "name": "Extra Attack",
+      "type": "feat",
+      "system": {
+        "source": {
+          "custom": "",
+          "book": "TLotRR",
+          "page": "61",
+          "license": "",
+          "rules": "2014",
+          "revision": 1
+        },
+        "description": {
+          "value": "<div class=\"ve-rd__b  ve-rd__b--1\"><p>When you reach 5th level you make two attacks when you take the @action[Attack] action on your turn, instead of one.</p></div>",
+          "chat": ""
+        },
+        "requirements": "Warden 5",
+        "uses": {
+          "max": "",
+          "recovery": [],
+          "spent": 0
+        },
+        "type": {
+          "value": "class",
+          "subtype": "multiattack"
+        },
+        "properties": [],
+        "advancement": {},
+        "activities": {},
+        "identifier": "extra-attack",
+        "crewed": false,
+        "enchant": {},
+        "prerequisites": {
+          "items": [],
+          "repeatable": false
+        }
+      },
+      "ownership": {
+        "default": 0,
+        "7BMT1Aux3QVtq027": 3
+      },
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+      "flags": {
+        "plutonium": {
+          "page": "classFeature",
+          "source": "TLotRR",
+          "hash": "extra%20attack_warden_tlotrr_5_tlotrr"
+        },
+        "dnd5e": {
+          "sourceId": "Actor.mEqlzuZoafEdiApl.Item.JaKQ9JiZslqzdgug",
+          "advancementOrigin": "1SmEI98lciaGLBq6.zpJMGxSdiHDiOeqj"
+        }
+      },
+      "effects": [],
+      "_stats": {
+        "systemVersion": "5.3.3",
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "createdTime": 1798686328913,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sheaf of Paper",
+      "type": "loot",
+      "img": "icons/sundries/documents/paper-plain-white.webp",
+      "system": {
+        "description": {
+          "value": "<p>Five clean sheets.</p><p><em>Bought at Orsolya's Curio Tent.</em></p>",
+          "chat": ""
+        },
+        "quantity": 15,
+        "weight": {
+          "value": 0.1,
+          "units": "lb"
+        },
+        "price": {
+          "value": 5,
+          "denomination": "sp"
+        },
+        "identified": true,
+        "type": {
+          "value": "",
+          "subtype": ""
+        },
+        "identifier": "sheaf-of-paper",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "rarity": "",
+        "properties": []
+      },
+      "flags": {
+        "waluipedia": {
+          "marketItem": "s:paper",
+          "marketShop": "Orsolya's Curio Tent"
+        },
+        "item-piles": {
+          "item": {}
+        }
+      },
+      "_id": "0qqASXipHhqVAGTY",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "7BMT1Aux3QVtq027": 3
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798690850103,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
     }
   ],
   "effects": [
@@ -9338,7 +9530,7 @@
         "value": null,
         "units": "seconds",
         "expiry": null,
-        "expired": false
+        "expired": true
       },
       "description": "",
       "origin": null,

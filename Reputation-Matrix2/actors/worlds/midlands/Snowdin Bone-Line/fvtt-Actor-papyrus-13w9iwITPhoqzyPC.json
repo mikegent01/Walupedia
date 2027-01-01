@@ -450,9 +450,9 @@
         "formula": ""
       },
       "hp": {
-        "value": 11,
+        "value": 0,
         "max": 11,
-        "temp": null,
+        "temp": 0,
         "tempmax": 0,
         "bonuses": {}
       },
@@ -1210,7 +1210,56 @@
       }
     }
   ],
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dnd5ebloodied000",
+      "img": "systems/dnd5e/icons/svg/statuses/bloodied.svg",
+      "flags": {
+        "dnd5e": {
+          "isTemporary": true
+        }
+      },
+      "name": "Bloodied",
+      "statuses": [
+        "bloodied"
+      ],
+      "showIcon": 1,
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 48,
+        "combat": "ZcCwEGOCodZ9XrEc",
+        "combatant": "fFzreeA2aljDvKnj",
+        "initiative": 13,
+        "round": 6,
+        "turn": 11
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798694033434,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "UA3Z6Mz1S7TX4cS4",
   "ownership": {
     "default": 0,
@@ -1286,7 +1335,7 @@
     }
   },
   "_stats": {
-    "coreVersion": "14.367",
+    "coreVersion": "14.371",
     "systemId": "dnd5e",
     "systemVersion": "5.3.3",
     "compendiumSource": null,

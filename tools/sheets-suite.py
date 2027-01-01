@@ -16,6 +16,10 @@ One pass, in order (each step is skipped when there is nothing to do):
   promote   ``promote-player-sheets.py``: player characters carry character
             sheets, never NPC statblocks, and every player sheet's XP is the
             ledger's.
+  markets   the export's market stalls → data/markets/<world>.json (published
+            beside the packets, so Foundry can bring a lost market back), and
+            the goods and coins of the market maker rebuilt from the site's
+            own lists (``build-foundry-market-data.mjs``).
   spoils    ``spoils-to-changes.py``: what data/inventory.json says the party
             holds and the exported sheets lack → actors/changes/spoils-<world>.json
             (generated; the loot step of filing an event is one registry line).
@@ -101,6 +105,9 @@ DEFAULT_PORT = 8765
 PY = sys.executable
 MODULE_ID = "waluipedia-mass-import"
 MODULE_SRC = os.path.join(RM, "Foundry", "mass_import")
+MARKET_DATA_TOOL = os.path.join(ROOT, "tools", "build-foundry-market-data.mjs")
+MARKET_SOURCES = [os.path.join(RM, *p.split("/")) for p in ("data/custom-shops/staples.json", "data/commerce/shop-index.json",
+                                                            "app/pages/commerce/currency.js", "app/pages/shop/market-core.js")]
 # Inside Foundry's Data folder: where the packets go (the module's Sync
 # button looks here first) — next to the studio's npc/waluipedia/{art,actors}.
 PACKET_DIR = "npc/waluipedia"
@@ -580,6 +587,11 @@ def step_publish(world, write, port, foundry_data, how, install=True, images=Tru
         if not same_file(src, dst):
             shutil.copy2(src, dst)
             copied.append(os.path.basename(src))
+    # beside the packets, not one of them: a new market must not look like a new packet to Sync
+    saved = markets_file(world)
+    if os.path.exists(saved) and not same_file(saved, os.path.join(dest, "markets.json")):
+        shutil.copy2(saved, os.path.join(dest, "markets.json"))
+        copied.append("markets.json")
     info_path = os.path.join(dest, "packets.json")
     digest = packets_digest(present)
     previous = read_json_quiet(info_path) or {}
@@ -623,6 +635,57 @@ def step_publish(world, write, port, foundry_data, how, install=True, images=Tru
         dirs = packet_sources(world)
         ok = run([TOOLS["bridge"], "install-images"] + [os.path.relpath(d, ROOT) for d in dirs] + ["--foundry-data", foundry_data], "images", check=False)[0] and ok
     return ok
+
+
+def markets_file(world):
+    return os.path.join(RM, "data", "markets", f"{world}.json")
+
+
+def step_markets(world, write):
+    """The markets of the last split export as their own file: stalls are not
+    cast, so they never enter the mirror. An export from a module older than
+    1.11 has no "markets" key and leaves the file alone."""
+    export = read_json_quiet(os.path.join(ROOT, f"{world}-all-actors.json")) or {}
+    markets = export.get("markets")
+    if not isinstance(markets, list):
+        return True
+    path = markets_file(world)
+    before = (read_json_quiet(path) or {}).get("markets", [])
+    # A market gone from the world stays here (the last ten), so a deleted one can be brought back.
+    here = {str(m.get("name", "")).lower() for m in markets}
+    markets = markets + [dict(m, gone=True) for m in before if str(m.get("name", "")).lower() not in here][-10:]
+    if markets == before:
+        say(f"  markets  : {len(markets)} saved, unchanged")
+        return True
+    if not write:
+        say(f"  markets  : FAIL — {os.path.relpath(path, ROOT)} is behind the export; run tools/sheets-suite.py")
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"world": world, "markets": markets}, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    os.replace(tmp, path)
+    say(f"  markets  : {len(markets)} saved -> {os.path.relpath(path, ROOT)}")
+    return True
+
+
+def step_market_data(write):
+    """The goods and coins the module's market maker uses, rebuilt from the
+    site's own lists before the module is installed."""
+    node = shutil.which("node")
+    if not node:
+        say("  goods    : Node.js not found — the market goods and coins stay as they are")
+        return True
+    proc = subprocess.run([node, MARKET_DATA_TOOL] + ([] if write else ["--check"]), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          encoding="utf-8", errors="replace", env=CHILD_ENV)
+    lines = (proc.stdout or "").strip().splitlines()
+    if proc.returncode:
+        say("  goods    : FAIL — " + (" / ".join(lines[-4:]) or "no output"))
+        return False
+    wrote = [ln for ln in lines if ln.startswith("wrote")]
+    say("  goods    : " + ("rebuilt for the market maker — run tools/build-foundry-module-zip.py and commit them with the module" if wrote else "market goods and coins are current"))
+    return True
 
 
 def packet_paths(world):
@@ -723,10 +786,10 @@ def git_state(fetch=True):
 
 
 def git_sync_paths(world):
-    """What the suite itself writes and may commit: the mirror, the generated cast, the site index, the root export, the generated spoils file."""
+    """What the suite itself writes and may commit: the mirror, the generated cast, the site index, the root export, the generated spoils file, the saved markets."""
     return [os.path.relpath(p, ROOT).replace(os.sep, "/") for p in (
-        os.path.join(WORLDS, world), os.path.join(ACTORS, "cast"), os.path.join(ROOT, "data", "sheets.json"),
-        os.path.join(ROOT, f"{world}-all-actors.json"), os.path.join(ACTORS, "changes", f"spoils-{world}.json"))]
+        os.path.join(WORLDS, world), os.path.join(ACTORS, "cast"), os.path.join(RM, "data", "sheets.json"),
+        os.path.join(ROOT, f"{world}-all-actors.json"), os.path.join(ACTORS, "changes", f"spoils-{world}.json"), markets_file(world))]
 
 
 def git_pull(world=None):
@@ -760,6 +823,8 @@ def git_commit_and_push(world, stamp=None, push=True):
     """After a write pass: commit what the suite changed under its own paths and push the current branch.
     Returns (committed: bool, pushed: bool, message)."""
     paths = [p for p in git_sync_paths(world) if os.path.exists(os.path.join(ROOT, p))]
+    # `git add` refuses the whole list over one ignored path (the root export is git-ignored)
+    paths = [p for p in paths if git(["check-ignore", "-q", "--", p])[0] != 0]
     code, out = git(["status", "--porcelain", "--"] + paths) if paths else (0, "")
     if code:
         return False, False, f"git: {out}"
@@ -843,6 +908,8 @@ def one_pass(world, write, port, downloads=None, foundry=None, git_sync=False):
         return False
     if write:
         ok = run([TOOLS["promote"]], "promote")[0] and ok
+    ok = step_markets(world, write) and ok
+    ok = step_market_data(write) and ok
     ok = step_spoils(world, write) and ok
     ok = step_changes(world, write) and ok
     # folders + tags the way the website organizes its cast (actors/folders.json)
@@ -900,6 +967,7 @@ def ledger_stamp():
 
 def watch_inputs(world, downloads=None, extra_dirs=()):
     paths = [p for p, _ in find_exports(world, downloads, extra_dirs)] + glob.glob(os.path.join(CHANGES_DIR, "*.json"))
+    paths += MARKET_SOURCES  # new goods or rates reach the market maker
     paths.append(INVENTORY_JSON)  # a filed spoil is a line in the registry — that re-runs the pass too
     if os.path.exists(PLAYERS_JSON):
         paths.append(PLAYERS_JSON)

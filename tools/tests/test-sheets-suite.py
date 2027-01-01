@@ -298,6 +298,36 @@ check("the pass organizes after promote + changes and before check / build / com
       suite.TOOLS.get("organize") == "tools/organize-actors.py"
       and 0 < one_pass_src.find('TOOLS["promote"]]') < one_pass_src.find("step_changes(") < one_pass_src.find('TOOLS["organize"]') < one_pass_src.find('"check", mirror') < one_pass_src.find('TOOLS["build"]') < one_pass_src.find("step_combine("))
 check("--check runs the organizer read-only", '["--check"]' in one_pass_src.split('TOOLS["organize"]')[1].split("\n")[0])
+# ---- markets: from the export to their own file, and beside the packets in Data ----
+with tempfile.TemporaryDirectory() as tmp:
+    _root, _rm, _worlds, _say = suite.ROOT, suite.RM, suite.WORLDS, suite.say
+    suite.ROOT, suite.RM, suite.WORLDS = tmp, os.path.join(tmp, "rm"), os.path.join(tmp, "worlds")
+    suite.say = lambda *a: None
+    try:
+        def _export(doc):
+            with open(os.path.join(tmp, "w-all-actors.json"), "w", encoding="utf-8") as fh:
+                json.dump(doc, fh)
+        one = [{"name": "Dockside", "stalls": []}]
+        _export({"actors": []})
+        check("an export from an older module writes no markets file", suite.step_markets("w", True) and not os.path.exists(suite.markets_file("w")))
+        _export({"actors": [], "markets": one})
+        stale = suite.step_markets("w", False)
+        check("--check reports unsaved markets and writes nothing", stale is False and not os.path.exists(suite.markets_file("w")))
+        check("a pass saves them; then --check is satisfied", suite.step_markets("w", True) and read(suite.markets_file("w"))["markets"] == one and suite.step_markets("w", False))
+        data = os.path.join(tmp, "Data")
+        suite.step_publish("w", True, 1, data, "test", install=False, images=False)
+        first = read(os.path.join(suite.published_dir(data, "w"), "packets.json"))
+        check("they are published beside the packets", read(os.path.join(suite.published_dir(data, "w"), "markets.json"))["markets"] == one)
+        _export({"actors": [], "markets": []})
+        suite.step_markets("w", True)
+        suite.step_publish("w", True, 1, data, "test", install=False, images=False)
+        check("a removed market is kept, marked gone, and markets never look like a new packet to Sync",
+              read(os.path.join(suite.published_dir(data, "w"), "markets.json"))["markets"] == [dict(one[0], gone=True)] and suite.step_markets("w", False) and read(os.path.join(suite.published_dir(data, "w"), "packets.json")) == first)
+        check("the saved markets are committed by the git step", any(p.endswith("data/markets/w.json") for p in suite.git_sync_paths("w")))
+    finally:
+        suite.ROOT, suite.RM, suite.WORLDS, suite.say = _root, _rm, _worlds, _say
+check("the site's goods and rates are watch inputs of the market maker", all(p in suite.watch_inputs("midlands", downloads=os.devnull) for p in suite.MARKET_SOURCES))
+check("the market goods step runs, and before the module is installed", suite.step_market_data(False) and 0 < one_pass_src.find("step_market_data(") < one_pass_src.find("step_publish("))
 # ---- the spoils step: the registry's holdings become a generated changes file before the changes step applies it ----
 check("the pass generates the spoils file after promote and before the changes step (so the same pass applies it)",
       suite.TOOLS.get("spoils") == "tools/spoils-to-changes.py"
@@ -578,20 +608,20 @@ with tempfile.TemporaryDirectory() as tmp:
     g(tmp, "init", "-q", "--bare", "-b", "main", origin)
     g(tmp, "clone", "-q", origin, a)
     os.makedirs(os.path.join(a, "Reputation-Matrix2", "actors", "worlds", "midlands"))
-    os.makedirs(os.path.join(a, "data"))
+    with open(os.path.join(a, ".gitignore"), "w") as fh: fh.write("/midlands-all-actors.json\n")
     with open(os.path.join(a, "README.md"), "w") as fh: fh.write("x\n")
     with open(os.path.join(a, "Reputation-Matrix2", "actors", "worlds", "midlands", "manifest.json"), "w") as fh: fh.write('{"exportedAt": "1"}\n')
     g(a, "add", "-A"); g(a, "commit", "-q", "-m", "init"); g(a, "push", "-q", "-u", "origin", "main")
     g(tmp, "clone", "-q", origin, b)
     g(b, "branch", "-q", "--set-upstream-to=origin/main", "main")
     # point the suite's git helpers at clone b
-    saved = (suite.ROOT, suite.WORLDS, suite.ACTORS, suite.CHILD_ENV)
-    suite.ROOT = b; suite.ACTORS = os.path.join(b, "Reputation-Matrix2", "actors"); suite.WORLDS = os.path.join(suite.ACTORS, "worlds"); suite.CHILD_ENV = env
+    saved = (suite.ROOT, suite.WORLDS, suite.ACTORS, suite.CHILD_ENV, suite.RM)
+    suite.ROOT = b; suite.RM = os.path.join(b, "Reputation-Matrix2"); suite.ACTORS = os.path.join(b, "Reputation-Matrix2", "actors"); suite.WORLDS = os.path.join(suite.ACTORS, "worlds"); suite.CHILD_ENV = env
     try:
         st = suite.git_state()
         check("git_state: branch, upstream, clean, in step", st["ok"] and st["branch"] == "main" and st["upstream"] == "origin/main" and st["dirty"] == [] and st["behind"] == 0 and st["ahead"] == 0, str(st))
-        check("git_sync_paths names only what the suite writes (mirror, cast, sheets.json, root export, generated spoils file)",
-              suite.git_sync_paths("midlands") == ["Reputation-Matrix2/actors/worlds/midlands", "Reputation-Matrix2/actors/cast", "data/sheets.json", "midlands-all-actors.json", "Reputation-Matrix2/actors/changes/spoils-midlands.json"])
+        check("git_sync_paths names only what the suite writes (mirror, cast, sheets.json, root export, generated spoils file, saved markets)",
+              suite.git_sync_paths("midlands") == ["Reputation-Matrix2/actors/worlds/midlands", "Reputation-Matrix2/actors/cast", "Reputation-Matrix2/data/sheets.json", "midlands-all-actors.json", "Reputation-Matrix2/actors/changes/spoils-midlands.json", "Reputation-Matrix2/data/markets/midlands.json"])
         pulled, msg = suite.git_pull("midlands")
         check("git_pull: nothing to pull says so and does nothing", pulled is False and "current with origin/main" in msg, msg)
         # GitHub moved (clone a pushes a module bump): the suite fast-forwards
@@ -608,8 +638,9 @@ with tempfile.TemporaryDirectory() as tmp:
         os.remove(os.path.join(b, "notes.txt"))
         # the suite wrote the mirror: commit + push
         with open(os.path.join(b, "Reputation-Matrix2", "actors", "worlds", "midlands", "manifest.json"), "w") as fh: fh.write('{"exportedAt": "2"}\n')
-        os.makedirs(os.path.join(b, "data"), exist_ok=True)
-        with open(os.path.join(b, "data", "sheets.json"), "w") as fh: fh.write("{}\n")
+        with open(os.path.join(b, "midlands-all-actors.json"), "w") as fh: fh.write("{}\n")  # git-ignored, as in the real repo
+        os.makedirs(os.path.join(suite.RM, "data"), exist_ok=True)
+        with open(os.path.join(suite.RM, "data", "sheets.json"), "w") as fh: fh.write("{}\n")
         with open(os.path.join(b, "scratch.txt"), "w") as fh: fh.write("not ours\n")
         committed, pushed, msg = suite.git_commit_and_push("midlands", stamp="2026-10-06T09:00:00.000Z", push=False)
         log = g(b, "log", "-1", "--format=%s").stdout.strip()
@@ -627,7 +658,7 @@ with tempfile.TemporaryDirectory() as tmp:
         g(a, "fetch", "-q")
         check("…and after the push origin has the suite's commit (the GitHub side of the two-way sync)", code == 0 and st["ahead"] == 0 and st["behind"] == 0 and "sheets-suite: midlands mirror" in g(a, "log", "origin/main", "--format=%s").stdout, str(st) + g(a, "log", "origin/main", "--format=%s").stdout)
     finally:
-        suite.ROOT, suite.WORLDS, suite.ACTORS, suite.CHILD_ENV = saved
+        suite.ROOT, suite.WORLDS, suite.ACTORS, suite.CHILD_ENV, suite.RM = saved
 
 print(f"sheets suite: {len(oks)} ok, {len(fails)} failed ({time.time() - t0:.1f}s for the check passes)")
 for f in fails:

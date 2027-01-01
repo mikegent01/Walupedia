@@ -88,7 +88,7 @@
 
 export const MODULE_ID = "waluipedia-mass-import";
 /** Must match module.json — Sync compares the two to catch a world still running old code. */
-export const MODULE_VERSION = "1.10.0";
+export const MODULE_VERSION = "1.11.0";
 export const FORMAT = "waluipedia-actors/1";
 export const RAW_BASE = "https://raw.githubusercontent.com/mikegent01/bik/gh-pages/";
 /** The repo's ready-made import-all files (the Import dialog lists them). */
@@ -308,7 +308,7 @@ function worldFolderObjects() {
     .map((f) => ({
       _id: f.id ?? f._id, name: f.name, type: "Actor",
       folder: f.folder?.id ?? f.folder?._id ?? (typeof f.folder === "string" ? f.folder : null),
-      sorting: f.sorting, sort: f.sort, color: f.color?.css ?? f.color ?? null,
+      sorting: f.sorting, sort: f.sort, color: f.color?.css ?? f.color ?? null, ...(f.flags?.[MODULE_ID]?.market ? { market: true } : {}),
     }));
 }
 
@@ -331,9 +331,11 @@ function saveJson(text, filename) {
  */
 export async function exportAllActors(options = {}) {
   const game = G().game;
-  const folders = worldFolderObjects();
+  // Stalls are not cast: they travel as payload.markets, never as actors, so they get no pages on the website.
+  const folders = worldFolderObjects().filter((f) => options.folderId || !f.market);
   const byId = new Map(folders.map((f) => [f._id, f]));
   let actors = game.actors.contents ?? [...game.actors.values()];
+  if (!options.folderId) actors = actors.filter((a) => !a.flags?.[MODULE_ID]?.stall);
   if (options.folderId) {
     const inside = (fid) => {
       let f = byId.get(fid);
@@ -342,11 +344,14 @@ export async function exportAllActors(options = {}) {
     };
     actors = actors.filter((a) => inside(a.folder?.id ?? a.folder?._id ?? a.folder));
   }
+  const saved = options.folderId ? null : marketTools?.snapshotMarkets();
   if (options.types?.length) actors = actors.filter((a) => options.types.includes(a.type));
   const payload = buildExportPayload(actors.map((a) => a.toObject()), folders, {
     world: game.world?.id, system: game.system?.id, systemVersion: game.system?.version,
     coreVersion: game.version, now: options.now,
   });
+  // Always present once markets have loaded, so an empty list means "none left", not "unknown".
+  if (saved) payload.markets = saved;
   if (options.download !== false) {
     const stem = options.folderId ? `${game.world.id}-${slug(byId.get(options.folderId)?.name ?? "folder")}` : `${game.world.id}-all-actors`;
     saveJson(JSON.stringify(payload, null, 2), `${stem}.json`);
@@ -2519,7 +2524,10 @@ export function imagesInUse() {
   const add = (p) => { if (typeof p === "string" && p && !p.startsWith("data:")) out.add(p); };
   const list = (coll) => coll?.contents ?? [...(coll?.values?.() ?? [])];
   for (const scene of list(g.game?.scenes)) {
-    add(scene.background?.src); add(scene.foreground?.src ?? scene.foreground); add(scene.thumb);
+    // v14 keeps the pictures on the scene's levels; the old getters warn there
+    const pictured = scene.levels ? list(scene.levels) : [scene];
+    for (const p of pictured) { add(p.background?.src); add(p.foreground?.src ?? p.foreground); }
+    add(scene.thumb);
     for (const t of list(scene.tokens)) add(t.texture?.src);
     for (const t of list(scene.tiles)) add(t.texture?.src);
   }
@@ -2742,6 +2750,9 @@ export const api = {
   resolveUsers, ownershipUpdate, applyPermissions, permissionsHtml, OWNERSHIP_WORDS,
 };
 
+/** market-windows.js once it has loaded: the export asks it for the markets. */
+let marketTools = null;
+
 /** "init": the settings. (Called by the loader once the core has arrived — a
  *  moment after Foundry's own init at the very worst; settings may be
  *  registered any time before they are read, and they are read at ready.) */
@@ -2775,6 +2786,8 @@ export function onInit() {
   } catch (err) { console.warn(`[${MODULE_ID}] settings`, err); }
   // 1.10: order codes from the custom shops, pasted into chat (own file, same fresh query string as this one)
   if (g.Hooks?.on) import(`./market-orders.js?v=${Date.now()}`).then((m) => m.register()).catch((err) => console.error(`[${MODULE_ID}] market orders`, err));
+  // 1.11: markets (the stalls are Item Piles merchants) and the special coins on character sheets
+  if (g.Hooks?.on) import(`./market-windows.js?v=${Date.now()}`).then((m) => { m.register(); marketTools = m; }).catch((err) => console.error(`[${MODULE_ID}] markets`, err));
 }
 
 /**

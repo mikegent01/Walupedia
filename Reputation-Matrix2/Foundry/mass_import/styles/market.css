@@ -1,0 +1,87 @@
+/* Markets: the maker (.wmi-maker), the square (.wmi-square), and the coins on a
+   character sheet (.wmi-coins). Loaded by scripts/market-windows.js.
+   --awning is the stall's own colour. The square keeps its own evening light in
+   both Foundry themes; the maker follows the theme. */
+.wmi-window .window-content { padding: 0; overflow: auto; }
+.wmi-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wmi-bar button { flex: 0 0 auto; width: auto; }
+
+/* the maker */
+.wmi-maker { padding: 14px; display: grid; gap: 12px; }
+.wmi-maker fieldset { margin: 0; border-radius: 6px; padding: 6px 10px 10px; }
+.wmi-maker .wmi-problem { margin: 0; padding: 8px 10px; border: 1px solid #c0702a; border-radius: 6px; }
+.wmi-open { display: flex; flex-wrap: wrap; gap: 6px; }
+.wmi-open button { flex: 0 0 auto; width: auto; }
+.wmi-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.wmi-fields label, .wmi-nums label { display: grid; gap: 3px; font-size: 0.9em; }
+.wmi-fields :is(input, select) { width: 100%; }
+.wmi-kinds { display: grid; gap: 2px 10px; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
+.wmi-kinds label, .wmi-maker .wmi-bar label { display: flex; align-items: center; gap: 4px; margin-right: auto; }
+.wmi-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.wmi-card { display: grid; gap: 8px; align-content: start; padding: 0 10px 10px; border: 1px solid color-mix(in srgb, var(--awning) 55%, transparent); border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--awning) 9%, transparent); }
+.wmi-card::before { content: ""; height: 12px; margin: 0 -10px; background: repeating-linear-gradient(90deg, var(--awning) 0 16px, #f3e9d6 16px 32px); }
+.wmi-card .wmi-name { font-weight: bold; width: 100%; }
+.wmi-nums { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; }
+.wmi-goods { display: flex; align-items: center; gap: 3px; margin: 0; }
+.wmi-goods img { width: 24px; height: 24px; border: 0; border-radius: 4px; }
+.wmi-goods span { margin-left: 4px; }
+.wmi-note { margin: 0; font-size: 0.85em; opacity: 0.85; }
+.wmi-foot { position: sticky; bottom: 0; justify-content: space-between; padding: 10px 14px; margin: 0 -14px -14px; background: var(--color-cool-5, #1b1a22); color: #f3e9d6; border-top: 1px solid #0006; }
+.wmi-foot .wmi-create { font-weight: bold; padding: 0 18px; color: #fff; background: #a63d2f; border-color: #d0705f; }
+.wmi-foot .wmi-create:disabled { opacity: 0.5; }
+
+/* the square */
+.wmi-square { min-height: 100%; box-sizing: border-box; padding: 20px 22px 26px; color: #f6ead2;
+  background:
+    radial-gradient(ellipse 60% 220px at 50% 0, #ffc97a2e, transparent),
+    linear-gradient(#1b2140 0, #3a2f55 130px, #6b4250 210px, transparent 212px),
+    radial-gradient(circle at 12px 9px, #ffffff0d 0 7px, transparent 8px) 0 0 / 34px 24px,
+    radial-gradient(circle at 29px 21px, #0000002b 0 7px, transparent 8px) 0 0 / 34px 24px, #3d3431; }
+.wmi-square header { text-align: center; margin-bottom: 18px; }
+.wmi-square h2 { margin: 0; border: 0; font-size: 2.1rem; line-height: 1.15; color: #ffe2a8; text-shadow: 0 2px 10px #000a; text-wrap: balance; }
+.wmi-square header p { margin: 2px 0 0; color: #f6ead2; }
+.wmi-gone { text-align: center; padding: 80px 0; }
+.wmi-booths { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 22px; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); }
+.wmi-booth { margin: 0; }
+.wmi-square .wmi-stand { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; border-radius: 6px; transition: transform 0.18s ease-out; }
+.wmi-square .wmi-stand:hover { transform: translateY(-3px); }
+.wmi-square .wmi-stand:focus-visible { outline: 3px solid #ffe2a8; outline-offset: 4px; }
+.wmi-stand > span { display: block; position: relative; }
+.wmi-awning { z-index: 1; height: 42px; margin: 0 -6px; filter: drop-shadow(0 4px 3px #0007);
+  background:
+    linear-gradient(#ffffff2e, transparent 26px),
+    radial-gradient(circle at 12px 26px, var(--awning) 0 12px, transparent 12.5px) 0 0 / 48px 100%,
+    radial-gradient(circle at 36px 26px, #f3e9d6 0 12px, transparent 12.5px) 0 0 / 48px 100%,
+    linear-gradient(90deg, var(--awning) 50%, #f3e9d6 0) 0 0 / 48px 26px repeat-x; }
+.wmi-inside { height: 92px; margin-top: -14px; border: solid #4d3320; border-width: 0 7px; background: radial-gradient(circle at 50% 38%, #ffcf7d 0, #b8672e 34%, #2c1a16 82%); overflow: hidden; }
+.wmi-keeper { position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: 70px; height: 70px; object-fit: cover; border: 0; border-radius: 35px 35px 0 0; }
+.wmi-booth:nth-child(5n + 2) .wmi-keeper { filter: hue-rotate(35deg); }
+.wmi-booth:nth-child(5n + 3) .wmi-keeper { filter: hue-rotate(-40deg); }
+.wmi-booth:nth-child(5n + 4) .wmi-keeper { filter: sepia(0.8); }
+.wmi-booth:nth-child(5n) .wmi-keeper { filter: saturate(0.4) brightness(1.15); }
+.wmi-lantern { position: absolute; z-index: 1; top: 14px; right: 14px; width: 11px; height: 15px; border-radius: 4px; background: #fff0b8; border: 1px solid #4d3320; box-shadow: 0 0 14px 6px #ffb94db0; animation: wmi-glow 3.5s ease-in-out infinite alternate; }
+@keyframes wmi-glow { to { box-shadow: 0 0 20px 9px #ffb94dd9; } }
+.wmi-state { position: absolute; z-index: 2; inset: auto 0 14px; margin: auto; width: fit-content; padding: 2px 12px; rotate: -4deg; background: #f3e9d6; color: #5c1f16; border-radius: 3px; box-shadow: 0 2px 6px #000a; }
+.wmi-counter { display: flex !important; justify-content: center; align-items: end; gap: 4px; height: 46px; padding: 0 6px 6px; box-sizing: border-box; background: linear-gradient(90deg, #4d3320 7px, transparent 7px calc(100% - 7px), #4d3320 0) 0 0 / 100% 26px no-repeat, linear-gradient(#2c1a16 26px, #9a6b3f 26px, #7d5330 32px, #66421f 32px); }
+.wmi-counter img { width: 28px; height: 28px; border: 0; border-radius: 5px; box-shadow: 0 2px 4px #0009; }
+.wmi-sign { padding: 7px 8px 9px; text-align: center; border-radius: 0 0 6px 6px; border-top: 2px solid #4d3320; background: repeating-linear-gradient(#7a5230 0 21px, #6c4727 21px 23px); box-shadow: 0 8px 12px -4px #000a; }
+.wmi-sign strong { display: block; line-height: 1.2; color: #fff3da; overflow-wrap: anywhere; }
+.wmi-sign small { color: #f6e2bf; }
+.wmi-shut .wmi-inside { background: repeating-linear-gradient(#5a4433 0 11px, #493627 11px 13px); }
+.wmi-shut :is(.wmi-keeper, .wmi-lantern) { display: none; }
+.wmi-shut .wmi-awning { filter: saturate(0.4) brightness(0.75); }
+.wmi-keep { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.wmi-square :is(.wmi-keep, footer) button { width: auto; flex: 0 0 auto; padding: 2px 10px; color: #f6ead2; background: #2a2230cc; border: 1px solid #a58b6a; border-radius: 5px; }
+.wmi-square :is(.wmi-keep, footer) button:hover { background: #4a3a4e; }
+.wmi-square footer { justify-content: center; margin-top: 28px; }
+@media (prefers-reduced-motion: reduce) { .wmi-lantern { animation: none; } .wmi-square .wmi-stand { transition: none; } }
+
+/* money */
+.dnd5e2 section.currency.wmi-coins { flex-wrap: wrap; margin-top: 6px; }
+.wmi-coins label { flex: 0 1 84px; min-width: 64px; }
+.wmi-coins .wmi-coin-add { flex: 0 0 auto; width: auto; padding: 0 10px; line-height: 1.8; }
+.wmi-exchange label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.wmi-exchange input[type="number"] { flex: 0 0 76px; }
+.wmi-exchange select { flex: 1; min-width: 0; }
+.wmi-quote { display: block; min-height: 1.5em; font-weight: bold; }
+.wmi-markets { flex: 0 0 auto; width: auto; }

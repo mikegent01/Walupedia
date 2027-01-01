@@ -528,11 +528,11 @@
         "override": null
       },
       "spell2": {
-        "value": 3,
+        "value": 2,
         "override": null
       },
       "spell3": {
-        "value": 3,
+        "value": 1,
         "override": null
       },
       "spell4": {
@@ -571,7 +571,7 @@
         "formula": ""
       },
       "hp": {
-        "value": 48,
+        "value": 9,
         "max": 48,
         "temp": 0,
         "tempmax": 0,
@@ -795,6 +795,11 @@
         "type": "item",
         "id": ".Item.SM4LRYNJsbnk32qe",
         "sort": 1100000
+      },
+      {
+        "type": "item",
+        "id": ".Item.GFFAyBO5Tbe7DzV8",
+        "sort": 1200000
       }
     ]
   },
@@ -3026,7 +3031,7 @@
         },
         "rarity": "",
         "identified": true,
-        "container": "8fJ0pf8EMzeoOjt1",
+        "container": "GFFAyBO5Tbe7DzV8",
         "type": {
           "value": "",
           "subtype": ""
@@ -3038,7 +3043,7 @@
         "identifier": "parchment"
       },
       "effects": [],
-      "folder": "Dx3K2y0J1wJUPP9m",
+      "folder": null,
       "flags": {
         "item-identification": {
           "isIdentified": true,
@@ -3049,7 +3054,7 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788730520475
@@ -3336,7 +3341,7 @@
         },
         "rarity": "",
         "identified": true,
-        "container": "8fJ0pf8EMzeoOjt1",
+        "container": "GFFAyBO5Tbe7DzV8",
         "type": {
           "value": "",
           "subtype": ""
@@ -3348,7 +3353,7 @@
         "identifier": "ink-pen"
       },
       "effects": [],
-      "folder": "Dx3K2y0J1wJUPP9m",
+      "folder": null,
       "flags": {
         "item-identification": {
           "isIdentified": true,
@@ -3359,7 +3364,7 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788730520475
@@ -3405,7 +3410,7 @@
         "unidentified": {
           "description": ""
         },
-        "container": "8fJ0pf8EMzeoOjt1",
+        "container": "GFFAyBO5Tbe7DzV8",
         "properties": [],
         "identifier": "ink-pen"
       },
@@ -3423,7 +3428,7 @@
         "compendiumSource": "Compendium.dnd5e.items.Item.uVm7MiB71QblfnoY",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788730520475
@@ -3562,7 +3567,7 @@
         "unidentified": {
           "description": ""
         },
-        "container": "8fJ0pf8EMzeoOjt1",
+        "container": "GFFAyBO5Tbe7DzV8",
         "properties": [],
         "identifier": "parchment"
       },
@@ -3580,7 +3585,7 @@
         "compendiumSource": "Compendium.dnd5e.items.Item.WFQS2vT8ddrFjTJg",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788730520475
@@ -3938,211 +3943,6 @@
         "createdTime": 1788730520475
       },
       "_id": "D9AUJISAecCOR1N1",
-      "ownership": {
-        "default": 0
-      }
-    },
-    {
-      "name": "Catapult",
-      "type": "spell",
-      "system": {
-        "source": {
-          "custom": "",
-          "book": "XGE",
-          "page": "150",
-          "license": "",
-          "revision": 1,
-          "rules": "2014"
-        },
-        "description": {
-          "value": "<div class=\"rd__b  rd__b--3\"><p>Choose one object weighing 1 to 5 pounds within range that isn't being worn or carried. The object flies in a straight line up to 90 feet in a direction you choose before falling to the ground, stopping early if it impacts against a solid surface. If the object would strike a creature, that creature must make a Dexterity saving throw. On a failed save, the object strikes the target and stops moving. When the object strikes something, the object and what it strikes each take [[/r 3d8]] bludgeoning damage.</p><div class=\"rd__spc-inline-post\"></div></div><div class=\"rd__b  rd__b--3\"><div class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 2nd level or higher, the maximum weight of objects that you can target with this spell increases by 5 pounds, and the damage increases by [[/r 1d8]], for each slot level above 1st.</p><div class=\"rd__spc-inline-post\"></div></div><div class=\"rd__spc-inline-post\"></div></div>",
-          "chat": ""
-        },
-        "level": 1,
-        "school": "trs",
-        "properties": [
-          "somatic"
-        ],
-        "materials": {
-          "value": "",
-          "consumed": false,
-          "cost": 0,
-          "supply": 0
-        },
-        "target": {
-          "affects": {
-            "choice": false
-          },
-          "template": {
-            "units": "ft",
-            "contiguous": false,
-            "stationary": false
-          }
-        },
-        "range": {
-          "value": "60",
-          "units": "ft"
-        },
-        "activation": {
-          "type": "action",
-          "condition": "",
-          "value": 1
-        },
-        "duration": {
-          "value": "",
-          "units": "inst"
-        },
-        "uses": {
-          "max": "",
-          "recovery": [],
-          "spent": 0
-        },
-        "activities": {
-          "dnd5eactivity000": {
-            "_id": "dnd5eactivity000",
-            "type": "save",
-            "activation": {
-              "type": "action",
-              "value": null,
-              "override": false
-            },
-            "consumption": {
-              "targets": [],
-              "scaling": {
-                "allowed": false,
-                "max": ""
-              },
-              "spellSlot": true
-            },
-            "description": {
-              "chatFlavor": ""
-            },
-            "duration": {
-              "units": "inst",
-              "concentration": false,
-              "override": false
-            },
-            "effects": [],
-            "range": {
-              "override": false,
-              "units": "self"
-            },
-            "target": {
-              "prompt": true,
-              "template": {
-                "contiguous": false,
-                "units": "ft",
-                "stationary": false
-              },
-              "affects": {
-                "choice": false
-              },
-              "override": false
-            },
-            "uses": {
-              "spent": 0,
-              "max": "",
-              "recovery": []
-            },
-            "damage": {
-              "onSave": "half",
-              "parts": [
-                {
-                  "number": 3,
-                  "denomination": 8,
-                  "bonus": "",
-                  "types": [
-                    "bludgeoning"
-                  ],
-                  "custom": {
-                    "enabled": false,
-                    "formula": ""
-                  },
-                  "scaling": {
-                    "mode": "whole",
-                    "number": 1,
-                    "formula": ""
-                  }
-                }
-              ]
-            },
-            "save": {
-              "ability": [
-                "dex"
-              ],
-              "dc": {
-                "calculation": "spellcasting",
-                "formula": ""
-              }
-            },
-            "sort": 0,
-            "flags": {},
-            "visibility": {
-              "level": {},
-              "requireAttunement": false,
-              "requireIdentification": false,
-              "requireMagic": false
-            },
-            "img": null
-          }
-        },
-        "identifier": "catapult",
-        "method": "spell",
-        "prepared": 1
-      },
-      "img": "icons/magic/water/projectile-ice-chunk.webp",
-      "flags": {
-        "plutonium": {
-          "page": "spells.html",
-          "source": "XGE",
-          "hash": "catapult_xge",
-          "propDroppable": "spell"
-        },
-        "midiProperties": {
-          "magicdam": true,
-          "magiceffect": true,
-          "autoFailFriendly": false,
-          "autoSaveFriendly": false,
-          "noConcentrationCheck": false,
-          "toggleEffect": false,
-          "ignoreTotalCover": false
-        },
-        "core": {},
-        "dnd5e": {
-          "last": {
-            "dnd5eactivity000": {
-              "damageType": {
-                "0": "bludgeoning"
-              }
-            }
-          }
-        },
-        "midi-qol": {
-          "rollAttackPerTarget": "default",
-          "removeAttackDamageButtons": "default",
-          "itemCondition": "",
-          "reactionCondition": "",
-          "otherCondition": "",
-          "effectCondition": ""
-        },
-        "item-identification": {
-          "isIdentified": true,
-          "processed": true
-        }
-      },
-      "effects": [],
-      "folder": "xRQf01y0XCai1Qcm",
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": "Item.bWlDxQnLHVWobV2R",
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.367",
-        "systemId": "dnd5e",
-        "systemVersion": "5.3.3",
-        "createdTime": 1788730520475
-      },
-      "_id": "eH2mGDKZhyv7USpK",
       "ownership": {
         "default": 0
       }
@@ -9712,12 +9512,12 @@
         "unidentified": {
           "description": ""
         },
-        "container": null,
+        "container": "GFFAyBO5Tbe7DzV8",
         "properties": [],
         "identifier": "ink-bottle"
       },
       "effects": [],
-      "folder": "dlru9Hy74nSMv6fr",
+      "folder": null,
       "sort": 200000,
       "flags": {
         "core": {},
@@ -9736,7 +9536,7 @@
         "compendiumSource": "Compendium.dnd5e.items.Item.dP7jMKyHTTgVb3ii",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1788730520475
@@ -14855,7 +14655,7 @@
         "unidentified": {
           "description": ""
         },
-        "container": null
+        "container": "GFFAyBO5Tbe7DzV8"
       },
       "img": "systems/dnd5e/icons/svg/items/consumable.svg",
       "flags": {
@@ -14875,7 +14675,7 @@
       "effects": [],
       "_stats": {
         "systemVersion": "5.3.3",
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "createdTime": 1791735957942,
         "compendiumSource": null,
@@ -14911,7 +14711,7 @@
         "unidentified": {
           "description": ""
         },
-        "container": null,
+        "container": "GFFAyBO5Tbe7DzV8",
         "quantity": 1,
         "weight": {
           "value": 0,
@@ -15026,7 +14826,7 @@
       },
       "_id": "e3v46iM6BS4TnKoi",
       "type": "consumable",
-      "folder": "uDk4FBYfcP2JnX6t",
+      "folder": null,
       "img": "icons/sundries/lights/candle-unlit-tan.webp",
       "effects": [],
       "sort": 6550000,
@@ -15051,7 +14851,7 @@
       },
       "_stats": {
         "duplicateSource": null,
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
         "createdTime": 1791735980389,
@@ -16574,9 +16374,57 @@
       "folder": null
     },
     {
+      "_id": "dnd5ebloodied000",
+      "img": "systems/dnd5e/icons/svg/statuses/bloodied.svg",
+      "flags": {
+        "dnd5e": {
+          "isTemporary": true
+        }
+      },
+      "name": "Bloodied",
+      "statuses": [
+        "bloodied"
+      ],
+      "showIcon": 1,
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": {
+        "time": 48,
+        "combat": "ZcCwEGOCodZ9XrEc",
+        "combatant": "ZBwFm831uwLNhOUS",
+        "initiative": 15,
+        "round": 6,
+        "turn": 8
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": true
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1798693475543,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
       "name": "Concentrating: Elemental Empowerment",
       "img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
-      "_id": "UXfyaQlk1kkCOrEQ",
+      "_id": "ZYslolCl8rIMFhFl",
       "description": "<p>You are maintaining concentration on the effects of the 'Elemental Empowerment' Spell.</p><hr><p>@Embed[Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N inline]</p>",
       "duration": {
         "value": 60,
@@ -16598,9 +16446,6 @@
           },
           "scaling": 0,
           "spellLevel": 2
-        },
-        "dae": {
-          "specialDuration": []
         }
       },
       "origin": "Actor.pi25oGpjW0lCFtuF.Item.QX0hwOjpj2tTg16N",
@@ -16613,12 +16458,12 @@
       },
       "disabled": false,
       "start": {
-        "time": 30,
-        "combat": "OXYV6EcATn4b05QX",
-        "combatant": "1IGk5KrxFYvTLNQQ",
-        "initiative": 7,
-        "round": 7,
-        "turn": 4
+        "time": 48,
+        "combat": "ZcCwEGOCodZ9XrEc",
+        "combatant": "fFzreeA2aljDvKnj",
+        "initiative": 13,
+        "round": 6,
+        "turn": 11
       },
       "tint": "#ffffff",
       "transfer": false,
@@ -16626,10 +16471,10 @@
       "folder": null,
       "sort": 0,
       "_stats": {
-        "coreVersion": "14.367",
+        "coreVersion": "14.371",
         "systemId": "dnd5e",
         "systemVersion": "5.3.3",
-        "createdTime": 1795970120769,
+        "createdTime": 1798693630437,
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
