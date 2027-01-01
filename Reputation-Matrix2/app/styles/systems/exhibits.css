@@ -326,6 +326,15 @@
 }
 .pd--note .pd-org{font-family:inherit;letter-spacing:.06em;font-size:15px}
 
+/* ---------- kind: REPORT (typed filing) ---------- */
+.pd--report{
+  --paper:#f4f1e6; max-width:560px; padding:26px 30px;
+  border-left:4px solid #7a2f2f;
+  font-family:Georgia,"Times New Roman",serif; font-size:13.5px; line-height:1.7; color:#242220;
+}
+.pd--report .pd-org{font-family:"Courier New",monospace;letter-spacing:.12em;font-size:12px}
+
+
 /* torn bottom edge for scraps */
 .pd--torn{
   -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent calc(100% - 14px)),
