@@ -195,14 +195,31 @@ const SPRITES = (() => {
         return o;
     }
 
+    // ---------- army types ----------
+    // Species-true troop art lives in army-sprites.js; sprites.js owns the
+    // ground, the props, the ships and the generic fallback. Keys are
+    // `look:role` ('toad:infantry'), so the renderer can draw a Toad militia
+    // without knowing anything about toads.
+    const ARMY = typeof WALU_ARMY_SPRITES === 'function'
+        ? WALU_ARMY_SPRITES({ p, s, c, d, e, r, b, ln, rod, g, mix, lit, dim })
+        : {};
+    const armyKey = (key, color) => {
+        const i = String(key).indexOf(':');
+        if (i < 0) return null;
+        const set = ARMY[key.slice(0, i)], make = set && set[key.slice(i + 1)];
+        return make ? make(mix(color, color, 0)) : null;
+    };
+    const supports = (look, role) => !!(ARMY[look] && ARMY[look][role]);
+
     // ---------- rasteriser ----------
     // Tiles fill their box; everything else gets a 4-unit margin so outlines are not cut off.
     // Keys: a unit role, a prop name, 'tile:g:0', 'bridge:dir:a:b' or 'wall:c:mask'.
     function svg(key, color) {
-        const [kind, a, x, y] = String(key).split(':');
+        const [kind, a, x, y] = String(key).split(':'), col = mix(color, color, 0);
+        // Species art already returns its markup; the shared sprites are factories.
         const body = kind === 'tile' ? b(0, 0, 64, 64, BASE[a] || BASE.g) + (tile[a] || tile.g)[x % (tile[a] || tile.g).length]
             : kind === 'bridge' ? bridge(+a, +x, +y) : kind === 'wall' ? wall(a, +x)
-            : (own(units, key) || own(props, key) || units.summon)(mix(color, color, 0));
+            : armyKey(key, col) || (own(units, key) || own(props, key) || units.summon)(col);
         return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="${/^(tile|bridge|wall)/.test(key) ? '0 0 64 64' : '-4 -4 72 72'}" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
     }
     const own = (o, key) => Object.prototype.hasOwnProperty.call(o, key) ? o[key] : null;
@@ -230,7 +247,7 @@ const SPRITES = (() => {
         return it;
     }
     return {
-        units, props, tile, BASE, mix, rgb, svg,
+        units, props, tile, BASE, mix, rgb, svg, army: ARMY, supports,
         has: role => !!own(units, role),
         get: (key, color, px) => entry(key, color, px).canvas,
         load: (key, color, px) => entry(key, color, px).ready
