@@ -5949,6 +5949,7 @@
       var live = (tries || 0) ? null : function (t) { showLive(r.id, worldTurn ? RP.NARRATORS[RP.narrator(state)].name : speaker.name, t); };
       return callModel(sys, msgs, { tokens: tokensFor(worldTurn), stop: turnStops, onText: live }).then(function (text) {
         var cleaned = RP.stripSpeaker(text, speaker.name).trim();
+        if (!worldTurn) cleaned = RP.plainOpening(cleaned, speaker.name, r.style);
         if (singing || !RP.looksTruncated(cleaned) || (tries || 0) >= 3) return cleaned;
         return callModel(sys, msgs.concat([
           { role: 'assistant', content: cleaned },

@@ -2171,9 +2171,29 @@ check('attribution: an empty reply is flagged rather than filed',
   RP.checkSpeaker('   ', { id: 'mona', name: 'Mona' }, []).empty === true);
 check('attribution: the group prompt insists the turn opens on the speaker', (() => {
   const prompt = RP.groupPrompt([sans, cutters], sans, {});
-  return prompt.includes('START WITH ' + sans.name.toUpperCase()) &&
-    /must be Sans doing or saying something/.test(prompt) &&
+  return /The turn opens on Sans doing or saying something/.test(prompt) &&
     /do not write another character/.test(prompt);
+})());
+check('opening: no prompt tells the model to start with the name', (() => {
+  const room = RP.newRoom([sans, cutters], {});
+  const split = RP.systemFor(RP.blankState(), room, sans, { split: true });
+  return [RP.systemFor(RP.blankState(), room, sans, {}), JSON.stringify(split)]
+    .every(p => !/START WITH/.test(p) && /never on the name Sans/.test(p)) &&
+    !/never on the name/.test(RP.closingLine(sans, 'novel'));
+})());
+check('opening: a name-first reply becomes an action in the first-person style',
+  RP.plainOpening('KING MARIO taps the stub \u201cSafe?\u201d He squints.', 'King Mario', 'voice') === '*taps the stub* \u201cSafe?\u201d He squints.' &&
+  RP.plainOpening('*King Mario taps the stub* Safe?', 'King Mario') === '*taps the stub* Safe?');
+check('opening: prose styles only lose the capitals',
+  RP.plainOpening('KING MARIO taps the stub. "Safe?"', 'King Mario', 'novel') === 'King Mario taps the stub. "Safe?"');
+check('opening: ordinary lines and third-person talkers are left alone',
+  ['Wario wants his coins.', 'Wario is "the best", yes.', '*sits* Fine.', 'Warioware is mine.', '"Wario wins!"']
+    .every(x => RP.plainOpening(x, 'Wario', 'voice') === x));
+check('opening: the history the model reads is cleaned, the chat is not', (() => {
+  const room = RP.newRoom([sans, cutters], {});
+  room.messages.push({ id: 'n1', role: 'char', charId: sans.id, text: 'SANS shrugs "ok."' });
+  const seen = RP.historyFor(room, 0, { viewer: sans.id })[0].content;
+  return seen === '*shrugs* "ok."' && room.messages[room.messages.length - 1].text === 'SANS shrugs "ok."';
 })());
 
 // ---------- search: the model can look things up ----------

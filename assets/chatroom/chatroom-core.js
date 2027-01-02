@@ -1003,11 +1003,21 @@
     return '';
   };
 
+  /** How a turn may open. This used to say "START WITH KING MARIO", and a
+   *  small model did exactly that: every reply began "KING MARIO taps\u2026".
+   *  Said once, in the closing line: the prompt budget is fixed. */
+  RP.openingRule = function (name, style) {
+    if ((style || RP.DEFAULT_STYLE) === 'voice') {
+      return 'Open on speech or an *action*, never on the name ' + name + '.';
+    }
+    return 'Do not open every turn on the name, and never in capitals.';
+  };
+
   RP.closingLine = function (char, style) {
     var name = (char && char.name) || 'the character';
     if ((style || RP.DEFAULT_STYLE) === 'voice') {
       return 'NOW ANSWER AS ' + name.toUpperCase() + ' \u2014 first person, in their own voice from VOICE above. Not a narrator, ' +
-        'not a summary, not a description of the room.\n' + RP.plainSense(name);
+        'not a summary, not a description of the room. ' + RP.openingRule(name, style) + '\n' + RP.plainSense(name);
     }
     return 'Every line ' + name + ' speaks must sound like ' + name + ' \u2014 see VOICE above. The prose may be yours; the words are theirs.\n' + RP.plainSense(name);
   };
@@ -1079,8 +1089,8 @@
       RP.voiceBlock(who),
       '',
       'Write the next turn speaking ONLY as ' + who.name + '.',
-      'START WITH ' + who.name.toUpperCase() + '. The first sentence must be ' + who.name + ' doing or saying ' +
-      'something. Do not open on anybody else, do not write another character\u2019s dialogue, do not narrate the ' +
+      'The turn opens on ' + who.name + ' doing or saying something. ' +
+      'Do not open on anybody else, do not write another character\u2019s dialogue, do not narrate the ' +
       'user, and do not describe the room instead of acting.',
       'If ' + who.name + ' genuinely has nothing to add, have them do one small physical thing and stop — but they ' +
       'must be the one doing it.',
@@ -1133,8 +1143,8 @@
       RP.voiceBlock(who),
       '',
       'Write the next turn speaking ONLY as ' + who.name + '.',
-      'START WITH ' + who.name.toUpperCase() + '. The first sentence must be ' + who.name + ' doing or saying ' +
-      'something. Do not open on anybody else, do not write another character’s dialogue, do not narrate the ' +
+      'The turn opens on ' + who.name + ' doing or saying something. ' +
+      'Do not open on anybody else, do not write another character’s dialogue, do not narrate the ' +
       'user, and do not describe the room instead of acting.',
       'If ' + who.name + ' genuinely has nothing to add, have them do one small physical thing and stop — but they ' +
       'must be the one doing it.',
@@ -1253,14 +1263,15 @@
       }
       if (m.role === 'world') return { role: viewer ? 'user' : 'assistant', content: 'Narration: ' + RP.textOf(m) };
       var name = '';
+      var who = ((room && room.cast) || []).filter(function (c) { return c.id === m.charId; })[0];
+      var said = RP.plainOpening(RP.textOf(m), who && who.name, room && room.style);
       if (group) {
-        var who = (room.cast || []).filter(function (c) { return c.id === m.charId; })[0];
         name = who ? who.name + (m.same ? ' (at the same moment)' : '') + ': ' : '';
       }
       if (viewer) {
-        return m.charId === viewer ? { role: 'assistant', content: RP.textOf(m) } : { role: 'user', content: name + RP.textOf(m) };
+        return m.charId === viewer ? { role: 'assistant', content: said } : { role: 'user', content: name + said };
       }
-      return { role: 'assistant', content: name + RP.textOf(m) };
+      return { role: 'assistant', content: name + said };
     });
     // Anything before the recap point is covered by the recap itself.
     if (from) out = out.slice(from);
@@ -1427,6 +1438,26 @@
     }
     var m = /^([A-Z][\w'’.-]*(?: [A-Z][\w'’.-]*){0,2}):\s+/.exec(value);
     return m ? value.slice(m[0].length) : value;
+  };
+
+  /** A turn that opens on the speaker's own name: "KING MARIO taps the stub
+   *  \u201cSafe?\u201d". In the first-person style the narration becomes an *action*;
+   *  elsewhere only the shouting goes. Used on new replies and on the copy of
+   *  old ones the model reads, or it goes on imitating them. Unquoted
+   *  "Wario wants his coins." is how some of the cast talk, and is kept. */
+  RP.plainOpening = function (text, name, style) {
+    var value = String(text || ''), own = String(name || '').trim();
+    if (!own) return value;
+    var m = new RegExp('^(\\s*\\*?)(' + own.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\w-])', 'i').exec(value);
+    if (!m) return value;
+    var rest = value.slice(m[0].length), starred = m[1].indexOf('*') >= 0;
+    if ((style || RP.DEFAULT_STYLE) === 'voice' &&
+        /^\s+(?!(?:and|or|is|was|has|had|will|does|of|the)\b)[a-z]/.test(rest)) {
+      if (starred) return '*' + rest.trim();
+      var beat = /^\s+([^"\u201c*\n]+?)\s*(["\u201c][\s\S]*)$/.exec(rest);
+      if (beat) return '*' + beat[1] + '* ' + beat[2];
+    }
+    return m[2] === own.toUpperCase() ? m[1] + own + rest : value;
   };
 
   /* ------------------------------------------------------------------ *

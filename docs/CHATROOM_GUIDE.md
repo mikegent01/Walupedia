@@ -1175,9 +1175,11 @@ Two things a small model does with a six-hander:
   opens the reply ("Wario growls…", "Wario:") and, if it is plainly not the
   staged speaker, the card is **filed under the person who actually spoke**
   rather than lying about it, with a toast saying so. The group prompt also
-  now insists: *"START WITH ⟨NAME⟩. The first sentence must be ⟨name⟩ doing
-  or saying something… If they genuinely have nothing to add, have them do
-  one small physical thing and stop — but they must be the one doing it."*
+  insists the turn opens on ⟨name⟩ doing or saying something, and if they have
+  nothing to add, that they do one small physical thing and stop.
+  It must not say "START WITH ⟨NAME⟩": models copied that literally and every
+  reply began "KING MARIO taps…". `RP.openingRule` now forbids it, and
+  `RP.plainOpening` cleans it from replies and from the history the model reads.
 - **It returns nothing at all.** An empty reply is asked for again, plainly;
   if it is still empty the page says *"⟨name⟩ had nothing to say — press ↻,
   or write your turn"* instead of filing a blank card under their name.
