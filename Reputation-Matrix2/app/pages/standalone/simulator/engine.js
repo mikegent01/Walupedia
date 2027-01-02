@@ -3,13 +3,18 @@
 // tents, bridges, control, weather and turnEvents after every processTurn().
 //
 // gameState.setup (all optional):
-//   { attacker: 'auto'|'A'|'B'|'both', turnLimit, seed,
-//     A: { supply, morale }, B: { supply, morale } }
+//   { sides: ['A', 'B', ...], zones: { A: {x1,x2,y1,y2}, ... },
+//     relations: { 'A|B': 'rival'|'neutral'|'friendly' },   // rival unless stated
+//     attacker: 'auto'|'both'|side, stance: { A: 'auto'|'attack'|'defend', ... },
+//     turnLimit, seed, A: { supply, morale }, B: { supply, morale }, ... }
 
 const NAVAL_ROLES = ['warship', 'transport', 'submarine', 'carrier', 'destroyer'];
 const LAND_MOVEMENT = ['foot', 'mounted', 'heavy', 'mechanical'];
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const other = side => (side === 'A' ? 'B' : 'A');
+// With three or more sides, how strongly armies prefer the most powerful rival over
+// one that is already beaten down (in target-score points; one tile of distance is 6). Scales with each side
+// beyond two, and counts for less against rivals within reach.
+const BALANCE = 450;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 class BattleEngine {
@@ -29,7 +34,14 @@ class BattleEngine {
         this.occupied = new Map();
         this.turnLimit = setup.turnLimit || 120;
         this.quietTurns = 0;
-        this.fleetOnlyTurns = { A: 0, B: 0 };
+        this.sides = setup.sides || ['A', 'B'];
+        const layout = setup.zones ? [] : layoutZones(this.map, this.sides.length) || [];
+        this.zones = setup.zones || this.bySide((_, i) => layout[i] || this.map.sideAZone);
+        this.relations = { ...setup.relations };
+        this.fleetOnlyTurns = this.bySide(() => 0);
+        this.fallen = {};          // side -> how it was knocked out
+        // Sides that never had a rival are bystanders, not winners.
+        this.involved = new Set(this.sides.filter(a => this.sides.some(b => this.hostile(a, b))));
         this.siegeState = { phase: 'initial' };
 
         this.weather = this.randomWeather();
@@ -41,17 +53,34 @@ class BattleEngine {
             phase: 'attack', resources: 50,
             isRouting: false, isLastStand: false, routTurns: 0, hasRallied: false
         });
-        this.armyStats = { A: army('A'), B: army('B') };
+        this.armyStats = this.bySide(army);
 
         this.state.battleUnits.forEach(unit => this.initUnit(unit));
-        this.startCount = {
-            A: this.state.battleUnits.filter(u => u.side === 'A').length,
-            B: this.state.battleUnits.filter(u => u.side === 'B').length
-        };
+        this.startCount = this.bySide(side => this.state.battleUnits.filter(u => u.side === side).length);
 
-        this.determineRoles(setup.attacker || 'auto');
+        this.determineRoles(setup.attacker || 'auto', setup.stance || {});
         this.initControl();
-        ['A', 'B'].forEach(side => this.placeStartingCamp(side));
+        this.sides.forEach(side => this.placeStartingCamp(side));
+    }
+
+    // ===== RELATIONSHIPS =====
+    bySide(make) { return Object.fromEntries(this.sides.map((side, i) => [side, make(side, i)])); }
+    relation(a, b) { return a === b ? 'friendly' : this.relations[pairKey(a, b)] || 'rival'; }
+    hostile(a, b) { return this.relation(a, b) === 'rival'; }
+    allied(a, b) { return this.relation(a, b) === 'friendly'; }
+
+    measurePower() {
+        if (this.sides.length < 3) return;
+        this.power = this.bySide(side => this.getActiveUnits(side).reduce((t, u) => t + u.hp, 0));
+    }
+    topRival(side) { return Math.max(1, ...this.sides.filter(s => this.hostile(s, side)).map(s => this.power[s])); }
+
+    // Stray fire turns a neutral side into a rival.
+    provoke(attacker, victim) {
+        if (this.relation(attacker, victim) !== 'neutral') return;
+        this.relations[pairKey(attacker, victim)] = 'rival';
+        this.involved.add(attacker).add(victim);
+        this.addLog(`💢 Side ${attacker}'s fire hit Side ${victim}: they are now RIVALS!`, 'death');
     }
 
     initUnit(unit) {
@@ -132,7 +161,7 @@ class BattleEngine {
     }
 
     hasTransport(side) {
-        return this.state.battleUnits.some(u => u.side === side && u.role === 'transport' && u.alive && !u.downed);
+        return this.state.battleUnits.some(u => this.allied(u.side, side) && u.role === 'transport' && u.alive && !u.downed);
     }
 
     // Cost of entering a tile; Infinity = impossible. `crossing` lets land units
@@ -189,7 +218,7 @@ class BattleEngine {
                 const nx = x + dx, ny = y + dy;
                 if (!this.isValidPosition(nx, ny)) continue;
                 const occupant = this.getOccupant(nx, ny);
-                if (occupant && occupant.side !== unit.side) continue;
+                if (occupant && !this.allied(occupant.side, unit.side)) continue;
                 const nc = c + this.getMovementCost(unit, nx, ny, crossing) + (occupant ? 0.5 : 0);
                 const nk = this.key(nx, ny);
                 if (nc < cost[nk]) { cost[nk] = nc; prev[nk] = k; push(nc, nk); }
@@ -270,27 +299,39 @@ class BattleEngine {
     }
 
     // ===== SIDES, CAMPS, GROUND HELD =====
-    zone(side) { return side === 'A' ? this.map.sideAZone : this.map.sideBZone; }
+    zone(side) { return this.zones[side]; }
     zoneCenter(side) {
         const z = this.zone(side);
         return { x: Math.round((z.x1 + z.x2) / 2), y: Math.round((z.y1 + z.y2) / 2) };
     }
 
-    determineRoles(attacker) {
-        if (attacker === 'auto') {
+    // Where the nearest rival started (the middle of the map if there is none).
+    rivalCenter(side) {
+        const here = this.zoneCenter(side);
+        const rivals = this.sides.filter(s => this.hostile(side, s) && !this.fallen[s]).map(s => this.zoneCenter(s));
+        return rivals.sort((a, b) => this.getDistance(here, a) - this.getDistance(here, b))[0]
+            || { x: Math.floor(this.map.width / 2), y: Math.floor(this.map.height / 2) };
+    }
+
+    determineRoles(attacker, stance) {
+        if (attacker === 'auto' && this.sides.length === 2) {
             const mid = { x: this.map.width / 2, y: this.map.height / 2 };
-            const far = side => this.getDistance(this.zoneCenter(side), mid);
-            attacker = far('B') > far('A') ? 'B' : 'A';
+            const [a, b] = this.sides, far = side => this.getDistance(this.zoneCenter(side), mid);
+            attacker = far(b) > far(a) ? b : a;
         }
-        this.attacker = attacker;
-        this.armyStats.A.phase = attacker === 'B' ? 'defend' : 'attack';
-        this.armyStats.B.phase = attacker === 'A' ? 'defend' : 'attack';
+        for (const side of this.sides) {
+            const usual = ['auto', 'both', side].includes(attacker) ? 'attack' : 'defend';
+            this.armyStats[side].phase = ['attack', 'defend'].includes(stance[side]) ? stance[side] : usual;
+        }
+        this.defenders = this.sides.filter(side => this.armyStats[side].phase === 'defend');
+        if (this.defenders.length === this.sides.length) this.defenders = [];
+        this.attacker = this.sides.length === 2 && this.defenders.length ? this.sides.find(s => !this.defenders.includes(s)) : 'both';
     }
 
     canBuildAt(x, y) { return !['w', 'l', 'v'].includes(this.terrainCode(x, y)); }
 
     placeStartingCamp(side) {
-        const z = this.zone(side), c = this.zoneCenter(side), enemy = this.zoneCenter(other(side));
+        const z = this.zone(side), c = this.zoneCenter(side), enemy = this.rivalCenter(side);
         let best = null, bestScore = Infinity;
         for (let y = z.y1; y <= z.y2; y++) for (let x = z.x1; x <= z.x2; x++) {
             if (!this.isValidPosition(x, y) || !this.canBuildAt(x, y)) continue;
@@ -324,10 +365,10 @@ class BattleEngine {
 
     // Walking over an enemy camp destroys it and cuts that army's supply.
     raidStructures(unit) {
-        const hit = s => s.side !== unit.side && s.x === unit.x && s.y === unit.y;
-        if (this.camps.some(hit)) {
-            const stats = this.armyStats[other(unit.side)];
-            this.camps = this.camps.filter(c => !hit(c));
+        const hit = s => s.x === unit.x && s.y === unit.y && this.hostile(s.side, unit.side);
+        for (const camp of this.camps.filter(hit)) {
+            const stats = this.armyStats[camp.side];
+            this.camps = this.camps.filter(c => c !== camp);
             stats.supply = Math.max(0, stats.supply - 25);
             stats.morale = Math.max(0, stats.morale - 6);
             this.addLog(`🔥 ${unit.name} burned an enemy supply camp! (-25 supply)`, 'death');
@@ -340,43 +381,68 @@ class BattleEngine {
         unit.isFortified = true;
     }
 
-    // control[y][x]: +1 held by A, -1 held by B, null = open water.
+    // control[side][y][x]: that side's grip on the tile, 0 to 1; null = open water.
+    // Whoever has the strongest grip holds it.
     initControl() {
-        const gap = (z, x, y) => Math.max(z.x1 - x, 0, x - z.x2) + Math.max(z.y1 - y, 0, y - z.y2);
-        this.control = Array.from({ length: this.map.height }, (_, y) => Array.from({ length: this.map.width }, (_, x) => {
+        const rows = make => Array.from({ length: this.map.height }, (_, y) => Array.from({ length: this.map.width }, (_, x) => make(x, y)));
+        this.control = this.bySide(side => rows((x, y) => {
             if (this.terrainCode(x, y) === 'w') return null;
-            const a = gap(this.map.sideAZone, x, y), b = gap(this.map.sideBZone, x, y);
-            return clamp((b - a) / (a + b || 1), -1, 1);
+            const gaps = this.sides.map(s => zoneGap(this.zones[s], x, y)), mine = zoneGap(this.zones[side], x, y);
+            const inside = gaps.filter(g => g === 0).length;
+            if (inside) return mine === 0 ? 1 / inside : 0;
+            return (1 / mine) / gaps.reduce((sum, g) => sum + 1 / g, 0);
         }));
     }
 
     updateControl() {
-        const pull = this.control.map(row => row.map(() => 0));
+        const { width, height } = this.map, pull = this.bySide(() => new Float64Array(width * height));
         for (const u of this.state.battleUnits) {
             if (!u.alive || u.downed || u.embarked || this.isNaval(u)) continue;
-            const sign = u.side === 'A' ? 1 : -1, weight = u.isHero ? 1.4 : 1;
+            const weight = u.isHero ? 1.4 : 1;
             for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
                 const d = Math.abs(dx) + Math.abs(dy);
-                if (d <= 4 && this.isValidPosition(u.x + dx, u.y + dy)) pull[u.y + dy][u.x + dx] += sign * weight * (1 - d / 5);
+                if (d <= 4 && this.isValidPosition(u.x + dx, u.y + dy)) pull[u.side][this.key(u.x + dx, u.y + dy)] += weight * (1 - d / 5);
             }
         }
-        this.control.forEach((row, y) => row.forEach((v, x) => {
-            if (v !== null && Math.abs(pull[y][x]) > 0.05) row[x] = clamp(v + clamp(pull[y][x], -1, 1) * 0.35, -1, 1);
-        }));
+        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+            if (this.terrainCode(x, y) === 'w') continue;
+            const k = this.key(x, y);
+            for (const side of this.sides) {
+                const net = pull[side][k] - Math.max(...this.sides.filter(s => s !== side).map(s => pull[s][k]));
+                if (Math.abs(net) > 0.05) this.control[side][y][x] = clamp(this.control[side][y][x] + clamp(net, -1, 1) * 0.175, 0, 1);
+            }
+        }
+    }
+
+    holderOf(x, y, sides = this.sides) {
+        let best = null, grip = 0;
+        for (const side of sides) if (this.control[side][y][x] !== null && this.control[side][y][x] >= grip) { grip = this.control[side][y][x]; best = side; }
+        return best;
     }
 
     getGroundHeld() {
-        const land = this.control.flat().filter(v => v !== null);
-        const a = land.length ? Math.round(land.filter(v => v > 0).length / land.length * 100) : 50;
-        return { A: a, B: 100 - a };
+        const tiles = this.bySide(() => 0);
+        let land = 0;
+        for (let y = 0; y < this.map.height; y++) for (let x = 0; x < this.map.width; x++) {
+            const holder = this.holderOf(x, y);
+            if (holder) { tiles[holder]++; land++; }
+        }
+        let left = 100;
+        return this.bySide((side, i) => {
+            const share = i === this.sides.length - 1 ? left : Math.min(left, Math.round(tiles[side] / (land || 1) * 100));
+            left -= share;
+            return share;
+        });
     }
 
     // ===== UNIT LOOKUPS =====
     findUnit(id) { return this.state.battleUnits.find(u => u.id === id); }
     isActive(u) { return u.alive && !u.downed; }
     getActiveUnits(side) { return this.state.battleUnits.filter(u => u.side === side && this.isActive(u)); }
-    getEnemies(unit) { return this.getActiveUnits(other(unit.side)); }
-    getAllies(unit) { return this.getActiveUnits(unit.side).filter(u => u !== unit); }
+    getEnemies(unit) { return this.state.battleUnits.filter(u => this.isActive(u) && this.hostile(u.side, unit.side)); }
+    // Everyone a stray shell can hurt: rivals, and neutrals who get in the way.
+    getInBlast(unit) { return this.state.battleUnits.filter(u => this.isActive(u) && !this.allied(u.side, unit.side)); }
+    getAllies(unit) { return this.state.battleUnits.filter(u => u !== unit && this.isActive(u) && this.allied(u.side, unit.side)); }
 
     canTarget(unit, enemy) {
         const dist = this.getDistance(unit, enemy);
@@ -392,10 +458,10 @@ class BattleEngine {
     }
 
     isFlankingTarget(attacker, defender) {
-        // Flanked = one of the defender's other enemies stands on the opposite side.
+        // Flanked = another of the defender's enemies stands on the opposite side.
         const dx = Math.sign(defender.x - attacker.x), dy = Math.sign(defender.y - attacker.y);
         const o = this.isValidPosition(defender.x + dx, defender.y + dy) && this.getOccupant(defender.x + dx, defender.y + dy);
-        return !!o && o.side === attacker.side && o !== attacker;
+        return !!o && o !== attacker && this.hostile(o.side, defender.side);
     }
 
     getShieldWallBonus(unit) {
@@ -403,7 +469,7 @@ class BattleEngine {
         let adjacent = 0;
         for (const [dx, dy] of DIRS) {
             const o = this.isValidPosition(unit.x + dx, unit.y + dy) && this.getOccupant(unit.x + dx, unit.y + dy);
-            if (o && o.side === unit.side && (o.role === 'heavy' || o.role === 'infantry')) adjacent++;
+            if (o && this.allied(o.side, unit.side) && (o.role === 'heavy' || o.role === 'infantry')) adjacent++;
         }
         return adjacent * 4;
     }
@@ -444,6 +510,7 @@ class BattleEngine {
             if (enemy.embarked) score += 20;
             if (this.isNaval(unit) && this.isNaval(enemy)) score += 25;
             if (!this.isNaval(unit) && this.isNaval(enemy)) score -= 20;
+            if (this.power) score -= BALANCE * (this.sides.length - 2) * (cost <= unit.maxMovement ? 0.3 : 1) * (1 - this.power[enemy.side] / this.topRival(unit.side));
             if (!best || score > best.score) best = { enemy, tile, cost, score };
         }
         return best;
@@ -506,7 +573,7 @@ class BattleEngine {
 
         if (!vsShip) defense += this.getTerrainAt(defender.x, defender.y).defenseBonus || 0;
         if (defender.isFortified) defense += 6;
-        if (this.camps.some(c => c.side === defender.side && this.getDistance(defender, c) <= 3)) defense += 5;
+        if (this.camps.some(c => this.allied(c.side, defender.side) && this.getDistance(defender, c) <= 3)) defense += 5;
         defense += this.getShieldWallBonus(defender) + this.getCommanderAura(defender).defense + defender.veteranLevel * 3;
         defense += this.sum(defender.buffs, 'defenseBonus') - this.sum(defender.debuffs, 'defenseDebuff');
         if (ability?.armorPierce) defense *= 0.5;
@@ -520,6 +587,7 @@ class BattleEngine {
     }
 
     hurt(target, damage, source, extra = {}) {
+        if (source) this.provoke(source.side, target.side);
         target.hp -= damage;
         target.lastDamageTurn = this.state.turn;
         this.quietTurns = 0;
@@ -544,7 +612,7 @@ class BattleEngine {
 
         // Shells burst: siege guns and big ships also hit whoever stands beside the target.
         if (['siege', 'warship', 'carrier'].includes(attacker.role) && dist > 1) {
-            this.getEnemies(attacker).filter(e => e !== defender && this.getDistance(e, spot) === 1)
+            this.getInBlast(attacker).filter(e => e !== defender && this.getDistance(e, spot) === 1)
                 .forEach(e => this.hurt(e, Math.max(1, Math.floor(damage * 0.35)), attacker));
         }
     }
@@ -610,12 +678,12 @@ class BattleEngine {
     }
 
     processDownedUnits() {
-        for (const unit of this.state.battleUnits.filter(u => u.alive && u.downed)) {
+        for (const unit of this.state.battleUnits.filter(u => u.alive && u.downed && !this.fallen[u.side])) {
             const stats = this.armyStats[unit.side];
             if (++unit.downedTurns > (unit.isHero ? 16 : 12)) { this.killUnit(unit, 'bled out...'); continue; }
 
-            const near = (list, r) => list.some(s => s.side === unit.side && this.getDistance(s, unit) <= r);
-            const medics = this.getActiveUnits(unit.side).filter(u => u.role === 'healer' || u.healPower > 0);
+            const near = (list, r) => list.some(s => this.allied(s.side, unit.side) && this.getDistance(s, unit) <= r);
+            const medics = this.getAllies(unit).filter(u => u.role === 'healer' || u.healPower > 0);
             const care = (near(this.camps, 3) ? 8 : 0) + (near(this.tents, 2) ? 4 : 0) + (near(medics, 2) ? 7 : 0);
             if (!care || stats.supply < 20 || stats.resources < 1 || stats.isRouting) continue;
             stats.resources -= 1;
@@ -706,7 +774,7 @@ class BattleEngine {
 
     damageAbility(unit, enemy, a) {
         const spot = { x: enemy.x, y: enemy.y };
-        const targets = a.aoe ? this.getEnemies(unit).filter(e => this.getDistance(spot, e) <= a.aoe) : [enemy];
+        const targets = a.aoe ? this.getInBlast(unit).filter(e => this.getDistance(spot, e) <= a.aoe) : [enemy];
         if (this.getDistance(unit, enemy) > 1) this.projectile(unit, enemy, a);
         let total = 0;
         for (const t of targets) {
@@ -776,7 +844,7 @@ class BattleEngine {
         else if (unit.stealthed && --unit.stealthDuration <= 0) unit.stealthed = false;
 
         if (unit.hp < unit.maxHp && stats.supply >= 20) {
-            const atCamp = this.camps.some(c => c.side === unit.side && this.getDistance(unit, c) <= 3);
+            const atCamp = this.camps.some(c => this.allied(c.side, unit.side) && this.getDistance(unit, c) <= 3);
             if (atCamp && this.state.turn - unit.lastDamageTurn > 1) unit.hp = Math.min(unit.maxHp, unit.hp + 4);
         }
         if (stunned) return;
@@ -838,7 +906,7 @@ class BattleEngine {
         const allies = this.getAllies(unit);
         const wounded = allies.filter(a => a.hp < a.maxHp * 0.75 && !this.isNaval(a))
             .sort((a, b) => a.hp / a.maxHp + this.getDistance(unit, a) * 0.05 - b.hp / b.maxHp - this.getDistance(unit, b) * 0.05)[0];
-        const down = this.state.battleUnits.filter(u => u.side === unit.side && u.alive && u.downed && !u.draggedBy)
+        const down = this.state.battleUnits.filter(u => this.allied(u.side, unit.side) && !this.fallen[u.side] && u.alive && u.downed && !u.draggedBy)
             .sort((a, b) => this.getDistance(unit, a) - this.getDistance(unit, b))[0];
         const range = unit.range || 3;
 
@@ -903,7 +971,7 @@ class BattleEngine {
     // Fast units wait for the rest of the army until the enemy is close.
     formationLimit(unit, cost) {
         if (unit.isSummon || this.isNaval(unit) || cost <= unit.maxMovement + 2) return Infinity;
-        const foe = this.zoneCenter(other(unit.side));
+        const foe = this.rivalCenter(unit.side);
         const army = this.getActiveUnits(unit.side).filter(u => !this.isNaval(u));
         const average = army.reduce((s, u) => s + this.getDistance(u, foe), 0) / army.length;
         return this.getDistance(unit, foe) < average - 0.5 ? 1 : Infinity;
@@ -929,7 +997,7 @@ class BattleEngine {
     }
 
     finishOff(unit) {
-        const body = this.state.battleUnits.find(u => u.side !== unit.side && u.alive && u.downed && this.getDistance(unit, u) <= 1);
+        const body = this.state.battleUnits.find(u => this.hostile(u.side, unit.side) && u.alive && u.downed && this.getDistance(unit, u) <= 1);
         if (!body || this.rand() > 0.35) return;
         this.event('attack', unit);
         this.killUnit(body, `is finished off by ${unit.name}`);
@@ -945,9 +1013,10 @@ class BattleEngine {
         this.quietTurns++;
         this.state.battleUnits.forEach(u => { u.turnPath = [{ x: u.x, y: u.y }]; });
 
-        ['A', 'B'].forEach(side => this.updateArmy(side));
+        this.sides.filter(side => !this.fallen[side]).forEach(side => this.updateArmy(side));
         this.updateWeather();
         this.updateSiegeState();
+        this.measurePower();
 
         this.state.battleUnits.filter(u => this.isActive(u))
             .map(unit => ({ unit, roll: (unit.speed || 0) + this.rand() * 6 }))
@@ -989,12 +1058,12 @@ class BattleEngine {
     updateSiegeState() {
         const s = this.siegeState;
         if (this.quietTurns > 8) {
-            if (s.phase !== 'assault') this.addLog('🔥 Both sides lose patience: ALL-OUT ASSAULT!', 'info');
+            if (s.phase !== 'assault') this.addLog('🔥 Everyone loses patience: ALL-OUT ASSAULT!', 'info');
             s.phase = 'assault';
         } else if (s.phase !== 'assault' && this.state.turn > 1) {
             s.phase = this.quietTurns > 4 && this.state.turn > 12 ? 'stalemate' : 'combat';
         }
-        if (s.phase === 'assault') this.armyStats.A.phase = this.armyStats.B.phase = 'attack';
+        if (s.phase === 'assault') this.sides.forEach(side => { this.armyStats[side].phase = 'attack'; });
     }
 
     processHazards() {
@@ -1014,35 +1083,70 @@ class BattleEngine {
         return this.getActiveUnits(side).reduce((s, u) => s + u.hp * (this.isNaval(u) ? 0.5 : 1), 0) + this.getGroundHeld()[side] * 5;
     }
 
+    knockOut(side, how) {
+        this.fallen[side] = `Side ${side}${how}`;
+        this.addLog(`🏴 Side ${side}${how}`, 'death');
+        for (const u of this.getActiveUnits(side)) {
+            u.alive = false;
+            u.fled = true;
+            this.dropCarried(u);
+            this.clearOccupied(u);
+            this.event('fled', u);
+        }
+    }
+
+    // The battle is over when no two standing sides are rivals.
     checkEnd() {
-        const a = this.getActiveUnits('A'), b = this.getActiveUnits('B');
-        const name = side => `Side ${side}`;
-        const win = (winner, reason) => {
-            // Nobody left to contest it: the winner takes the whole field.
-            if (!this.getActiveUnits(other(winner)).length) {
-                this.control = this.control.map(row => row.map(v => (v === null ? null : winner === 'A' ? 1 : -1)));
-            }
-            return { winner, reason };
-        };
-        for (const [side, mine, theirs] of [['A', a, b], ['B', b, a]]) {
+        let reason = 'There was nobody left to fight!';
+        for (const side of this.sides.filter(s => !this.fallen[s])) {
+            const mine = this.getActiveUnits(side);
             if (!mine.length) {
                 const fled = this.state.battleUnits.some(u => u.side === side && u.fled);
-                return win(other(side), fled ? `${name(side)} routed and fled the battlefield!` : `${name(side)} has no combat-ready units remaining!`);
+                this.knockOut(side, fled ? ' routed and fled the battlefield!' : ' has no combat-ready units remaining!');
+                reason = this.fallen[side];
+                continue;
             }
             // A fleet alone cannot hold ground.
-            const fleetOnly = mine.every(u => this.isNaval(u)) && theirs.some(u => !this.isNaval(u));
+            const fleetOnly = mine.every(u => this.isNaval(u)) && this.getEnemies(mine[0]).some(u => !this.isNaval(u));
             this.fleetOnlyTurns[side] = fleetOnly ? this.fleetOnlyTurns[side] + 1 : 0;
-            if (this.fleetOnlyTurns[side] > 12) return win(other(side), `${name(side)}'s landing force is gone and its fleet withdrew!`);
+            if (this.fleetOnlyTurns[side] > 12) {
+                this.knockOut(side, `'s landing force is gone and its fleet withdrew!`);
+                reason = this.fallen[side];
+            }
         }
+        const standing = this.sides.filter(s => !this.fallen[s]), contenders = standing.filter(s => this.involved.has(s));
+        const name = list => (list.length > 1 ? `Sides ${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : `Side ${list[0]}`);
+        const win = (winners, why) => {
+            // Friends share the win even if their own army was lost getting there.
+            const friends = this.sides.filter(s => this.involved.has(s) && !winners.includes(s) && this.fallen[s] && winners.some(w => this.allied(s, w)));
+            winners = [...winners, ...friends].sort((a, b) => this.strength(b) - this.strength(a));
+            return { winner: winners[0] || null, winners, reason: why };
+        };
+        if (!standing.some(a => standing.some(b => this.hostile(a, b)))) {
+            const result = win(contenders, reason);
+            if (standing.length) this.shareOut(standing);
+            return result;
+        }
+
         const stuck = this.quietTurns >= 25;
         if (this.state.turn < this.turnLimit && !stuck) return null;
-        const when = stuck ? 'Both armies fought to a standstill' : 'Night fell';
-        if (this.attacker !== 'both') {
-            const defender = other(this.attacker);
-            return win(defender, `${when}: ${name(defender)} held the field!`);
+        const when = stuck ? (this.sides.length > 2 ? 'The armies fought to a standstill' : 'Both armies fought to a standstill') : 'Night fell';
+        // Out of time: surviving defenders have held; otherwise the strongest alliance wins.
+        const holding = contenders.filter(s => this.defenders.includes(s)), pool = holding.length ? holding : contenders;
+        let best = null, bestStrength = -1;
+        for (const side of pool) {
+            const group = contenders.filter(s => this.allied(s, side)), total = group.reduce((t, s) => t + this.strength(s), 0);
+            if (total > bestStrength) { bestStrength = total; best = group; }
         }
-        const best = this.strength('A') >= this.strength('B') ? 'A' : 'B';
-        return win(best, `${when}: ${name(best)} was left in the stronger position!`);
+        return win(best, `${when}: ${name(best)} ${holding.length ? 'held the field' : best.length > 1 ? 'were left in the stronger position' : 'was left in the stronger position'}!`);
+    }
+
+    // Beaten armies lose their ground to whoever is strongest there.
+    shareOut(sides) {
+        for (let y = 0; y < this.map.height; y++) for (let x = 0; x < this.map.width; x++) {
+            const holder = this.holderOf(x, y, sides);
+            if (holder) this.sides.forEach(s => { this.control[s][y][x] = s === holder ? 1 : 0; });
+        }
     }
 
     // ===== LOG, EVENTS, STATS =====
@@ -1075,10 +1179,11 @@ class BattleEngine {
                 totalHp: active.reduce((t, u) => t + u.hp, 0),
                 maxHp: all.reduce((t, u) => t + u.maxHp, 0),
                 supply: Math.round(army.supply), morale: Math.round(army.morale), resources: Math.round(army.resources),
-                isRouting: army.isRouting, isLastStand: army.isLastStand, ground: ground[s]
+                isRouting: army.isRouting, isLastStand: army.isLastStand, ground: ground[s],
+                phase: army.phase, fallen: !!this.fallen[s]
             };
         };
-        return { sideA: side('A'), sideB: side('B'), weather: this.getWeatherEffects() };
+        return { sides: this.bySide(side), weather: this.getWeatherEffects() };
     }
 }
 

@@ -9,11 +9,22 @@ class BattleRenderer {
         const rows = this.rows = this.map.terrain || [];
         this.w = this.map.width || Math.max(1, ...rows.map(r => r.length));
         this.h = this.map.height || rows.length || 1;
-        this.colors = { A: opts.colorA || BattleRenderer.SIDE.A, B: opts.colorB || BattleRenderer.SIDE.B };
-        // Territory tint needs two distinct colours, so look-alike factions fall back to the side colours.
-        const [a, b] = [SPRITES.rgb(this.colors.A), SPRITES.rgb(this.colors.B)];
-        const alike = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 90;
-        this.tintRGB = alike ? [SPRITES.rgb(BattleRenderer.SIDE.A), SPRITES.rgb(BattleRenderer.SIDE.B)] : [a, b];
+        // opts.sides: [{ id, color (army), mark (ring, front line and zone), zone }]
+        this.sides = opts.sides || [];
+        this.marks = {}; this.colors = {}; this.facing = {};
+        const mid = z => z.x1 + z.x2, zones = this.sides.map(s => s.zone).filter(Boolean);
+        this.sides.forEach((s, i) => {
+            this.marks[s.id] = s.mark;
+            this.colors[s.id] = s.color || s.mark;
+            // Look toward the other armies: left or right of their average position.
+            const lean = s.zone ? zones.reduce((t, z) => t + mid(z), 0) / zones.length - mid(s.zone) : 0;
+            this.facing[s.id] = lean > 0 || (lean === 0 && i === 0) ? 1 : -1;
+        });
+        this.relation = () => 'rival';
+        // Territory tint needs distinct colours, so look-alike armies fall back to the side colours.
+        const rgb = this.sides.map(s => SPRITES.rgb(this.colors[s.id]));
+        const alike = rgb.some((a, i) => rgb.some((b, j) => j > i && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 90));
+        this.tintRGB = alike ? this.sides.map(s => SPRITES.rgb(s.mark)) : rgb;
         this.views = new Map();      // unit id -> what is currently on screen
         this.fx = [];                // short-lived effects
         this.decals = [];            // corpses, wrecks and craters
@@ -88,6 +99,7 @@ class BattleRenderer {
         const spans = new Set(this.pieces.bridges.map(b => b.x + ',' + b.y));
         for (const b of this.pieces.bridges) b.key = this._bridgeKey(b.x, b.y, spans);
         this.weather = engine.weather || state.weather || 'clear';
+        if (engine.relation) this.relation = (a, b) => engine.relation(a, b);
         this._setControl(engine.control);
         this.decals = this.decals.filter(d => this.turn - d.turn < 26).slice(-40);
     }
@@ -122,15 +134,14 @@ class BattleRenderer {
 
     // ===== SNAPSHOT HELPERS =====
     _view(u, prev) {
-        const role = this._spriteKey(u), naval = BattleRenderer.SHIPS.has(role), zone = this.map.sideAZone, zb = this.map.sideBZone;
-        const aLeft = !zone || !zb || zone.x1 + zone.x2 <= zb.x1 + zb.x2;
+        const role = this._spriteKey(u), naval = BattleRenderer.SHIPS.has(role);
         return {
-            id: u.id, role, naval, side: u.side === 'B' ? 'B' : 'A', hero: !!u.isHero, summon: !!u.isSummon,
+            id: u.id, role, naval, side: u.side, hero: !!u.isHero, summon: !!u.isSummon,
             fly: role === 'flying' || u.movement === 'flying', badge: (u.isHero || u.isSummon) && u.sprite,
             hp: u.hp ?? 1, hp0: u.hp ?? 1, maxHp: u.maxHp || u.hp || 1, downed: !!u.downed, stealthed: !!u.stealthed,
             embarked: !!u.embarked && !naval, fortified: !!u.isFortified, retreating: !!u.isRetreating, lastStand: !!u.isLastStand,
             stars: Math.min(3, u.veteranLevel || 0), phase: this._hash(u.x, u.y, 7) * 6.28,
-            face: prev ? prev.face : ((u.side === 'B') === aLeft ? -1 : 1), cx: prev ? prev.cx : u.x, cy: prev ? prev.cy : u.y
+            face: prev ? prev.face : this.facing[u.side] || 1, cx: prev ? prev.cx : u.x, cy: prev ? prev.cy : u.y
         };
     }
     _spriteKey(u) {
@@ -381,70 +392,111 @@ class BattleRenderer {
     }
 
     // ===== TERRITORY AND FRONT LINE =====
+    // control[side][y][x] = that side's grip (0..1), null on open water.
     _setControl(control) {
-        const n = this.w * this.h;
-        if (!Array.isArray(control)) { this.field = null; this.front = []; return; }
-        const raw = new Float32Array(n), land = new Uint8Array(n);
-        let pos = false, neg = false;
-        for (let i = 0; i < n; i++) {
-            const v = (control[(i / this.w) | 0] || [])[i % this.w];
-            if (typeof v === 'number' && isFinite(v)) { land[i] = 1; raw[i] = Math.max(-1, Math.min(1, v)); pos = pos || v > 0; neg = neg || v < 0; }
-        }
-        // Spread both sides into empty tiles, then smooth, so the zero contour is one calm line in no man's land.
-        let f = Float32Array.from(raw);
+        const n = this.w * this.h, ids = this.sides.map(s => s.id);
+        if (!control || !ids.every(id => Array.isArray(control[id]))) { this.field = null; this.front = []; return; }
+        const land = new Uint8Array(n);
+        const raw = ids.map(id => Float32Array.from({ length: n }, (_, i) => {
+            const v = (control[id][(i / this.w) | 0] || [])[i % this.w];
+            if (typeof v !== 'number' || !isFinite(v)) return 0;
+            land[i] = 1;
+            return Math.max(0, Math.min(1, v));
+        }));
+        const firm = Uint8Array.from({ length: n }, (_, i) => this._lead(raw, i).margin > .04 ? 1 : 0);
+        // Spread every side into unclaimed tiles, then smooth, so borders are calm lines in no man's land.
         const at = (a, x, y) => a[Math.max(0, Math.min(this.h - 1, y)) * this.w + Math.max(0, Math.min(this.w - 1, x))];
-        for (let pass = 0; pass < 26; pass++) {
-            const g = new Float32Array(n), smooth = pass >= 24;
-            for (let i = 0; i < n; i++) {
-                const x = i % this.w, y = (i / this.w) | 0, avg = (at(f, x - 1, y) + at(f, x + 1, y) + at(f, x, y - 1) + at(f, x, y + 1)) / 4;
-                g[i] = smooth ? f[i] * .4 + avg * .6 : Math.abs(raw[i]) > .04 ? raw[i] : avg;
+        const fields = raw.map(r => {
+            let f = r;
+            for (let pass = 0; pass < 26; pass++) {
+                const g = new Float32Array(n), smooth = pass >= 24;
+                for (let i = 0; i < n; i++) {
+                    const x = i % this.w, y = (i / this.w) | 0;
+                    if (!smooth && firm[i]) { g[i] = r[i]; continue; }
+                    const avg = (at(f, x - 1, y) + at(f, x + 1, y) + at(f, x, y - 1) + at(f, x, y + 1)) / 4;
+                    g[i] = smooth ? f[i] * .4 + avg * .6 : avg;
+                }
+                f = g;
             }
-            f = g;
-        }
+            return f;
+        });
         const old = this.field, clip = new Path2D();                          // the line is cut off at the water's edge
         for (let i = 0; i < n; i++) if (land[i]) clip.rect(i % this.w - .01, ((i / this.w) | 0) - .01, 1.02, 1.02);
-        this.field = { land, clip, both: pos && neg, raw0: old ? old.raw : new Float32Array(n), raw1: raw, raw: raw.slice(), f0: old && old.both ? old.f : f, f1: f, f: f.slice(), done: false };
+        const blank = () => raw.map(() => new Float32Array(n)), copy = list => list.map(a => a.slice());
+        this.field = { ids, land, clip, raw0: old ? old.raw : blank(), raw1: raw, raw: copy(raw), f0: old ? old.f : fields, f1: fields, f: copy(fields), done: false };
+    }
+    // Which side leads on tile i, and by how much.
+    _lead(list, i) {
+        let who = 0, top = -1, next = 0;
+        for (let s = 0; s < list.length; s++) { const v = list[s][i]; if (v > top) { next = Math.max(0, top); top = v; who = s; } else if (v > next) next = v; }
+        return { who, margin: top - next };
     }
     _stepControl(k) {
         const c = this.field;
         if (!c || c.done) return;
         if (!this.tint) { this.tint = document.createElement('canvas'); this.tint.width = this.w; this.tint.height = this.h; this.tintData = new ImageData(this.w, this.h); }
-        const d = this.tintData.data;
-        for (let i = 0; i < c.f.length; i++) {
-            c.f[i] = c.f0[i] + (c.f1[i] - c.f0[i]) * k;
-            const v = c.raw[i] = c.raw0[i] + (c.raw1[i] - c.raw0[i]) * k, rgb = this.tintRGB[v >= 0 ? 0 : 1];
-            d[i * 4] = rgb[0]; d[i * 4 + 1] = rgb[1]; d[i * 4 + 2] = rgb[2]; d[i * 4 + 3] = c.land[i] ? Math.min(1, Math.abs(v) * 1.5) * 40 : 0;
+        const d = this.tintData.data, mix = (out, a, b) => { for (let i = 0; i < out.length; i++) out[i] = a[i] + (b[i] - a[i]) * k; };
+        c.ids.forEach((_, s) => { mix(c.f[s], c.f0[s], c.f1[s]); mix(c.raw[s], c.raw0[s], c.raw1[s]); });
+        for (let i = 0; i < c.land.length; i++) {
+            const { who, margin } = this._lead(c.raw, i), rgb = this.tintRGB[who];
+            d[i * 4] = rgb[0]; d[i * 4 + 1] = rgb[1]; d[i * 4 + 2] = rgb[2]; d[i * 4 + 3] = c.land[i] ? Math.min(1, margin * 1.5) * 40 : 0;
         }
         this.tint.getContext('2d').putImageData(this.tintData, 0, 0);
-        this.front = c.both ? this._contour(c) : [];
+        this.front = this._contour(c);
         c.done = k >= 1;
     }
-    // Marching squares over tile centres, joined into polylines and rounded (Chaikin).
-    _contour({ f, land }) {
-        const { w, h } = this, pts = new Map(), links = new Map();
-        const id = (x, y) => Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x)), val = (x, y) => f[id(x, y)] || 1e-5;
+    // Marching squares over tile centres, one set of lines per pair of neighbouring sides.
+    // Where three territories meet, the borders join at a shared point.
+    _contour({ ids, f, land }) {
+        const { w, h } = this, pts = new Map(), graphs = new Map(), n = ids.length;
+        const id = (x, y) => Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x));
+        const owner = Uint8Array.from({ length: w * h }, (_, i) => this._lead(f, i).who);
         const cross = (x0, y0, x1, y1) => {
+            const i = id(x0, y0), j = id(x1, y1), p = Math.min(owner[i], owner[j]), q = Math.max(owner[i], owner[j]);
             const key = x0 + ',' + y0 + ',' + x1 + ',' + y1;
-            if (!pts.has(key)) { const a = val(x0, y0), b = val(x1, y1), t = a / (a - b); pts.set(key, [x0 + (x1 - x0) * t + .5, y0 + (y1 - y0) * t + .5]); }
-            return key;
+            if (!pts.has(key)) { const a = f[p][i] - f[q][i], b = f[p][j] - f[q][j], t = Math.abs(a - b) < 1e-6 ? .5 : Math.max(0, Math.min(1, a / (a - b))); pts.set(key, [x0 + (x1 - x0) * t + .5, y0 + (y1 - y0) * t + .5]); }
+            return { key, pair: p * n + q };
         };
-        const link = (a, b) => { for (const [p, q] of [[a, b], [b, a]]) links.has(p) ? links.get(p).push(q) : links.set(p, [q]); };
+        const link = (pair, a, b) => {
+            if (!graphs.has(pair)) graphs.set(pair, new Map());
+            const links = graphs.get(pair);
+            for (const [p, q] of [[a, b], [b, a]]) links.has(p) ? links.get(p).push(q) : links.set(p, [q]);
+        };
         for (let y = -1; y < h; y++) for (let x = -1; x < w; x++) {
             if (land[id(x, y)] + land[id(x + 1, y)] + land[id(x, y + 1)] + land[id(x + 1, y + 1)] < 2) continue;
-            const a = val(x, y) > 0, b = val(x + 1, y) > 0, c = val(x + 1, y + 1) > 0, d = val(x, y + 1) > 0, e = [];
+            const a = owner[id(x, y)], b = owner[id(x + 1, y)], c = owner[id(x + 1, y + 1)], d = owner[id(x, y + 1)], e = [];
             if (a !== b) e.push(cross(x, y, x + 1, y));
             if (b !== c) e.push(cross(x + 1, y, x + 1, y + 1));
             if (d !== c) e.push(cross(x, y + 1, x + 1, y + 1));
             if (a !== d) e.push(cross(x, y, x, y + 1));
-            if (e.length === 2) link(e[0], e[1]);
-            else if (e.length === 4) { if (a) { link(e[0], e[1]); link(e[2], e[3]); } else { link(e[0], e[3]); link(e[1], e[2]); } }
+            if (!e.length) continue;
+            const join = (i, j) => link(e[i].pair, e[i].key, e[j].key);
+            if (e.length === 2) join(0, 1);
+            else if (e.length === 4 && a === c && b === d) { if (a < b) { join(0, 1); join(2, 3); } else { join(0, 3); join(1, 2); } }
+            else {
+                const hub = 'hub' + x + ',' + y, at = e.map(c => pts.get(c.key));
+                pts.set(hub, [at.reduce((t, p) => t + p[0], 0) / at.length, at.reduce((t, p) => t + p[1], 0) / at.length]);
+                e.forEach(c => link(c.pair, c.key, hub));
+            }
         }
+        const front = [];
+        for (const [pair, links] of graphs) {
+            const p = Math.floor(pair / n), q = pair % n;
+            const made = this._joinLines(links, pts, [ids[p], ids[q]], i => f[p][i] - f[q][i]);
+            if (made) front.push({ ...made, pair: [ids[p], ids[q]] });
+        }
+        return front;
+    }
+    // Links -> rounded polylines (Chaikin) with ticks on both sides. lead(i) > 0 where `one` holds tile i.
+    _joinLines(links, pts, [one, two], lead) {
+        const { w, h } = this, val = (x, y) => lead(Math.max(0, Math.min(h - 1, y)) * w + Math.max(0, Math.min(w - 1, x))) || 1e-5;
         const seen = new Set(), lines = [];
         const walk = start => {
             const line = [start]; seen.add(start);
             for (let cur = start; ;) { const nxt = links.get(cur).find(k => !seen.has(k)); if (!nxt) break; seen.add(nxt); line.push(nxt); cur = nxt; }
             const closed = line.length > 2 && links.get(line[line.length - 1]).includes(start) && links.get(start).length > 1;
-            if (line.length < (closed ? 9 : 3)) return;              // ignore specks around a lone unit
+            const joined = line[0].startsWith('hub') || line[line.length - 1].startsWith('hub');
+            if (line.length < (closed ? 9 : joined ? 2 : 3)) return; // ignore specks around a lone unit
             let q = line.map(k => pts.get(k));
             for (let n = 0; n < 3; n++) {
                 const r = closed ? [] : [q[0]];
@@ -458,7 +510,7 @@ class BattleRenderer {
         for (const [k, l] of links) if (l.length === 1 && !seen.has(k)) walk(k);
         for (const k of links.keys()) if (!seen.has(k)) walk(k);
         // Path + ticks; the field value beside the line says which side each tick belongs to.
-        const path = new Path2D(), ticks = { A: new Path2D(), B: new Path2D() };
+        const path = new Path2D(), ticks = { [one]: new Path2D(), [two]: new Path2D() };
         const sample = (x, y) => { x -= .5; y -= .5; const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy; return (val(ix, iy) * (1 - u) + val(ix + 1, iy) * u) * (1 - v) + (val(ix, iy + 1) * (1 - u) + val(ix + 1, iy + 1) * u) * v; };
         for (const q of lines) {
             let left = .2, flip = 0;
@@ -468,22 +520,27 @@ class BattleRenderer {
                 const [px, py] = q[i - 1], dx = x - px, dy = y - py, len = Math.hypot(dx, dy) || 1e-6;
                 for (; left < len; left += .27) {
                     const mx = px + dx * left / len, my = py + dy * left / len, nx = -dy / len, ny = dx / len, sign = sample(mx + nx * .3, my + ny * .3) > sample(mx - nx * .3, my - ny * .3) ? 1 : -1;
-                    const side = flip ^= 1, s = side ? sign : -sign, t = ticks[side ? 'A' : 'B'];                  // alternate, so it does not read as a railway
+                    const side = flip ^= 1, s = side ? sign : -sign, t = ticks[side ? one : two];                  // alternate, so it does not read as a railway
                     t.moveTo(mx + nx * s * .13, my + ny * s * .13); t.lineTo(mx + nx * s * .31, my + ny * s * .31);
                 }
                 left -= len;
             });
         }
-        return lines.length ? [{ path, ticks }] : [];
+        return lines.length ? { path, ticks } : null;
     }
     _drawFront(ctx) {
         const T = this.T;
         if (!this.field) return;
-        for (const { path, ticks } of this.front) {
+        for (const { path, ticks, pair } of this.front) {
             ctx.save(); ctx.scale(T, T); ctx.clip(this.field.clip); ctx.lineJoin = ctx.lineCap = 'round';
             const pen = (q, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(q); };
+            if (this.relation(...pair) !== 'rival') {        // a quiet border, not a front
+                ctx.setLineDash([.3, .3]); pen(path, 'rgba(20,10,10,.45)', .16); pen(path, 'rgba(255,255,255,.75)', .08);
+                ctx.restore();
+                continue;
+            }
             pen(path, 'rgba(20,10,10,.28)', .4);
-            for (const s of 'AB') { pen(ticks[s], '#1b1726', .2); pen(ticks[s], BattleRenderer.SIDE[s], .12); }
+            for (const s of pair) { pen(ticks[s], '#1b1726', .2); pen(ticks[s], this.marks[s], .12); }
             pen(path, '#8a643f', .32); ctx.setLineDash([.02, .2]); pen(path, '#c39a66', .3); ctx.setLineDash([]); pen(path, '#2a1a14', .15);
             ctx.restore();
         }
@@ -513,7 +570,7 @@ class BattleRenderer {
         board(() => this._drawFront(ctx));
         if (this.placing && this.opts.showZones) this._drawZones(ctx);
         for (const [list, key, size] of [[this.pieces.tents, 'tent', 1.05], [this.pieces.camps, 'camp', 1.35]])
-            for (const c of list) { this._shadow(ctx, c.x + .55, c.y + .9, .5, .14); this._sprite(key, c.side === 'B' ? this.colors.B : this.colors.A, Math.round(T * size), (c.x + .5 - size / 2) * T, (c.y + 1.04 - size) * T); }
+            for (const c of list) { this._shadow(ctx, c.x + .55, c.y + .9, .5, .14); this._sprite(key, this.colors[c.side], Math.round(T * size), (c.x + .5 - size / 2) * T, (c.y + 1.04 - size) * T); }
         for (const d of this.decals) this._drawDecal(ctx, d);
 
         const list = [...this.views.values()];
@@ -555,12 +612,14 @@ class BattleRenderer {
     }
     _drawZones(ctx) {
         const T = this.T;
-        for (const [z, col] of [[this.map.sideAZone, BattleRenderer.SIDE.A], [this.map.sideBZone, BattleRenderer.SIDE.B]]) {
+        for (const { id, zone: z, mark: col } of this.sides) {
             if (!z) continue;
             const box = [z.x1 * T + T * .06, z.y1 * T + T * .06, (z.x2 - z.x1 + 1) * T - T * .12, (z.y2 - z.y1 + 1) * T - T * .12];
             ctx.globalAlpha = .13; ctx.fillStyle = col; ctx.fillRect(...box); ctx.globalAlpha = 1;
             ctx.strokeStyle = 'rgba(20,15,40,.7)'; ctx.lineWidth = T * .16; ctx.strokeRect(...box);
             ctx.strokeStyle = col; ctx.lineWidth = T * .09; ctx.strokeRect(...box);
+            ctx.font = `bold ${Math.round(T * .8)}px sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.lineWidth = T * .14;
+            ctx.strokeStyle = '#1b1726'; ctx.strokeText(id, box[0] + T * .2, box[1] + T * .2); ctx.fillStyle = '#fff'; ctx.fillText(id, box[0] + T * .2, box[1] + T * .2);
         }
     }
 
@@ -575,16 +634,16 @@ class BattleRenderer {
         if (v.downAt && now >= v.downAt) { v.downed = true; v.downAt = 0; }
         if (v.deadAt && now >= v.deadAt) this._die(v);
     }
-    // Side ring under the feet: blue or red, with a gold outer ring for heroes. Cached per tile size.
+    // Side ring under the feet: the side's colour, with a gold outer ring for heroes. Cached per tile size.
     _ring(v) {
         const key = 'ring' + v.side + v.hero + v.naval, T = this.T;
         if (!this.cache.has(key)) {
             const c = document.createElement('canvas'), x = c.getContext('2d'), rx = T * (v.naval ? .6 : v.hero ? .52 : .43), ry = rx * .42;
             c.width = T * 1.5; c.height = T * .7;
             const oval = (d, col, w, fill) => { x.beginPath(); x.ellipse(c.width / 2, c.height / 2, rx + d, ry + d, 0, 0, 7); if (fill) { x.fillStyle = fill; x.fill(); } if (w) { x.strokeStyle = col; x.lineWidth = w; x.stroke(); } };
-            oval(0, '#1b1726', T * (v.hero ? .25 : .17), BattleRenderer.SIDE[v.side] + '88');
+            oval(0, '#1b1726', T * (v.hero ? .25 : .17), this.marks[v.side] + '88');
             if (v.hero) oval(T * .055, '#ffcf3f', T * .075);
-            oval(v.hero ? -T * .035 : 0, BattleRenderer.SIDE[v.side], T * .095);
+            oval(v.hero ? -T * .035 : 0, this.marks[v.side], T * .095);
             this.cache.set(key, c);
         }
         return this.cache.get(key);
@@ -738,6 +797,5 @@ class BattleRenderer {
         ctx.restore();
     }
 }
-BattleRenderer.SIDE = { A: '#3b82f6', B: '#ef4444' };
 BattleRenderer.SHIPS = new Set(['warship', 'transport', 'submarine', 'carrier', 'destroyer']);
 if (typeof window !== 'undefined') window.BattleRenderer = BattleRenderer;
