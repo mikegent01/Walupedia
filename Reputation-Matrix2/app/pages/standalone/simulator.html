@@ -9,6 +9,7 @@
     <script src="simulator/data.js"></script>
     <script src="simulator/sides.js"></script>
     <script src="simulator/engine.js"></script>
+    <script src="simulator/army-sprites.js"></script>
     <script src="simulator/sprites.js"></script>
     <script src="simulator/renderer.js"></script>
     <style>
@@ -96,6 +97,9 @@
         }
         .unit-tooltip.hidden { display: none; }
         
+        /* Army art in the roster: a real sprite at the size of the old emoji. */
+        .unit-chip { display: block; width: 24px; height: 24px; flex: 0 0 auto; image-rendering: auto; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+        .tooltip-header .unit-chip { width: 34px; height: 34px; }
         .tooltip-header { display: flex; gap: 10px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid #444; margin-bottom: 8px; }
         .tooltip-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
         .stat-row { display: flex; justify-content: space-between; background: rgba(255,255,255,0.1); padding: 2px 4px; border-radius: 2px; font-size: 9px; }
@@ -274,6 +278,18 @@
         // ===== SIDES =====
         function getSide(id) { return gameState.sides.find(s => s.id === id); }
         function factionOf(id) { return FACTIONS[getSide(id).faction]; }
+
+        // A unit's own art, as a data URI. Falls back to the emoji when the army
+        // has no species drawing for that role.
+        function unitSpriteSrc(look, role, color, px) {
+            if (!look || !window.SPRITES || !SPRITES.supports || !SPRITES.supports(look, role)) return null;
+            const svg = SPRITES.svg(`${look}:${role}`, color || '#eee');
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(px ? svg.replace('width="64" height="64"', `width="${px}" height="${px}"`) : svg);
+        }
+        function unitChip(look, role, color, emoji, px = 24) {
+            const src = unitSpriteSrc(look, role, color, px);
+            return src ? `<img class="unit-chip" src="${src}" width="${px}" height="${px}" alt="">` : `<span class="text-sm">${emoji || '•'}</span>`;
+        }
         function markOf(id) { return sideMark([...Array(100).keys()].find(i => sideId(i) === id)); }
         function allZones() { return layoutZones(gameState.selectedMap, gameState.sides.length); }
         function zoneOf(id) { return allZones()[gameState.sides.findIndex(s => s.id === id)]; }
@@ -552,7 +568,7 @@
                 html += `
                     <div class="flex items-center justify-between p-1 bg-black/30 rounded mb-1 ${disabled ? 'disabled-unit' : ''}">
                         <div class="flex items-center gap-1">
-                            <span class="text-sm">${unitData.sprite}</span>
+                            ${unitChip(faction.look, role, faction.color, unitData.sprite)}
                             <span class="truncate" style="max-width:70px;">${unitData.name}</span>
                         </div>
                         <div class="flex items-center gap-1">
@@ -594,7 +610,7 @@
                     
                     getSide(side).units.push({
                         id: `${id}_${Date.now()}_${Math.random()}`,
-                        genericRole: id, isHero: false,
+                        genericRole: id, isHero: false, look: faction.look,
                         name: genericData.name, sprite: genericData.sprite, role: id,
                         hp: roleData.baseHp + (genericData.bonus?.hp || 0),
                         attack: roleData.baseAtk + (genericData.bonus?.atk || 0),
@@ -1056,7 +1072,7 @@
             
             tooltipEl.innerHTML = `
                 <div class="tooltip-header">
-                    <span class="text-2xl">${unit.sprite}</span>
+                    ${unitChip(unit.look, unit.role, faction.color, unit.sprite, 34)}
                     <div>
                         <div class="text-yellow-400 font-bold">${unit.name}</div>
                         <div class="text-gray-400 text-xs">${unit.isHero ? '⭐ HERO' : unit.role || 'Unit'} • ${unit.movement || 'foot'}</div>

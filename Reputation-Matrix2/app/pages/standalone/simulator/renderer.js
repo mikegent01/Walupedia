@@ -1,6 +1,10 @@
 // ===== BATTLE RENDERER: draws the battlefield on one canvas (needs sprites.js) =====
 // All drawing is in device pixels; this.T is the size of one tile in device pixels.
 // this.top is a see-through strip above row 0, so tall units there keep their heads and HP bars.
+
+// Sprite keys can be species-qualified ('toad:cavalry'); role rules only care about the role.
+const bareRole = key => String(key || '').split(':').pop();
+
 class BattleRenderer {
     constructor(container, opts = {}) {
         this.container = container;
@@ -134,20 +138,25 @@ class BattleRenderer {
 
     // ===== SNAPSHOT HELPERS =====
     _view(u, prev) {
-        const role = this._spriteKey(u), naval = BattleRenderer.SHIPS.has(role);
+        const role = this._spriteKey(u), naval = BattleRenderer.SHIPS.has(u.role);
         return {
             id: u.id, role, naval, side: u.side, hero: !!u.isHero, summon: !!u.isSummon,
-            fly: role === 'flying' || u.movement === 'flying', badge: (u.isHero || u.isSummon) && u.sprite,
+            fly: bareRole(role) === 'flying' || u.movement === 'flying', badge: (u.isHero || u.isSummon) && u.sprite,
             hp: u.hp ?? 1, hp0: u.hp ?? 1, maxHp: u.maxHp || u.hp || 1, downed: !!u.downed, stealthed: !!u.stealthed,
             embarked: !!u.embarked && !naval, fortified: !!u.isFortified, retreating: !!u.isRetreating, lastStand: !!u.isLastStand,
             stars: Math.min(3, u.veteranLevel || 0), phase: this._hash(u.x, u.y, 7) * 6.28,
             face: prev ? prev.face : this.facing[u.side] || 1, cx: prev ? prev.cx : u.x, cy: prev ? prev.cy : u.y
         };
     }
+    // The sprite for a unit: the species of its army (`toad:infantry`) when the
+    // army has one, otherwise the shared generic soldier.
     _spriteKey(u) {
-        if (SPRITES.has(u.role) && !(u.isSummon && !BattleRenderer.SHIPS.has(u.role))) return u.role;
-        if (u.isSummon) return 'summon';
-        return u.isHero ? 'hero' : u.movement === 'swimming' ? 'swimming' : u.movement === 'naval' ? 'warship' : 'infantry';
+        const known = SPRITES.has(u.role) && !(u.isSummon && !BattleRenderer.SHIPS.has(u.role));
+        const key = known ? u.role
+            : u.isSummon ? 'summon'
+            : u.isHero ? 'hero'
+            : u.movement === 'swimming' ? 'swimming' : u.movement === 'naval' ? 'warship' : 'infantry';
+        return u.look && !u.isHero && SPRITES.supports && SPRITES.supports(u.look, key) ? u.look + ':' + key : key;
     }
     // Skip whatever is left of the previous turn so the new one starts from the true positions.
     _finishTurn() {
@@ -662,7 +671,8 @@ class BattleRenderer {
     }
     _drawUnit(ctx, v, k, now) {
         const T = this.T, color = this.colors[v.side], sec = now / 1000;
-        const scale = v.naval ? 1.45 : v.hero ? 1.5 : v.role === 'siege' || v.role === 'cavalry' || v.role === 'heavy' ? 1.34 : 1.26;
+        const bare = bareRole(v.role);
+        const scale = v.naval ? 1.45 : v.hero ? 1.5 : bare === 'siege' || bare === 'cavalry' || bare === 'heavy' ? 1.34 : 1.26;
         let size = Math.round(T * scale * (v.embarked ? .8 : 1)), x = (v.cx + .5) * T, y = (v.cy + 1.03) * T, lift = 0;
         if (v.downed) {                                      // lying on the ground, faded
             ctx.save(); ctx.globalAlpha = .55; ctx.translate(x, y - T * .32); ctx.rotate(v.naval ? .35 * v.face : -Math.PI / 2 * v.face);

@@ -29,6 +29,7 @@ const FACTIONS = {
         color: "#4ade80",
         icon: "🍄",
         description: "Freedom fighters who escaped Iron Legion slavery",
+        look: 'toad',          // species art in army-sprites.js
         heroes: ["dan", "speaker_rivers", "creek", "embercap", "dewdrop", "bones", "smoking_j"],
         generics: {
             infantry: { name: "Toad Militia", sprite: "🍄", bonus: { def: 5 } },
@@ -49,6 +50,7 @@ const FACTIONS = {
         color: "#6b7280",
         icon: "⚔️",
         description: "The Regal Empire's elite military force",
+        look: 'legion',          // species art in army-sprites.js
         heroes: ["colonel_steelstorm", "marcus_ironhand", "iron_fist_elite"],
         generics: {
             infantry: { name: "Legion Soldier", sprite: "⚔️", bonus: { def: 8 } },
@@ -71,6 +73,7 @@ const FACTIONS = {
         color: "#3b82f6",
         icon: "🚀",
         description: "The airship crew turned heroes",
+        look: 'crew',          // species art in army-sprites.js
         heroes: ["bowser", "archie", "markop", "oracle", "remi", "hjumpik", "waluigi", "rodger"],
         generics: {
             infantry: { name: "Crew Fighter", sprite: "⚓", bonus: { atk: 3, def: 3 } },
@@ -87,6 +90,7 @@ const FACTIONS = {
         color: "#a855f7",
         icon: "🔮",
         description: "Arcane practitioners seeking power and knowledge",
+        look: 'guild',          // species art in army-sprites.js
         heroes: ["pernus_annmatar", "battle_mage", "summoner"],
         generics: {
             infantry: { name: "Guild Guard", sprite: "🗡️", bonus: { def: 5 } },
@@ -103,6 +107,7 @@ const FACTIONS = {
         color: "#7c3aed",
         icon: "👻",
         description: "Supernatural horrors from Raventree Manor",
+        look: 'wraith',          // species art in army-sprites.js
         heroes: ["fire_wraith", "arcane_wraith", "dancing_wraith", "shard_stalker", "arachnid_matriarch"],
         generics: {
             infantry: { name: "Shambling Horror", sprite: "🧟", bonus: { hp: 20 } },
@@ -119,6 +124,7 @@ const FACTIONS = {
         color: "#f59e0b",
         icon: "🦍",
         description: "The Kong family and their allies",
+        look: 'kong',          // species art in army-sprites.js
         heroes: ["donkey_kong", "funky_kong", "lanky_kong"],
         generics: {
             infantry: { name: "Kong Warrior", sprite: "🦍", bonus: { atk: 5, hp: 10 } },
@@ -135,6 +141,7 @@ const FACTIONS = {
         color: "#22c55e",
         icon: "🐊",
         description: "King K. Rool's reptilian army",
+        look: 'kremling',          // species art in army-sprites.js
         heroes: ["king_k_rool", "galypso", "kremling_soldier"],
         generics: {
             infantry: { name: "Kritter", sprite: "🐊", bonus: { atk: 3 } },
@@ -154,6 +161,7 @@ const FACTIONS = {
         color: "#ec4899",
         icon: "👑",
         description: "Zealous defenders of the Princess's memory",
+        look: 'loyalist',          // species art in army-sprites.js
         heroes: ["captain_toadette", "loyalist_soldier"],
         generics: {
             infantry: { name: "Loyalist Militia", sprite: "⚔️", bonus: { atk: 5, zealot: true } },
@@ -170,6 +178,7 @@ const FACTIONS = {
         color: "#ef4444",
         icon: "🤖",
         description: "High-tech mechanical army",
+        look: 'robot',          // species art in army-sprites.js
         heroes: ["fawful", "robot_trooper", "mecha_koopa"],
         generics: {
             infantry: { name: "Robot Soldier", sprite: "🤖", bonus: { def: 10 } },
@@ -186,6 +195,7 @@ const FACTIONS = {
         color: "#eab308",
         icon: "🐢",
         description: "The remnants of Bowser's original army",
+        look: 'koopa',          // species art in army-sprites.js
         heroes: ["kamek", "koopa_soldier", "goomba"],
         generics: {
             infantry: { name: "Koopa Troopa", sprite: "🐢", bonus: { def: 10 } },
@@ -202,6 +212,7 @@ const FACTIONS = {
         color: "#dc2626",
         icon: "🐉",
         description: "Ancient and powerful wyrms",
+        look: 'dragon',          // species art in army-sprites.js
         heroes: ["great_dragon", "ignis"],
         generics: {
             infantry: { name: "Dragonkin", sprite: "🦎", bonus: { atk: 8, fireResist: true } },
@@ -217,6 +228,7 @@ const FACTIONS = {
         color: "#f97316",
         icon: "🐯",
         description: "Fierce feline warriors",
+        look: 'rakasha',          // species art in army-sprites.js
         heroes: ["spirit_tiger", "chief_thornpaw", "rakasha_warrior"],
         generics: {
             infantry: { name: "Rakasha Fighter", sprite: "🐱", bonus: { spd: 2, atk: 3 } },
